@@ -53,7 +53,10 @@ describe("shadcn-vue installer parity", () => {
     expect(DEFAULT_ALIASES.components).toBe(SHADCN_DEFAULT_COMPONENTS);
     expect(DEFAULT_ALIASES.utils).toBe(SHADCN_DEFAULT_UTILS);
 
-    const cases: { staged: string; aliases?: Parameters<typeof resolveInstallerAliases>[0] }[] = [
+    const cases: {
+      staged: string;
+      aliases?: Parameters<typeof resolveInstallerAliases>[0];
+    }[] = [
       { staged: "@/registry/sulaf/ui/bar" },
       { staged: "@/registry/sulaf/lib/foo" },
       { staged: "@/registry/sulaf/composables/use-x" },
@@ -68,9 +71,19 @@ describe("shadcn-vue installer parity", () => {
       },
     ];
 
-    for (const { staged, aliases = DEFAULT_ALIASES } of cases) {
-      const cfg = { aliases };
-      expect(updateImportAliases(staged, cfg)).toBe(await specifierViaBundler(staged, cfg.aliases));
+    const results = await Promise.all(
+      cases.map(async ({ staged, aliases = DEFAULT_ALIASES }) => {
+        const cfg = { aliases };
+        return {
+          staged,
+          cfg,
+          expected: await specifierViaBundler(staged, cfg.aliases),
+        };
+      }),
+    );
+
+    for (const { staged, cfg, expected } of results) {
+      expect(updateImportAliases(staged, cfg)).toBe(expected);
     }
   });
 });
