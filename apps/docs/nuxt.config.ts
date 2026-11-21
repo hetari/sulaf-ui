@@ -58,6 +58,12 @@ export default defineNuxtConfig({
   // ONE alias per workspace package (Phase 6 adds @sulaf/registry here)
   alias: {
     "@sulaf/ui": fromRoot("packages/ui/src"),
+    "@sulaf/registry": fromRoot("packages/registry/src"), // NEW: item + demo source
+    "@sulaf/registry-dist": fromRoot("packages/registry/dist"), // NEW: generated data (read-only), used from Phase 10
+  },
+
+  build: {
+    transpile: ["vue-sonner", "@sulaf/ui", "@sulaf/registry"],
   },
 
   runtimeConfig: {
@@ -119,10 +125,6 @@ export default defineNuxtConfig({
     optimizeDeps: {
       include: [
         "@lucide/vue",
-        "@vue/devtools-core",
-        "@vue/devtools-kit",
-        "class-variance-authority",
-        "clsx",
         "cn",
         "reka-ui",
         "shiki/langs/astro.mjs",
@@ -143,7 +145,6 @@ export default defineNuxtConfig({
         "shiki/themes/github-light-default.mjs",
         "shiki/themes/min-dark.mjs",
         "shiki/themes/min-light.mjs",
-        "tailwind-merge",
       ],
     },
     plugins: [tailwindcss()],
@@ -161,7 +162,6 @@ export default defineNuxtConfig({
       path: "~/components",
       ignore: ["_internal/*", "_internal/**/*", "examples/*", "examples/**/*"],
     },
-    { path: "~/components/demo", pathPrefix: false },
     { path: "~/components/content", global: true, pathPrefix: false },
   ],
 
@@ -199,7 +199,12 @@ export default defineNuxtConfig({
     },
     families: [
       { name: "Inter", provider: "bunny", global: true },
-      { name: "Geist", provider: "bunny", weights: ["400", "500", "600"], global: true },
+      {
+        name: "Geist",
+        provider: "bunny",
+        weights: ["400", "500", "600"],
+        global: true,
+      },
     ],
   },
 
@@ -209,11 +214,10 @@ export default defineNuxtConfig({
     experimental: { sqliteConnector: "better-sqlite3" },
   },
 
-  build: {
-    transpile: ["vue-sonner"],
-  },
-
   nitro: {
+    // READ-ONLY mount of the built registry. Docs never writes into packages/registry.
+    publicAssets: [{ dir: fromRoot("packages/registry/dist/r"), baseURL: "/r", maxAge: 300 }],
+
     externals: {
       inline: ["vue"],
     },

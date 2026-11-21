@@ -70,7 +70,7 @@ function isChildVisible(child: NavigationItem): boolean {
       align="start"
       side="bottom"
       :align-offset="-16"
-      :side-offset="14"
+      :side-offset="12"
     >
       <div class="flex flex-col gap-12 overflow-auto p-6">
         <div class="flex flex-col gap-4">
@@ -135,6 +135,11 @@ function isChildVisible(child: NavigationItem): boolean {
           <template v-for="group in folderGroups" :key="group.title">
             <div class="flex flex-col gap-4">
               <div class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                <LucideIcon
+                  v-if="group.navigation?.icon"
+                  :name="group.navigation.icon"
+                  class="size-4 shrink-0"
+                />
                 {{ group.title }}
                 <Badge
                   v-if="group.soon"

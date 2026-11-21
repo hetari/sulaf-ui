@@ -71,6 +71,11 @@ function isChildVisible(child: NavigationItem): boolean {
       <!-- Folder Groups -->
       <SidebarGroup v-for="group in folderGroups" :key="group.title">
         <SidebarGroupLabel class="flex items-center gap-2 font-medium text-muted-foreground">
+          <LucideIcon
+            v-if="group.navigation?.icon"
+            :name="group.navigation.icon"
+            class="me-2 size-4 shrink-0"
+          />
           {{ group.title }}
           <Badge
             v-if="group.soon"

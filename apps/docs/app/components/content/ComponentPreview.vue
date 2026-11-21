@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue";
+import { resolveDemoComponent } from "@sulaf/registry/examples";
+import type { Component, HTMLAttributes } from "vue";
 
 const props = defineProps<{
   name: string;
@@ -9,22 +10,10 @@ const props = defineProps<{
   class?: HTMLAttributes["class"];
 }>();
 
-// Map all demo and ui components
-const demos = import.meta.glob("../demo/**/*.vue");
-const ui = import.meta.glob(["../ui/*/*.vue", "../ui/*.vue"]);
-
-function getLoader() {
-  const nameL = props.name.toLowerCase();
-  return (
-    demos[`../demo/${props.name}.vue`] ||
-    demos[`../demo/${props.name}/index.vue`] ||
-    ui[`../ui/${nameL}/${props.name}.vue`] ||
-    ui[`../ui/${props.name}.vue`]
-  );
-}
-
-const loader = getLoader();
-const Component = loader ? defineAsyncComponent(loader as any) : null;
+const loader = resolveDemoComponent(props.name);
+const Component = loader
+  ? defineAsyncComponent(loader as () => Promise<{ default: Component }>)
+  : null;
 </script>
 
 <template>
@@ -33,8 +22,7 @@ const Component = loader ? defineAsyncComponent(loader as any) : null;
     <code class="relative rounded-sm bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">
       {{ name }}
     </code>
-    not found in <code class="font-mono text-xs">components/demo</code> or
-    <code class="font-mono text-xs">components/ui</code>.
+    not found.
   </p>
 
   <ComponentPreviewTabs v-else :class="props.class" :align :hide-code :component="Component">

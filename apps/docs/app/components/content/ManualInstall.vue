@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { itemSources } from "@sulaf/registry/examples";
+
 import ComponentSource from "./ComponentSource.vue";
 import Step from "./Step.vue";
 
@@ -9,13 +11,8 @@ const props = defineProps<{
 const FILE_EXT_RE = /\.(vue|ts)$/;
 const UI_PATH_RE = (folder: string) => new RegExp(`^../ui/${folder}/`);
 
-const rawUi = import.meta.glob("../ui/**/*.{vue,ts}", {
-  query: "?raw",
-  import: "default",
-});
-
-// Discover all files for this folder
-const files = Object.keys(rawUi)
+// Discover all registry ui files for this item folder
+const files = Object.keys(itemSources)
   .filter((key) => key.startsWith(`../ui/${props.folder}/`))
   .map((key) => {
     const filenameWithExt = key.split("/").pop() || "";

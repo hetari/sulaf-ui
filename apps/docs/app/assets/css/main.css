@@ -207,3 +207,4 @@
 
 /* Tailwind v4 does not scan symlinked workspace packages. Paths are relative to THIS file. */
 @source "../../../../../packages/ui/src";
+@source "../../../../../packages/registry/src";

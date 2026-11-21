@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveDemoSource, resolveItemSource } from "@sulaf/registry/examples";
 import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
@@ -19,31 +20,22 @@ const props = withDefaults(
   },
 );
 
-const rawDemos = import.meta.glob("../demo/**/*.{vue,ts}", {
-  query: "?raw",
-  import: "default",
-});
-
-const rawUi = import.meta.glob("../ui/**/*.{vue,ts}", {
-  query: "?raw",
-  import: "default",
-});
-
 async function getCode() {
   if (!props.name) return "";
 
-  const nameL = props.name.toLowerCase();
-
-  const loader =
-    rawUi[`../ui/${props.name}.${props.language}`] ||
-    rawUi[`../ui/${nameL}/${props.name}.${props.language}`] ||
-    rawDemos[`../demo/${props.name}.${props.language}`] ||
-    rawDemos[`../demo/${props.name}Demo.${props.language}`];
-
-  if (loader) {
-    const rawCode = await loader();
+  const itemLoader = resolveItemSource(props.name, props.language);
+  if (itemLoader) {
+    const rawCode = await itemLoader();
     return fixImport(rawCode as string);
   }
+
+  if (props.language === "vue") {
+    const demoLoader = resolveDemoSource(props.name);
+    if (demoLoader) {
+      return (await demoLoader()) as string;
+    }
+  }
+
   return "";
 }
 
