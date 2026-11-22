@@ -9,9 +9,9 @@ const demoSources = import.meta.glob<string>("./*.vue", {
   import: "default",
 });
 
-/** Raw registry item sources (installed ui blocks + shared helpers). */
+/** Raw registry item sources (installed components + shared helpers). */
 export const itemSources = import.meta.glob<string>(
-  ["../ui/**/*.{vue,ts}", "../shared/**/*.{vue,ts}"],
+  ["../components/**/*.{vue,ts}", "../shared/**/*.{vue,ts}", "../lib/**/*.{vue,ts}"],
   {
     query: "?raw",
     import: "default",
@@ -33,10 +33,12 @@ export function resolveDemoSource(name: string) {
 export function resolveItemSource(name: string, language: string) {
   const nameL = name.toLowerCase();
   const candidates = [
-    `../ui/${name}.${language}`,
+    `../components/${name}.${language}`,
     `../shared/${name}.${language}`,
-    `../ui/${nameL}/${name}.${language}`,
+    `../lib/${name}.${language}`,
+    `../components/${nameL}/${name}.${language}`,
     `../shared/${nameL}/${name}.${language}`,
+    `../lib/${nameL}/${name}.${language}`,
   ];
 
   for (const key of candidates) {

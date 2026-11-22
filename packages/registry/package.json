@@ -4,22 +4,31 @@
   "type": "module",
   "scripts": {
     "build": "tsx scripts/stage.ts",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm test"
   },
   "dependencies": {
+    "@lucide/vue": "catalog:",
     "@sulaf/ui": "workspace:*",
+    "@vueuse/core": "catalog:",
+    "motion-v": "catalog:",
     "reka-ui": "catalog:",
     "vue": "catalog:"
   },
   "devDependencies": {
     "@sulaf/transforms": "workspace:*",
     "@vitejs/plugin-vue": "catalog:",
+    "@vue/test-utils": "^2.4.6",
     "execa": "catalog:",
+    "jsdom": "^26.1.0",
+    "nuxt": "catalog:",
     "pathe": "catalog:",
     "shadcn-vue": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
+    "vitest": "^5.1.0",
     "vue-tsc": "catalog:"
   }
 }

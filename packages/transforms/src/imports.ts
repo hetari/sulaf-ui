@@ -9,12 +9,13 @@ import { parse as parseSFC } from "vue/compiler-sfc";
 import { updateImportAliases } from "./shadcn-import-aliases";
 
 export type RegistryItemType = RegistryItem["type"];
-export type ItemKind = "ui" | "blocks" | "hooks" | "lib";
+export type ItemKind = "ui" | "blocks" | "components" | "hooks" | "lib";
 
 /** Maps Sulaf item kinds to canonical shadcn-vue registry item types. */
 export const ITEM_KIND_TO_REGISTRY_TYPE: Record<ItemKind, RegistryItemType> = {
   ui: "registry:ui",
   blocks: "registry:block",
+  components: "registry:component",
   hooks: "registry:hook",
   lib: "registry:lib",
 };
@@ -33,6 +34,7 @@ export const DEFAULT_ALIASES: Required<typeof rawConfigSchema._output.aliases> =
 export const KIND_ALIAS: Record<ItemKind, string> = {
   ui: DEFAULT_ALIASES.ui,
   blocks: DEFAULT_ALIASES.components,
+  components: DEFAULT_ALIASES.components,
   hooks: DEFAULT_ALIASES.composables,
   lib: DEFAULT_ALIASES.lib,
 };
@@ -48,12 +50,13 @@ export interface RewriteResult {
 }
 
 // repo-relative path of a file inside an item folder: src/<kind>/<name>/...
-const ITEM_PATH = /^src\/(ui|blocks|hooks|lib)\/([^/]+)(?:\/|$)/;
+const ITEM_PATH = /^src\/(ui|blocks|components|hooks|lib)\/([^/]+)(?:\/|$)/;
 const PRIMITIVE_PREFIX = "@sulaf/ui/components/ui/";
 /** Staged prefixes; shadcn-vue updateImportAliases rewrites these to components.json aliases on install. */
 const STAGED_REGISTRY_PREFIX: Record<ItemKind, string> = {
   ui: "@/registry/sulaf/ui",
   blocks: "@/registry/sulaf/components",
+  components: "@/registry/sulaf/components",
   hooks: "@/registry/sulaf/composables",
   lib: "@/registry/sulaf/lib",
 };
@@ -73,7 +76,7 @@ export const STAGED_UTILS_SPEC = `${STAGED_REGISTRY_PREFIX.lib}/utils`;
 /** `@/lib/utils` after install when default aliases are used. */
 export const STAGED_UTILS_CANONICAL_SPEC = DEFAULT_ALIASES.utils;
 export const STAGED_UTILS_REGISTRY_SPEC = STAGED_UTILS_SPEC;
-const REGISTRY_PREFIX = /^@sulaf\/registry\/(ui|blocks|hooks|lib)\/([^/]+)$/;
+const REGISTRY_PREFIX = /^@sulaf\/registry\/(ui|blocks|components|hooks|lib)\/([^/]+)$/;
 const SULAF_UTILS_SPEC = "@sulaf/ui/lib/utils";
 
 const encodeStringLiteral = (value: string, quote: string): string =>
