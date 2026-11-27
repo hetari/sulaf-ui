@@ -18,7 +18,7 @@ import { siteConfig } from "~/lib/siteConfig";
             >
             . The source code is available on
             <a
-              :href="siteConfig.links.github"
+              :href="siteConfig.github.url"
               target="_blank"
               rel="noopener noreferrer"
               class="underline underline-offset-4"

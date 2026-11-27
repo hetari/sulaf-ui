@@ -25,6 +25,21 @@
       ]
     },
     {
+      "name": "border-beam",
+      "type": "registry:component",
+      "title": "Border Beam",
+      "description": "A conic beam clipped to the border ring — color, length, thickness, speed, and reveal modes.",
+      "dependencies": ["reka-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/components/border-beam/BorderBeam.vue", "type": "registry:component" },
+        { "path": "src/components/border-beam/border-beam.css", "type": "registry:component" },
+        { "path": "src/components/border-beam/useBorderBeam.ts", "type": "registry:hook" },
+        { "path": "src/components/border-beam/types.ts", "type": "registry:lib" },
+        { "path": "src/components/border-beam/index.ts", "type": "registry:lib" }
+      ]
+    },
+    {
       "name": "github-stars",
       "type": "registry:component",
       "title": "GitHub Stars",
