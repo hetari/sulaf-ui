@@ -1,0 +1,47 @@
+@property --border-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-beam {
+  to {
+    --border-beam-angle: 360deg;
+  }
+}
+
+[data-slot="border-beam-ring"] {
+  border-radius: inherit;
+}
+
+[data-slot="border-beam-ring"].border-beam-ring--theme {
+  background: var(--border-beam-ring-bg);
+}
+
+.dark [data-slot="border-beam-ring"].border-beam-ring--theme {
+  background: var(--border-beam-ring-bg-dark, var(--border-beam-ring-bg));
+}
+
+[dir="rtl"] [data-slot="border-beam-ring"] {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="border-beam-ring"] {
+    animation: border-beam var(--border-beam-duration, 5s) linear infinite;
+    animation-delay: var(--border-beam-delay, 0s);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="border-beam-ring"] {
+    display: none !important;
+  }
+}
+
+@media (hover: none) {
+  [data-slot="border-beam-ring"][data-show-on-touch] {
+    opacity: 1 !important;
+    animation-play-state: running !important;
+  }
+}
