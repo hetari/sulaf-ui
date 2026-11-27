@@ -24,6 +24,7 @@
     "jsdom": "^26.1.0",
     "nuxt": "catalog:",
     "pathe": "catalog:",
+    "postcss": "^8.5.19",
     "shadcn-vue": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
