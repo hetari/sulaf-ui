@@ -63,11 +63,14 @@ export default defineNuxtConfig({
   },
 
   build: {
-    transpile: ["vue-sonner", "@sulaf/ui", "@sulaf/registry"],
+    transpile: ["vue-sonner", "@sulaf/ui", "@sulaf/registry", "motion-v"],
   },
 
   runtimeConfig: {
     docsVersion: DOCS_VERSION,
+    public: {
+      githubRepo: process.env.NUXT_PUBLIC_GITHUB_REPO ?? "",
+    },
   },
 
   routeRules: {
@@ -125,6 +128,7 @@ export default defineNuxtConfig({
     optimizeDeps: {
       include: [
         "@lucide/vue",
+        "class-variance-authority",
         "cn",
         "reka-ui",
         "shiki/langs/astro.mjs",
@@ -157,6 +161,13 @@ export default defineNuxtConfig({
       path: fromRoot("packages/ui/src/components/ui"),
       pathPrefix: false,
       extensions: ["vue"],
+    },
+    {
+      path: fromRoot("packages/registry/src/components"),
+      pathPrefix: false,
+      extensions: ["vue"],
+      global: true,
+      ignore: ["**/*.spec.vue"],
     },
     {
       path: "~/components",
