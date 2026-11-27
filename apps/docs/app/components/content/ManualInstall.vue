@@ -9,16 +9,16 @@ const props = defineProps<{
 }>();
 
 const FILE_EXT_RE = /\.(vue|ts)$/;
-const UI_PATH_RE = (folder: string) => new RegExp(`^../ui/${folder}/`);
+const ITEM_PATH_RE = (folder: string) => new RegExp(`^\\.\\./(components|lib)/${folder}/`);
 
-// Discover all registry ui files for this item folder
+// Discover all registry item files for this folder
 const files = Object.keys(itemSources)
-  .filter((key) => key.startsWith(`../ui/${props.folder}/`))
+  .filter((key) => new RegExp(`^\\.\\./(components|lib)/${props.folder}/`).test(key))
   .map((key) => {
     const filenameWithExt = key.split("/").pop() || "";
     const name = filenameWithExt.replace(FILE_EXT_RE, "");
     const ext = filenameWithExt.split(".").pop() || "vue";
-    const pathInFolder = key.replace(UI_PATH_RE(props.folder), "").replace(FILE_EXT_RE, "");
+    const pathInFolder = key.replace(ITEM_PATH_RE(props.folder), "").replace(FILE_EXT_RE, "");
 
     return {
       name,
