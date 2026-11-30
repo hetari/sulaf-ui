@@ -2,15 +2,24 @@
 import { resolveDemoComponent } from "@sulaf/registry/examples";
 import type { Component, HTMLAttributes } from "vue";
 
+import type { ControlValue } from "~/lib/preview-controls";
+
 const props = defineProps<{
   name: string;
   align?: "center" | "start" | "end";
   description?: string;
   hideCode?: boolean;
   class?: HTMLAttributes["class"];
+  customize?: boolean | string;
+  replay?: boolean | string;
+  customizeTarget?: string;
+  values?: Record<string, ControlValue>;
+  customizeSlot?: string;
 }>();
 
 const loader = resolveDemoComponent(props.name);
+const resolvedPath = loader ? `../../../../packages/registry/src/examples/${props.name}.vue` : null;
+
 const Component = loader
   ? defineAsyncComponent(loader as () => Promise<{ default: Component }>)
   : null;
@@ -25,7 +34,20 @@ const Component = loader
     not found.
   </p>
 
-  <ComponentPreviewTabs v-else :class="props.class" :align :hide-code :component="Component">
+  <ComponentPreviewTabs
+    v-else
+    :class="props.class"
+    :align
+    :hide-code
+    :component="Component"
+    :component-name="name"
+    :resolved-path="resolvedPath"
+    :customize
+    :replay
+    :customize-target
+    :values
+    :customize-slot="customizeSlot ?? 'Preview'"
+  >
     <ComponentSource v-if="!hideCode" :name :collapsible="false" />
   </ComponentPreviewTabs>
 </template>

@@ -3,7 +3,14 @@ import { MAIN_NAVIGATION } from "~/lib/navigation";
 import { siteConfig } from "~/lib/siteConfig";
 
 const { data } = await useNavigation();
-const docData = computed(() => data.value!.find((i) => i.stem === "docs")!);
+const docData = computed(
+  () =>
+    data.value?.find((i) => i.stem === "docs") ?? {
+      children: [],
+      title: "Docs",
+      path: "/docs",
+    },
+);
 </script>
 
 <template>

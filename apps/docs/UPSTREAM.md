@@ -4,8 +4,8 @@ This documentation app is adopted from [hetari/shadcn-docs-template](https://git
 
 - **Repository**: [github.com/hetari/shadcn-docs-template](https://github.com/hetari/shadcn-docs-template)
 - **Tracked Branch**: `main`
-- **Last Synced Commit**: [`fe138a2c1d5cb99da508bff8c94a2c71d2a92e2e`](https://github.com/hetari/shadcn-docs-template/commit/fe138a2c1d5cb99da508bff8c94a2c71d2a92e2e)
-- **Last Sync Date**: 2026-11-24
+- **Last Synced Commit**: [`6ced85e75979c4624dffbdcdc01c870b70a14dca`](https://github.com/hetari/shadcn-docs-template/commit/6ced85e75979c4624dffbdcdc01c870b70a14dca)
+- **Last Sync Date**: 2026-11-30
 
 ---
 
@@ -23,27 +23,35 @@ git fetch https://github.com/hetari/shadcn-docs-template.git main
 
 ```bash
 # View list of new commits
-git log fe138a2..FETCH_HEAD --oneline
+git log 6ced85e..FETCH_HEAD --oneline
 
 # View actual code differences
-git diff fe138a2..FETCH_HEAD
+git diff 6ced85e..FETCH_HEAD
 ```
 
 ### 3. Apply changes into `apps/docs`
 
+Patches rarely apply cleanly because of monorepo customizations. Prefer a selective sync:
+
 ```bash
-# Apply new commits as patches scoped to apps/docs
-git format-patch fe138a2..FETCH_HEAD --stdout | git apply --directory=apps/docs -
+# Optional: try automatic patch apply (often needs manual fixes)
+git format-patch 6ced85e..FETCH_HEAD --stdout | git apply --directory=apps/docs -
 ```
+
+Compare against a local clone of the template and re-merge manually when patches fail.
 
 ### 4. Update this file
 
-After applying updates and verifying everything builds (`pnpm docs:build`), update the **Last Synced Commit** hash above to the new upstream HEAD (`git rev-parse FETCH_HEAD`).
+After applying updates and verifying everything builds (`pnpm --filter @sulaf/docs build`), update the **Last Synced Commit** hash above to the new upstream HEAD (`git rev-parse FETCH_HEAD`). Upstream documents monorepo adoption in [ADOPTERS.md](https://github.com/hetari/shadcn-docs-template/blob/main/ADOPTERS.md).
 
 ---
 
 ## Sulaf Customizations (Do not overwrite)
 
+- **Package manager**: `pnpm` and workspace `catalog:` versions (not Bun).
 - **Primitives**: UI primitives live in `@sulaf/ui` (under `packages/ui`), not inside `apps/docs`.
 - **Registry**: Component previews and examples are sourced from `@sulaf/registry`.
-- **Styling**: Global styles and theme tokens are centralized in the monorepo root and UI package.
+- **Styling**: Global styles import `packages/ui` and scan `packages/ui` + `packages/registry` via `@source` in `main.css`.
+- **Content DB**: `better-sqlite3` for Nuxt Content (template uses native SQLite for Bun).
+- **Preview customize**: `usePreviewCustomize` globs include monorepo package paths under `packages/registry` and `packages/ui`.
+- **Site config**: `app/lib/siteConfig.ts` is Sulaf-branded; do not replace with template defaults.

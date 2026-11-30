@@ -11,7 +11,10 @@ import { siteConfig } from "./app/lib/siteConfig";
 const fromRoot = (p: string) => fileURLToPath(new URL(`../../${p}`, import.meta.url));
 const CONTENT_DIR = fileURLToPath(new URL("./content", import.meta.url));
 
-// Docs version = hash of all .md files, computed at BUILD time (no fs reads at request time).
+const compilerSfcEsmBrowser = fileURLToPath(
+  new URL("./node_modules/@vue/compiler-sfc/dist/compiler-sfc.esm-browser.js", import.meta.url),
+);
+
 function getAllMdFiles(dirPath: string, files: string[] = []): string[] {
   for (const entry of readdirSync(dirPath)) {
     const full = join(dirPath, entry);
@@ -34,16 +37,16 @@ function computeDocsVersion(): string {
 
 const DOCS_VERSION = computeDocsVersion();
 
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
-  devtools: { enabled: true },
+  devtools: { enabled: import.meta.env.DEV },
 
   devServer: {
     host: "localhost",
   },
 
   modules: [
+    "magic-regexp/nuxt",
     "@vueuse/nuxt",
     "@nuxtjs/color-mode",
     "@nuxt/a11y",
@@ -55,11 +58,11 @@ export default defineNuxtConfig({
     "@nuxt/image",
   ],
 
-  // ONE alias per workspace package (Phase 6 adds @sulaf/registry here)
   alias: {
     "@sulaf/ui": fromRoot("packages/ui/src"),
-    "@sulaf/registry": fromRoot("packages/registry/src"), // NEW: item + demo source
-    "@sulaf/registry-dist": fromRoot("packages/registry/dist"), // NEW: generated data (read-only), used from Phase 10
+    "@sulaf/registry": fromRoot("packages/registry/src"),
+    "@sulaf/registry-dist": fromRoot("packages/registry/dist"),
+    "@vue/compiler-sfc": compilerSfcEsmBrowser,
   },
 
   build: {
@@ -74,27 +77,12 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    "/": {
-      prerender: true,
-    },
-    // Short aliases → real content paths (content lives under section folders)
-    "/docs": {
-      redirect: "/docs/getting-started/introduction",
-    },
-    "/docs/introduction": {
-      redirect: "/docs/getting-started/introduction",
-    },
-
-    // Docs layout - uses navigation data, all docs pages
-    // ISR: Generate at build/first request, cache for 1 hour, regenerate in background
-    "/docs/**": {
-      isr: 3600,
-    },
-    // Raw markdown content endpoint
+    "/": { prerender: true },
+    "/docs": { redirect: "/docs/getting-started/introduction" },
+    "/docs/introduction": { redirect: "/docs/getting-started/introduction" },
+    "/docs/**": { isr: 3600 },
     "/raw/**": {
-      headers: {
-        "Cache-Control": "public, max-age=3600, s-maxage=3600",
-      },
+      headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" },
     },
   },
 
@@ -116,6 +104,11 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css"],
 
   vite: {
+    resolve: {
+      alias: {
+        "@vue/compiler-sfc": compilerSfcEsmBrowser,
+      },
+    },
     build: {
       chunkSizeWarningLimit: 1024,
       rolldownOptions: {
@@ -123,12 +116,19 @@ export default defineNuxtConfig({
           bundlerTimings: false,
           pluginTimings: false,
         },
+        output: {
+          codeSplitting: {
+            groups: [
+              { name: "vue-vendor", test: /node_modules\/(vue|@vue\/)/ },
+              { name: "reka-ui", test: /node_modules\/reka-ui/ },
+            ],
+          },
+        },
       },
     },
     optimizeDeps: {
       include: [
         "@lucide/vue",
-        "class-variance-authority",
         "cn",
         "reka-ui",
         "shiki/langs/astro.mjs",
@@ -154,8 +154,6 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
 
-  // Primitives are auto-registered from the shared library. Docs owns none.
-  // `extensions: ['vue']` stops Nuxt from registering each folder's index.ts as a component.
   components: [
     {
       path: fromRoot("packages/ui/src/components/ui"),
@@ -198,50 +196,52 @@ export default defineNuxtConfig({
   },
 
   fonts: {
-    priority: ["bunny", "fontsource"],
     providers: {
+      adobe: false,
+      bunny: false,
+      fontshare: false,
+      fontsource: false,
       google: false,
       googleicons: false,
     },
     defaults: {
-      weights: ["400", "500", "600", "700"],
+      weights: ["400 700"],
       styles: ["normal"],
       subsets: ["latin"],
     },
     families: [
-      { name: "Inter", provider: "bunny", global: true },
+      {
+        name: "Inter",
+        global: true,
+        src: "/fonts/inter-latin-wght-normal.woff2",
+        weight: "400 700",
+      },
       {
         name: "Geist",
-        provider: "bunny",
-        weights: ["400", "500", "600"],
         global: true,
+        src: "/fonts/Geist-Variable.woff2",
+        weight: "400 600",
       },
     ],
   },
 
   content: {
     build: { markdown: { highlight: false } },
-    // required to prevent a better-sqlite3 error during build and deploy
     experimental: { sqliteConnector: "better-sqlite3" },
   },
 
   nitro: {
-    // READ-ONLY mount of the built registry. Docs never writes into packages/registry.
-    publicAssets: [{ dir: fromRoot("packages/registry/dist/r"), baseURL: "/r", maxAge: 300 }],
-
-    externals: {
-      inline: ["vue"],
+    alias: {
+      "@vue/compiler-sfc": compilerSfcEsmBrowser,
     },
+    publicAssets: [{ dir: fromRoot("packages/registry/dist/r"), baseURL: "/r", maxAge: 300 }],
+    externals: { inline: ["vue"] },
     devStorage: {
-      cache: {
-        driver: "memory",
-      },
+      cache: { driver: "memory" },
     },
     rollupConfig: {
       onwarn(warning, rollupWarn) {
-        if (warning.code === "UNUSED_EXTERNAL_IMPORT") {
-          return;
-        }
+        if (warning.code === "UNUSED_EXTERNAL_IMPORT") return;
         if (
           !["CIRCULAR_DEPENDENCY", "EVAL"].includes(warning.code || "") &&
           !warning.message?.includes("Unsupported source map comment")
@@ -258,15 +258,34 @@ export default defineNuxtConfig({
     },
   },
 
+  prerender: {
+    crawlLinks: true,
+    routes: ["/"],
+  },
+
   experimental: {
     routeTypedFetch: true,
+    strictRouteTypes: true,
+    staticRoutes: true,
+    ssrErrorBoundary: true,
+    early404: true,
+    prerenderErrorPages: true,
+    navigateToEarlyReturn: true,
+    extractSerializablePageMeta: true,
+    inlineErrorRendering: true,
+    payloadExtraction: import.meta.env.PROD ? "client" : false,
+    ssrStreaming: false,
+    prefetchPreloadTags: import.meta.env.PROD,
+    defaults: {
+      navigateTo: {
+        noopener: true,
+      },
+    },
   },
+
   app: {
     head: {
-      link: [
-        // { rel: "manifest", href: "/site.webmanifest" },
-        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
-      ],
+      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
       meta: [
         {
           name: "keywords",
@@ -275,12 +294,12 @@ export default defineNuxtConfig({
       ],
     },
   },
+
   hooks: {
     "content:file:afterParse"({ file, content }) {
-      if (file.path && file.path.endsWith(".md")) {
+      if (file.path?.endsWith(".md")) {
         try {
-          const stats = statSync(file.path);
-          content.lastUpdated = stats.mtime.toISOString();
+          content.lastUpdated = statSync(file.path).mtime.toISOString();
         } catch {
           // ignore
         }

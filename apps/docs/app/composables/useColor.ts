@@ -1,6 +1,6 @@
 import { useMounted } from "@vueuse/core";
 
-import type { ColorFormat } from "~/lib/colors";
+import type { ColorFormat } from "@/lib/colors";
 
 const COOKIE_NAME = "color_config";
 type Config = {
