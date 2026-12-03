@@ -1,27 +1,53 @@
 <script setup lang="ts">
-import { resolveDemoComponent } from "@sulaf/registry/examples";
-import type { Component, HTMLAttributes } from "vue";
+import type { HTMLAttributes, Component as VueComponent } from "vue";
 
+import { previewVueLoaders, resolvedSourcesConfig } from "~/generated/preview-globs";
 import type { ControlValue } from "~/lib/preview-controls";
+import { appPathToPreviewGlobKey, previewCandidatePaths } from "~/lib/sources/lookup";
 
-const props = defineProps<{
-  name: string;
-  align?: "center" | "start" | "end";
-  description?: string;
-  hideCode?: boolean;
-  class?: HTMLAttributes["class"];
-  customize?: boolean | string;
-  replay?: boolean | string;
-  customizeTarget?: string;
-  values?: Record<string, ControlValue>;
-  customizeSlot?: string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    name: string;
+    align?: "center" | "start" | "end";
+    description?: string;
+    hideCode?: boolean;
+    /** Pass through to ComponentSource; false shows source without blur / Show code */
+    revealable?: boolean;
+    class?: HTMLAttributes["class"];
+    /** Show the customize button and live prop panel */
+    customize?: boolean;
+    /** Show the replay button, which remounts the preview */
+    replay?: boolean;
+    /** Override the UI component used for customize controls, even when the demo has inferable children */
+    customizeTarget?: string;
+    /** Default prop values for the customize panel */
+    values?: Record<string, ControlValue>;
+    /** Default slot text when previewing a leaf UI component */
+    customizeSlot?: string;
+  }>(),
+  {
+    hideCode: false,
+    revealable: true,
+    customize: false,
+    replay: false,
+  },
+);
 
-const loader = resolveDemoComponent(props.name);
-const resolvedPath = loader ? `../../../../packages/registry/src/examples/${props.name}.vue` : null;
+function resolveComponentEntry(): {
+  loader: (() => Promise<unknown>) | undefined;
+  path: string | null;
+} {
+  for (const appPath of previewCandidatePaths(props.name, resolvedSourcesConfig)) {
+    const key = appPathToPreviewGlobKey(appPath);
+    const loader = previewVueLoaders[key];
+    if (loader) return { loader, path: key };
+  }
+  return { loader: undefined, path: null };
+}
 
+const { loader, path: resolvedPath } = resolveComponentEntry();
 const Component = loader
-  ? defineAsyncComponent(loader as () => Promise<{ default: Component }>)
+  ? defineAsyncComponent(loader as () => Promise<{ default: VueComponent }>)
   : null;
 </script>
 
@@ -48,6 +74,6 @@ const Component = loader
     :values
     :customize-slot="customizeSlot ?? 'Preview'"
   >
-    <ComponentSource v-if="!hideCode" :name :collapsible="false" />
+    <ComponentSource v-if="!hideCode" :name="name" :revealable="revealable" />
   </ComponentPreviewTabs>
 </template>

@@ -105,4 +105,8 @@ export const MAIN_NAVIGATION: NavItem[] = [
     href: "/docs/getting-started/introduction",
     name: "Docs",
   },
+  {
+    href: "/docs/components",
+    name: "Components",
+  },
 ];

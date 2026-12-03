@@ -1,5 +1,4 @@
 import {
-  type Flag,
   anyOf,
   caseInsensitive,
   charNotIn,
@@ -24,9 +23,12 @@ const IMPORT_FROM_QUOTED = exactly(
   ),
 );
 
+/** Captured groups from a magic-regexp `exec` or a manual test fixture. */
+export type ImportPathMatch = readonly (string | undefined)[];
+
 /** Module path from import patterns that pair quote-specific captures. */
 export function importModuleSpecifier(
-  match: Pick<RegExpMatchArray, number> & { length: number },
+  match: ImportPathMatch,
   pathGroup: number,
 ): string | undefined {
   const path = match[pathGroup] ?? match[pathGroup + 1];
@@ -72,7 +74,7 @@ export const IMPORT_AS_RE = createRegExp(
 
 export const TYPE_IMPORT_SEGMENT_RE = createRegExp(
   exactly(whitespace.times.any(), exactly("type"), whitespace).at.lineStart(),
-  new Set<Flag>([caseInsensitive as Flag]),
+  [caseInsensitive],
 );
 
 export const TYPE_ONLY_IMPORT_LINE_RE = createRegExp(

@@ -4,7 +4,7 @@ export const MD_EXT_RE = createRegExp(exactly(".md").at.lineEnd());
 
 export const COMPONENT_SOURCE_PATH_RE = createRegExp(
   exactly(
-    anyOf("ui", "demo"),
+    anyOf("ui", "demo", "registry"),
     "/",
     oneOrMore(anyOf(wordChar, charIn("./-"))),
     ".",

@@ -2,6 +2,12 @@ import { parse as parseSfc } from "@vue/compiler-sfc";
 import { useToggle } from "@vueuse/core";
 import type { Component } from "vue";
 
+import {
+  previewRawTs,
+  previewRawVue,
+  previewVueLoaders,
+  resolvedSourcesConfig,
+} from "~/generated/preview-globs";
 import type {
   ControlValue,
   FlatControls,
@@ -13,7 +19,6 @@ import {
   controlsToProps,
   demoNameToComponentName,
   inferControlsFromSource,
-  isDemoPath,
   isGroupedControls,
   isPreviewControl,
   withControlValues,
@@ -42,68 +47,41 @@ import {
   importModuleSpecifier,
 } from "~/lib/regexp/preview-customize";
 import { LUCIDE_ICON_SUFFIX_RE, LUCIDE_PASCAL_SEGMENT_RE } from "~/lib/regexp/ui";
+import { appPathToPreviewGlobKey } from "~/lib/sources/lookup";
+import { isDemoGlobKey, isUiGlobKey } from "~/lib/sources/path-kind";
+import { resolveSpecifierModulePath } from "~/lib/sources/resolve-specifier";
 
 type VueModule = { default: Component };
 
-const rawComponents = import.meta.glob<string>(
-  [
-    "../components/**/*.vue",
-    "../../../../packages/registry/src/**/*.vue",
-    "../../../../packages/ui/src/**/*.vue",
-  ],
-  {
-    query: "?raw",
-    import: "default",
-  },
-);
+const rawComponents = previewRawVue;
 
-const vueComponents = import.meta.glob<VueModule>([
-  "../components/**/*.vue",
-  "../../../../packages/registry/src/**/*.vue",
-  "../../../../packages/ui/src/**/*.vue",
-]);
+const vueComponents = previewVueLoaders as Record<string, () => Promise<VueModule>>;
 
-const rawIndexes = import.meta.glob<string>(
-  [
-    "../components/**/index.ts",
-    "../components/**/variants.ts",
-    "../../../../packages/registry/src/**/index.ts",
-    "../../../../packages/registry/src/**/variants.ts",
-    "../../../../packages/ui/src/**/index.ts",
-    "../../../../packages/ui/src/**/variants.ts",
-    "../../../../packages/registry/src/**/*.{ts,tsx}",
-    "../../../../packages/ui/src/**/*.{ts,tsx}",
-  ],
-  {
-    query: "?raw",
-    import: "default",
-  },
-);
+const rawIndexes = previewRawTs;
 
 const PREVIEW_DATA_KEY_SEP = "::";
 const UNRESOLVED_COMPONENT_IMPORT = "\0preview-import-unresolved";
 
-function contentPathToRaw(path: string): string {
-  if (path.includes("packages/registry/") || path.includes("packages/ui/")) return path;
-  if (path.startsWith("../demo/"))
-    return path.replace("../demo/", "../../../../packages/registry/src/examples/");
-  if (path.startsWith("../ui/"))
-    return path.replace("../ui/", "../../../../packages/ui/src/components/ui/");
-  if (path.startsWith("../components/demo/"))
-    return path.replace("../components/demo/", "../../../../packages/registry/src/examples/");
-  if (path.startsWith("../components/ui/"))
-    return path.replace("../components/ui/", "../../../../packages/ui/src/components/ui/");
-  return path;
+function componentFolderName(name: string): string {
+  return name.replace(LUCIDE_PASCAL_SEGMENT_RE, "$1-$2").toLowerCase();
 }
 
 function findComponentPath(name: string): string | null {
-  const keys = Object.keys(rawComponents);
-  const nested = `/${name.toLowerCase()}/${name}.vue`;
-  const folderMatch = keys.find((key) => key.endsWith(nested) && !key.includes("/demo/"));
-  if (folderMatch) return folderMatch;
-
-  const file = `/${name}.vue`;
-  return keys.find((key) => key.endsWith(file) && !key.includes("/demo/")) ?? null;
+  const keys = new Set(Object.keys(rawComponents));
+  const nameL = name.toLowerCase();
+  const folder = componentFolderName(name);
+  const roots = [...resolvedSourcesConfig.uiRoots, ...resolvedSourcesConfig.componentRoots];
+  for (const root of roots) {
+    for (const appPath of [
+      `${root}/${folder}/${name}.vue`,
+      `${root}/${nameL}/${name}.vue`,
+      `${root}/${name}.vue`,
+    ]) {
+      const key = appPathToPreviewGlobKey(appPath);
+      if (keys.has(key)) return key;
+    }
+  }
+  return null;
 }
 
 function resolveRelative(fromFile: string, specifier: string): string {
@@ -126,9 +104,7 @@ function kebabToPascal(value: string): string {
 function modulePathFromSpecifier(fromFile: string, specifier: string): string | null {
   if (specifier.startsWith(".")) return resolveRelative(fromFile, specifier);
 
-  if (specifier.startsWith("@/") || specifier.startsWith("~/")) return `../${specifier.slice(2)}`;
-
-  return null;
+  return resolveSpecifierModulePath(specifier, resolvedSourcesConfig.specifiers);
 }
 
 function rawVueFile(modulePath: string): string | null {
@@ -465,6 +441,29 @@ async function loadCvaSource(vuePath: string, source: string): Promise<string> {
   return "";
 }
 
+const RELATIVE_TYPE_IMPORT_FROM_RE =
+  /import\s+type\s+(?:\{[^}]*\}|\*\s+as\s+\w+)\s+from\s+["'](\.[^"']+)["']/g;
+
+async function loadImportedTypeSources(vuePath: string, source: string): Promise<string> {
+  const { descriptor } = parseSfc(source);
+  const script = descriptor.scriptSetup?.content || descriptor.script?.content || "";
+  const chunks: string[] = [];
+
+  for (const match of script.matchAll(RELATIVE_TYPE_IMPORT_FROM_RE)) {
+    const specifier = match[1];
+    if (!specifier) continue;
+    const resolved = resolveRelative(vuePath, specifier);
+    const candidates = [resolved, `${resolved}.ts`, `${resolved}/index.ts`];
+    for (const candidate of candidates) {
+      if (!rawIndexes[candidate]) continue;
+      chunks.push(await rawIndexes[candidate]!());
+      break;
+    }
+  }
+
+  return chunks.join("\n");
+}
+
 async function loadVueComponent(path: string): Promise<Component | null> {
   const loader = vueComponents[path];
   if (!loader) return null;
@@ -495,8 +494,9 @@ async function controlsForVuePath(
 ): Promise<{ controls: FlatControls; path: string | null }> {
   const source = await loadRaw(vuePath);
   const cvaSource = await loadCvaSource(vuePath, source);
+  const importedTypes = source ? await loadImportedTypeSources(vuePath, source) : "";
   return {
-    controls: source ? inferControlsFromSource(source, cvaSource) : {},
+    controls: source ? inferControlsFromSource(source, cvaSource, importedTypes) : {},
     path: vuePath,
   };
 }
@@ -601,8 +601,13 @@ export function usePreviewCustomize(options: {
     if (propsOwnerKey.value !== previewDataKey()) return false;
     if (!options.customize.value || !controls.value) return false;
     if (isGroupedControls(controls.value)) {
-      if (previewDynamic.value || !liveComponent.value) return false;
-      return Object.values(controls.value).some((group) => Object.keys(group).length > 0);
+      const hasGroupKeys = Object.values(controls.value).some(
+        (group) => Object.keys(group).length > 0,
+      );
+      if (!hasGroupKeys) return false;
+      if (previewDynamic.value) return true;
+      if (!liveComponent.value) return false;
+      return hasGroupKeys;
     }
     return Object.keys(controls.value).length > 0;
   });
@@ -614,10 +619,12 @@ export function usePreviewCustomize(options: {
 
   const showCustomizeSlot = computed(() => {
     if (propsOwnerKey.value !== previewDataKey()) return false;
-    const path = options.resolvedPath.value;
-    const isUiLeaf = Boolean(path?.includes("/ui/") || path?.includes("packages/ui/"));
     return Boolean(
-      options.customize.value && !liveComponent.value && (leafComponent.value || isUiLeaf),
+      options.customize.value &&
+      !liveComponent.value &&
+      (leafComponent.value ||
+        (options.resolvedPath.value &&
+          isUiGlobKey(options.resolvedPath.value, resolvedSourcesConfig))),
     );
   });
 
@@ -744,7 +751,7 @@ export function usePreviewCustomize(options: {
       return previewDataKey() !== requestKey;
     }
 
-    const sourcePath = resolvedPath ? contentPathToRaw(resolvedPath) : null;
+    const sourcePath = resolvedPath ?? null;
     const ownSource = await loadRaw(sourcePath);
     if (stale()) return { controls: null, leafPath: null };
 
@@ -771,19 +778,22 @@ export function usePreviewCustomize(options: {
     if (customizeTarget) {
       await takeLeaf(await controlsForComponent(customizeTarget), true);
     } else {
-      flat = ownSource
-        ? inferControlsFromSource(ownSource, await loadCvaSource(sourcePath ?? "", ownSource))
-        : {};
+      const cvaSource = await loadCvaSource(sourcePath ?? "", ownSource);
+      const importedTypes = await loadImportedTypeSources(sourcePath ?? "", ownSource);
+      flat = ownSource ? inferControlsFromSource(ownSource, cvaSource, importedTypes) : {};
       if (stale()) return { controls: null, leafPath: null };
 
       const shouldResolveLeaf =
-        Object.keys(flat).length === 0 && resolvedPath && isDemoPath(resolvedPath);
+        Object.keys(flat).length === 0 &&
+        resolvedPath &&
+        isDemoGlobKey(resolvedPath, resolvedSourcesConfig);
 
       if (shouldResolveLeaf) {
         await takeLeaf(await controlsForComponent(demoNameToComponentName(componentName)));
       } else if (
         slotConfigured &&
-        (resolvedPath?.includes("/ui/") || resolvedPath?.includes("packages/ui/"))
+        resolvedPath &&
+        isUiGlobKey(resolvedPath, resolvedSourcesConfig)
       ) {
         flat = withSlot(flat);
       }
@@ -828,9 +838,7 @@ export function usePreviewCustomize(options: {
       };
     }
 
-    const sourcePath = options.resolvedPath.value
-      ? contentPathToRaw(options.resolvedPath.value)
-      : null;
+    const sourcePath = options.resolvedPath.value ?? null;
     const source = await loadRaw(sourcePath);
     if (!fresh()) return empty;
 
@@ -846,8 +854,8 @@ export function usePreviewCustomize(options: {
     };
 
     const resolved = options.resolvedPath.value;
-    const isDemo = resolved ? isDemoPath(resolved) : false;
-    if (!isDemo && (resolved?.includes("/ui/") || resolved?.includes("packages/ui/"))) {
+    const isDemo = resolved ? isDemoGlobKey(resolved, resolvedSourcesConfig) : false;
+    if (!isDemo && resolved && isUiGlobKey(resolved, resolvedSourcesConfig)) {
       const flat = await loadFlatTarget(requestKey);
       if (!fresh()) return empty;
       if (flat.controls || flat.leafPath) {
@@ -1026,10 +1034,7 @@ export function usePreviewCustomize(options: {
       copyTag.value = componentFileName(model.leafPath);
     } else {
       copyTag.value =
-        options.componentName.value ||
-        componentFileName(
-          options.resolvedPath.value ? contentPathToRaw(options.resolvedPath.value) : null,
-        );
+        options.componentName.value || componentFileName(options.resolvedPath.value ?? null);
     }
 
     const useLiveTree = Boolean(

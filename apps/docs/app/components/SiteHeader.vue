@@ -2,15 +2,17 @@
 import { MAIN_NAVIGATION } from "~/lib/navigation";
 import { siteConfig } from "~/lib/siteConfig";
 
+const CommandMenu = defineAsyncComponent(() => import("~/components/CommandMenu.vue"));
+
 const { data } = await useNavigation();
-const docData = computed(
-  () =>
-    data.value?.find((i) => i.stem === "docs") ?? {
-      children: [],
-      title: "Docs",
-      path: "/docs",
-    },
-);
+const docData = computed(() => {
+  const docs = data.value?.find((i) => i.stem === "docs");
+  if (!docs) return undefined;
+  return {
+    ...docs,
+    children: docs.children ?? [],
+  };
+});
 </script>
 
 <template>
@@ -18,7 +20,7 @@ const docData = computed(
     <div class="container-wrapper px-6 3xl:fixed:px-0">
       <div class="flex h-(--header-height) items-center 3xl:fixed:container">
         <MobileNav :tree="data ?? []" :items="MAIN_NAVIGATION" class="flex lg:hidden" />
-        <Button as-child variant="ghost" size="icon" class="hidden size-8 lg:flex">
+        <Button variant="ghost" size="icon" class="hidden size-8 lg:flex" as-child>
           <NuxtLink to="/" prefetch-on="interaction">
             <div class="size-5 text-inherit">
               <img src="/logo.svg" alt="" class="size-5" />
@@ -32,6 +34,7 @@ const docData = computed(
           <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
             <CommandMenu :tree="docData" :nav-items="MAIN_NAVIGATION" />
           </div>
+
           <Separator orientation="vertical" class="ml-2 hidden h-4! lg:block" />
           <GitHubLink />
           <TwitterLink />

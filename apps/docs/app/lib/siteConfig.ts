@@ -1,6 +1,7 @@
 export type Links = {
   github: string;
   x: string;
+  githubAPI: string;
 };
 
 export type GitHubRepo = {
@@ -34,6 +35,7 @@ export const siteConfig: SiteConfig = {
   links: {
     github: "https://github.com/hetari/sulaf-ui",
     x: "https://x.com/hetaridev",
+    githubAPI: "https://api.github.com/repos/hetari/sulaf-ui",
   },
 };
 

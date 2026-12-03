@@ -1,0 +1,103 @@
+<script setup lang="ts">
+import CodeBlockLine from "@sulaf/ui/components/ui/code-block/CodeBlockLine.vue";
+import { cn } from "cn";
+import { Primitive } from "reka-ui";
+import type { HTMLAttributes, VNode } from "vue";
+import { Comment, Fragment, Text, useSlots } from "vue";
+
+const props = withDefaults(
+  defineProps<{
+    wrap?: boolean;
+    lineNumbers?: boolean;
+    startLine?: number;
+    class?: HTMLAttributes["class"];
+  }>(),
+  {
+    wrap: false,
+    lineNumbers: false,
+    startLine: 1,
+  },
+);
+
+const slots = useSlots();
+
+// Plain text content, or null when the slot renders elements.
+function getText(nodes: VNode[]): string | null {
+  let text = "";
+  for (const node of nodes) {
+    if (node.type === Comment) continue;
+    if (node.type === Text) {
+      text += node.children as string;
+    } else if (node.type === Fragment && Array.isArray(node.children)) {
+      const nested = getText(node.children as VNode[]);
+      if (nested === null) return null;
+      text += nested;
+    } else {
+      return null;
+    }
+  }
+  return text;
+}
+
+function getLines() {
+  if (!props.lineNumbers) return null;
+  const text = getText(slots.default?.() ?? []);
+  return text === null ? null : text.replace(/\n$/, "").split("\n");
+}
+</script>
+
+<template>
+  <ScrollArea
+    horizontal
+    :class="cn('min-h-0 w-full min-w-0', props.class)"
+    :viewport-class="cn('scroll-fade-x', wrap && 'scroll-fade-y')"
+  >
+    <Primitive
+      as="pre"
+      data-slot="code-block-content"
+      :data-wrap="wrap || undefined"
+      :data-numbered="lineNumbers || undefined"
+      dir="ltr"
+      tabindex="0"
+      :style="{ counterReset: `line ${startLine - 1}` }"
+      :class="
+        cn(
+          `
+          m-0 min-h-0 min-w-0 p-3 text-start font-mono leading-relaxed outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2
+          group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=sm]/code-block:p-2.5
+          group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5 data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap
+        `,
+        )
+      "
+    >
+      <Primitive
+        as="code"
+        data-slot="code-block-code"
+        class="grid min-h-lh min-w-max content-start in-data-numbered:grid-cols-[auto_1fr] in-data-wrap:min-w-0"
+      >
+        <template v-for="(lines, i) in [getLines()]" :key="i">
+          <template v-if="lines">
+            <CodeBlockLine v-for="(line, index) in lines" :key="index">
+              {{ line }}
+            </CodeBlockLine>
+          </template>
+          <slot v-else />
+        </template>
+      </Primitive>
+    </Primitive>
+  </ScrollArea>
+</template>
+
+<style scoped>
+/*
+  max-h-* is set on this ScrollArea root. The Reka viewport uses height: 100%
+  (size-full), which does not resolve against max-height, so the viewport grows
+  with the code and no scrollbar appears. Height auto plus the root max-height
+  lets short snippets shrink and long ones scroll.
+*/
+:deep([data-reka-scroll-area-viewport]) {
+  height: auto !important;
+  max-height: inherit;
+  min-width: 0;
+}
+</style>

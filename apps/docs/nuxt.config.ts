@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
 
+import { payloadExtractionForNuxtCommand } from "./app/lib/nuxt-payload-extraction";
 import { siteConfig } from "./app/lib/siteConfig";
 
 // apps/docs/nuxt.config.ts -> repo root is two levels up
@@ -37,6 +38,10 @@ function computeDocsVersion(): string {
 
 const DOCS_VERSION = computeDocsVersion();
 
+const tooltipBarrelTypeShim = fileURLToPath(
+  new URL("./app/types/tooltip-barrel-shim.ts", import.meta.url),
+);
+
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: import.meta.env.DEV },
@@ -45,7 +50,25 @@ export default defineNuxtConfig({
     host: "localhost",
   },
 
+  typescript: {
+    tsConfig: {
+      exclude: ["**/*.test.ts", "**/*.spec.ts"],
+      include: ["../app/types/reka-floating-content.d.ts"],
+      compilerOptions: {
+        paths: {
+          "../app/components/ui/tooltip/index": [tooltipBarrelTypeShim],
+          "../app/components/ui/tooltip/index.ts": [tooltipBarrelTypeShim],
+          "../../app/components/ui/tooltip/index": [tooltipBarrelTypeShim],
+          "../../app/components/ui/tooltip/index.ts": [tooltipBarrelTypeShim],
+          "@/components/ui/tooltip": [tooltipBarrelTypeShim],
+          "@/components/ui/tooltip/index": [tooltipBarrelTypeShim],
+        },
+      },
+    },
+  },
+
   modules: [
+    "./modules/sources",
     "magic-regexp/nuxt",
     "@vueuse/nuxt",
     "@nuxtjs/color-mode",
@@ -67,6 +90,23 @@ export default defineNuxtConfig({
 
   build: {
     transpile: ["vue-sonner", "@sulaf/ui", "@sulaf/registry", "motion-v"],
+  },
+
+  sources: {
+    demoRoots: ["../../packages/registry/src/examples"],
+    uiRoots: ["../../packages/ui/src/components/ui"],
+    componentRoots: ["../../packages/registry/src/components"],
+    installRoots: ["../../packages/ui/src", "../../packages/registry/src"],
+    display: {
+      ui: "@sulaf/ui/",
+      components: "@sulaf/registry/",
+    },
+    specifiers: {
+      "@sulaf/ui/": "../../packages/ui/src",
+      "@sulaf/registry/": "../../packages/registry/src",
+      "@/": "app",
+      "~/": "app",
+    },
   },
 
   runtimeConfig: {
@@ -273,7 +313,7 @@ export default defineNuxtConfig({
     navigateToEarlyReturn: true,
     extractSerializablePageMeta: true,
     inlineErrorRendering: true,
-    payloadExtraction: import.meta.env.PROD ? "client" : false,
+    payloadExtraction: payloadExtractionForNuxtCommand(process.argv),
     ssrStreaming: false,
     prefetchPreloadTags: import.meta.env.PROD,
     defaults: {

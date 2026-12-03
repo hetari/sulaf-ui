@@ -1,5 +1,4 @@
 import {
-  type Flag,
   anyOf,
   caseInsensitive,
   char,
@@ -22,14 +21,14 @@ export const UNICODE_ESCAPE_HEX_RE = createRegExp(
   exactly(oneOrMore(charIn("0123456789abcdefABCDEF")).times(4))
     .at.lineStart()
     .at.lineEnd(),
-  new Set<Flag>([caseInsensitive as Flag]),
+  [caseInsensitive],
 );
 
 export const HEX_BYTE_ESCAPE_RE = createRegExp(
   exactly(oneOrMore(charIn("0123456789abcdefABCDEF")).times(2))
     .at.lineStart()
     .at.lineEnd(),
-  new Set<Flag>([caseInsensitive as Flag]),
+  [caseInsensitive],
 );
 
 function quotedLiteralBody(quote: '"' | "'") {

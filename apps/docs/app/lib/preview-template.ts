@@ -321,10 +321,8 @@ function usesNonDefaultNamedSlot(element: ElementNode): boolean {
     if (prop.type === NodeTypes.DIRECTIVE) {
       const directive = prop as DirectiveNode;
       if (directive.name !== "slot") continue;
-      const name =
-        directive.arg && "content" in directive.arg
-          ? String((directive.arg as { content: string }).content)
-          : undefined;
+      const arg = directive.arg;
+      const name = arg && arg.type === NodeTypes.SIMPLE_EXPRESSION ? arg.content : undefined;
       return Boolean(name && name !== "default");
     }
     if (prop.type === NodeTypes.ATTRIBUTE && element.tagType === ElementTypes.SLOT) {

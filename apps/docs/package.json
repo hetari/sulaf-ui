@@ -47,8 +47,10 @@
   "devDependencies": {
     "@nuxt/a11y": "catalog:",
     "@nuxt/hints": "catalog:",
+    "@nuxt/kit": "catalog:",
     "@tailwindcss/typography": "catalog:",
     "typescript": "catalog:",
+    "vitest": "^5.1.0",
     "vue-tsc": "catalog:"
   }
 }

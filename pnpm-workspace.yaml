@@ -67,6 +67,7 @@ catalog:
   geist: ^1.9.2
   magic-regexp: ^0.11.2
   srvx: ^0.12.8
+  "@nuxt/kit": ^4.7.0
 catalogMode: prefer # try the catalog first; check-catalog (Phase 12) is the hard gate
 cleanupUnusedCatalogs: true # pnpm prunes catalog lines nobody uses
 
