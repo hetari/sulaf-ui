@@ -15,16 +15,7 @@ const config = resolveSourcesConfig();
 
 describe("source API confinement", () => {
   it("returns file text for a readable source path", async () => {
-    const sulaf = resolveSourcesConfig({
-      demoRoots: ["../../packages/registry/src/examples"],
-      uiRoots: ["../../packages/ui/src/components/ui"],
-      installRoots: ["../../packages/ui/src", "../../packages/registry/src"],
-    });
-    const text = await readSourceAtPath(
-      "../../packages/registry/src/examples/button-demo.vue",
-      sulaf,
-      rootDir,
-    );
+    const text = await readSourceAtPath("app/components/demo/ButtonDemo.vue", config, rootDir);
     expect(text).toContain("<template");
   });
 

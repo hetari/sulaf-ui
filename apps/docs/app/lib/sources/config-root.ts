@@ -1,4 +1,4 @@
-import { CONFIG_ROOT_BACKSLASH_RE } from "~/lib/regexp/path";
+import { CONFIG_ROOT_BACKSLASH_RE, CONFIG_ROOT_WINDOWS_DRIVE_RE } from "../regexp/path";
 
 /** Normalize a sources root or app-relative path (safe in client and server bundles). */
 export function normalizeConfigRoot(root: string): string {
@@ -10,5 +10,5 @@ export function normalizeConfigRoot(root: string): string {
 
 export function isAbsoluteConfigPath(path: string): boolean {
   const unix = path.replace(CONFIG_ROOT_BACKSLASH_RE, "/");
-  return unix.startsWith("/") || /^[A-Za-z]:/.test(unix);
+  return unix.startsWith("/") || CONFIG_ROOT_WINDOWS_DRIVE_RE.test(unix);
 }

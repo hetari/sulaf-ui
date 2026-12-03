@@ -39,6 +39,7 @@ import {
   MIXED_IMPORT_RE,
   NAMED_IMPORT_RE,
   REEXPORT_FROM_RE,
+  RELATIVE_TYPE_IMPORT_FROM_RE,
   TYPE_IMPORT_SEGMENT_RE,
   TYPE_ONLY_IMPORT_LINE_RE,
   VARIANT_IMPORT_RE,
@@ -441,16 +442,13 @@ async function loadCvaSource(vuePath: string, source: string): Promise<string> {
   return "";
 }
 
-const RELATIVE_TYPE_IMPORT_FROM_RE =
-  /import\s+type\s+(?:\{[^}]*\}|\*\s+as\s+\w+)\s+from\s+["'](\.[^"']+)["']/g;
-
 async function loadImportedTypeSources(vuePath: string, source: string): Promise<string> {
   const { descriptor } = parseSfc(source);
   const script = descriptor.scriptSetup?.content || descriptor.script?.content || "";
   const chunks: string[] = [];
 
   for (const match of script.matchAll(RELATIVE_TYPE_IMPORT_FROM_RE)) {
-    const specifier = match[1];
+    const specifier = importModuleSpecifier(match, 1);
     if (!specifier) continue;
     const resolved = resolveRelative(vuePath, specifier);
     const candidates = [resolved, `${resolved}.ts`, `${resolved}/index.ts`];

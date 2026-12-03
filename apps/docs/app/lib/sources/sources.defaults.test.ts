@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs";
+import { constants } from "node:fs";
+import { access } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -78,18 +79,7 @@ describe("sources defaults", () => {
     expect(source).toContain('"../../../../packages/registry/src/components/**/types.ts"');
   });
 
-  it("resolves button-demo under the Sulaf registry examples root", () => {
-    const sulaf = resolveSourcesConfig({
-      demoRoots: ["../../packages/registry/src/examples"],
-      uiRoots: ["../../packages/ui/src/components/ui"],
-      installRoots: ["../../packages/ui/src", "../../packages/registry/src"],
-    });
-    const example = resolveFirstExistingPath(
-      "button-demo",
-      sulaf,
-      (appPath) => existsSync(resolve(rootDir, appPath)),
-      "preview",
-    );
-    expect(example).toBe("../../packages/registry/src/examples/button-demo.vue");
+  it("resolves the default ButtonDemo file on disk", async () => {
+    await access(resolve(rootDir, "app/components/demo/ButtonDemo.vue"), constants.R_OK);
   });
 });

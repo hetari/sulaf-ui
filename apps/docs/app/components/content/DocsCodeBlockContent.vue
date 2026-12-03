@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import CodeBlockLine from "@sulaf/ui/components/ui/code-block/CodeBlockLine.vue";
+import { CodeBlockLine } from "@sulaf/ui/components/ui/code-block";
 import { cn } from "cn";
 import { Primitive } from "reka-ui";
 import type { HTMLAttributes, VNode } from "vue";
 import { Comment, Fragment, Text, useSlots } from "vue";
+
+import { TRAILING_NEWLINE_RE } from "~/lib/regexp/ui";
 
 const props = withDefaults(
   defineProps<{
@@ -42,12 +44,12 @@ function getText(nodes: VNode[]): string | null {
 function getLines() {
   if (!props.lineNumbers) return null;
   const text = getText(slots.default?.() ?? []);
-  return text === null ? null : text.replace(/\n$/, "").split("\n");
+  return text === null ? null : text.replace(TRAILING_NEWLINE_RE, "").split("\n");
 }
 </script>
 
 <template>
-  <ScrollArea
+  <DocsScrollArea
     horizontal
     :class="cn('min-h-0 w-full min-w-0', props.class)"
     :viewport-class="cn('scroll-fade-x', wrap && 'scroll-fade-y')"
@@ -85,19 +87,5 @@ function getLines() {
         </template>
       </Primitive>
     </Primitive>
-  </ScrollArea>
+  </DocsScrollArea>
 </template>
-
-<style scoped>
-/*
-  max-h-* is set on this ScrollArea root. The Reka viewport uses height: 100%
-  (size-full), which does not resolve against max-height, so the viewport grows
-  with the code and no scrollbar appears. Height auto plus the root max-height
-  lets short snippets shrink and long ones scroll.
-*/
-:deep([data-reka-scroll-area-viewport]) {
-  height: auto !important;
-  max-height: inherit;
-  min-width: 0;
-}
-</style>
