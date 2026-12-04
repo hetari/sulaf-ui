@@ -3,6 +3,7 @@ badge
 breadcrumb
 button
 card
+checkbox
 code-block
 collapsible
 command
@@ -11,12 +12,17 @@ drawer
 dropdown-menu
 input
 kbd
+label
+pagination
 popover
 scroll-area
+select
 separator
 sheet
 sidebar
 skeleton
+slider
 sonner
+switch
 tabs
 tooltip

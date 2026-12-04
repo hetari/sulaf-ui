@@ -49,7 +49,7 @@ import {
   VUE_FILE_TO_INDEX_RE,
   importModuleSpecifier,
 } from "~/lib/regexp/preview-customize";
-import { LUCIDE_ICON_SUFFIX_RE, LUCIDE_PASCAL_SEGMENT_RE } from "~/lib/regexp/ui";
+import { LUCIDE_PASCAL_SEGMENT_RE } from "~/lib/regexp/ui";
 import { appPathToPreviewGlobKey } from "~/lib/sources/lookup";
 import { isDemoGlobKey, isUiGlobKey } from "~/lib/sources/path-kind";
 import { resolveSpecifierModulePath } from "~/lib/sources/resolve-specifier";
@@ -470,9 +470,10 @@ function localComponentImportNames(script: string): string[] {
   return [...names];
 }
 
-function lucideIconAliases(script: string): Record<string, string> {
-  const aliases: Record<string, string> = {};
-
+function collectLucideNamedImports(
+  script: string,
+  onBinding: (local: string, imported: string) => void,
+) {
   function collectNamed(specifier: string | undefined, named: string | undefined) {
     if (!specifier?.includes("@lucide") || !named) return;
     for (const segment of named.split(",")) {
@@ -480,8 +481,7 @@ function lucideIconAliases(script: string): Record<string, string> {
       const part = IMPORT_AS_RE.exec(segment.trim());
       if (!part?.[1]) continue;
       const imported = part[1];
-      const local = part[2] ?? imported;
-      if (local !== imported) aliases[local] = imported;
+      onBinding(part[2] ?? imported, imported);
     }
   }
 
@@ -489,7 +489,22 @@ function lucideIconAliases(script: string): Record<string, string> {
     collectNamed(importModuleSpecifier(match, 2), match[1]);
   for (const match of script.matchAll(MIXED_IMPORT_RE))
     collectNamed(importModuleSpecifier(match, 3), match[2]);
+}
+
+function lucideIconAliases(script: string): Record<string, string> {
+  const aliases: Record<string, string> = {};
+  collectLucideNamedImports(script, (local, imported) => {
+    if (local !== imported) aliases[local] = imported;
+  });
   return aliases;
+}
+
+function lucideLocalImportNames(script: string): string[] {
+  const names = new Set<string>();
+  collectLucideNamedImports(script, (local) => {
+    names.add(local);
+  });
+  return [...names];
 }
 
 async function bindNamedImports(
@@ -628,6 +643,7 @@ type PreviewModel = {
   preserveSourcePreview: boolean;
   dataKey: string;
   lucideAliases: Record<string, string>;
+  lucideImportNames: string[];
   localImportNames: string[];
 };
 
@@ -814,15 +830,11 @@ export function usePreviewCustomize(options: {
     const missing = names.filter((name) => !registry.has(name) && !blockedNames.has(name));
     if (!missing.length) return;
 
-    const { loadLucideIcon } = await import("~/lib/lucide-icon-loader");
+    const { loadLucideIconByName } = await import("~/lib/lucide-icon-loader");
     await Promise.all(
       missing.map(async (name) => {
         const exportName = aliases[name] ?? name;
-        const kebab = exportName
-          .replace(LUCIDE_ICON_SUFFIX_RE, "")
-          .replace(LUCIDE_PASCAL_SEGMENT_RE, "$1-$2")
-          .toLowerCase();
-        const icon = await loadLucideIcon(kebab);
+        const icon = await loadLucideIconByName(exportName);
         if (icon) {
           registry.set(name, icon);
         }
@@ -993,6 +1005,7 @@ export function usePreviewCustomize(options: {
       preserveSourcePreview: false,
       dataKey: requestKey,
       lucideAliases: {},
+      lucideImportNames: [],
       localImportNames: [],
     };
 
@@ -1020,6 +1033,7 @@ export function usePreviewCustomize(options: {
     const sourced: PreviewModel = {
       ...empty,
       lucideAliases: lucideIconAliases(previewScript),
+      lucideImportNames: lucideLocalImportNames(previewScript),
       localImportNames: localComponentImportNames(previewScript),
     };
 
@@ -1191,11 +1205,14 @@ export function usePreviewCustomize(options: {
       );
       if (!commit()) return false;
 
-      const treeNames = collectComponentNames(model.nodes!);
-      await loadIcons(treeNames, registry, model.lucideAliases, new Set(model.localImportNames));
+      const iconNames = [
+        ...new Set([...collectComponentNames(model.nodes!), ...model.lucideImportNames]),
+      ];
+      await loadIcons(iconNames, registry, model.lucideAliases, new Set(model.localImportNames));
       if (!commit()) return false;
 
-      missing = treeNames.some((name) => !registry.has(name));
+      // Only demo leaf components block the live tree; optional icons may stay unresolved.
+      missing = model.components.some((entry) => !registry.has(entry.name));
     }
 
     const leaf = model.leafPath ? await loadVueComponent(model.leafPath) : null;

@@ -2,10 +2,10 @@ import type { GrammarState, HighlighterCore } from "shiki/core";
 import { createHighlighterCore } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 
-export type HighlightedToken = {
+export interface HighlightedToken {
   content: string;
   htmlStyle?: Record<string, string>;
-};
+}
 
 // Add the languages you need. Each one loads the first time it is used.
 const languages = {
