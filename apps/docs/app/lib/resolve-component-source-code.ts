@@ -19,6 +19,25 @@ async function loadEmbeddedRawSource(path: string): Promise<string | null> {
   return null;
 }
 
+async function resolveCandidateSource(path: string): Promise<string | null> {
+  try {
+    const rawCode = await $fetch<string>("/api/source", { query: { path } });
+    return fixImport(rawCode, resolvedSourcesConfig.display);
+  } catch {
+    const embedded = await loadEmbeddedRawSource(path);
+    if (embedded) return fixImport(embedded, resolvedSourcesConfig.display);
+    return null;
+  }
+}
+
+async function resolveFromCandidates(candidates: string[], index = 0): Promise<string> {
+  const path = candidates[index];
+  if (!path) return "";
+  const resolved = await resolveCandidateSource(path);
+  if (resolved) return resolved;
+  return resolveFromCandidates(candidates, index + 1);
+}
+
 export async function resolveComponentSourceCode(name: string, language: string): Promise<string> {
   let candidates: string[];
   if (looksLikeSourcePath(name, resolvedSourcesConfig)) {
@@ -30,15 +49,5 @@ export async function resolveComponentSourceCode(name: string, language: string)
     }
   }
 
-  for (const path of candidates) {
-    try {
-      const rawCode = await $fetch<string>("/api/source", { query: { path } });
-      return fixImport(rawCode, resolvedSourcesConfig.display);
-    } catch {
-      const embedded = await loadEmbeddedRawSource(path);
-      if (embedded) return fixImport(embedded, resolvedSourcesConfig.display);
-    }
-  }
-
-  return "";
+  return resolveFromCandidates(candidates);
 }

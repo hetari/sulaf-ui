@@ -798,7 +798,7 @@ function parseTypeDefaults(block: string | null): Record<string, ControlValue> {
     if (raw === "true" || raw === "false") {
       defaults[key] = raw === "true";
     } else if (NUMBER_LITERAL_RE.test(raw)) {
-      defaults[key] = Number(raw);
+      defaults[key] = Number(raw.replaceAll("_", ""));
     } else if (isCompleteQuotedLiteral(raw.trim())) {
       const decoded = decodeDefaultStringLiteral(raw.trim());
       if (decoded !== undefined) defaults[key] = decoded;
@@ -1154,6 +1154,13 @@ function expandTypeText(script: string, typeText: string): string {
   if (!keys.length) return typeText;
 
   return keys.map((key) => `"${key}"`).join(" | ");
+}
+
+/** Literal `withDefaults` values from an SFC, ignoring factory defaults. */
+export function literalPropDefaults(source: string): Record<string, ControlValue> {
+  const { descriptor } = parse(source);
+  const script = descriptor.scriptSetup?.content || descriptor.script?.content || "";
+  return parseTypeDefaults(extractWithDefaultsBlock(script));
 }
 
 export function inferControlsFromSource(

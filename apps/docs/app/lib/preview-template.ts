@@ -107,7 +107,7 @@ function literalValue(content: string): ControlValue | undefined {
   const raw = content.trim();
   if (!BINDING_LITERAL_RE.test(raw)) return undefined;
   if (raw === "true" || raw === "false") return raw === "true";
-  if (NUMBER_LITERAL_RE.test(raw)) return Number(raw);
+  if (NUMBER_LITERAL_RE.test(raw)) return Number(raw.replaceAll("_", ""));
   return decodeQuotedLiteral(raw.slice(1, -1));
 }
 
@@ -743,6 +743,25 @@ function formatNode(
   const inner = formatChildren(children, controls, indent + 1, fallback);
   const mixed = hasMixedTextAndElements(children);
   return mixed ? `${open}>${inner}</${node.name}>` : `${open}>\n${inner}\n${pad}</${node.name}>`;
+}
+
+/** Whether the customize panel can build a copyable snippet for the current state. */
+export function canFormatPreviewCopy(options: {
+  controls: PreviewControls | null;
+  nodes: LiveNode[] | null;
+  hasLiveComponent: boolean;
+  previewDynamic: boolean;
+  copyTag: string;
+}): boolean {
+  if (!options.controls) return false;
+
+  if (isGroupedControls(options.controls)) {
+    if (options.hasLiveComponent) return true;
+    return Boolean(options.nodes?.length);
+  }
+
+  if (options.previewDynamic && !options.copyTag) return false;
+  return true;
 }
 
 /** Template snippet using the current customize values. */

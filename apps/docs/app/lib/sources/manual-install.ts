@@ -29,15 +29,19 @@ async function walkInstallFiles(
   steps: ManualInstallStepDraft[],
 ): Promise<void> {
   const entries = await readdir(dir, { withFileTypes: true });
+  const childDirs: string[] = [];
+
   for (const entry of entries) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
-      await walkInstallFiles(full, rootDir, installRoot, folder, steps);
+      childDirs.push(full);
       continue;
     }
     if (!entry.isFile()) continue;
     if (!entry.name.endsWith(".vue") && !entry.name.endsWith(".ts")) continue;
     if (INSTALL_TEST_FILE_RE.test(entry.name)) continue;
+    // Registry catalog metadata, not source a consumer should paste.
+    if (entry.name === "item.ts") continue;
 
     const appPath = relative(rootDir, full).split("\\").join("/");
     const ext = entry.name.split(".").pop() ?? "vue";
@@ -52,6 +56,10 @@ async function walkInstallFiles(
       titleDir,
     });
   }
+
+  await Promise.all(
+    childDirs.map((childDir) => walkInstallFiles(childDir, rootDir, installRoot, folder, steps)),
+  );
 }
 
 function withDuplicateTitles(steps: ManualInstallStepDraft[]): ManualInstallStep[] {
@@ -104,21 +112,21 @@ export async function listManualInstallSteps(
   }
 
   const steps: ManualInstallStepDraft[] = [];
-  for (const installRoot of config.installRoots) {
-    const targetDir = join(rootDir, installRoot, folder);
-    let canonicalInstallRoot: string;
-    let canonicalTarget: string;
-    try {
-      canonicalInstallRoot = await realpath(join(rootDir, installRoot));
-      const info = await stat(targetDir);
-      if (!info.isDirectory()) continue;
-      canonicalTarget = await realpath(targetDir);
-    } catch {
-      continue;
-    }
-    if (!isPathContainedInRoot(canonicalTarget, canonicalInstallRoot)) continue;
-    await walkInstallFiles(targetDir, rootDir, installRoot, folder, steps);
-  }
+  await Promise.all(
+    config.installRoots.map(async (installRoot) => {
+      const targetDir = join(rootDir, installRoot, folder);
+      try {
+        const canonicalInstallRoot = await realpath(join(rootDir, installRoot));
+        const info = await stat(targetDir);
+        if (!info.isDirectory()) return;
+        const canonicalTarget = await realpath(targetDir);
+        if (!isPathContainedInRoot(canonicalTarget, canonicalInstallRoot)) return;
+        await walkInstallFiles(targetDir, rootDir, installRoot, folder, steps);
+      } catch {
+        // skip missing or unreadable install roots
+      }
+    }),
+  );
 
   return withDuplicateTitles(sortInstallSteps(steps, folder));
 }

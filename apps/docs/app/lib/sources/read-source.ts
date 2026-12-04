@@ -11,15 +11,18 @@ async function assertRealPathStillInsideRoots(
   rootDir: string,
 ): Promise<void> {
   const real = await realpath(confinedPath);
-  for (const root of roots) {
-    const absoluteRoot = normalize(resolve(rootDir, root));
-    let rootReal: string;
-    try {
-      rootReal = await realpath(absoluteRoot);
-    } catch {
-      continue;
-    }
-    if (isPathContainedInRoot(real, rootReal)) return;
+  const rootReals = await Promise.all(
+    roots.map(async (root) => {
+      const absoluteRoot = normalize(resolve(rootDir, root));
+      try {
+        return await realpath(absoluteRoot);
+      } catch {
+        return null;
+      }
+    }),
+  );
+  for (const rootReal of rootReals) {
+    if (rootReal && isPathContainedInRoot(real, rootReal)) return;
   }
   throw new SourcePathError(400, "Source path outside readable roots");
 }

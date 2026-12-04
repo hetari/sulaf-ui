@@ -11,11 +11,14 @@ import {
   oneOrMore,
 } from "magic-regexp";
 
-export const NUMBER_LITERAL_RE = createRegExp(
-  exactly(maybe("-"), oneOrMore(digit), maybe(exactly("."), oneOrMore(digit)))
-    .at.lineStart()
-    .at.lineEnd(),
+const NUMBER_LITERAL = exactly(
+  maybe("-"),
+  oneOrMore(digit),
+  maybe(exactly("_", oneOrMore(digit))).times.any(),
+  maybe(exactly("."), oneOrMore(digit), maybe(exactly("_", oneOrMore(digit))).times.any()),
 );
+
+export const NUMBER_LITERAL_RE = createRegExp(NUMBER_LITERAL.at.lineStart().at.lineEnd());
 
 export const UNICODE_ESCAPE_HEX_RE = createRegExp(
   exactly(oneOrMore(charIn("0123456789abcdefABCDEF")).times(4))
@@ -40,7 +43,7 @@ export const BINDING_LITERAL_RE = createRegExp(
     anyOf(
       "true",
       "false",
-      exactly(maybe("-"), oneOrMore(digit), maybe(exactly("."), oneOrMore(digit))),
+      NUMBER_LITERAL,
       exactly("'", quotedLiteralBody("'"), "'"),
       exactly('"', quotedLiteralBody('"'), '"'),
     ),

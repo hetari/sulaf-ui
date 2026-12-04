@@ -1,7 +1,15 @@
+<script setup lang="ts">
+import { Kbd } from "@sulaf/ui/components/ui/kbd";
+import { cn } from "cn";
+import type { HTMLAttributes } from "vue";
+
+const props = defineProps<{
+  class?: HTMLAttributes["class"];
+}>();
+</script>
+
 <template>
-  <kbd
-    class="pointer-events-none flex h-5 items-center justify-center gap-1 rounded-sm border bg-background px-1 font-sans text-[0.7rem] font-medium text-muted-foreground select-none [&_svg:not([class*='size-'])]:size-3"
-  >
+  <Kbd :class="cn('border border-border bg-background px-1 text-[0.7rem]', props.class)">
     <slot />
-  </kbd>
+  </Kbd>
 </template>

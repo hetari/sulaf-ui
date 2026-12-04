@@ -57,15 +57,17 @@ export async function resolveRealPathInsideRoots(
   const absolute = resolveInsideRoots(appPath, roots, rootDir);
   if (!absolute) return null;
   const real = await realpath(absolute);
-  for (const root of roots) {
-    const absoluteRoot = resolve(rootDir, root);
-    let rootReal: string;
-    try {
-      rootReal = await realpath(absoluteRoot);
-    } catch {
-      continue;
-    }
-    if (isPathContainedInRoot(real, rootReal)) return absolute;
+  const rootReals = await Promise.all(
+    roots.map(async (root) => {
+      try {
+        return await realpath(resolve(rootDir, root));
+      } catch {
+        return null;
+      }
+    }),
+  );
+  for (const rootReal of rootReals) {
+    if (rootReal && isPathContainedInRoot(real, rootReal)) return absolute;
   }
   return null;
 }

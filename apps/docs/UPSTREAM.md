@@ -4,7 +4,7 @@ This documentation app is adopted from [hetari/shadcn-docs-template](https://git
 
 - **Repository**: [github.com/hetari/shadcn-docs-template](https://github.com/hetari/shadcn-docs-template)
 - **Tracked Branch**: `main`
-- **Last Synced Commit**: [`211d98a195e318f351378cee7e89daeb00d71fcf`](https://github.com/hetari/shadcn-docs-template/commit/211d98a195e318f351378cee7e89daeb00d71fcf)
+- **Last Synced Commit**: [`ccdbbff5a4558db415210cdfdefda828f5faa521`](https://github.com/hetari/shadcn-docs-template/commit/ccdbbff5a4558db415210cdfdefda828f5faa521)
 - **Last Sync Date**: 2025-12-03
 
 ---
@@ -67,7 +67,7 @@ Preferred workflow:
 2. Run the selective sync script (honors the exclusions above):
 
 ```bash
-SINCE_COMMIT=211d98a bash apps/docs/scripts/sync-from-template.sh FETCH_HEAD
+SINCE_COMMIT=ccdbbff bash apps/docs/scripts/sync-from-template.sh FETCH_HEAD
 ```
 
 3. Merge `nuxt.config.ts` — keep `sources`, `@sulaf/*` aliases, `better-sqlite3`, Sulaf `components` dirs.
@@ -78,7 +78,7 @@ Or merge file-by-file from `git diff $SINCE..FETCH_HEAD` using the same skip lis
 
 ### 4. Update this file
 
-After a successful build, set **Last Synced Commit** to upstream HEAD (`git rev-parse FETCH_HEAD`). Upstream adoption notes: [ADOPTERS.md](./ADOPTERS.md) and [template ADOPTERS.md](https://github.com/hetari/shadcn-docs-template/blob/main/ADOPTERS.md).
+After a successful build, set **Last Synced Commit** to upstream HEAD (`git rev-parse FETCH_HEAD`). Upstream adoption notes: [ADOPTERS.md](https://github.com/hetari/shadcn-docs-template/blob/main/ADOPTERS.md).
 
 ---
 
@@ -89,6 +89,6 @@ After a successful build, set **Last Synced Commit** to upstream HEAD (`git rev-
 - **Registry**: Component previews and examples from `@sulaf/registry` via `sources.demoRoots`.
 - **Styling**: `assets/css/main.css` imports `packages/ui` and `@source` for `packages/ui` + `packages/registry`.
 - **Content DB**: `better-sqlite3` for Nuxt Content (template uses native SQLite for Bun).
-- **`sources` in `nuxt.config.ts`**: demo, UI, **componentRoots**, install roots, and specifier targets use `../../packages/...` (the repo `packages/` directory, two levels above `apps/docs`). Do not add `apps/docs/packages`. See [ADOPTERS.md](./ADOPTERS.md).
-- **Code tab scrolling**: `DocsCodeBlock.vue` imports `CodeBlockContent` from `~/components/ui/code-block/` (template ScrollArea), **not** from `@sulaf/ui` — keep this on every template sync. The viewport height fix lives in that local `CodeBlockContent.vue`.
+- **`sources` in `nuxt.config.ts`**: demo, UI, **componentRoots**, install roots, and specifier targets use `../../packages/...` (the repo `packages/` directory, two levels above `apps/docs`). Do not add `apps/docs/packages`. See [template ADOPTERS.md](https://github.com/hetari/shadcn-docs-template/blob/main/ADOPTERS.md).
+- **Code tab scrolling**: `DocsCodeBlock.vue` uses docs-local `DocsCodeBlockContent.vue` + `DocsScrollArea.vue` (not `@sulaf/ui` `CodeBlockContent`) — see [template ADOPTERS.md](https://github.com/hetari/shadcn-docs-template/blob/main/ADOPTERS.md).
 - **Site config**: `app/lib/siteConfig.ts` is Sulaf-branded.

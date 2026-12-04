@@ -19,7 +19,7 @@ map_path() {
     app/*) echo "$DOCS/$1" ;;
     server/*) echo "$DOCS/$1" ;;
     modules/*) echo "$DOCS/$1" ;;
-    ADOPTERS.md|GLOSSARY.md) echo "$DOCS/$1" ;;
+    GLOSSARY.md) echo "$DOCS/$1" ;;
     docs/adr/*) echo "$ROOT/$1" ;;
     .gitignore) echo "$DOCS/.gitignore" ;;
     *) return 1 ;;

@@ -191,7 +191,22 @@ export default defineNuxtConfig({
         "shiki/themes/min-light.mjs",
       ],
     },
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      // @nuxtjs/mdc adds nested optimizeDeps entries (including `extend`, which it does not depend on).
+      // They cannot resolve from this app, so Vite warns NUXT_B7002 on every dev start.
+      {
+        name: "sulaf:drop-unresolvable-mdc-deps",
+        enforce: "post" as const,
+        config(config: { optimizeDeps?: { include?: string[] } }) {
+          const include = config.optimizeDeps?.include;
+          if (!include?.length) return;
+          for (let index = include.length - 1; index >= 0; index -= 1) {
+            if (include[index]?.includes("@nuxtjs/mdc >")) include.splice(index, 1);
+          }
+        },
+      },
+    ],
   },
 
   components: [

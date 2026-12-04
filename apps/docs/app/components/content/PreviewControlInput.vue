@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { Tooltip, TooltipContent, TooltipTrigger } from "@sulaf/ui/components/ui/tooltip";
+import { cn } from "cn";
+
 import type { ControlValue, PreviewControl } from "~/lib/preview-controls";
 import { PREVIEW_SLOT_TEXT_KEY } from "~/lib/preview-controls";
 
@@ -18,6 +21,8 @@ const typeName = computed(() => {
   if (typeof props.control.value === "number") return "number";
   return "string";
 });
+
+const controlTooltip = computed(() => `${fieldLabel.value} (${typeName.value})`);
 
 function typedOption(raw: string): ControlValue {
   const match = Object.values(props.control.options ?? {}).find((option) => String(option) === raw);
@@ -78,59 +83,50 @@ const numberModel = computed({
   get: () => (typeof props.control.value === "number" ? props.control.value : 0),
   set: emitNumber,
 });
+
+const selectModel = computed({
+  get: () => String(props.control.value),
+  set: (value: string) => emit("change", typedOption(value)),
+});
+
+/** Hide native stepper arrows on number fields in the customize panel. */
+const numberInputClass =
+  "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
 </script>
 
 <template>
   <div data-slot="control" class="flex items-center gap-2.5">
-    <Label
-      :for="inputId"
-      :title="`${fieldLabel} (${typeName})`"
-      class="block w-20 shrink-0 truncate leading-[1.2] font-medium text-foreground/80"
-    >
-      {{ fieldLabel }}
-    </Label>
-    <DropdownMenu v-if="control.options" :modal="false">
-      <DropdownMenuTrigger as-child>
-        <Button
-          :id="inputId"
-          variant="outline"
-          size="sm"
-          class="h-8 min-w-0 flex-1 justify-between px-2 font-normal"
+    <Tooltip>
+      <TooltipTrigger as-child>
+        <Label
+          :for="inputId"
+          class="block w-20 shrink-0 cursor-default truncate leading-[1.2] font-medium text-foreground/80"
         >
-          <span class="truncate">{{ control.value }}</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="start"
-        class="w-(--reka-dropdown-menu-trigger-width) overflow-hidden p-0"
-      >
-        <DocsScrollArea
-          type="auto"
-          class="w-full"
-          viewport-class="max-h-60 scroll-fade [--scroll-fade-reveal:0.75rem]"
-        >
-          <DropdownMenuRadioGroup
-            class="p-1"
-            :model-value="String(control.value)"
-            @update:model-value="(value) => emit('change', typedOption(String(value)))"
-          >
-            <DropdownMenuRadioItem
-              v-for="(option, label) in control.options"
-              :key="label"
-              :value="String(option)"
-            >
-              {{ label }}
-            </DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-        </DocsScrollArea>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          {{ fieldLabel }}
+        </Label>
+      </TooltipTrigger>
+      <TooltipContent side="top" align="start">
+        {{ controlTooltip }}
+      </TooltipContent>
+    </Tooltip>
+
+    <Select v-if="control.options" v-model="selectModel">
+      <SelectTrigger :id="inputId" size="sm" class="h-8 min-w-0 flex-1">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent align="start" class="max-h-60">
+        <SelectItem v-for="(option, label) in control.options" :key="label" :value="String(option)">
+          {{ label }}
+        </SelectItem>
+      </SelectContent>
+    </Select>
 
     <Switch
       v-else-if="typeof control.value === 'boolean'"
       :id="inputId"
       class="ml-auto"
       :model-value="control.value"
+      :aria-label="fieldLabel"
       @update:model-value="(value) => emit('change', value === true)"
     />
 
@@ -153,7 +149,7 @@ const numberModel = computed({
         v-model="clampedNumberModel"
         :id="inputId"
         type="number"
-        class="h-8 w-13 px-2"
+        :class="cn('h-8 w-13 px-2', numberInputClass)"
         :min="control.min"
         :max="control.max"
         :step="control.step ?? 1"
@@ -161,11 +157,11 @@ const numberModel = computed({
     </div>
 
     <Input
-      v-model="numberModel"
       v-else-if="typeof control.value === 'number'"
       :id="inputId"
+      v-model="numberModel"
       type="number"
-      class="h-8 min-w-0 flex-1"
+      :class="cn('h-8 min-w-0 flex-1', numberInputClass)"
     />
 
     <Input

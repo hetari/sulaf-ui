@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { ScrollBar } from "@sulaf/ui/components/ui/scroll-area";
+import { ScrollArea } from "@sulaf/ui/components/ui/scroll-area";
 import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
 import type { ScrollAreaRootProps } from "reka-ui";
-import { ScrollAreaCorner, ScrollAreaRoot, ScrollAreaViewport } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<
@@ -16,29 +15,21 @@ const props = defineProps<
 >();
 
 const delegatedProps = reactiveOmit(props, "class", "viewportClass", "horizontal");
+
+const rootClass = computed(() => cn("docs-scroll-area-root", props.class));
+
+const mergedViewportClass = computed(() => cn(props.horizontal && "pb-2.5", props.viewportClass));
 </script>
 
 <template>
-  <ScrollAreaRoot
-    data-slot="scroll-area"
+  <ScrollArea
     v-bind="delegatedProps"
-    :class="cn('relative', props.class)"
+    :horizontal="horizontal"
+    :class="rootClass"
+    :viewport-class="mergedViewportClass"
   >
-    <ScrollAreaViewport
-      data-slot="scroll-area-viewport"
-      :class="
-        cn(
-          'size-full min-h-0 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1',
-          props.viewportClass,
-        )
-      "
-    >
-      <slot />
-    </ScrollAreaViewport>
-    <ScrollBar />
-    <ScrollBar v-if="horizontal" orientation="horizontal" />
-    <ScrollAreaCorner />
-  </ScrollAreaRoot>
+    <slot />
+  </ScrollArea>
 </template>
 
 <style scoped>
@@ -50,5 +41,21 @@ const delegatedProps = reactiveOmit(props, "class", "viewportClass", "horizontal
   height: auto !important;
   max-height: inherit;
   min-width: 0;
+}
+
+/* Reka hides native scrollbars; reveal custom bars while the pointer is over the area. */
+:deep([data-slot="scroll-area-scrollbar"]) {
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.docs-scroll-area-root:hover :deep([data-slot="scroll-area-scrollbar"]),
+.docs-scroll-area-root:focus-within :deep([data-slot="scroll-area-scrollbar"]) {
+  opacity: 1;
+}
+
+:deep([data-slot="scroll-area-thumb"]) {
+  background-color: color-mix(in oklab, var(--foreground) 25%, transparent) !important;
 }
 </style>
