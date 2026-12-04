@@ -1,3 +1,5 @@
+import { NAV_SEGMENT_ORDER_PREFIX_RE } from "~/lib/regexp/navigation";
+
 export type NavigationItemType = "page" | "component" | "block" | "group";
 
 /**
@@ -147,7 +149,7 @@ export function navigationTrailFromPath(path: string): NavigationCrumb[] {
   let acc = "";
   return segments.map((segment) => {
     acc += `/${segment}`;
-    const slug = segment.replace(/^\d+\./, "");
+    const slug = segment.replace(NAV_SEGMENT_ORDER_PREFIX_RE, "");
     const title = slug
       .split("-")
       .filter(Boolean)
