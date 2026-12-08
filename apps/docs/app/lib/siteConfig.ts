@@ -4,39 +4,23 @@ export type Links = {
   githubAPI: string;
 };
 
-export type GitHubRepo = {
-  owner: string;
-  repo: string;
-  url: string;
-  apiUrl: string;
-};
-
 export type SiteConfig = {
   name: string;
-  url: string;
-  ogImage: string;
   description: string;
-  github: GitHubRepo;
+  url: `https://github.com/${string}`;
   links: Links;
 };
 
+const repoUrl = "https://github.com/hetari/sulaf-ui" satisfies SiteConfig["url"];
+
 export const siteConfig: SiteConfig = {
-  name: "Sulaf UI",
-  url: "https://sulaf.dev",
-  ogImage: "/og.png",
+  name: "sulaf-ui",
   description:
-    "A set of beautifully designed, accessible components for Nuxt & Vue. Built with Tailwind CSS and Reka UI.",
-  github: {
-    owner: "hetari",
-    repo: "sulaf-ui",
-    url: "https://github.com/hetari/sulaf-ui",
-    apiUrl: "https://api.github.com/repos/hetari/sulaf-ui",
-  },
+    "A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own.",
+  url: repoUrl,
   links: {
-    github: "https://github.com/hetari/sulaf-ui",
+    github: repoUrl,
     x: "https://x.com/hetaridev",
     githubAPI: "https://api.github.com/repos/hetari/sulaf-ui",
   },
 };
-
-export default siteConfig;

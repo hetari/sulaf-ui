@@ -3,12 +3,10 @@ import { TerminalIcon } from "@lucide/vue";
 import {
   CodeBlock,
   CodeBlockActions,
-  CodeBlockContent,
   CodeBlockCopyButton,
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockToken,
-  useHighlightedCode,
 } from "@sulaf/ui/components/ui/code-block";
 import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
@@ -57,7 +55,12 @@ const activeCommand = computed(
   () => tabs.value[config.value.packageManager as keyof typeof tabs.value] ?? props.code,
 );
 
-const lines = useHighlightedCode(() => activeCommand.value, "bash");
+const { lines, primeSsrLines } = useDocsHighlightedLines(() => activeCommand.value, "bash");
+
+const nuxtApp = useNuxtApp();
+if (import.meta.server || nuxtApp.isHydrating) {
+  await primeSsrLines();
+}
 </script>
 
 <template>
@@ -86,10 +89,10 @@ const lines = useHighlightedCode(() => activeCommand.value, "bash");
         <CodeBlockCopyButton :value="activeCommand" />
       </CodeBlockActions>
     </CodeBlockHeader>
-    <CodeBlockContent class="mt-0">
+    <DocsCodeBlockContent class="mt-0">
       <CodeBlockLine v-for="(line, index) in lines" :key="index">
         <CodeBlockToken v-for="(token, i) in line" :key="i" :token="token" />
       </CodeBlockLine>
-    </CodeBlockContent>
+    </DocsCodeBlockContent>
   </CodeBlock>
 </template>

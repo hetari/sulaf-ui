@@ -231,8 +231,8 @@ export default defineNuxtConfig({
 
   shiki: {
     defaultTheme: {
-      light: "github-light-default",
-      dark: "github-dark",
+      light: "min-light",
+      dark: "min-dark",
     },
     bundledLangs: [
       "ts",

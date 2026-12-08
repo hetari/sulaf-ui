@@ -19,10 +19,29 @@ const delegatedProps = reactiveOmit(props, "class", "viewportClass", "horizontal
 const rootClass = computed(() => cn("docs-scroll-area-root", props.class));
 
 const mergedViewportClass = computed(() => cn(props.horizontal && "pb-2.5", props.viewportClass));
+
+const fallbackViewportClass = computed(() =>
+  cn(
+    "size-full min-h-0 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1",
+    mergedViewportClass.value,
+  ),
+);
+
+/**
+ * Reka ScrollArea is not SSR-safe (overflow measurement). ClientOnly is not enough:
+ * it mounts the real tree in its own onMounted while Nuxt is still isHydrating, so
+ * @nuxt/hints compares pre/post HTML on ScrollArea and reports a false mismatch.
+ */
+const rekaScrollActive = ref(false);
+
+onNuxtReady(() => {
+  rekaScrollActive.value = true;
+});
 </script>
 
 <template>
   <ScrollArea
+    v-if="rekaScrollActive"
     v-bind="delegatedProps"
     :horizontal="horizontal"
     :class="rootClass"
@@ -30,6 +49,11 @@ const mergedViewportClass = computed(() => cn(props.horizontal && "pb-2.5", prop
   >
     <slot />
   </ScrollArea>
+  <div v-else :class="cn('relative overflow-clip', rootClass)">
+    <div :class="fallbackViewportClass">
+      <slot />
+    </div>
+  </div>
 </template>
 
 <style scoped>

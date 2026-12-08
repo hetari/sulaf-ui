@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CodeBlockLineVariants, HighlightedToken } from "@sulaf/ui/components/ui/code-block";
+import type { CodeBlockLineVariants } from "@sulaf/ui/components/ui/code-block";
 import {
   CodeBlock,
   CodeBlockActions,
@@ -8,8 +8,6 @@ import {
   CodeBlockLine,
   CodeBlockTitle,
   CodeBlockToken,
-  highlightCode,
-  useHighlightedCode,
 } from "@sulaf/ui/components/ui/code-block";
 import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
@@ -41,53 +39,14 @@ const lang = computed(() => props.language.replace(LANGUAGE_PREFIX_RE, ""));
 const trimmedCode = computed(() => props.code.trimEnd());
 const IconExtension = computed(() => getIconForLanguageExtension(lang.value));
 
-function codeBlockStateKey(code: string, language: string) {
-  let h = 0;
-  const s = `${language}\0${code}`;
-  for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
-  return `docs-code-block:${h.toString(36)}`;
-}
-
-const linesStateKey = codeBlockStateKey(
-  props.code.trimEnd(),
-  props.language.replace(LANGUAGE_PREFIX_RE, ""),
-);
-const ssrLines = useState<HighlightedToken[][] | null>(linesStateKey, () => null);
-const nuxtApp = useNuxtApp();
-
-if (import.meta.server) {
-  ssrLines.value = await highlightCode(trimmedCode.value, lang.value).catch(() => null);
-} else if (nuxtApp.isHydrating && ssrLines.value == null) {
-  // Payload may omit per-instance useState; re-highlight so client HTML matches SSR.
-  ssrLines.value = await highlightCode(trimmedCode.value, lang.value).catch(() => null);
-}
-
-const hydrateTokens = shallowRef(nuxtApp.isHydrating);
-if (import.meta.client) {
-  nuxtApp.hooks.hookOnce("app:suspense:resolve", () => {
-    hydrateTokens.value = false;
-  });
-}
-
-const clientLines = useHighlightedCode(
+const { lines, primeSsrLines } = useDocsHighlightedLines(
   () => trimmedCode.value,
   () => lang.value,
 );
 
-function tokensAreHighlighted(line: HighlightedToken[]) {
-  return line.some((token) => token.htmlStyle);
+if (import.meta.server || useNuxtApp().isHydrating) {
+  await primeSsrLines();
 }
-
-const lines = computed(() => {
-  const client = clientLines.value;
-  if (hydrateTokens.value) {
-    if (ssrLines.value) return ssrLines.value;
-    return client;
-  }
-  if (client.some(tokensAreHighlighted)) return client;
-  if (ssrLines.value) return ssrLines.value;
-  return client;
-});
 
 function lineVariant(index: number): CodeBlockLineVariants["variant"] {
   const lineNumber = index + 1;

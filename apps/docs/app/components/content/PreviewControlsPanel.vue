@@ -25,24 +25,22 @@ const flatControls = computed(() => (isGroupedControls(props.controls) ? null : 
     data-slot="controls-panel"
     class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-md bg-accent"
   >
-    <div
-      v-if="showCopy && source"
-      class="flex shrink-0 justify-end border-b border-border/50 px-1 py-1"
+    <DocsScrollArea
+      type="auto"
+      class="h-full min-h-0 max-h-full w-full"
+      viewport-class="max-h-[inherit] min-h-0 scroll-fade [--scroll-fade-reveal:0.75rem]"
     >
-      <CopyButton
-        :value="source"
-        tooltip="Copy component with current props"
-        variant="ghost"
-        class="static top-auto right-auto size-7 bg-transparent"
-      />
-    </div>
-    <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
-      <TooltipProvider>
-        <DocsScrollArea
-          type="auto"
-          class="h-full min-h-0 max-h-full flex-1 basis-0"
-          viewport-class="max-h-[inherit] min-h-0 scroll-fade [--scroll-fade-reveal:0.75rem]"
-        >
+      <div class="flex flex-col">
+        <div v-if="showCopy && source" class="flex justify-end border-b border-border/50 px-1 py-1">
+          <CopyButton
+            :value="source"
+            tooltip="Copy component with current props"
+            variant="ghost"
+            class="static top-auto right-auto size-7 bg-transparent"
+          />
+        </div>
+
+        <TooltipProvider>
           <div class="flex flex-col p-1.5">
             <template v-if="groupedControls">
               <Collapsible
@@ -90,8 +88,8 @@ const flatControls = computed(() => (isGroupedControls(props.controls) ? null : 
               />
             </div>
           </div>
-        </DocsScrollArea>
-      </TooltipProvider>
-    </div>
+        </TooltipProvider>
+      </div>
+    </DocsScrollArea>
   </div>
 </template>

@@ -151,7 +151,6 @@ defineOgImage("Custom", {
               </Alert>
             </template>
           </NuxtErrorBoundary>
-
           <p
             v-if="page.lastUpdated"
             class="flex items-center gap-1.5 text-sm text-muted-foreground"
@@ -178,9 +177,12 @@ defineOgImage("Custom", {
         class="sticky top-[calc(var(--header-height)+1px)] z-30 ms-auto hidden h-[calc(100svh-var(--header-height)-var(--footer-height))] w-72 flex-col gap-4 overflow-hidden pb-8 xl:flex"
       >
         <div class="h-(--top-spacing) shrink-0" />
-        <div v-if="page.toc?.links.length" class="no-scrollbar overflow-y-auto px-8">
+        <div
+          v-if="page.toc?.links.length"
+          data-docs-toc-scroll
+          class="no-scrollbar min-h-0 flex-1 overflow-y-auto px-8"
+        >
           <DocsTableOfContents :toc="page.toc" />
-          <div class="h-12" />
         </div>
       </div>
     </div>
