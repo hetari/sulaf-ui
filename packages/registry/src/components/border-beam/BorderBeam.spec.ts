@@ -1,16 +1,22 @@
 import { mount } from "@vue/test-utils";
+import { normalizeColor } from "reka-ui";
 import { describe, expect, it } from "vitest";
 
 import BorderBeam from "./BorderBeam.vue";
-import {
-  buildBorderBeamGradient,
-  isBorderBeamThemeColors,
-  resolveBorderBeamStopsForScheme,
-} from "./useBorderBeam";
+import { buildBorderBeamGradient, isBorderBeamThemeColors } from "./useBorderBeam";
 
 describe("buildBorderBeamGradient", () => {
   it("builds a single-color comet stop", () => {
     expect(buildBorderBeamGradient("#38bdf8", 10)).toContain("transparent, #38bdf8 10%");
+  });
+
+  it("passes CSS color strings through unchanged", () => {
+    expect(buildBorderBeamGradient("rgb(0 0 0 / 30%)", 10)).toContain("rgb(0 0 0 / 30%) 10%");
+  });
+
+  it("paints a Reka Color object as a CSS color", () => {
+    expect(buildBorderBeamGradient(normalizeColor("#38bdf8"), 10)).toContain("#38bdf8");
+    expect(isBorderBeamThemeColors(normalizeColor("#38bdf8"))).toBe(false);
   });
 
   it("builds a closed spectrum gradient for three or more colors", () => {
@@ -31,11 +37,6 @@ describe("buildBorderBeamGradient", () => {
     expect(isBorderBeamThemeColors("#38bdf8")).toBe(false);
   });
 
-  it("resolves scheme stops with fallback across themes", () => {
-    expect(resolveBorderBeamStopsForScheme({ dark: "#111" }, "light", "#fallback")).toBe("#111");
-    expect(resolveBorderBeamStopsForScheme({ light: "#eee" }, "dark", "#fallback")).toBe("#eee");
-  });
-
   it("builds a multi-stop comet when colorMode is comet and length is 3+", () => {
     const gradient = buildBorderBeamGradient(
       ["#f87171", "#fbbf24", "#4ade80", "#22d3ee"],
@@ -47,7 +48,7 @@ describe("buildBorderBeamGradient", () => {
     expect(gradient).toContain("#fbbf24");
     expect(gradient).toContain("#4ade80");
     expect(gradient).toContain("#22d3ee");
-    expect(gradient).not.toMatch(/#22d3ee, #f87171/);
+    expect(gradient).not.toContain("#22d3ee, #f87171");
   });
 });
 
@@ -60,18 +61,18 @@ describe("BorderBeam", () => {
     expect(wrapper.find('[data-slot="border-beam"]').exists()).toBe(true);
   });
 
-  it("keeps the ring visible when reveal prop is omitted (always-on)", () => {
+  it("keeps the ring visible in always-on mode", () => {
     const wrapper = mount(BorderBeam, {
       props: {
         thickness: 2,
-        speed: 6,
+        duration: 6,
         colorMode: "spectrum",
         color: ["#3b82f6", "#ef4444", "#2dd4bf", "#22d3ee", "#a78bfa", "#3b82f6"],
       },
       slots: { default: "<span>child</span>" },
     });
     const ring = wrapper.find('[data-slot="border-beam-ring"]');
-    expect(ring.classes().join(" ")).not.toMatch(/\bopacity-0\b/);
+    expect(ring.classes()).not.toContain("opacity-0");
   });
 
   it("sets theme gradient variables when color is a theme object", () => {
@@ -86,18 +87,40 @@ describe("BorderBeam", () => {
       slots: { default: "<span>child</span>" },
     });
     const ring = wrapper.find('[data-slot="border-beam-ring"]');
-    expect(ring.classes()).toContain("border-beam-ring--theme");
+    expect(ring.attributes("data-theme-colors")).toBeDefined();
     expect(ring.attributes("style")).toContain("--border-beam-ring-bg");
     expect(ring.attributes("style")).toContain("--border-beam-ring-bg-dark");
-    expect(ring.attributes("style")).not.toMatch(/background:/);
+    expect(ring.attributes("style") ?? "").not.toContain("background:");
   });
 
-  it("hides the ring when reveal is explicitly false", () => {
-    const wrapper = mount(BorderBeam, {
-      props: { reveal: false },
+  it("reuses one theme palette when the other is missing", () => {
+    const wrapper = mount(BorderBeam, { props: { color: { dark: "#111111" } } });
+    const ring = wrapper.find<HTMLElement>('[data-slot="border-beam-ring"]').element;
+    expect(ring.style.getPropertyValue("--border-beam-ring-bg")).toContain("#111111");
+    expect(ring.style.getPropertyValue("--border-beam-ring-bg-dark")).toContain("#111111");
+  });
+
+  it("sets the duration, and pauses at zero", () => {
+    const running = mount(BorderBeam, { props: { duration: 8 } });
+    expect(running.attributes("data-paused")).toBeUndefined();
+    expect(running.attributes("style")).toContain("--border-beam-duration: 8s");
+
+    const paused = mount(BorderBeam, { props: { duration: 0 } });
+    expect(paused.attributes("data-paused")).toBeDefined();
+    expect(paused.attributes("style")).not.toContain("--border-beam-duration");
+  });
+
+  it("sets data-reveal-on for hover and press modes", () => {
+    const hover = mount(BorderBeam, {
+      props: { revealOn: "hover" },
       slots: { default: "<span>child</span>" },
     });
-    const ring = wrapper.find('[data-slot="border-beam-ring"]');
-    expect(ring.classes().join(" ")).toMatch(/\bopacity-0\b/);
+    expect(hover.find('[data-slot="border-beam-ring"]').attributes("data-reveal-on")).toBe("hover");
+
+    const press = mount(BorderBeam, {
+      props: { revealOn: "press" },
+      slots: { default: "<span>child</span>" },
+    });
+    expect(press.find('[data-slot="border-beam-ring"]').attributes("data-reveal-on")).toBe("press");
   });
 });

@@ -1,13 +1,17 @@
+import { type Color } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
-export type RevealOn = "hover" | "press";
+export type RevealOn = "always" | "hover" | "press";
 export type BorderBeamColorMode = "comet" | "spectrum";
+
+/** CSS color string (including `var(--token)`) or a Reka UI `Color`. */
+export type BorderBeamColorValue = string | Color;
 
 /**
  * Shared palette (same in light and dark): one stop, or many for comet / spectrum.
  * Also accepts `var(--token)` so theme tokens can track mode without a `{ light, dark }` object.
  */
-export type BorderBeamColorStops = string | string[];
+export type BorderBeamColorStops = BorderBeamColorValue | BorderBeamColorValue[];
 
 /**
  * Per-scheme palettes on `color`. Resolved from `html.dark` via CSS variables.
@@ -26,14 +30,13 @@ export interface BorderBeamProps {
   length?: number;
   /** Furthest comet stop (%) along the arc; defaults to `length + 6` per extra color. */
   lengthEnd?: number;
+  /** @preview min=1 max=5 */
   thickness?: number;
-  speed?: number;
+  /** Seconds for one turn. `0` stops the beam. @preview min=0 max=20 step=0.5 */
+  duration?: number;
   delay?: number;
   revealOn?: RevealOn;
-  reveal?: boolean;
   showOnTouch?: boolean;
-  pressScale?: boolean;
   colorMode?: BorderBeamColorMode;
-  asChild?: boolean;
   class?: HTMLAttributes["class"];
 }

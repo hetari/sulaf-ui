@@ -1,0 +1,25 @@
+<script setup lang="ts">
+import type { BorderBeamProps } from "../../components/border-beam";
+
+const props = withDefaults(defineProps<BorderBeamProps>(), {
+  color: () => ["#22d3ee", "#e879f9"],
+  length: 12,
+  lengthEnd: 18,
+  thickness: 3,
+  duration: 15,
+  delay: -1,
+  revealOn: "always",
+  showOnTouch: false,
+  colorMode: "comet",
+});
+</script>
+
+<template>
+  <BorderBeam
+    v-bind="props"
+    class="flex min-h-40 w-full max-w-sm flex-col items-center justify-center gap-1 rounded-xl border bg-card p-6 text-center"
+  >
+    <span class="text-sm font-medium">Cyan → Magenta</span>
+    <span class="text-xs text-muted-foreground">Two-tone comet</span>
+  </BorderBeam>
+</template>

@@ -12,13 +12,19 @@
 
 [data-slot="border-beam-ring"] {
   border-radius: inherit;
-}
-
-[data-slot="border-beam-ring"].border-beam-ring--theme {
+  padding: var(--border-beam-thickness);
   background: var(--border-beam-ring-bg);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
 }
 
-.dark [data-slot="border-beam-ring"].border-beam-ring--theme {
+.dark [data-slot="border-beam-ring"][data-theme-colors] {
   background: var(--border-beam-ring-bg-dark, var(--border-beam-ring-bg));
 }
 
@@ -30,6 +36,27 @@
   [data-slot="border-beam-ring"] {
     animation: border-beam var(--border-beam-duration, 5s) linear infinite;
     animation-delay: var(--border-beam-delay, 0s);
+    animation-play-state: running;
+  }
+
+  [data-slot="border-beam"][data-paused] [data-slot="border-beam-ring"] {
+    animation-play-state: paused;
+  }
+
+  /* Pause the timeline while hidden; `animation-play-state` resumes from the same --border-beam-angle. */
+  [data-slot="border-beam-ring"][data-reveal-on] {
+    opacity: 0;
+    animation-play-state: paused;
+    transition: opacity 500ms ease-out;
+  }
+
+  /* `:focus-visible` and not `:focus-within`: a mouse click must not leave the ring on. */
+  .group\/beam:hover [data-slot="border-beam-ring"][data-reveal-on="hover"],
+  .group\/beam:active [data-slot="border-beam-ring"][data-reveal-on="press"],
+  .group\/beam:focus-visible [data-slot="border-beam-ring"][data-reveal-on],
+  .group\/beam:has(:focus-visible) [data-slot="border-beam-ring"][data-reveal-on] {
+    opacity: 1;
+    animation-play-state: running;
   }
 }
 

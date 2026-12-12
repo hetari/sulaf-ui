@@ -1,104 +1,50 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import { Primitive } from "reka-ui";
-import { computed, getCurrentInstance } from "vue";
+import { computed } from "vue";
 
-import type { BorderBeamProps } from "./types";
+import type { BorderBeamColorStops, BorderBeamProps } from "./types";
 import {
+  DEFAULT_BEAM_COLOR,
   buildBorderBeamGradient,
   isBorderBeamThemeColors,
-  resolveBorderBeamStopsForScheme,
-  useBorderBeamRing,
 } from "./useBorderBeam";
 
 const props = withDefaults(defineProps<BorderBeamProps>(), {
   length: 10,
   thickness: 1,
-  speed: 5,
+  duration: 5,
   delay: 0,
+  revealOn: "always",
   showOnTouch: false,
-  pressScale: false,
-  asChild: false,
-  colorMode: undefined,
 });
 
-const defaultStops = "var(--primary, #60a5fa)";
-
-const gradientProps = computed(() => ({
-  length: props.length,
-  mode: props.colorMode,
-  lengthEnd: props.lengthEnd,
-}));
-
-function gradientForStops(stops: string | string[]) {
-  return buildBorderBeamGradient(
-    stops,
-    gradientProps.value.length,
-    gradientProps.value.mode,
-    gradientProps.value.lengthEnd,
-  );
-}
-
 const ringStyle = computed(() => {
-  const mask = {
-    padding: `${props.thickness}px`,
-    WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-    WebkitMaskComposite: "xor",
-    mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-    maskComposite: "exclude",
-  } as const;
+  const color = props.color ?? DEFAULT_BEAM_COLOR;
+  const gradient = (stops: BorderBeamColorStops) =>
+    buildBorderBeamGradient(stops, props.length, props.colorMode, props.lengthEnd);
 
-  const color = props.color;
-  if (isBorderBeamThemeColors(color)) {
-    const lightStops = resolveBorderBeamStopsForScheme(color, "light", defaultStops);
-    const darkStops = resolveBorderBeamStopsForScheme(color, "dark", defaultStops);
-    return {
-      ...mask,
-      "--border-beam-ring-bg": gradientForStops(lightStops),
-      "--border-beam-ring-bg-dark": gradientForStops(darkStops),
-    };
+  if (!isBorderBeamThemeColors(color)) {
+    return { "--border-beam-ring-bg": gradient(color) };
   }
 
-  const stops = color ?? defaultStops;
   return {
-    ...mask,
-    background: gradientForStops(stops),
+    "--border-beam-ring-bg": gradient(color.light ?? color.dark ?? DEFAULT_BEAM_COLOR),
+    "--border-beam-ring-bg-dark": gradient(color.dark ?? color.light ?? DEFAULT_BEAM_COLOR),
   };
 });
 
-const themeColorRing = computed(() => isBorderBeamThemeColors(props.color));
-
 const rootStyle = computed(() => ({
-  "--border-beam-duration": `${props.speed}s`,
   "--border-beam-delay": `${props.delay}s`,
+  // Left unset when stopped, so the CSS fallback keeps the paused animation valid.
+  "--border-beam-duration": props.duration > 0 ? `${props.duration}s` : undefined,
+  "--border-beam-thickness": `${props.thickness}px`,
 }));
-
-/** Vue coerces an omitted optional `reveal` boolean to `false` — only treat as controlled when passed. */
-const revealPropPassed = computed(() => {
-  const vnodeProps = getCurrentInstance()?.vnode?.props;
-  if (!vnodeProps || typeof vnodeProps !== "object") return false;
-  return Object.prototype.hasOwnProperty.call(vnodeProps, "reveal");
-});
-
-const effectiveReveal = computed(() => (revealPropPassed.value ? props.reveal : undefined));
-
-const { ringRevealClasses } = useBorderBeamRing(() => ({
-  revealOn: props.revealOn,
-  reveal: effectiveReveal.value,
-  showOnTouch: props.showOnTouch,
-  pressScale: props.pressScale,
-}));
-
-const showOnTouchAttr = computed(() =>
-  props.showOnTouch && props.revealOn === "hover" ? true : undefined,
-);
 </script>
 
 <template>
-  <Primitive
-    :as-child="asChild"
-    as="div"
+  <div
     data-slot="border-beam"
+    :data-paused="props.duration > 0 ? undefined : true"
     :class="cn('relative group/beam', props.class)"
     :style="rootStyle"
   >
@@ -107,15 +53,11 @@ const showOnTouchAttr = computed(() =>
     <span
       aria-hidden="true"
       data-slot="border-beam-ring"
-      :data-show-on-touch="showOnTouchAttr"
-      :class="
-        cn(
-          'pointer-events-none absolute inset-0 z-1 rounded-[inherit]',
-          themeColorRing && 'border-beam-ring--theme',
-          ringRevealClasses,
-        )
-      "
+      :data-reveal-on="props.revealOn === 'always' ? undefined : props.revealOn"
+      :data-show-on-touch="props.showOnTouch && props.revealOn === 'hover' ? true : undefined"
+      :data-theme-colors="isBorderBeamThemeColors(props.color) || undefined"
+      class="pointer-events-none absolute inset-0 z-1"
       :style="ringStyle"
     />
-  </Primitive>
+  </div>
 </template>
