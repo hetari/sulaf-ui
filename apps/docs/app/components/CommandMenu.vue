@@ -1,40 +1,18 @@
 <script setup lang="ts">
 import { ChevronRight, Copy, CornerDownLeft, Square } from "@lucide/vue";
 
-import type { NavigationItem } from "~/lib/navigation";
+import { NAVIGATION } from "~/lib/navigation";
 
 type Props = {
-  tree?: {
-    children: NavigationItem[];
-    title: string;
-    path: string;
-    stem?: string;
-  };
   blocks?: { name: string; description: string; categories: string[] }[];
-  navItems?: { href: string; name: string }[];
 };
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   blocks: undefined,
-  navItems: undefined,
 });
 
-const docGroups = computed(() => {
-  if (!props.tree?.children) {
-    return [];
-  }
-
-  return props.tree.children
-    .filter((group) => group.type === "group" && group.children?.length)
-    .map((group) => ({
-      title: group.title,
-      items:
-        group.children?.filter(
-          (i: NavigationItem) => i.type === "page" || i.type === "component",
-        ) ?? [],
-    }))
-    .filter((group) => group.items.length > 0);
-});
+const links = Object.values(NAVIGATION.main);
+const groups = await useNavGroups();
 
 const router = useRouter();
 const isMac = useIsMac();
@@ -232,13 +210,13 @@ onMounted(() => {
 
           <!-- Navigation Items -->
           <CommandGroup
-            v-if="navItems && navItems.length > 0 && (!searchQuery || searchQuery.length < 2)"
+            v-if="!searchQuery || searchQuery.length < 2"
             heading="Pages"
             class="p-0!"
             heading-class="scroll-mt-16 p-3! pb-1!"
           >
             <CommandItem
-              v-for="item in navItems"
+              v-for="item in links"
               :key="item.href"
               :value="`Navigation ${item.name}`"
               @select="() => runCommand(() => router.push(item.href))"
@@ -256,7 +234,7 @@ onMounted(() => {
 
           <!-- Documentation Tree -->
           <CommandGroup
-            v-for="group in docGroups"
+            v-for="group in groups"
             :key="group.title"
             :heading="group.title"
             class="p-0!"

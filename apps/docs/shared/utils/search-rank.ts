@@ -1,4 +1,4 @@
-import { WHITESPACE_CHAR_RE } from "~~/shared/regexp/search";
+import { WHITESPACE_CHAR_RE } from "~~/shared/regexp/text";
 
 /**
  * Scores how well `text` matches `query`: 0 means no match, higher means a

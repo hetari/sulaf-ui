@@ -1,30 +1,20 @@
-import { previewRawTs, previewRawVue, resolvedSourcesConfig } from "~/generated/preview-globs";
-import { fixImport } from "~/lib/fix-import";
-import { VUE_EXTENSION_RE } from "~/lib/regexp/preview-customize";
-import { looksLikeSourcePath } from "~/lib/sources/classify";
-import { appPathToPreviewGlobKey, codeTabCandidatePaths } from "~/lib/sources/lookup";
+import { VUE_EXTENSION_RE } from "~~/shared/regexp/preview/imports";
 
-async function loadEmbeddedRawSource(path: string): Promise<string | null> {
-  const key = appPathToPreviewGlobKey(path);
-  const vueLoader = previewRawVue[key as keyof typeof previewRawVue];
-  if (vueLoader) {
-    const raw = await vueLoader();
-    if (typeof raw === "string") return raw;
-  }
-  const tsLoader = previewRawTs[key as keyof typeof previewRawTs];
-  if (tsLoader) {
-    const raw = await tsLoader();
-    if (typeof raw === "string") return raw;
-  }
-  return null;
-}
+import { previewRawTs, previewRawVue, resolvedSourcesConfig } from "~/generated/preview-globs";
+import { loadEmbeddedRawSource } from "~/lib/demo-resolution";
+import { fixImport } from "~/lib/fix-import";
+import { looksLikeSourcePath } from "~/lib/sources/classify";
+import { demoCandidatePaths } from "~/lib/sources/lookup";
 
 async function resolveCandidateSource(path: string): Promise<string | null> {
   try {
     const rawCode = await $fetch<string>("/api/source", { query: { path } });
     return fixImport(rawCode, resolvedSourcesConfig.display);
   } catch {
-    const embedded = await loadEmbeddedRawSource(path);
+    const embedded = await loadEmbeddedRawSource(path, {
+      rawVue: previewRawVue,
+      rawTs: previewRawTs,
+    });
     if (embedded) return fixImport(embedded, resolvedSourcesConfig.display);
     return null;
   }
@@ -43,7 +33,7 @@ export async function resolveComponentSourceCode(name: string, language: string)
   if (looksLikeSourcePath(name, resolvedSourcesConfig)) {
     candidates = name.includes(".") ? [name] : [`${name}.${language}`];
   } else {
-    candidates = codeTabCandidatePaths(name, resolvedSourcesConfig);
+    candidates = demoCandidatePaths(name, resolvedSourcesConfig);
     if (language !== "vue") {
       candidates = candidates.map((path) => path.replace(VUE_EXTENSION_RE, `.${language}`));
     }

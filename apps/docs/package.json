@@ -10,7 +10,8 @@
     "preview": "nuxt preview",
     "start": "node .output/server/index.mjs",
     "postinstall": "node scripts/sync-fonts.mjs && nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run"
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",
@@ -19,6 +20,7 @@
     "@nuxt/fonts": "catalog:",
     "@nuxt/image": "catalog:",
     "@nuxtjs/color-mode": "catalog:",
+    "@sulaf/registry": "workspace:*",
     "@sulaf/ui": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@takumi-rs/core": "catalog:",

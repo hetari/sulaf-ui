@@ -5,6 +5,7 @@ import {
   createRegExp,
   exactly,
   global,
+  letter,
   maybe,
   oneOrMore,
   whitespace,
@@ -24,7 +25,7 @@ const IMPORT_FROM_QUOTED = exactly(
 );
 
 /** Captured groups from a magic-regexp `exec` or a manual test fixture. */
-export type ImportPathMatch = readonly (string | undefined)[];
+type ImportPathMatch = readonly (string | undefined)[];
 
 /** Module path from import patterns that pair quote-specific captures. */
 export function importModuleSpecifier(
@@ -101,6 +102,23 @@ export const REEXPORT_FROM_RE = createRegExp(
   [global],
 );
 
+/** `export type { … } from "./types"` (value or type re-export forms). */
+export const TYPE_REEXPORT_FROM_RE = createRegExp(
+  exactly("export"),
+  whitespace,
+  exactly("type"),
+  whitespace,
+  exactly("{", oneOrMore(charNotIn("}")).grouped(), "}"),
+  whitespace,
+  exactly("from"),
+  whitespace,
+  anyOf(
+    exactly('"', oneOrMore(charNotIn('"')).grouped(), '"'),
+    exactly("'", oneOrMore(charNotIn("'")).grouped(), "'"),
+  ),
+  [global],
+);
+
 export const EXPORT_STAR_FROM_RE = createRegExp(
   exactly("export"),
   whitespace,
@@ -160,3 +178,13 @@ export const VARIANT_IMPORT_RE = createRegExp(
     exactly("'", oneOrMore(charNotIn("'")).grouped(), "'"),
   ),
 );
+
+export const VUE_FILE_TO_INDEX_RE = createRegExp(
+  exactly("/", oneOrMore(charNotIn("/")), ".vue").at.lineEnd(),
+);
+
+export const VUE_EXTENSION_RE = createRegExp(exactly(".vue").at.lineEnd());
+
+export const KEBAB_PROP_SEGMENT_RE = createRegExp(exactly("-", letter.lowercase.grouped()), [
+  global,
+]);

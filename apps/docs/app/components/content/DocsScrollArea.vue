@@ -18,7 +18,10 @@ const delegatedProps = reactiveOmit(props, "class", "viewportClass", "horizontal
 
 const rootClass = computed(() => cn("docs-scroll-area-root", props.class));
 
-const mergedViewportClass = computed(() => cn(props.horizontal && "pb-2.5", props.viewportClass));
+// Horizontal previews: contain only x-axis so wheel scroll chains to the page when y has no overflow.
+const mergedViewportClass = computed(() =>
+  cn(props.horizontal && "pb-2.5 overscroll-x-contain", props.viewportClass),
+);
 
 const fallbackViewportClass = computed(() =>
   cn(

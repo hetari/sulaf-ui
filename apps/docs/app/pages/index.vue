@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ArrowRightIcon, ComponentIcon, FishingHookIcon } from "@lucide/vue";
 
+import { NAVIGATION } from "~/lib/navigation";
 import { siteConfig } from "~/lib/siteConfig";
 
 const title = "Build your own docs like Shadcn with the power of Nuxt & Vue";
-const description = `A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own.`;
+const description = siteConfig.description;
 
 // useSeoMeta({
 //   title,
@@ -27,49 +28,52 @@ defineOgImage("Custom", {
     <section
       data-enter
       aria-labelledby="landing-brand landing-headline"
-      class="overflow-x-clip size-full flex flex-col flex-1 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700 motion-safe:fill-mode-both md:text-center text-left p-4 md:p-0 space-y-5 justify-center md:items-center max-w-2xl md:mx-auto"
+      class="overflow-x-clip size-full flex flex-col flex-1 motion-safe:animate-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-700 motion-safe:fill-mode-both md:text-center text-left p-4 md:p-0 space-y-5 justify-center md:items-center max-w-2xl md:mx-auto"
     >
       <BorderBeam
         :thickness="2"
-        :speed="6"
+        :duration="6"
         color-mode="comet"
         :color="{
           light: ['#41B883', '#0ea5e9', '#16a34a', '#41B883'],
           dark: ['#4ade80', '#22d3ee', '#86efac', '#4ade80'],
         }"
-        class="group/badge w-fit rounded-full"
+        class="group/badge w-fit overflow-visible rounded-full"
       >
         <NuxtLink
-          :to="siteConfig.github.url"
+          :to="siteConfig.links.github"
           target="_blank"
+          rel="noopener noreferrer"
           class="block rounded-[inherit]"
-          aria-label="Star Sulaf UI on GitHub"
         >
           <Button
             variant="outline"
             class="relative tracking-wider cursor-pointer rounded-[inherit]"
           >
             <span class="flex items-center gap-1.5">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="size-4 text-emerald-500 group-hover/badge:scale-110 transition-transform duration-300 drop-shadow-[0_0_8px_rgba(16,185,129,0.5)]"
+              <GitHubStarsLogo
+                class="size-4 text-foreground group-hover/badge:scale-110 transition-transform duration-300"
+              />
+              <span
+                class="font-medium text-foreground/90 group-hover/badge:text-foreground transition-colors"
               >
-                <path
-                  fill-rule="evenodd"
-                  d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"
-                  clip-rule="evenodd"
-                />
-              </svg>
-              <span class="font-medium opacity-80 group-hover/badge:opacity-100 transition-opacity">
                 Open source
               </span>
             </span>
             <div
-              class="flex items-center gap-1 group-hover/badge:text-foreground transition-colors ml-1 border-l border-border/50 pl-2"
+              class="flex items-center gap-1 overflow-visible group-hover/badge:text-foreground transition-colors ml-1 border-l border-border/50 pl-2"
             >
-              <span class="text-xs font-semibold">Star on GitHub</span>
+              <GitHubStars :value="3200" animate-display class="inline-flex items-center gap-1">
+                <span class="text-xs font-semibold">Star on GitHub</span>
+                <GitHubStarsParticles
+                  :count="5"
+                  :radius="14"
+                  :size="3"
+                  class="overflow-visible text-yellow-500"
+                >
+                  <GitHubStarsIcon />
+                </GitHubStarsParticles>
+              </GitHubStars>
               <ArrowRightIcon
                 class="size-3 translate-x-0 group-hover/badge:translate-x-0.5 transition-transform"
               />
@@ -96,7 +100,7 @@ defineOgImage("Custom", {
           </svg>
         </div> -->
 
-      <p class="text-sm font-medium text-muted-foreground">A shadcn-vue registry</p>
+      <p class="text-sm font-medium text-foreground/80">A shadcn-vue registry</p>
 
       <p
         id="landing-brand"
@@ -113,15 +117,13 @@ defineOgImage("Custom", {
         Components you copy into your repo
       </h1>
 
-      <p
-        class="text-lg md:text-xl leading-relaxed text-pretty text-muted-foreground md:max-w-[42ch]"
-      >
+      <p class="text-lg md:text-xl leading-relaxed text-pretty text-foreground/80 md:max-w-[42ch]">
         {{ siteConfig.description }}
       </p>
 
       <div class="flex flex-col gap-2 mt-4">
         <div class="flex md:justify-center justify-start gap-2 mt-4">
-          <NuxtLink class="w-fit" prefetch-on="interaction" to="/docs/introduction">
+          <NuxtLink class="w-fit" :to="NAVIGATION.main.docs.href">
             <Button class="group font-bold">
               <span>Get Started</span>
               <ArrowRightIcon
@@ -130,9 +132,9 @@ defineOgImage("Custom", {
             </Button>
           </NuxtLink>
 
-          <NuxtLink class="w-fit" prefetch-on="interaction" to="/docs/components">
+          <NuxtLink class="w-fit" :to="NAVIGATION.main.components.href">
             <Button class="group" variant="outline">
-              <span>Components</span>
+              <span>{{ NAVIGATION.main.components.name }}</span>
               <ComponentIcon
                 class="size-4 md:transition-all md:group-hover:scale-110 md:will-change-auto"
               />
@@ -140,13 +142,9 @@ defineOgImage("Custom", {
           </NuxtLink>
         </div>
 
-        <NuxtLink
-          class="w-fit md:mx-auto mx-0"
-          prefetch-on="interaction"
-          to="/docs/customization/composables"
-        >
+        <NuxtLink class="w-fit md:mx-auto mx-0" :to="NAVIGATION.main.composables.href">
           <Button class="group" variant="outline">
-            <span>Composables</span>
+            <span>{{ NAVIGATION.main.composables.name }}</span>
             <FishingHookIcon
               class="size-4 md:transition-all md:group-hover:rotate-0 -rotate-45 md:will-change-auto"
             />

@@ -1,7 +1,6 @@
 import { queryCollection } from "@nuxt/content/server";
 import { createError, defineEventHandler, getRouterParam } from "nuxt/server";
-
-import { MD_EXT_RE } from "~/lib/regexp/content";
+import { MD_EXT_RE } from "~~/shared/regexp/surface";
 
 export default defineEventHandler(async (event) => {
   const path = getRouterParam(event, "path", { decode: true });

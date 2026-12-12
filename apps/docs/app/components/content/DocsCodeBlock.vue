@@ -11,9 +11,9 @@ import {
 } from "@sulaf/ui/components/ui/code-block";
 import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
+import { LANGUAGE_PREFIX_RE } from "~~/shared/regexp/surface";
 
 import { getIconForLanguageExtension } from "~/components/Icons";
-import { LANGUAGE_PREFIX_RE } from "~/lib/regexp/ui";
 
 const props = withDefaults(
   defineProps<{

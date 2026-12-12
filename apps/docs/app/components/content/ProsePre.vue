@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
-
-import { PROSE_PRE_TITLE_RE } from "~/lib/regexp/prose";
+import { PROSE_PRE_TITLE_RE } from "~~/shared/regexp/surface";
 
 const props = defineProps<{
   code: string;

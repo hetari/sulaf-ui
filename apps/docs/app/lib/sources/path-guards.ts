@@ -1,6 +1,6 @@
 import { isAbsolute, normalize, relative, resolve } from "node:path";
 
-import { PATH_SEGMENT_RE } from "~/lib/regexp/path";
+import { PATH_SEGMENT_RE } from "~~/shared/regexp/path";
 
 export function hasParentSegment(path: string): boolean {
   return path.split(PATH_SEGMENT_RE).includes("..");

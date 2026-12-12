@@ -4,8 +4,7 @@ import { cn } from "cn";
 import { Primitive } from "reka-ui";
 import type { HTMLAttributes, VNode } from "vue";
 import { Comment, Fragment, Text, useSlots } from "vue";
-
-import { TRAILING_NEWLINE_RE } from "~/lib/regexp/ui";
+import { TRAILING_NEWLINE_RE } from "~~/shared/regexp/text";
 
 const props = withDefaults(
   defineProps<{

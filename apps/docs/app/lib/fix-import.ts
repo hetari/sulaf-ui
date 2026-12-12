@@ -1,4 +1,5 @@
-import { COMPONENT_IMPORT_REWRITE_RE } from "~/lib/regexp/fix-import";
+import { COMPONENT_IMPORT_REWRITE_RE } from "~~/shared/regexp/rewrite";
+
 import { DEFAULT_DISPLAY_COMPONENTS, DEFAULT_DISPLAY_UI } from "~/lib/sources/defaults";
 import type { ResolvedSourcesConfig } from "~/lib/sources/types";
 

@@ -7,12 +7,14 @@ const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
 
 export default defineConfig({
   resolve: {
-    alias: {
-      "~": resolve(root, "app"),
-    },
+    alias: [
+      { find: "~~", replacement: root },
+      { find: "~", replacement: resolve(root, "app") },
+      { find: "@sulaf/registry", replacement: resolve(root, "../../packages/registry/src") },
+    ],
   },
   test: {
     environment: "node",
-    include: ["app/**/*.test.ts"],
+    include: ["{app,shared,modules,server}/**/*.{test,spec}.ts"],
   },
 });

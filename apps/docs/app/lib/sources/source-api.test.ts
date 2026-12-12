@@ -7,15 +7,25 @@ import { describe, expect, it } from "vitest";
 import { looksLikeSourcePath } from "./classify";
 import { listManualInstallSteps } from "./manual-install";
 import { SourcePathError, hasParentSegment } from "./path-guards";
+import { exampleName } from "./random-example";
 import { readSourceAtPath } from "./read-source";
 import { SourcesConfigError, resolveSourcesConfig } from "./resolve-config";
 
 const rootDir = resolve(import.meta.dirname, "../../..");
 const config = resolveSourcesConfig();
+// The roots nuxt.config.ts uses: demos and UI live in the workspace packages.
+const workspace = resolveSourcesConfig({
+  demoRoots: ["../../packages/registry/src/examples"],
+  installRoots: ["../../packages/ui/src", "../../packages/registry/src"],
+});
 
 describe("source API confinement", () => {
   it("returns file text for a readable source path", async () => {
-    const text = await readSourceAtPath("app/components/demo/ButtonDemo.vue", config, rootDir);
+    const text = await readSourceAtPath(
+      `../../packages/registry/src/examples/${exampleName}.vue`,
+      workspace,
+      rootDir,
+    );
     expect(text).toContain("<template");
   });
 
@@ -86,11 +96,21 @@ describe("source API confinement", () => {
   });
 
   it("lists manual install files for a ui folder", async () => {
-    const steps = await listManualInstallSteps("button", config, rootDir);
+    const steps = await listManualInstallSteps("button", workspace, rootDir);
     expect(steps.length).toBeGreaterThan(0);
-    expect(steps.every((step) => step.sourcePath.startsWith("app/components/ui/"))).toBe(true);
+    expect(
+      steps.every((step) => step.sourcePath.startsWith("../../packages/ui/src/components/ui/")),
+    ).toBe(true);
     expect(steps.every((step) => !step.filename.endsWith(".test.ts"))).toBe(true);
     expect(steps[0]?.filename).toBe("Button.vue");
+  });
+
+  it("resolves a registry component folder from a bare kebab name", async () => {
+    const steps = await listManualInstallSteps("border-beam", workspace, rootDir);
+    expect(steps.length).toBeGreaterThan(0);
+    expect(steps.some((step) => step.filename === "BorderBeam.vue")).toBe(true);
+    expect(steps.every((step) => !step.filename.endsWith(".spec.ts"))).toBe(true);
+    expect(steps.every((step) => step.sourcePath.includes("components/border-beam/"))).toBe(true);
   });
 
   it("rejects absolute install roots", () => {
@@ -100,7 +120,7 @@ describe("source API confinement", () => {
   it("treats app-root-relative paths when a root is the app directory", () => {
     const appRoot = resolveSourcesConfig({ demoRoots: ["."] });
     expect(looksLikeSourcePath("src/Widget.vue", appRoot)).toBe(true);
-    expect(looksLikeSourcePath("ButtonDemo", appRoot)).toBe(false);
+    expect(looksLikeSourcePath(exampleName, appRoot)).toBe(false);
     expect(looksLikeSourcePath("border-beam/basic", appRoot)).toBe(false);
   });
 
@@ -119,6 +139,6 @@ describe("source API confinement", () => {
     });
     expect(looksLikeSourcePath("packages/ui/button/Button.vue", adopter)).toBe(true);
     expect(looksLikeSourcePath("border-beam/basic", adopter)).toBe(false);
-    expect(looksLikeSourcePath("ButtonDemo", adopter)).toBe(false);
+    expect(looksLikeSourcePath(exampleName, adopter)).toBe(false);
   });
 });

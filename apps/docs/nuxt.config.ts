@@ -5,8 +5,10 @@ import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
 
+import { NAVIGATION } from "./app/lib/navigation";
 import { payloadExtractionForNuxtCommand } from "./app/lib/nuxt-payload-extraction";
 import { siteConfig } from "./app/lib/siteConfig";
+import { REKA_UI_CHUNK_RE, VUE_VENDOR_CHUNK_RE } from "./shared/regexp/path";
 
 // apps/docs/nuxt.config.ts -> repo root is two levels up
 const fromRoot = (p: string) => fileURLToPath(new URL(`../../${p}`, import.meta.url));
@@ -42,6 +44,10 @@ const tooltipBarrelTypeShim = fileURLToPath(
   new URL("./app/types/tooltip-barrel-shim.ts", import.meta.url),
 );
 
+const popoverBarrelTypeShim = fileURLToPath(
+  new URL("./app/types/popover-barrel-shim.ts", import.meta.url),
+);
+
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: import.meta.env.DEV },
@@ -62,6 +68,10 @@ export default defineNuxtConfig({
           "../../app/components/ui/tooltip/index.ts": [tooltipBarrelTypeShim],
           "@/components/ui/tooltip": [tooltipBarrelTypeShim],
           "@/components/ui/tooltip/index": [tooltipBarrelTypeShim],
+          "@sulaf/ui/components/ui/tooltip": [tooltipBarrelTypeShim],
+          "@sulaf/ui/components/ui/tooltip/index": [tooltipBarrelTypeShim],
+          "@sulaf/ui/components/ui/popover": [popoverBarrelTypeShim],
+          "@sulaf/ui/components/ui/popover/index": [popoverBarrelTypeShim],
         },
       },
     },
@@ -118,9 +128,12 @@ export default defineNuxtConfig({
 
   routeRules: {
     "/": { prerender: true },
-    "/docs": { redirect: "/docs/getting-started/introduction" },
-    "/docs/introduction": { redirect: "/docs/getting-started/introduction" },
-    "/docs/**": { isr: 3600 },
+    "/docs": { redirect: NAVIGATION.main.docs.href },
+    "/docs/introduction": { redirect: NAVIGATION.main.docs.href },
+    // The breadcrumb links here, and this folder has no index page.
+    "/docs/getting-started": { redirect: NAVIGATION.main.docs.href },
+    // Pages only change with a deploy, so build them once.
+    "/docs/**": { prerender: true },
     "/raw/**": {
       headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" },
     },
@@ -144,6 +157,19 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css"],
 
   vite: {
+    // Compile these when `nuxt dev` starts, not on the first click.
+    server: {
+      warmup: {
+        clientFiles: [
+          "./components/**/*.vue",
+          "./pages/**/*.vue",
+          fromRoot("packages/registry/src/components/**/*.{vue,ts}"),
+          fromRoot("packages/registry/src/examples/**/*.vue"),
+          fromRoot("packages/ui/src/components/ui/**/*.{vue,ts}"),
+          `!**/*.{test,spec}.ts`,
+        ],
+      },
+    },
     resolve: {
       alias: {
         "@vue/compiler-sfc": compilerSfcEsmBrowser,
@@ -159,8 +185,8 @@ export default defineNuxtConfig({
         output: {
           codeSplitting: {
             groups: [
-              { name: "vue-vendor", test: /node_modules\/(vue|@vue\/)/ },
-              { name: "reka-ui", test: /node_modules\/reka-ui/ },
+              { name: "vue-vendor", test: VUE_VENDOR_CHUNK_RE },
+              { name: "reka-ui", test: REKA_UI_CHUNK_RE },
             ],
           },
         },
@@ -281,7 +307,17 @@ export default defineNuxtConfig({
   },
 
   content: {
-    build: { markdown: { highlight: false } },
+    build: {
+      markdown: {
+        highlight: false,
+        toc: {
+          // h2–h6 (mdc `toc.depth` max is 5)
+          depth: 5,
+          // headings inside MDC blocks (doc-tabs, steps, …)
+          searchDepth: 4,
+        },
+      },
+    },
     experimental: { sqliteConnector: "better-sqlite3" },
   },
 
