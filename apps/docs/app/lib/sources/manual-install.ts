@@ -38,7 +38,7 @@ async function walkInstallFiles(
       continue;
     }
     if (!entry.isFile()) continue;
-    if (!entry.name.endsWith(".vue") && !entry.name.endsWith(".ts")) continue;
+    if (![".vue", ".ts", ".css"].some((ext) => entry.name.endsWith(ext))) continue;
     if (INSTALL_TEST_FILE_RE.test(entry.name)) continue;
     // Registry catalog metadata, not source a consumer should paste.
     if (entry.name === "item.ts") continue;

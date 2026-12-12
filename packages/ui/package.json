@@ -5,10 +5,15 @@
   "sideEffects": [
     "**/*.css"
   ],
+  "exports": {
+    "./*": "./src/*"
+  },
   "scripts": {
     "ui:add": "tsx scripts/ui-add.ts",
     "ui:sync": "tsx scripts/ui-sync.ts",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "ui:normalize": "tsx scripts/normalize-imports.ts"
   },
   "dependencies": {
     "@lucide/vue": "catalog:",
@@ -29,6 +34,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@sulaf/transforms": "workspace:*",
     "@vitejs/plugin-vue": "catalog:",
     "execa": "catalog:",
     "shadcn-vue": "catalog:",
@@ -37,6 +43,7 @@
     "tw-animate-css": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
+    "vitest": "^5.1.0",
     "vue-tsc": "catalog:"
   }
 }

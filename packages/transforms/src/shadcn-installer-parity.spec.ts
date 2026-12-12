@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { DEFAULT_ALIASES } from "./imports";
+import { moduleSpecifierFromInstallerOutput } from "./regexp/imports";
 import {
   SHADCN_DEFAULT_COMPONENTS,
   SHADCN_DEFAULT_UTILS,
@@ -38,8 +39,7 @@ const specifierViaBundler = async (
     config: installerConfig(aliases),
     isRemote: false,
   });
-  const match = out.match(/from\s+(["'])(.+?)\1/s);
-  return match?.[2] ?? moduleSpecifier;
+  return moduleSpecifierFromInstallerOutput(out) || moduleSpecifier;
 };
 
 describe("shadcn-vue installer parity", () => {

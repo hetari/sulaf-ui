@@ -36,11 +36,11 @@
   [data-slot="border-beam-ring"] {
     animation: border-beam var(--border-beam-duration, 5s) linear infinite;
     animation-delay: var(--border-beam-delay, 0s);
-    animation-play-state: running;
   }
 
-  [data-slot="border-beam"][data-paused] [data-slot="border-beam-ring"] {
-    animation-play-state: paused;
+  [data-slot="border-beam"][data-paused] > [data-slot="border-beam-ring"] {
+    /* Beats the reveal and touch rules, which set `running`. */
+    animation-play-state: paused !important;
   }
 
   /* Pause the timeline while hidden; `animation-play-state` resumes from the same --border-beam-angle. */
@@ -51,10 +51,10 @@
   }
 
   /* `:focus-visible` and not `:focus-within`: a mouse click must not leave the ring on. */
-  .group\/beam:hover [data-slot="border-beam-ring"][data-reveal-on="hover"],
-  .group\/beam:active [data-slot="border-beam-ring"][data-reveal-on="press"],
-  .group\/beam:focus-visible [data-slot="border-beam-ring"][data-reveal-on],
-  .group\/beam:has(:focus-visible) [data-slot="border-beam-ring"][data-reveal-on] {
+  .group\/beam:hover > [data-slot="border-beam-ring"][data-reveal-on="hover"],
+  .group\/beam:active > [data-slot="border-beam-ring"][data-reveal-on="press"],
+  .group\/beam:focus-visible > [data-slot="border-beam-ring"][data-reveal-on],
+  .group\/beam:has(:focus-visible) > [data-slot="border-beam-ring"][data-reveal-on] {
     opacity: 1;
     animation-play-state: running;
   }

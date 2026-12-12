@@ -68,15 +68,31 @@ export function cssSourceToRegistryCss(source: string): RegistryCss {
   return containerToRegistryCss(parse(source));
 }
 
+function isPlainObject(value: unknown): value is RegistryCss {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Deep merge: nested at-rules and selectors from later sources extend, not replace, earlier ones. */
+function mergeInto(target: RegistryCss, source: RegistryCss): void {
+  for (const [key, value] of Object.entries(source)) {
+    const current = target[key];
+    if (isPlainObject(current) && isPlainObject(value)) {
+      mergeInto(current, value);
+    } else {
+      target[key] = value;
+    }
+  }
+}
+
 export function mergeRegistryCssFromFiles(
   existing: RegistryCss | undefined,
   sources: string[],
 ): RegistryCss | undefined {
   if (sources.length === 0) return existing;
 
-  const merged: RegistryCss = { ...(existing ?? {}) };
+  const merged: RegistryCss = structuredClone(existing ?? {});
   for (const source of sources) {
-    Object.assign(merged, cssSourceToRegistryCss(source));
+    mergeInto(merged, cssSourceToRegistryCss(source));
   }
   return Object.keys(merged).length > 0 ? merged : undefined;
 }

@@ -1,10 +1,3 @@
-import {
-  type CreateNumberFormatterOptions,
-  type NumberFormatter,
-  createNumberFormatter,
-  numberFormatters,
-} from "../sliding-number/useSlidingNumber";
-
 export { default as GitHubStars } from "./GitHubStars.vue";
 export { default as GitHubStarsNumber } from "./GitHubStarsNumber.vue";
 export { default as GitHubStarsIcon } from "./GitHubStarsIcon.vue";
@@ -17,12 +10,10 @@ export {
   useGitHubStarsContext,
   useGitHubStarsProvider,
 } from "./useGitHubStars";
-export type { GitHubStarsContext } from "./context";
-export { item } from "./item";
-
-export {
-  createNumberFormatter,
-  numberFormatters,
-  type CreateNumberFormatterOptions,
-  type NumberFormatter,
-};
+export type { GitHubStarsContext, GitHubStarsStarState } from "./context";
+export type {
+  GitHubStarsIconProps,
+  GitHubStarsNumberProps,
+  GitHubStarsParticlesProps,
+  GitHubStarsProps,
+} from "./types";

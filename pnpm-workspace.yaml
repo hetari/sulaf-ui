@@ -27,6 +27,7 @@ catalog:
   oxlint: ^1.93.0
   oxlint-tsgolint: ^7.0.2007
   pathe: ^2.0.3
+  "@number-flow/vue": ^0.5.2
   reka-ui: ^2.11.0
   shadcn-vue: 2.8.2
   shiki: ^4.6.0
@@ -54,7 +55,6 @@ catalog:
   "@tailwindcss/vite": ^4.3.5
   "@vueuse/nuxt": ^15.0.0
   better-sqlite3: ^12.11.1
-  gsap: ^3.15.1
   motion-v: ^2.13.0
   nuxt: ^4.7.0
   nuxt-og-image: ^6.10.4

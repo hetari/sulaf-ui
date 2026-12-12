@@ -6,6 +6,8 @@ import { type RegistryItem, rawConfigSchema } from "shadcn-vue/schema";
 import ts from "typescript";
 import { parse as parseSFC } from "vue/compiler-sfc";
 
+import { REGISTRY_PREFIX } from "./regexp/imports";
+import { INSTALLER_KIND_TOKEN, INSTALLER_NESTED_KIND_DIR, ITEM_PATH } from "./regexp/paths";
 import { updateImportAliases } from "./shadcn-import-aliases";
 
 export type RegistryItemType = RegistryItem["type"];
@@ -49,8 +51,6 @@ export interface RewriteResult {
   packages: NonNullable<RegistryItem["dependencies"]>;
 }
 
-// repo-relative path of a file inside an item folder: src/<kind>/<name>/...
-const ITEM_PATH = /^src\/(ui|blocks|components|hooks|lib)\/([^/]+)(?:\/|$)/;
 const PRIMITIVE_PREFIX = "@sulaf/ui/components/ui/";
 /** Staged prefixes; shadcn-vue updateImportAliases rewrites these to components.json aliases on install. */
 const STAGED_REGISTRY_PREFIX: Record<ItemKind, string> = {
@@ -60,10 +60,6 @@ const STAGED_REGISTRY_PREFIX: Record<ItemKind, string> = {
   hooks: "@/registry/sulaf/composables",
   lib: "@/registry/sulaf/lib",
 };
-/** Nested kind directory segments (e.g. `/ui/`) are not installer-safe unless on-disk paths match. */
-const INSTALLER_NESTED_KIND_DIR = /\/(ui|components|composables|lib)(?=\/)/;
-/** Item or file segments starting with a kind token trip shadcn-vue's greedy `/ui` match. */
-const INSTALLER_KIND_TOKEN = /^(ui|components|composables|lib)(?=[-./]|$)/;
 /**
  * Staged cn specifier rewritten by shadcn-vue `updateImportAliases` + utils retarget.
  * Uses the registry lib path so `aliases.lib` (default `@/lib`) maps to `@/lib/utils`
@@ -75,17 +71,17 @@ const INSTALLER_KIND_TOKEN = /^(ui|components|composables|lib)(?=[-./]|$)/;
 export const STAGED_UTILS_SPEC = `${STAGED_REGISTRY_PREFIX.lib}/utils`;
 /** `@/lib/utils` after install when default aliases are used. */
 export const STAGED_UTILS_CANONICAL_SPEC = DEFAULT_ALIASES.utils;
-export const STAGED_UTILS_REGISTRY_SPEC = STAGED_UTILS_SPEC;
-const REGISTRY_PREFIX = /^@sulaf\/registry\/(ui|blocks|components|hooks|lib)\/([^/]+)$/;
 const SULAF_UTILS_SPEC = "@sulaf/ui/lib/utils";
 
 const encodeStringLiteral = (value: string, quote: string): string =>
   quote === '"'
     ? JSON.stringify(value)
-    : `'${value.replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n").replace(/\r/g, "\\r")}'`;
+    : `'${value.replaceAll("\\", "\\\\").replaceAll("'", "\\'").replaceAll("\n", "\\n").replaceAll("\r", "\\r")}'`;
+
+const fileExtension = (filename: string): string => filename.slice(filename.lastIndexOf(".") + 1);
 
 const scriptKind = (filename: string, lang?: string | null): ts.ScriptKind => {
-  const token = (lang ?? filename.replace(/.*\./, "")).toLowerCase();
+  const token = (lang ?? fileExtension(filename)).toLowerCase();
   if (token === "tsx") return ts.ScriptKind.TSX;
   if (token === "jsx") return ts.ScriptKind.JSX;
   if (token === "js") return ts.ScriptKind.JS;
@@ -203,7 +199,9 @@ export function rewriteImports(
       if (!own) return spec; // demos may use relative imports freely
       const hit = join(dirname(file), spec).match(ITEM_PATH);
       if (!hit) return fail(spec, "leaves the registry source tree");
-      const [, kind, name] = hit as [string, ItemKind, string];
+      const kind = hit[1] as ItemKind;
+      const name = hit[2];
+      if (!name) return fail(spec, "leaves the registry source tree");
       if (kind === own[1] && name === own[2]) return spec; // inside the same item: unchanged
       siblings.set(`${kind}/${name}`, { kind, name }); // another Sulaf item
       // Preserve any subpath that comes after the item-name segment (e.g. /Bar.vue).

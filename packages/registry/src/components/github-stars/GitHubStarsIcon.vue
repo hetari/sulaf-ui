@@ -1,44 +1,54 @@
 <script setup lang="ts">
-import { Star } from "@lucide/vue";
+import { cn } from "@sulaf/ui/lib/utils";
+import { tryOnScopeDispose, watchImmediate } from "@vueuse/core";
 import { computed } from "vue";
 
-import { useGitHubStarsContext } from "./useGitHubStars";
+import GitHubStarsStar from "./GitHubStarsStar.vue";
+import type { GitHubStarsIconProps } from "./types";
+import { toCssColor, useAnimatedStarCount, useGitHubStarsContext } from "./useGitHubStars";
 
-const props = withDefaults(
-  defineProps<{
-    color?: string;
-    activeClass?: string;
-  }>(),
-  { color: "currentColor" },
-);
+const props = withDefaults(defineProps<GitHubStarsIconProps>(), {
+  size: undefined,
+  delay: 0,
+  duration: 0.9,
+});
 
-const { stars, displayStars, isComplete } = useGitHubStarsContext();
+const { stars, star } = useGitHubStarsContext();
 
-const fillPercentage = computed(() =>
-  stars.value > 0 ? (displayStars.value / stars.value) * 100 : 0,
-);
+const color = computed(() => toCssColor(props.color));
+const filledStars = useAnimatedStarCount(stars, {
+  delay: () => props.delay,
+  duration: () => props.duration,
+});
 
-const clipPath = computed(() => {
-  const pct = fillPercentage.value;
-  const inset = isComplete.value ? pct : Math.max(0, pct - 10);
-  return `inset(${100 - inset}% 0 0 0)`;
+const state = computed(() => ({
+  color: color.value,
+  size: props.size ?? 18,
+  delay: props.delay,
+  duration: props.duration,
+  isFull: stars.value > 0 && filledStars.value === stars.value,
+}));
+watchImmediate(state, (value) => (star.value = value));
+tryOnScopeDispose(() => (star.value = undefined));
+
+/** Clips the filled star from the top. It stays full while the count goes down. */
+const fillStyle = computed(() => {
+  const filled = stars.value > 0 ? Math.min(filledStars.value / stars.value, 1) : 0;
+  return { color: color.value, clipPath: `inset(${100 - filled * 100}% 0 0 0)` };
 });
 </script>
 
 <template>
-  <div class="relative">
-    <Star
-      aria-hidden="true"
-      class="size-[18px] fill-neutral-300 stroke-neutral-300 dark:fill-neutral-700 dark:stroke-neutral-700 [&_path]:[stroke:inherit]"
+  <div
+    :class="cn('relative size-[18px]', props.class)"
+    :style="props.size ? { width: `${props.size}px`, height: `${props.size}px` } : undefined"
+  >
+    <GitHubStarsStar
+      class="size-full fill-neutral-300 stroke-neutral-300 dark:fill-neutral-700 dark:stroke-neutral-700 [&_path]:[stroke:inherit]"
     />
-    <Star
-      aria-hidden="true"
-      :class="['absolute inset-0 size-[18px] [&_path]:[stroke:inherit]', props.activeClass]"
-      :style="{
-        fill: color,
-        stroke: color,
-        clipPath,
-      }"
+    <GitHubStarsStar
+      class="absolute inset-0 size-full fill-current stroke-current [&_path]:[stroke:inherit]"
+      :style="fillStyle"
     />
   </div>
 </template>

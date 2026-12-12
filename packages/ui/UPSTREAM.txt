@@ -13,6 +13,7 @@ dropdown-menu
 input
 kbd
 label
+navigation-menu
 pagination
 popover
 scroll-area

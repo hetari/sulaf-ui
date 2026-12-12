@@ -1,19 +1,35 @@
-import { useMotionValue, useMotionValueEvent, useSpring } from "motion-v";
+import {
+  TransitionPresets,
+  isClient,
+  useMounted,
+  usePreferredReducedMotion,
+  useTimeoutFn,
+  useTransition,
+  watchImmediate,
+} from "@vueuse/core";
+import { type Color, colorToString } from "reka-ui";
 import {
   type MaybeRefOrGetter,
   type Ref,
   computed,
   inject,
-  nextTick,
   provide,
   ref,
+  shallowRef,
   toValue,
-  watch,
-  watchEffect,
 } from "vue";
 
-import type { NumberFormatter } from "../sliding-number";
-import { type GitHubStarsContext, githubStarsContextKey } from "./context";
+import {
+  type GitHubStarsContext,
+  type GitHubStarsStarState,
+  githubStarsContextKey,
+} from "./context";
+import type { UseGitHubStarsProviderOptions } from "./types";
+
+/** Milliseconds. The same length as NumberFlow's default, so the star fills as the number lands. */
+const COUNT_DURATION = 900;
+/** Milliseconds. Waits for typing to stop, so a bound input does not use up the API rate limit. */
+const FETCH_DEBOUNCE = 500;
 
 export async function fetchGitHubStarsFromUrl(
   url: string,
@@ -22,8 +38,11 @@ export async function fetchGitHubStarsFromUrl(
   try {
     const response = await fetch(url, {
       headers: { Accept: "application/vnd.github+json" },
-      signal: AbortSignal.timeout(3000),
       ...init,
+      // A caller's signal adds to the 3 s timeout; it does not replace it.
+      signal: init?.signal
+        ? AbortSignal.any([init.signal, AbortSignal.timeout(3000)])
+        : AbortSignal.timeout(3000),
     });
     if (!response.ok) return null;
     const data: { stargazers_count?: unknown } = await response.json();
@@ -41,74 +60,52 @@ export async function fetchGitHubRepoStars(
   return fetchGitHubStarsFromUrl(`https://api.github.com/repos/${username}/${repo}`, init);
 }
 
-export type UseGitHubStarsProviderOptions = {
-  username?: string;
-  repo?: string;
-  value?: number;
-  delay?: number;
-  formatter?: NumberFormatter;
-};
-
 export function useGitHubStarsProvider(options: MaybeRefOrGetter<UseGitHubStarsProviderOptions>) {
   const stars = ref(0);
-  const displayStars = ref(0);
   const isLoading = ref(true);
+  const star = shallowRef<GitHubStarsStarState>();
 
-  watch(
-    () => toValue(options).value,
-    (value) => {
-      if (value !== undefined) {
+  // One getter per field: a change to one option must not fetch again.
+  watchImmediate(
+    [
+      () => toValue(options).value,
+      () => toValue(options).username,
+      () => toValue(options).repo,
+      () => toValue(options).delay ?? 0,
+    ],
+    ([value, username, repo, delay], _, onCleanup) => {
+      const fixed = value !== undefined;
+      // A fixed value with no delay is set at once, so the server renders it too.
+      if (fixed && delay <= 0) {
         stars.value = value;
         isLoading.value = false;
+        return;
       }
-    },
-    { immediate: true },
-  );
 
-  watch(
-    () => stars.value,
-    () => {
-      displayStars.value = 0;
-    },
-  );
+      isLoading.value = fixed || Boolean(username && repo);
+      // The server has no timers; it renders the same loading state as the client.
+      if (!isLoading.value || !isClient) return;
 
-  watchEffect((onCleanup) => {
-    const { value, username, repo, delay = 0 } = toValue(options);
-    if (value !== undefined) return;
-
-    if (!username || !repo) {
-      isLoading.value = false;
-      return;
-    }
-
-    if (typeof window === "undefined") {
-      isLoading.value = false;
-      return;
-    }
-
-    isLoading.value = true;
-    const controller = new AbortController();
-    const timeout = globalThis.setTimeout(() => {
-      fetchGitHubRepoStars(username, repo, { signal: controller.signal })
-        .then((count) => {
-          if (count != null) {
-            stars.value = count;
-          }
+      const controller = new AbortController();
+      const { stop } = useTimeoutFn(
+        async () => {
+          const count =
+            value ?? (await fetchGitHubRepoStars(username!, repo!, { signal: controller.signal }));
+          if (controller.signal.aborted) return;
+          if (count != null) stars.value = count;
           isLoading.value = false;
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) isLoading.value = false;
-        });
-    }, delay);
+        },
+        fixed ? delay * 1000 : Math.max(delay * 1000, FETCH_DEBOUNCE),
+      );
 
-    onCleanup(() => {
-      clearTimeout(timeout);
-      controller.abort();
-    });
-  });
+      onCleanup(() => {
+        stop();
+        controller.abort();
+      });
+    },
+  );
 
-  const formatter = computed(() => toValue(options).formatter);
-
+  const displayStars = useAnimatedStarCount(stars);
   const isComplete = computed(() => displayStars.value === stars.value && stars.value > 0);
 
   const context: GitHubStarsContext = {
@@ -116,10 +113,7 @@ export function useGitHubStarsProvider(options: MaybeRefOrGetter<UseGitHubStarsP
     displayStars,
     isLoading,
     isComplete,
-    formatter,
-    setDisplayStars: (value: number) => {
-      displayStars.value = value;
-    },
+    star,
   };
 
   provide(githubStarsContextKey, context);
@@ -132,26 +126,26 @@ export function useGitHubStarsContext(): GitHubStarsContext {
   return context;
 }
 
-export function useAnimatedStarCount(starsSource: Ref<number>) {
-  const motionValue = useMotionValue(0);
-  const spring = useSpring(motionValue, { stiffness: 90, damping: 50 });
-  const current = ref(0);
+/** Counts from 0 after mount, then from the old count to the new one. `delay` and `duration` are in seconds. */
+export function useAnimatedStarCount(
+  starsSource: Ref<number>,
+  options: { delay?: MaybeRefOrGetter<number>; duration?: MaybeRefOrGetter<number> } = {},
+) {
+  const mounted = useMounted();
+  const motion = usePreferredReducedMotion();
 
-  useMotionValueEvent(spring, "change", (value) => {
-    current.value = Math.round(value);
+  return useTransition(() => (mounted.value ? starsSource.value : 0), {
+    delay: computed(() => toValue(options.delay ?? 0) * 1000),
+    duration: computed(() => {
+      const seconds = toValue(options.duration);
+      return seconds === undefined ? COUNT_DURATION : seconds * 1000;
+    }),
+    easing: TransitionPresets.easeOutCubic,
+    disabled: computed(() => motion.value === "reduce"),
   });
-  current.value = Math.round(spring.get());
+}
 
-  watch(
-    starsSource,
-    async (target) => {
-      motionValue.set(0);
-      current.value = 0;
-      await nextTick();
-      motionValue.set(target);
-    },
-    { immediate: true },
-  );
-
-  return current;
+/** CSS color from a string or a Reka UI `Color`. */
+export function toCssColor(color?: string | Color) {
+  return typeof color === "object" ? colorToString(color) : color;
 }

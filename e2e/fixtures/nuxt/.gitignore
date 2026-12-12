@@ -22,3 +22,7 @@ logs
 .env
 .env.*
 !.env.example
+
+# Installed by e2e/run.ts through the real shadcn-vue CLI
+app/components
+app/composables

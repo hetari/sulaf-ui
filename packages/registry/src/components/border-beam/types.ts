@@ -1,4 +1,4 @@
-import { type Color } from "reka-ui";
+import type { Color, PrimitiveProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
 export type RevealOn = "always" | "hover" | "press";
@@ -25,7 +25,8 @@ export type BorderBeamThemeColors = {
 /** `string` / `string[]` → one gradient everywhere; `{ light, dark }` → theme-specific beams. */
 export type BorderBeamColor = BorderBeamColorStops | BorderBeamThemeColors;
 
-export interface BorderBeamProps {
+// `asChild` is left out: Reka would put the ring beside the child, not inside it.
+export interface BorderBeamProps extends Pick<PrimitiveProps, "as"> {
   color?: BorderBeamColor;
   length?: number;
   /** Furthest comet stop (%) along the arc; defaults to `length + 6` per extra color. */

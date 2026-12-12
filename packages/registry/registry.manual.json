@@ -4,64 +4,153 @@
   "homepage": "https://sulaf.dev",
   "items": [
     {
-      "name": "sliding-number",
-      "type": "registry:component",
-      "title": "Sliding Number",
-      "description": "A number whose digits roll to their value, each on its own spring.",
-      "dependencies": ["motion-v"],
-      "registryDependencies": [],
-      "files": [
-        { "path": "src/components/sliding-number/SlidingNumber.vue", "type": "registry:component" },
-        {
-          "path": "src/components/sliding-number/SlidingNumberRoller.vue",
-          "type": "registry:component"
-        },
-        {
-          "path": "src/components/sliding-number/SlidingNumberDigit.vue",
-          "type": "registry:component"
-        },
-        { "path": "src/components/sliding-number/useSlidingNumber.ts", "type": "registry:hook" },
-        { "path": "src/components/sliding-number/index.ts", "type": "registry:lib" }
-      ]
-    },
-    {
       "name": "border-beam",
       "type": "registry:component",
       "title": "Border Beam",
-      "description": "A conic beam clipped to the border ring — color, length, thickness, speed, and reveal modes.",
+      "description": "A conic beam clipped to the border ring. Set color, length, thickness, duration, and reveal modes.",
       "dependencies": ["reka-ui"],
       "registryDependencies": [],
       "files": [
-        { "path": "src/components/border-beam/BorderBeam.vue", "type": "registry:component" },
-        { "path": "src/components/border-beam/border-beam.css", "type": "registry:component" },
-        { "path": "src/components/border-beam/useBorderBeam.ts", "type": "registry:hook" },
-        { "path": "src/components/border-beam/types.ts", "type": "registry:lib" },
-        { "path": "src/components/border-beam/index.ts", "type": "registry:lib" }
+        {
+          "path": "src/components/border-beam/BorderBeam.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/border-beam/border-beam.css",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/border-beam/useBorderBeam.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/border-beam/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/border-beam/index.ts",
+          "type": "registry:component"
+        }
       ]
     },
     {
       "name": "github-stars",
       "type": "registry:component",
       "title": "GitHub Stars",
-      "description": "Animated GitHub star count with fill icon and count-up spring.",
-      "dependencies": ["@lucide/vue", "@vueuse/core", "motion-v"],
-      "registryDependencies": ["sliding-number"],
+      "description": "Animated GitHub star count with fill icon and count-up.",
+      "dependencies": ["@number-flow/vue", "@vueuse/core", "motion-v", "reka-ui"],
+      "registryDependencies": [],
       "files": [
-        { "path": "src/components/github-stars/GitHubStars.vue", "type": "registry:component" },
+        {
+          "path": "src/components/github-stars/GitHubStars.vue",
+          "type": "registry:component"
+        },
         {
           "path": "src/components/github-stars/GitHubStarsNumber.vue",
           "type": "registry:component"
         },
-        { "path": "src/components/github-stars/GitHubStarsIcon.vue", "type": "registry:component" },
+        {
+          "path": "src/components/github-stars/GitHubStarsIcon.vue",
+          "type": "registry:component"
+        },
         {
           "path": "src/components/github-stars/GitHubStarsParticles.vue",
           "type": "registry:component"
         },
-        { "path": "src/components/github-stars/GitHubStarsLogo.vue", "type": "registry:component" },
-        { "path": "src/components/github-stars/useGitHubStars.ts", "type": "registry:hook" },
-        { "path": "src/components/github-stars/context.ts", "type": "registry:lib" },
-        { "path": "src/components/github-stars/index.ts", "type": "registry:lib" },
-        { "path": "src/lib/useGitHubStars.ts", "type": "registry:hook" }
+        {
+          "path": "src/components/github-stars/GitHubStarsStar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/github-stars/GitHubStarsLogo.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/github-stars/useGitHubStars.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/github-stars/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/github-stars/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/github-stars/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "github-stars-nuxt",
+      "type": "registry:hook",
+      "title": "GitHub Stars (Nuxt)",
+      "description": "Nuxt-only useGitHubStars composable: SSR-safe fetch with a localStorage cache. Optional companion to github-stars.",
+      "dependencies": ["@vueuse/core"],
+      "registryDependencies": ["https://sulaf.dev/r/github-stars.json"],
+      "files": [
+        {
+          "path": "src/components/github-stars-nuxt/useGitHubStarsNuxt.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "use-is-mac",
+      "type": "registry:hook",
+      "title": "Use Is Mac",
+      "description": "Shared Mac detection for keyboard hints (⌘ vs Ctrl).",
+      "dependencies": ["@vueuse/core"],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/hooks/use-is-mac/useIsMac.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:component",
+      "title": "Color Picker",
+      "description": "Accessible HSL color picker with popover, built from Reka UI color primitives and shadcn-vue Popover.",
+      "dependencies": ["@vueuse/core", "reka-ui"],
+      "registryDependencies": ["popover", "button"],
+      "files": [
+        {
+          "path": "src/components/color-picker/ColorPicker.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/color-picker/ColorPickerTrigger.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/color-picker/ColorPickerContent.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/color-picker/ColorPickerSwatch.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/color-picker/context.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/color-picker/useColorPicker.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/color-picker/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/color-picker/index.ts",
+          "type": "registry:component"
+        }
       ]
     }
   ]

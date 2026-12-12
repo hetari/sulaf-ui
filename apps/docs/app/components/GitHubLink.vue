@@ -1,6 +1,5 @@
 <script lang="ts" setup>
-import { numberFormatters } from "@sulaf/registry/components/sliding-number";
-import { useGitHubStars } from "@sulaf/registry/lib/useGitHubStars";
+import { useGitHubStars } from "@sulaf/registry/components/github-stars-nuxt/useGitHubStarsNuxt";
 
 import { siteConfig } from "~/lib/siteConfig";
 
@@ -18,11 +17,7 @@ const starCount = computed(() => (revealStars.value ? stars.value : null));
   <Button class="h-8 shadow-none" size="sm" variant="ghost" as-child>
     <NuxtLink :to="siteConfig.links.github" rel="noreferrer" target="_blank" external>
       <span class="sr-only">GitHub</span>
-      <GitHubStars
-        :formatter="numberFormatters.stars"
-        :value="starCount ?? undefined"
-        class="inline-flex items-center gap-1.5"
-      >
+      <GitHubStars :value="starCount ?? undefined" class="inline-flex items-center gap-1.5">
         <GitHubStarsLogo class="size-4" />
         <GitHubStarsNumber
           v-if="starCount != null"

@@ -1,69 +1,34 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import NumberFlow from "@number-flow/vue";
+import { useMounted } from "@vueuse/core";
 
-import {
-  type CreateNumberFormatterOptions,
-  type NumberFormatter,
-  SlidingNumber,
-  formatterDiffersFromPlain,
-} from "../sliding-number";
+import type { GitHubStarsNumberProps } from "./types";
 import { useGitHubStarsContext } from "./useGitHubStars";
 
-const props = withDefaults(
-  defineProps<{
-    padStart?: boolean;
-    thousandSeparator?: string;
-    formatter?: NumberFormatter;
-    formatOptions?: CreateNumberFormatterOptions;
-  }>(),
-  {
-    padStart: true,
-    thousandSeparator: undefined,
-    formatter: undefined,
-    formatOptions: undefined,
-  },
-);
+// Other attributes, such as `prefix` or `trend`, go to NumberFlow.
+defineOptions({ inheritAttrs: false });
 
-const { stars, setDisplayStars, isComplete, formatter: contextFormatter } = useGitHubStarsContext();
-
-const resolvedFormatter = computed(() => props.formatter ?? contextFormatter.value);
-
-const usesFormattedDisplay = computed(() => {
-  const format = resolvedFormatter.value;
-  if (!format) return false;
-  return formatterDiffersFromPlain(format, stars.value);
+const props = withDefaults(defineProps<GitHubStarsNumberProps>(), {
+  format: () => ({ notation: "compact", maximumFractionDigits: 1 }),
+  locales: "en",
 });
 
-const showFormatted = computed(() => usesFormattedDisplay.value && isComplete.value);
+const { stars } = useGitHubStarsContext();
 
-const visibleText = computed(() => {
-  const format = resolvedFormatter.value;
-  if (!format) return String(stars.value);
-  return format(stars.value);
-});
-
-const label = computed(() => `${visibleText.value} GitHub stars`);
+// NumberFlow animates changes only, so the count starts from 0.
+const mounted = useMounted();
 </script>
 
 <template>
-  <span :aria-label="label">
-    <span
-      v-if="showFormatted"
-      data-slot="github-stars-number-formatted"
-      class="[font-variant-numeric:tabular-nums]"
-    >
-      {{ visibleText }}
-    </span>
-    <SlidingNumber
-      v-else
-      :number="stars"
-      :from-number="0"
-      :pad-start="padStart"
-      :thousand-separator="thousandSeparator"
-      :formatter="resolvedFormatter"
-      :format-options="formatOptions"
-      class="[font-variant-numeric:tabular-nums]"
-      @number-change="setDisplayStars"
+  <span data-slot="github-stars-number">
+    <!-- `lowercase` turns the compact "K" into GitHub's "k". -->
+    <NumberFlow
+      v-bind="$attrs"
+      :value="mounted ? stars : 0"
+      :format="props.format"
+      :locales="props.locales"
+      class="tabular-nums [&::part(compact)]:lowercase"
     />
+    <span class="sr-only"> GitHub stars</span>
   </span>
 </template>

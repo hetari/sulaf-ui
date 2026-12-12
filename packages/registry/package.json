@@ -2,6 +2,9 @@
   "name": "@sulaf/registry",
   "private": true,
   "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
   "scripts": {
     "build": "tsx scripts/stage.ts",
     "typecheck": "vue-tsc --noEmit",
@@ -10,8 +13,10 @@
   },
   "dependencies": {
     "@lucide/vue": "catalog:",
+    "@number-flow/vue": "catalog:",
     "@sulaf/ui": "workspace:*",
     "@vueuse/core": "catalog:",
+    "magic-regexp": "catalog:",
     "motion-v": "catalog:",
     "reka-ui": "catalog:",
     "vue": "catalog:"

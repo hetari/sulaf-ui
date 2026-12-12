@@ -1,6 +1,5 @@
-import { isColorValue } from "@sulaf/registry/components/color-picker/useColorPicker";
 import { parse } from "@vue/compiler-sfc";
-import { colorToString, parseColor } from "reka-ui";
+import { colorToString, isValidColor, parseColor } from "reka-ui";
 import {
   ARROW_FUNCTION_RE,
   AS_CLAUSE_RE,
@@ -1198,14 +1197,14 @@ function cssVarColorFallback(value: string): string | null {
 }
 
 function pickerHex(value: string): string | null {
-  if (isColorValue(value)) return colorToString(parseColor(value));
+  if (isValidColor(value)) return colorToString(parseColor(value));
   const fallback = cssVarColorFallback(value);
-  if (fallback && isColorValue(fallback)) return colorToString(parseColor(fallback));
+  if (fallback && isValidColor(fallback)) return colorToString(parseColor(fallback));
   return null;
 }
 
 function colorLeafSupplied(value: string): boolean {
-  return isColorValue(value);
+  return isValidColor(value);
 }
 
 function colorLeaves(

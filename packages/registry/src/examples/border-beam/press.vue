@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Button } from "@sulaf/ui/components/ui/button";
+
 import type { BorderBeamProps } from "../../components/border-beam";
 
 const props = withDefaults(defineProps<BorderBeamProps>(), {
@@ -17,7 +19,10 @@ const props = withDefaults(defineProps<BorderBeamProps>(), {
 <template>
   <BorderBeam
     v-bind="props"
-    class="flex min-h-40 w-full max-w-sm select-none flex-col items-center justify-center rounded-xl border bg-card p-6 text-center"
+    :as="Button"
+    type="button"
+    variant="outline"
+    class="flex h-auto min-h-40 w-full max-w-sm select-none rounded-xl p-6"
   >
     <span class="text-sm font-medium">Press to reveal</span>
   </BorderBeam>

@@ -1,22 +1,15 @@
 import type { Component } from "vue";
 
-/** Live demo SFCs shipped with the registry (`*-demo.vue`). */
-const demos = import.meta.glob<{ default: Component }>("./*.vue");
+/**
+ * Live demo SFCs: flat `foo.vue` or nested `component/example.vue`.
+ * Registry Vue components are globally registered in the docs app.
+ */
+const demos = import.meta.glob<{ default: Component }>(["./*/**/*.vue", "./*.vue"]);
 
-/** Raw demo source for the preview code tab. */
-const demoSources = import.meta.glob<string>("./*.vue", {
+const demoSources = import.meta.glob<string>(["./*/**/*.vue", "./*.vue"], {
   query: "?raw",
   import: "default",
 });
-
-/** Raw registry item sources (installed components + shared helpers). */
-export const itemSources = import.meta.glob<string>(
-  ["../components/**/*.{vue,ts}", "../shared/**/*.{vue,ts}", "../lib/**/*.{vue,ts}"],
-  {
-    query: "?raw",
-    import: "default",
-  },
-);
 
 function demoModuleKey(name: string) {
   return `./${name}.vue`;
@@ -26,25 +19,14 @@ export function resolveDemoComponent(name: string) {
   return demos[demoModuleKey(name)];
 }
 
+/** Glob key for docs preview customize (`usePreviewControls` raw maps). */
+export function resolveDemoPreviewPath(name: string): string | null {
+  if (!resolveDemoComponent(name)) return null;
+  return `../../../../packages/registry/src/examples/${name}.vue`;
+}
+
 export function resolveDemoSource(name: string) {
   return demoSources[demoModuleKey(name)];
 }
 
-export function resolveItemSource(name: string, language: string) {
-  const nameL = name.toLowerCase();
-  const candidates = [
-    `../components/${name}.${language}`,
-    `../shared/${name}.${language}`,
-    `../lib/${name}.${language}`,
-    `../components/${nameL}/${name}.${language}`,
-    `../shared/${nameL}/${name}.${language}`,
-    `../lib/${nameL}/${name}.${language}`,
-  ];
-
-  for (const key of candidates) {
-    const loader = itemSources[key];
-    if (loader) return loader;
-  }
-
-  return undefined;
-}
+export { itemSourceKeys } from "./item-paths";

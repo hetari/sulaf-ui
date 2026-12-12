@@ -1,6 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { normalizeColor } from "reka-ui";
 import { describe, expect, it } from "vitest";
+import { defineComponent } from "vue";
 
 import BorderBeam from "./BorderBeam.vue";
 import { buildBorderBeamGradient, isBorderBeamThemeColors } from "./useBorderBeam";
@@ -29,6 +30,11 @@ describe("buildBorderBeamGradient", () => {
     const gradient = buildBorderBeamGradient(["#22d3ee", "#e879f9"], 12);
     expect(gradient).toContain("#22d3ee 12%");
     expect(gradient).toContain("#e879f9 18%");
+  });
+
+  it("treats a short list as one color, and an empty list as the default", () => {
+    expect(buildBorderBeamGradient(["#38bdf8"], 10)).toBe(buildBorderBeamGradient("#38bdf8", 10));
+    expect(buildBorderBeamGradient([], 10)).toBe(buildBorderBeamGradient("#41b883", 10));
   });
 
   it("detects theme color objects", () => {
@@ -72,7 +78,7 @@ describe("BorderBeam", () => {
       slots: { default: "<span>child</span>" },
     });
     const ring = wrapper.find('[data-slot="border-beam-ring"]');
-    expect(ring.classes()).not.toContain("opacity-0");
+    expect(ring.attributes("data-reveal-on")).toBeUndefined();
   });
 
   it("sets theme gradient variables when color is a theme object", () => {
@@ -108,6 +114,20 @@ describe("BorderBeam", () => {
     const paused = mount(BorderBeam, { props: { duration: 0 } });
     expect(paused.attributes("data-paused")).toBeDefined();
     expect(paused.attributes("style")).not.toContain("--border-beam-duration");
+  });
+
+  it("renders as another element or component, with the ring inside", () => {
+    const tag = mount(BorderBeam, { props: { as: "section" } });
+    expect(tag.element.tagName).toBe("SECTION");
+
+    const Card = defineComponent({ template: '<article data-slot="card"><slot /></article>' });
+    const component = mount(BorderBeam, { props: { as: Card }, slots: { default: "child" } });
+    expect(component.element.tagName).toBe("ARTICLE");
+    // The CSS selects the root by this attribute, so it must win over the component's own.
+    expect(component.attributes("data-slot")).toBe("border-beam");
+    expect(
+      component.element.querySelector(':scope > [data-slot="border-beam-ring"]'),
+    ).not.toBeNull();
   });
 
   it("sets data-reveal-on for hover and press modes", () => {

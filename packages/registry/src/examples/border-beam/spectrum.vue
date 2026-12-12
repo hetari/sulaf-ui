@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Card, CardTitle } from "@sulaf/ui/components/ui/card";
+
 import type { BorderBeamProps } from "../../components/border-beam";
 
 const props = withDefaults(defineProps<BorderBeamProps>(), {
@@ -17,8 +19,9 @@ const props = withDefaults(defineProps<BorderBeamProps>(), {
 <template>
   <BorderBeam
     v-bind="props"
-    class="flex min-h-40 w-full max-w-sm flex-col items-center justify-center gap-1 rounded-xl border bg-card p-6 text-center"
+    :as="Card"
+    class="flex min-h-40 w-full max-w-sm flex-col items-center justify-center gap-1 p-6 text-center"
   >
-    <span class="text-sm font-medium">Rainbow spectrum</span>
+    <CardTitle class="text-sm font-medium">Rainbow spectrum</CardTitle>
   </BorderBeam>
 </template>

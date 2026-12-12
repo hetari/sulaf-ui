@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
+import { Primitive } from "reka-ui";
 import { computed } from "vue";
 
 import type { BorderBeamColorStops, BorderBeamProps } from "./types";
@@ -10,6 +11,7 @@ import {
 } from "./useBorderBeam";
 
 const props = withDefaults(defineProps<BorderBeamProps>(), {
+  as: "div",
   length: 10,
   thickness: 1,
   duration: 5,
@@ -42,7 +44,8 @@ const rootStyle = computed(() => ({
 </script>
 
 <template>
-  <div
+  <Primitive
+    :as="props.as"
     data-slot="border-beam"
     :data-paused="props.duration > 0 ? undefined : true"
     :class="cn('relative group/beam', props.class)"
@@ -59,5 +62,5 @@ const rootStyle = computed(() => ({
       class="pointer-events-none absolute inset-0 z-1"
       :style="ringStyle"
     />
-  </div>
+  </Primitive>
 </template>
