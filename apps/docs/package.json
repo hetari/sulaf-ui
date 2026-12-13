@@ -34,6 +34,7 @@
     "magic-regexp": "catalog:",
     "motion-v": "catalog:",
     "nuxt": "catalog:",
+    "nuxt-llms": "catalog:",
     "nuxt-og-image": "catalog:",
     "nuxt-shiki": "catalog:",
     "reka-ui": "catalog:",
@@ -51,7 +52,7 @@
     "@nuxt/kit": "catalog:",
     "@tailwindcss/typography": "catalog:",
     "typescript": "catalog:",
-    "vitest": "^5.1.0",
+    "vitest": "catalog:",
     "vue-tsc": "catalog:"
   }
 }

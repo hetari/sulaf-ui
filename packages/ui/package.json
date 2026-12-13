@@ -12,7 +12,7 @@
     "ui:add": "tsx scripts/ui-add.ts",
     "ui:sync": "tsx scripts/ui-sync.ts",
     "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "ui:normalize": "tsx scripts/normalize-imports.ts"
   },
   "dependencies": {
@@ -36,14 +36,16 @@
   "devDependencies": {
     "@sulaf/transforms": "workspace:*",
     "@vitejs/plugin-vue": "catalog:",
+    "@vue/test-utils": "catalog:",
     "execa": "catalog:",
+    "jsdom": "catalog:",
     "shadcn-vue": "catalog:",
     "tinyglobby": "catalog:",
     "tsx": "catalog:",
     "tw-animate-css": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vitest": "^5.1.0",
+    "vitest": "catalog:",
     "vue-tsc": "catalog:"
   }
 }

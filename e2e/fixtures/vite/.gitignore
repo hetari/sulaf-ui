@@ -1,0 +1,6 @@
+node_modules
+dist
+
+# Installed by e2e/run.ts through the real shadcn-vue CLI
+src/components
+src/composables

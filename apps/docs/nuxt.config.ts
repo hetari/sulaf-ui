@@ -40,6 +40,14 @@ function computeDocsVersion(): string {
 
 const DOCS_VERSION = computeDocsVersion();
 
+// The docs pages write a placeholder. Each build fills in the URL it serves the registry from.
+const REGISTRY_URL_PLACEHOLDER = "<NUXT_PUBLIC_REGISTRY_URL>";
+const registryUrl =
+  process.env.NUXT_PUBLIC_REGISTRY_URL || process.env.SULAF_REGISTRY_URL || "https://sulaf.dev/r";
+
+const LLMS_DESCRIPTION =
+  "Vue and Nuxt components, blocks, hooks and themes you install with the shadcn-vue CLI.";
+
 const tooltipBarrelTypeShim = fileURLToPath(
   new URL("./app/types/tooltip-barrel-shim.ts", import.meta.url),
 );
@@ -86,6 +94,7 @@ export default defineNuxtConfig({
     "@nuxt/hints",
     "nuxt-og-image",
     "@nuxt/content",
+    "nuxt-llms",
     "nuxt-shiki",
     "@nuxt/fonts",
     "@nuxt/image",
@@ -318,11 +327,55 @@ export default defineNuxtConfig({
     experimental: { sqliteConnector: "better-sqlite3" },
   },
 
+  // /llms.txt and /llms-full.txt, built from the docs pages.
+  llms: {
+    domain: process.env.NUXT_SITE_URL || new URL(registryUrl).origin,
+    title: "Sulaf",
+    description: LLMS_DESCRIPTION,
+    full: { title: "Sulaf – Full Documentation", description: LLMS_DESCRIPTION },
+    sections: [
+      {
+        title: "Contact",
+        description: "Social networks",
+        links: [
+          { title: "GitHub", description: "GitHub repository", href: siteConfig.links.github },
+          { title: "X", description: "X account", href: siteConfig.links.x },
+        ],
+      },
+    ],
+  },
+
   nitro: {
     alias: {
       "@vue/compiler-sfc": compilerSfcEsmBrowser,
     },
-    publicAssets: [{ dir: fromRoot("packages/registry/dist/r"), baseURL: "/r", maxAge: 300 }],
+    // The registry and the agent files ship inside the docs deployment, so they cannot disagree.
+    publicAssets: [
+      {
+        dir: fromRoot("packages/registry/dist/r"),
+        baseURL: "/r",
+        maxAge: 300,
+        // The dev server matches "/r" as a bare prefix, so without this it answers
+        // every path starting with "r" (such as /raw/**) with an empty 404.
+        fallthrough: process.env.NODE_ENV === "development",
+      },
+      { dir: fromRoot("packages/registry/dist/md"), baseURL: "/md", maxAge: 300 },
+    ],
+    routeRules: {
+      // CLIs ignore CORS; browser tools need it.
+      "/r/**": {
+        headers: {
+          "access-control-allow-origin": "*",
+          "cache-control": "public, max-age=300",
+        },
+      },
+      "/md/**": {
+        headers: {
+          "content-type": "text/markdown; charset=utf-8",
+          "access-control-allow-origin": "*",
+        },
+      },
+    },
     externals: { inline: ["vue"] },
     devStorage: {
       cache: { driver: "memory" },
@@ -384,6 +437,10 @@ export default defineNuxtConfig({
   },
 
   hooks: {
+    "content:file:beforeParse"({ file }) {
+      if (!file.path?.endsWith(".md")) return;
+      file.body = file.body.replaceAll(REGISTRY_URL_PLACEHOLDER, registryUrl);
+    },
     "content:file:afterParse"({ file, content }) {
       if (file.path?.endsWith(".md")) {
         try {

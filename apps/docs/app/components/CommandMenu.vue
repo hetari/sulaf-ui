@@ -101,6 +101,12 @@ function runCommand(command: () => unknown) {
   command();
 }
 
+function openItem(item: { path: string; external?: boolean }) {
+  return item.external
+    ? navigateTo(item.path, { external: true, open: { target: "_blank" } })
+    : router.push(item.path);
+}
+
 // Same scorer the server uses to rank the "Search Results" group, so every
 // group in this palette is ranked by one algorithm rather than two.
 function filterCommandItem(value: string, search: string, keywords?: string[]) {
@@ -246,7 +252,7 @@ onMounted(() => {
               :value="item.title?.toString() ? `${group.title} ${item.title}` : ''"
               :keywords="item.type === 'component' ? ['component'] : undefined"
               @highlight="() => handlePageHighlight(item.type === 'component', item)"
-              @select="() => runCommand(() => router.push(item.path))"
+              @select="() => runCommand(() => openItem(item))"
             >
               <div
                 v-if="item.type === 'component'"

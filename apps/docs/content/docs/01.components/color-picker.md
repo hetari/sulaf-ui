@@ -47,7 +47,7 @@ Manual
 :::doc-tabs-content{value="cli"}
 Add the component directly by registry URL:
 
-::code-block-command{code="npx shadcn-vue@latest add https://sulaf.dev/r/color-picker.json"}
+::code-block-command{code="npx shadcn-vue@latest add <NUXT_PUBLIC_REGISTRY_URL>/color-picker.json"}
 ::
 
 Or register the Sulaf namespace once in `components.json`, then install by name:
@@ -55,7 +55,7 @@ Or register the Sulaf namespace once in `components.json`, then install by name:
 ```json
 {
   "registries": {
-    "@sulaf": "https://sulaf.dev/r/{name}.json"
+    "@sulaf": "<NUXT_PUBLIC_REGISTRY_URL>/{name}.json"
   }
 }
 ```

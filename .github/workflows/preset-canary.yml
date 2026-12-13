@@ -1,0 +1,35 @@
+# Every preset against the pinned shadcn-vue, so a style-specific break never reaches users unseen.
+name: Preset canary
+on:
+  schedule: [{ cron: "0 3 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  presets:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [vega, nova, maia, lyra, mira, luma, sera]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm e2e --preset=${{ matrix.preset }} --only="nuxt / lucide / default"
+      - name: Open an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "Preset canary failed: ${{ matrix.preset }}"
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create upstream --force
+          # One open issue per preset, not one per night.
+          if [ -z "$(gh issue list --label upstream --search "\"$TITLE\" in:title" --json number --jq '.[].number')" ]; then
+            gh issue create --label upstream --title "$TITLE" --body "$RUN_URL"
+          fi

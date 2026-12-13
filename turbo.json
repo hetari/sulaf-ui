@@ -4,7 +4,14 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**", ".output/**"],
-      "env": ["SULAF_REGISTRY_URL", "SULAF_HOMEPAGE"]
+      "env": [
+        "SULAF_REGISTRY_URL",
+        "SULAF_HOMEPAGE",
+        "NUXT_PUBLIC_REGISTRY_URL",
+        "NUXT_PUBLIC_GITHUB_REPO",
+        "NUXT_SITE_URL",
+        "NUXT_OG_IMAGE_SECRET"
+      ]
     },
     "typecheck": {
       "dependsOn": ["^build"]

@@ -54,25 +54,16 @@ function page(loaded: LoadedItem, baseUrl: string): string {
 /** Write what agents and the docs read, from the same items the registry is built from. */
 export async function emitAgentFiles(items: LoadedItem[], distDir: string, baseUrl: string) {
   const all = [...items].sort((a, b) => a.item.name.localeCompare(b.item.name));
-  const origin = new URL(baseUrl).origin;
   const write = async (path: string, content: string) => {
     const dest = resolve(distDir, path);
     await mkdir(resolve(dest, ".."), { recursive: true });
     await writeFile(dest, content);
   };
 
-  const links = all.map(
-    (i) => `- [${title(i)}](${origin}/md/${i.item.name}.md): ${i.item.description ?? ""}`,
-  );
   const rows = all.map((i) => [`\`${i.item.name}\``, i.kind, cell(i.item.description ?? "")]);
 
   await Promise.all([
     ...all.map((i) => write(`md/${i.item.name}.md`, page(i, baseUrl))),
-    write(
-      "site/llms.txt",
-      `# Sulaf\n\n> Vue and Nuxt components, blocks, hooks and themes you install with the shadcn-vue CLI.\n\n## Items\n\n${links.join("\n")}\n`,
-    ),
-    write("site/llms-full.txt", all.map((i) => page(i, baseUrl)).join("\n---\n\n")),
     write(
       "skill/items.md",
       `# Sulaf items (generated; do not edit)\n\n${table(["Name", "Kind", "Description"], rows).join("\n")}\n`,

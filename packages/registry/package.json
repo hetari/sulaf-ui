@@ -26,9 +26,9 @@
   "devDependencies": {
     "@sulaf/transforms": "workspace:*",
     "@vitejs/plugin-vue": "catalog:",
-    "@vue/test-utils": "^2.4.6",
+    "@vue/test-utils": "catalog:",
     "execa": "catalog:",
-    "jsdom": "^26.1.0",
+    "jsdom": "catalog:",
     "nuxt": "catalog:",
     "pathe": "catalog:",
     "postcss": "^8.5.19",
@@ -37,7 +37,7 @@
     "tsx": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vitest": "^5.1.0",
+    "vitest": "catalog:",
     "vue-tsc": "catalog:",
     "zod": "catalog:"
   }

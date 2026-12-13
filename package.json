@@ -13,7 +13,7 @@
     "typecheck": "turbo run typecheck",
     "fix": "pnpm fmt && pnpm lint:fix && turbo run check",
     "test": "turbo run test",
-    "check": "pnpm fmt:check && pnpm lint && turbo run check",
+    "check": "pnpm fmt:check && pnpm lint && pnpm guards && turbo run check",
     "e2e": "tsx e2e/run.ts",
     "ui:add": "pnpm --filter @sulaf/ui ui:add",
     "ui:sync": "pnpm --filter @sulaf/ui ui:sync",
@@ -22,7 +22,8 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "turbo run build --filter=sulaf && changeset publish",
-    "prepare": "husky"
+    "prepare": "husky",
+    "guards": "tsx scripts/check-catalog.ts && tsx scripts/check-vue-unique.ts && tsx scripts/check-boundaries.ts"
   },
   "devDependencies": {
     "@changesets/changelog-github": "catalog:",
@@ -30,14 +31,21 @@
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
     "@types/node": "catalog:",
+    "execa": "catalog:",
     "husky": "catalog:",
+    "magic-regexp": "catalog:",
     "nano-staged": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
+    "pathe": "catalog:",
+    "sirv": "catalog:",
+    "tinyglobby": "catalog:",
     "tsx": "catalog:",
     "turbo": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "yaml": "catalog:"
   },
   "devEngines": {
     "packageManager": {

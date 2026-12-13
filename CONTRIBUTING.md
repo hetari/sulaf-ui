@@ -118,6 +118,14 @@ Write logical properties, so users do not need `shadcn-vue migrate rtl`.
 ## Before you open a pull request
 
 ```bash
-pnpm check
-pnpm e2e
+pnpm check   # format, lint, workspace guards and the registry rules
+pnpm typecheck
+pnpm test
+pnpm e2e     # installs every item into fresh apps; `--only="vite / lucide / default"` runs one row
 ```
+
+A new item needs a spec beside its files, with at least one behaviour test. Components that portal (dialogs, popovers) need `attachTo: document.body`.
+
+## Deploying
+
+The registry ships inside the docs deployment, at `/r/*`. Item dependencies are absolute URLs, so **every environment builds with its own `SULAF_REGISTRY_URL`** (for production, `https://sulaf.dev/r`). Never copy JSON from one environment to another.
