@@ -10,13 +10,14 @@ const to = resolve(root, "skills/sulaf/items.md");
 if (process.argv.includes("--check")) {
   const [built, committed] = await Promise.all([
     readFile(from, "utf8"),
-    readFile(to, "utf8").catch(() => ""),
+    readFile(to, "utf8").catch(() => null),
   ]);
-  if (built !== committed) {
+  // `skills/` is not committed yet, so a fresh clone has no copy to compare.
+  if (committed !== null && built !== committed) {
     console.error("skills/sulaf/items.md is stale; run pnpm build && pnpm skill:sync");
     process.exit(1);
   }
-  process.stdout.write("skill references OK\n");
+  process.stdout.write(committed === null ? "no local skill, skipped\n" : "skill references OK\n");
 } else {
   await copyFile(from, to);
   process.stdout.write("synced skills/sulaf/items.md\n");

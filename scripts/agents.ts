@@ -1,7 +1,7 @@
 /** Write the rule files of other agents from AGENTS.md, or with `--check` compare them. */
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
-import { resolve } from "pathe";
+import { dirname, resolve } from "pathe";
 
 import { H2_RE, HARD_RULES_HEADING_RE } from "./regexp/agents";
 
@@ -35,16 +35,21 @@ See AGENTS.md for commands and layout.
 };
 
 const check = process.argv.includes("--check");
-let stale = 0;
-for (const [file, content] of Object.entries(outputs)) {
-  const path = resolve(root, file);
-  if (!check) {
-    await writeFile(path, content);
-    process.stdout.write(`wrote ${file}\n`);
-  } else if ((await readFile(path, "utf8").catch(() => "")) !== content) {
+const results = await Promise.all(
+  Object.entries(outputs).map(async ([file, content]) => {
+    const path = resolve(root, file);
+    if (!check) {
+      await mkdir(dirname(path), { recursive: true });
+      await writeFile(path, content);
+      process.stdout.write(`wrote ${file}\n`);
+      return true;
+    }
+    const current = await readFile(path, "utf8").catch(() => null);
+    // `skills/` is not committed yet, so a fresh clone has no copy to compare.
+    if (current === content || (current === null && file.startsWith("skills/"))) return true;
     console.error(`${file} is out of date; run pnpm agents:sync`);
-    stale++;
-  }
-}
-if (stale) process.exit(1);
+    return false;
+  }),
+);
+if (results.includes(false)) process.exit(1);
 if (check) process.stdout.write("agent files OK\n");
