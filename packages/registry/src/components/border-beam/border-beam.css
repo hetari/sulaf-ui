@@ -1,0 +1,74 @@
+@property --border-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-beam {
+  to {
+    --border-beam-angle: 360deg;
+  }
+}
+
+[data-slot="border-beam-ring"] {
+  border-radius: inherit;
+  padding: var(--border-beam-thickness);
+  background: var(--border-beam-ring-bg);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.dark [data-slot="border-beam-ring"][data-theme-colors] {
+  background: var(--border-beam-ring-bg-dark, var(--border-beam-ring-bg));
+}
+
+[dir="rtl"] [data-slot="border-beam-ring"] {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="border-beam-ring"] {
+    animation: border-beam var(--border-beam-duration, 5s) linear infinite;
+    animation-delay: var(--border-beam-delay, 0s);
+  }
+
+  [data-slot="border-beam"][data-paused] > [data-slot="border-beam-ring"] {
+    /* Beats the reveal and touch rules, which set `running`. */
+    animation-play-state: paused !important;
+  }
+
+  /* Pause the timeline while hidden; `animation-play-state` resumes from the same --border-beam-angle. */
+  [data-slot="border-beam-ring"][data-reveal-on] {
+    opacity: 0;
+    animation-play-state: paused;
+    transition: opacity 500ms ease-out;
+  }
+
+  /* `:focus-visible` and not `:focus-within`: a mouse click must not leave the ring on. */
+  .group\/beam:hover > [data-slot="border-beam-ring"][data-reveal-on="hover"],
+  .group\/beam:active > [data-slot="border-beam-ring"][data-reveal-on="press"],
+  .group\/beam:focus-visible > [data-slot="border-beam-ring"][data-reveal-on],
+  .group\/beam:has(:focus-visible) > [data-slot="border-beam-ring"][data-reveal-on] {
+    opacity: 1;
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="border-beam-ring"] {
+    display: none !important;
+  }
+}
+
+@media (hover: none) {
+  [data-slot="border-beam-ring"][data-show-on-touch] {
+    opacity: 1 !important;
+    animation-play-state: running !important;
+  }
+}

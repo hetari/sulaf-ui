@@ -1,18 +1,17 @@
 <script lang="ts" setup>
-import { MAIN_NAVIGATION } from "~/lib/navigation";
+import { NAVIGATION } from "~/lib/navigation";
 import { siteConfig } from "~/lib/siteConfig";
 
-const { data } = await useNavigation();
-const docData = computed(() => data.value!.find((i) => i.stem === "docs")!);
+const CommandMenu = defineAsyncComponent(() => import("~/components/CommandMenu.vue"));
 </script>
 
 <template>
   <header class="sticky top-0 z-50 w-full bg-background">
     <div class="container-wrapper px-6 3xl:fixed:px-0">
       <div class="flex h-(--header-height) items-center 3xl:fixed:container">
-        <MobileNav :tree="data ?? []" :items="MAIN_NAVIGATION" class="flex lg:hidden" />
-        <Button as-child variant="ghost" size="icon" class="hidden size-8 lg:flex">
-          <NuxtLink to="/" prefetch-on="interaction">
+        <MobileNav class="flex lg:hidden" />
+        <Button variant="ghost" size="icon" class="hidden size-8 lg:flex" as-child>
+          <NuxtLink :to="NAVIGATION.home.href">
             <div class="size-5 text-inherit">
               <img src="/logo.svg" alt="" class="size-5" />
             </div>
@@ -20,11 +19,12 @@ const docData = computed(() => data.value!.find((i) => i.stem === "docs")!);
           </NuxtLink>
         </Button>
 
-        <MainNav :items="MAIN_NAVIGATION" class="hidden lg:flex" />
+        <MainNav class="hidden lg:flex" />
         <div class="ms-auto flex items-center gap-2 md:flex-1 md:justify-end">
           <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
-            <CommandMenu :tree="docData" :nav-items="MAIN_NAVIGATION" />
+            <CommandMenu />
           </div>
+
           <Separator orientation="vertical" class="ml-2 hidden h-4! lg:block" />
           <GitHubLink />
           <TwitterLink />

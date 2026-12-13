@@ -5,13 +5,19 @@ import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
 
+import { NAVIGATION } from "./app/lib/navigation";
+import { payloadExtractionForNuxtCommand } from "./app/lib/nuxt-payload-extraction";
 import { siteConfig } from "./app/lib/siteConfig";
+import { REKA_UI_CHUNK_RE, VUE_VENDOR_CHUNK_RE } from "./shared/regexp/path";
 
 // apps/docs/nuxt.config.ts -> repo root is two levels up
 const fromRoot = (p: string) => fileURLToPath(new URL(`../../${p}`, import.meta.url));
 const CONTENT_DIR = fileURLToPath(new URL("./content", import.meta.url));
 
-// Docs version = hash of all .md files, computed at BUILD time (no fs reads at request time).
+const compilerSfcEsmBrowser = fileURLToPath(
+  new URL("./node_modules/@vue/compiler-sfc/dist/compiler-sfc.esm-browser.js", import.meta.url),
+);
+
 function getAllMdFiles(dirPath: string, files: string[] = []): string[] {
   for (const entry of readdirSync(dirPath)) {
     const full = join(dirPath, entry);
@@ -34,16 +40,46 @@ function computeDocsVersion(): string {
 
 const DOCS_VERSION = computeDocsVersion();
 
-// https://nuxt.com/docs/api/configuration/nuxt-config
+const tooltipBarrelTypeShim = fileURLToPath(
+  new URL("./app/types/tooltip-barrel-shim.ts", import.meta.url),
+);
+
+const popoverBarrelTypeShim = fileURLToPath(
+  new URL("./app/types/popover-barrel-shim.ts", import.meta.url),
+);
+
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
-  devtools: { enabled: true },
+  devtools: { enabled: import.meta.env.DEV },
 
   devServer: {
     host: "localhost",
   },
 
+  typescript: {
+    tsConfig: {
+      exclude: ["**/*.test.ts", "**/*.spec.ts"],
+      include: ["../app/types/reka-floating-content.d.ts"],
+      compilerOptions: {
+        paths: {
+          "../app/components/ui/tooltip/index": [tooltipBarrelTypeShim],
+          "../app/components/ui/tooltip/index.ts": [tooltipBarrelTypeShim],
+          "../../app/components/ui/tooltip/index": [tooltipBarrelTypeShim],
+          "../../app/components/ui/tooltip/index.ts": [tooltipBarrelTypeShim],
+          "@/components/ui/tooltip": [tooltipBarrelTypeShim],
+          "@/components/ui/tooltip/index": [tooltipBarrelTypeShim],
+          "@sulaf/ui/components/ui/tooltip": [tooltipBarrelTypeShim],
+          "@sulaf/ui/components/ui/tooltip/index": [tooltipBarrelTypeShim],
+          "@sulaf/ui/components/ui/popover": [popoverBarrelTypeShim],
+          "@sulaf/ui/components/ui/popover/index": [popoverBarrelTypeShim],
+        },
+      },
+    },
+  },
+
   modules: [
+    "./modules/sources",
+    "magic-regexp/nuxt",
     "@vueuse/nuxt",
     "@nuxtjs/color-mode",
     "@nuxt/a11y",
@@ -55,37 +91,51 @@ export default defineNuxtConfig({
     "@nuxt/image",
   ],
 
-  // ONE alias per workspace package (Phase 6 adds @sulaf/registry here)
   alias: {
     "@sulaf/ui": fromRoot("packages/ui/src"),
+    "@sulaf/registry": fromRoot("packages/registry/src"),
+    "@sulaf/registry-dist": fromRoot("packages/registry/dist"),
+    "@vue/compiler-sfc": compilerSfcEsmBrowser,
+  },
+
+  build: {
+    transpile: ["vue-sonner", "@sulaf/ui", "@sulaf/registry", "motion-v"],
+  },
+
+  sources: {
+    demoRoots: ["../../packages/registry/src/examples"],
+    uiRoots: ["../../packages/ui/src/components/ui"],
+    componentRoots: ["../../packages/registry/src/components"],
+    installRoots: ["../../packages/ui/src", "../../packages/registry/src"],
+    display: {
+      ui: "@sulaf/ui/",
+      components: "@sulaf/registry/",
+    },
+    specifiers: {
+      "@sulaf/ui/": "../../packages/ui/src",
+      "@sulaf/registry/": "../../packages/registry/src",
+      "@/": "app",
+      "~/": "app",
+    },
   },
 
   runtimeConfig: {
     docsVersion: DOCS_VERSION,
+    public: {
+      githubRepo: process.env.NUXT_PUBLIC_GITHUB_REPO ?? "",
+    },
   },
 
   routeRules: {
-    "/": {
-      prerender: true,
-    },
-    // Short aliases → real content paths (content lives under section folders)
-    "/docs": {
-      redirect: "/docs/getting-started/introduction",
-    },
-    "/docs/introduction": {
-      redirect: "/docs/getting-started/introduction",
-    },
-
-    // Docs layout - uses navigation data, all docs pages
-    // ISR: Generate at build/first request, cache for 1 hour, regenerate in background
-    "/docs/**": {
-      isr: 3600,
-    },
-    // Raw markdown content endpoint
+    "/": { prerender: true },
+    "/docs": { redirect: NAVIGATION.main.docs.href },
+    "/docs/introduction": { redirect: NAVIGATION.main.docs.href },
+    // The breadcrumb links here, and this folder has no index page.
+    "/docs/getting-started": { redirect: NAVIGATION.main.docs.href },
+    // Pages only change with a deploy, so build them once.
+    "/docs/**": { prerender: true },
     "/raw/**": {
-      headers: {
-        "Cache-Control": "public, max-age=3600, s-maxage=3600",
-      },
+      headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" },
     },
   },
 
@@ -107,6 +157,24 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css"],
 
   vite: {
+    // Compile these when `nuxt dev` starts, not on the first click.
+    server: {
+      warmup: {
+        clientFiles: [
+          "./components/**/*.vue",
+          "./pages/**/*.vue",
+          fromRoot("packages/registry/src/components/**/*.{vue,ts}"),
+          fromRoot("packages/registry/src/examples/**/*.vue"),
+          fromRoot("packages/ui/src/components/ui/**/*.{vue,ts}"),
+          `!**/*.{test,spec}.ts`,
+        ],
+      },
+    },
+    resolve: {
+      alias: {
+        "@vue/compiler-sfc": compilerSfcEsmBrowser,
+      },
+    },
     build: {
       chunkSizeWarningLimit: 1024,
       rolldownOptions: {
@@ -114,15 +182,19 @@ export default defineNuxtConfig({
           bundlerTimings: false,
           pluginTimings: false,
         },
+        output: {
+          codeSplitting: {
+            groups: [
+              { name: "vue-vendor", test: VUE_VENDOR_CHUNK_RE },
+              { name: "reka-ui", test: REKA_UI_CHUNK_RE },
+            ],
+          },
+        },
       },
     },
     optimizeDeps: {
       include: [
         "@lucide/vue",
-        "@vue/devtools-core",
-        "@vue/devtools-kit",
-        "class-variance-authority",
-        "clsx",
         "cn",
         "reka-ui",
         "shiki/langs/astro.mjs",
@@ -143,14 +215,26 @@ export default defineNuxtConfig({
         "shiki/themes/github-light-default.mjs",
         "shiki/themes/min-dark.mjs",
         "shiki/themes/min-light.mjs",
-        "tailwind-merge",
       ],
     },
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      // @nuxtjs/mdc adds nested optimizeDeps entries (including `extend`, which it does not depend on).
+      // They cannot resolve from this app, so Vite warns NUXT_B7002 on every dev start.
+      {
+        name: "sulaf:drop-unresolvable-mdc-deps",
+        enforce: "post" as const,
+        config(config: { optimizeDeps?: { include?: string[] } }) {
+          const include = config.optimizeDeps?.include;
+          if (!include?.length) return;
+          for (let index = include.length - 1; index >= 0; index -= 1) {
+            if (include[index]?.includes("@nuxtjs/mdc >")) include.splice(index, 1);
+          }
+        },
+      },
+    ],
   },
 
-  // Primitives are auto-registered from the shared library. Docs owns none.
-  // `extensions: ['vue']` stops Nuxt from registering each folder's index.ts as a component.
   components: [
     {
       path: fromRoot("packages/ui/src/components/ui"),
@@ -158,17 +242,23 @@ export default defineNuxtConfig({
       extensions: ["vue"],
     },
     {
+      path: fromRoot("packages/registry/src/components"),
+      pathPrefix: false,
+      extensions: ["vue"],
+      global: true,
+      ignore: ["**/*.spec.vue"],
+    },
+    {
       path: "~/components",
       ignore: ["_internal/*", "_internal/**/*", "examples/*", "examples/**/*"],
     },
-    { path: "~/components/demo", pathPrefix: false },
     { path: "~/components/content", global: true, pathPrefix: false },
   ],
 
   shiki: {
     defaultTheme: {
-      light: "github-light-default",
-      dark: "github-dark",
+      light: "min-light",
+      dark: "min-dark",
     },
     bundledLangs: [
       "ts",
@@ -187,46 +277,62 @@ export default defineNuxtConfig({
   },
 
   fonts: {
-    priority: ["bunny", "fontsource"],
     providers: {
+      adobe: false,
+      bunny: false,
+      fontshare: false,
+      fontsource: false,
       google: false,
       googleicons: false,
     },
     defaults: {
-      weights: ["400", "500", "600", "700"],
+      weights: ["400 700"],
       styles: ["normal"],
       subsets: ["latin"],
     },
     families: [
-      { name: "Inter", provider: "bunny", global: true },
-      { name: "Geist", provider: "bunny", weights: ["400", "500", "600"], global: true },
+      {
+        name: "Inter",
+        global: true,
+        src: "/fonts/inter-latin-wght-normal.woff2",
+        weight: "400 700",
+      },
+      {
+        name: "Geist",
+        global: true,
+        src: "/fonts/Geist-Variable.woff2",
+        weight: "400 600",
+      },
     ],
   },
 
   content: {
-    build: { markdown: { highlight: false } },
-    // required to prevent a better-sqlite3 error during build and deploy
+    build: {
+      markdown: {
+        highlight: false,
+        toc: {
+          // h2–h6 (mdc `toc.depth` max is 5)
+          depth: 5,
+          // headings inside MDC blocks (doc-tabs, steps, …)
+          searchDepth: 4,
+        },
+      },
+    },
     experimental: { sqliteConnector: "better-sqlite3" },
   },
 
-  build: {
-    transpile: ["vue-sonner"],
-  },
-
   nitro: {
-    externals: {
-      inline: ["vue"],
+    alias: {
+      "@vue/compiler-sfc": compilerSfcEsmBrowser,
     },
+    publicAssets: [{ dir: fromRoot("packages/registry/dist/r"), baseURL: "/r", maxAge: 300 }],
+    externals: { inline: ["vue"] },
     devStorage: {
-      cache: {
-        driver: "memory",
-      },
+      cache: { driver: "memory" },
     },
     rollupConfig: {
       onwarn(warning, rollupWarn) {
-        if (warning.code === "UNUSED_EXTERNAL_IMPORT") {
-          return;
-        }
+        if (warning.code === "UNUSED_EXTERNAL_IMPORT") return;
         if (
           !["CIRCULAR_DEPENDENCY", "EVAL"].includes(warning.code || "") &&
           !warning.message?.includes("Unsupported source map comment")
@@ -243,15 +349,34 @@ export default defineNuxtConfig({
     },
   },
 
+  prerender: {
+    crawlLinks: true,
+    routes: ["/"],
+  },
+
   experimental: {
     routeTypedFetch: true,
+    strictRouteTypes: true,
+    staticRoutes: true,
+    ssrErrorBoundary: true,
+    early404: true,
+    prerenderErrorPages: true,
+    navigateToEarlyReturn: true,
+    extractSerializablePageMeta: true,
+    inlineErrorRendering: true,
+    payloadExtraction: payloadExtractionForNuxtCommand(process.argv),
+    ssrStreaming: false,
+    prefetchPreloadTags: import.meta.env.PROD,
+    defaults: {
+      navigateTo: {
+        noopener: true,
+      },
+    },
   },
+
   app: {
     head: {
-      link: [
-        // { rel: "manifest", href: "/site.webmanifest" },
-        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
-      ],
+      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
       meta: [
         {
           name: "keywords",
@@ -260,12 +385,12 @@ export default defineNuxtConfig({
       ],
     },
   },
+
   hooks: {
     "content:file:afterParse"({ file, content }) {
-      if (file.path && file.path.endsWith(".md")) {
+      if (file.path?.endsWith(".md")) {
         try {
-          const stats = statSync(file.path);
-          content.lastUpdated = stats.mtime.toISOString();
+          content.lastUpdated = statSync(file.path).mtime.toISOString();
         } catch {
           // ignore
         }

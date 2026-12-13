@@ -1,48 +1,68 @@
 <script setup lang="ts">
 import { ChevronRight, Copy, CornerDownLeft, Square } from "@lucide/vue";
-import { cn } from "cn";
 
-import type { NavigationItem } from "~/lib/navigation";
+import { NAVIGATION } from "~/lib/navigation";
 
 type Props = {
-  tree?: {
-    children: NavigationItem[];
-    title: string;
-    path: string;
-    stem?: string;
-  };
   blocks?: { name: string; description: string; categories: string[] }[];
-  navItems?: { href: string; name: string }[];
 };
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   blocks: undefined,
-  navItems: undefined,
 });
 
-const docGroups = computed(() => {
-  if (!props.tree?.children) {
-    return [];
-  }
-
-  return props.tree.children
-    .filter((group) => group.type === "group" && group.children?.length)
-    .map((group) => ({
-      title: group.title,
-      items:
-        group.children?.filter(
-          (i: NavigationItem) => i.type === "page" || i.type === "component",
-        ) ?? [],
-    }))
-    .filter((group) => group.items.length > 0);
-});
+const links = Object.values(NAVIGATION.main);
+const groups = await useNavGroups();
 
 const router = useRouter();
 const isMac = useIsMac();
 const config = useConfig();
 const open = ref(false);
+const paletteMounted = ref(false);
+const listReady = ref(false);
 const selectedType = ref<"page" | "component" | "block" | "copy" | null>(null);
 const copyPayload = ref("");
+
+let listReadyFrame = 0;
+
+function scheduleListReady() {
+  if (listReady.value) {
+    return;
+  }
+  cancelAnimationFrame(listReadyFrame);
+  listReadyFrame = requestAnimationFrame(() => {
+    listReadyFrame = requestAnimationFrame(() => {
+      listReady.value = true;
+    });
+  });
+}
+
+function warmPalette() {
+  if (paletteMounted.value) {
+    scheduleListReady();
+    return;
+  }
+  if (typeof requestIdleCallback === "function") {
+    requestIdleCallback(
+      () => {
+        paletteMounted.value = true;
+        scheduleListReady();
+      },
+      { timeout: 2_000 },
+    );
+  } else {
+    paletteMounted.value = true;
+    scheduleListReady();
+  }
+}
+
+watch(open, (isOpen) => {
+  if (!isOpen) {
+    return;
+  }
+  paletteMounted.value = true;
+  scheduleListReady();
+});
 
 const { searchQuery, searchResults, isSearching } = useSearch();
 
@@ -109,7 +129,10 @@ onMounted(() => {
     }
   };
   document.addEventListener("keydown", down);
-  onUnmounted(() => document.removeEventListener("keydown", down));
+  onUnmounted(() => {
+    document.removeEventListener("keydown", down);
+    cancelAnimationFrame(listReadyFrame);
+  });
 });
 </script>
 
@@ -118,23 +141,19 @@ onMounted(() => {
     <DialogTrigger as-child>
       <Button
         variant="secondary"
-        :class="
-          cn(
-            'relative h-8 w-full justify-start bg-surface pl-3 font-medium text-foreground shadow-none sm:pr-12 md:w-48 lg:w-56 xl:w-64',
-          )
-        "
+        class="relative h-8 w-full justify-start bg-surface pl-3 font-medium text-foreground shadow-none sm:pr-12 md:w-48 lg:w-56 xl:w-64"
+        @pointerenter="warmPalette"
       >
         <span class="hidden lg:inline-flex">Search documentation...</span>
         <span class="inline-flex lg:hidden">Search...</span>
-        <div class="absolute top-1.5 right-1.5 hidden gap-1 sm:flex">
-          <KbdGroup>
-            <Kbd class="border">{{ isMac ? "⌘" : "Ctrl" }}</Kbd>
-            <Kbd class="border">K</Kbd>
-          </KbdGroup>
-        </div>
+        <KbdGroup class="absolute top-1.5 right-1.5 hidden gap-1 sm:flex">
+          <Kbd>{{ isMac ? "⌘" : "Ctrl" }}</Kbd>
+          <Kbd>K</Kbd>
+        </KbdGroup>
       </Button>
     </DialogTrigger>
     <DialogContent
+      v-if="paletteMounted"
       class="rounded-xl border-none bg-clip-padding p-2 pb-11 shadow-2xl ring-4 ring-border/80"
       :show-close-button="false"
     >
@@ -149,7 +168,7 @@ onMounted(() => {
           class="h-9! py-0"
           wrapper-class="mb-0 h-9! rounded-md border border-input bg-input/50"
         />
-        <CommandList class="no-scrollbar min-h-80 scroll-pt-2 scroll-pb-1.5">
+        <CommandList v-if="listReady" class="no-scrollbar min-h-80 scroll-pt-2 scroll-pb-1.5">
           <CommandEmpty class="py-12 text-center text-sm text-muted-foreground">
             <span v-if="isSearching">Searching...</span>
             <span v-else>No results found.</span>
@@ -191,13 +210,13 @@ onMounted(() => {
 
           <!-- Navigation Items -->
           <CommandGroup
-            v-if="navItems && navItems.length > 0 && (!searchQuery || searchQuery.length < 2)"
+            v-if="!searchQuery || searchQuery.length < 2"
             heading="Pages"
             class="p-0!"
             heading-class="scroll-mt-16 p-3! pb-1!"
           >
             <CommandItem
-              v-for="item in navItems"
+              v-for="item in links"
               :key="item.href"
               :value="`Navigation ${item.name}`"
               @select="() => runCommand(() => router.push(item.href))"
@@ -215,7 +234,7 @@ onMounted(() => {
 
           <!-- Documentation Tree -->
           <CommandGroup
-            v-for="group in docGroups"
+            v-for="group in groups"
             :key="group.title"
             :heading="group.title"
             class="p-0!"
@@ -283,6 +302,13 @@ onMounted(() => {
             </CommandMenuItem>
           </CommandGroup>
         </CommandList>
+        <div
+          v-else
+          class="flex min-h-80 items-center justify-center text-sm text-muted-foreground"
+          aria-hidden="true"
+        >
+          Loading…
+        </div>
       </Command>
       <div
         class="absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 rounded-b-xl border-t border-border/80 bg-muted/50 px-4 text-xs font-medium text-muted-foreground"

@@ -1,10 +1,16 @@
 <script setup lang="ts">
-const { data } = await useNavigation();
+const props = withDefaults(
+  defineProps<{
+    /** Sidebar group title to list, for example "Components" or "Composables". */
+    section?: string;
+  }>(),
+  { section: "Components" },
+);
 
-const list = computed(() =>
-  (data.value?.[0]?.children.find((item) => item.title === "Components")?.children ?? []).filter(
-    (item) => item.path !== "/docs/components",
-  ),
+const groups = await useNavGroups();
+
+const list = computed(
+  () => groups.value.find((group) => group.title === props.section)?.items ?? [],
 );
 </script>
 
@@ -20,19 +26,7 @@ const list = computed(() =>
     >
       {{ component.title }}
 
-      <span v-if="component.new" class="flex size-2 rounded-full bg-green-500" title="New" />
-      <span
-        v-else-if="component.beta"
-        class="flex size-2 rounded-full bg-orange-500"
-        title="Beta"
-      />
-      <Badge
-        v-else-if="component.soon"
-        variant="secondary"
-        class="flex h-4 items-center justify-center rounded-sm bg-secondary/50 px-1.5 text-[0.6rem] font-semibold tracking-wider uppercase"
-      >
-        Soon
-      </Badge>
+      <NavBadge :item="component" class="text-[0.6rem] font-semibold tracking-wider uppercase" />
     </NuxtLink>
   </div>
 </template>

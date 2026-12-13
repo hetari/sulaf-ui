@@ -1,6 +1,7 @@
 import { defineConfig } from "oxlint";
 
 export default defineConfig({
+  jsPlugins: ["./tools/oxlint/no-raw-regexp.js"],
   plugins: ["import", "jsdoc", "eslint"],
   categories: {
     correctness: "error",
@@ -8,6 +9,8 @@ export default defineConfig({
     perf: "warn",
   },
   rules: {
+    "sulaf/no-raw-regexp": "error",
+
     // --- Core ESLint rules antfu enables by default ---
     "no-console": ["warn", { allow: ["warn", "error"] }],
     "no-debugger": "error",
@@ -61,6 +64,8 @@ export default defineConfig({
         ignoreDeclarationSort: true,
       },
     ],
+    "jsdoc/check-tag-names": ["error", { definedTags: ["preview"] }],
+
     "no-restricted-imports": [
       "error",
       {

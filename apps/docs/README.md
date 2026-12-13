@@ -15,7 +15,6 @@ Adopted from `hetari/shadcn-docs-template`. Primitives come from `@sulaf/ui`. Do
 
 - `app/assets/css/main.css`: imports the library tokens, defines none
 - `app/components/content/`: MDC components used inside markdown (global)
-- `app/components/demo/`: demo wrappers
 - `app/components/docs/`: Sulaf docs chrome (new components go here)
 - `content/docs/`: markdown pages (schema in `content.config.ts`)
 - `server/`: Nitro routes (search, raw markdown)

@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "magic-regexp": "catalog:",
     "pathe": "catalog:",
     "shadcn-vue": "catalog:",
     "typescript": "catalog:",

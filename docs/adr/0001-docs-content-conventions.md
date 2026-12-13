@@ -1,0 +1,45 @@
+# ADR-0001: Documentation content conventions
+
+## Status
+
+Accepted
+
+## Date
+
+2025-11-27
+
+## Context
+
+Sulaf ships registry components as copy-paste source. Consumers need installation paths, live examples, and API tables that stay aligned with `packages/registry`. The docs app (`apps/docs`) is a Nuxt Content site derived from [shadcn-docs-template](https://github.com/hetari/shadcn-docs-template), while earlier Sulaf docs lived under `apps/www/content/docs` in the deprecated monorepo.
+
+We need one consistent pattern for new component pages so sidebar navigation, search, and `ComponentsList` stay predictable.
+
+## Decision
+
+1. **Content root:** `apps/docs/content/docs/` with numbered section folders (e.g. `00.getting-started/`, `01.components/`).
+2. **Per-page frontmatter:** `title`, `description`, and for registry items `new: true`, `component: true`, optional `links` (library → name → URL, every library doc the item is built on).
+3. **Section nav:** `.navigation.yml` per folder (`title`, Lucide `icon`).
+4. **Component hub:** `01.components/index.md` with `::components-list` (auto grid from the Components sidebar group).
+5. **Live previews & examples:** Every example in the docs must use `::component-preview` with a live registry demo (`packages/registry/src/examples/<component>/<example>.vue`) referenced by `name` (`<component>/<example>` without `.vue`) so users can see the code and preview at the same time. Never show an example as a standalone code block without a demo, and do not append redundant markdown code blocks below `::component-preview` since it already embeds the source. The docs app auto-registers registry `*.vue` components and auto-imports `numberFormatters` from sliding-number — demos avoid manual imports like Border Beam.
+6. **Installation blocks:** `::code-tabs` with CLI (`https://sulaf.dev/r/{name}.json` or `@sulaf/{name}`) and Manual (`::steps` + `::manual-install{folder="..."}`).
+7. **Component page section order:** Installation → optional **A vs B** (when a sibling registry item overlaps) → Usage (with **Basic Usage** subsection) → Examples → Utilities → API Reference → Accessibility.
+8. **Live preview chrome:** `::component-preview` supports `hideCode: true` to start with source collapsed behind **View code**; expanded panels use copy buttons and `no-scrollbar` code (see `ComponentPreviewTabs.vue`).
+9. **Registry is source of truth** for props, dependencies, and file lists; docs are updated when `registry.manual.json` or component APIs change.
+
+## Alternatives considered
+
+### Docusaurus or VitePress-only docs
+
+- Pros: Familiar to some teams
+- Cons: Would diverge from the existing Nuxt + MDC stack and duplicate preview plumbing already wired to `@sulaf/registry`
+
+### Inline docs only in README per component
+
+- Pros: Low ceremony
+- Cons: No live previews, poor discoverability, no shared install/tab UX
+
+## Consequences
+
+- Adding a registry component requires: a `registry.manual.json` entry, at least one demo under `examples/<component>/`, and a `.md` named after the item under `01.components/` (no number prefix; pages sort by file name).
+- Docs builds depend on importing registry source (including `?raw` for manual install); SSR/build issues in registry packages affect the docs app.
+- Agents and contributors should read this ADR before inventing a second docs layout.

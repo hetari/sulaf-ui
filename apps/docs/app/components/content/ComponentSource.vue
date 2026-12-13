@@ -1,66 +1,43 @@
 <script setup lang="ts">
-import { cn } from "cn";
 import type { HTMLAttributes } from "vue";
 
-import { fixImport } from "~/lib/fix-import";
+import { resolveComponentSourceCode } from "~/lib/resolve-component-source-code";
 
 const props = withDefaults(
   defineProps<{
     name?: string;
     title?: string;
     language?: string;
-    collapsible?: boolean;
     class?: HTMLAttributes["class"];
     chromeLessOnMobile?: boolean;
+    /** Blur source behind Show code; set false to show the full snippet immediately */
+    revealable?: boolean;
   }>(),
   {
     language: "vue",
-    collapsible: true,
+    revealable: true,
   },
 );
 
-const rawDemos = import.meta.glob("../demo/**/*.{vue,ts}", {
-  query: "?raw",
-  import: "default",
-});
+// useAsyncData puts the source in the payload, so the browser does not fetch it again.
+const { data: code } = await useAsyncData(
+  () => `component-source:${props.language}:${props.name ?? ""}`,
+  async () => (props.name ? resolveComponentSourceCode(props.name, props.language) : ""),
+  { default: () => "" },
+);
 
-const rawUi = import.meta.glob("../ui/**/*.{vue,ts}", {
-  query: "?raw",
-  import: "default",
-});
-
-async function getCode() {
-  if (!props.name) return "";
-
-  const nameL = props.name.toLowerCase();
-
-  const loader =
-    rawUi[`../ui/${props.name}.${props.language}`] ||
-    rawUi[`../ui/${nameL}/${props.name}.${props.language}`] ||
-    rawDemos[`../demo/${props.name}.${props.language}`] ||
-    rawDemos[`../demo/${props.name}Demo.${props.language}`];
-
-  if (loader) {
-    const rawCode = await loader();
-    return fixImport(rawCode as string);
-  }
-  return "";
-}
-
-const code = await getCode();
+const codeBlockProps = computed(() => ({
+  code: code.value,
+  language: props.language,
+  title: props.title,
+  lineNumbers: true as const,
+  preview: true as const,
+}));
 </script>
 
 <template>
-  <DocsCodeBlock
-    v-if="!collapsible"
-    :class="cn('relative', props.class)"
-    :code
-    :language
-    :title
-    line-numbers
-    preview
-  />
-  <CodeCollapsibleWrapper v-else :class="props.class">
-    <DocsCodeBlock :code :language :title line-numbers preview />
-  </CodeCollapsibleWrapper>
+  <RevealableCodePreview v-if="revealable" :class="props.class">
+    <DocsCodeBlock v-bind="codeBlockProps" />
+  </RevealableCodePreview>
+  <DocsCodeBlock v-else v-bind="codeBlockProps" :class="props.class" />
 </template>

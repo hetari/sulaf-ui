@@ -1,30 +1,39 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue";
+import type { HTMLAttributes, Component as VueComponent } from "vue";
 
-const props = defineProps<{
-  name: string;
-  align?: "center" | "start" | "end";
-  description?: string;
-  hideCode?: boolean;
-  class?: HTMLAttributes["class"];
-}>();
+import { previewVueLoaders, resolvedSourcesConfig } from "~/generated/preview-globs";
+import { resolveDemo } from "~/lib/demo-resolution";
+import type { ControlValue } from "~/lib/preview-controls";
 
-// Map all demo and ui components
-const demos = import.meta.glob("../demo/**/*.vue");
-const ui = import.meta.glob(["../ui/*/*.vue", "../ui/*.vue"]);
+const props = withDefaults(
+  defineProps<{
+    name: string;
+    align?: "center" | "start" | "end";
+    description?: string;
+    hideCode?: boolean;
+    /** Pass through to ComponentSource; false shows source without blur / Show code */
+    revealable?: boolean;
+    class?: HTMLAttributes["class"];
+    /** Show the customize button and live prop panel */
+    customize?: boolean;
+    /** Show the replay button, which remounts the preview */
+    replay?: boolean;
+    /** Default prop values for the customize panel */
+    values?: Record<string, ControlValue>;
+  }>(),
+  {
+    hideCode: false,
+    revealable: true,
+    customize: false,
+    replay: false,
+  },
+);
 
-function getLoader() {
-  const nameL = props.name.toLowerCase();
-  return (
-    demos[`../demo/${props.name}.vue`] ||
-    demos[`../demo/${props.name}/index.vue`] ||
-    ui[`../ui/${nameL}/${props.name}.vue`] ||
-    ui[`../ui/${props.name}.vue`]
-  );
-}
-
-const loader = getLoader();
-const Component = loader ? defineAsyncComponent(loader as any) : null;
+const demo = resolveDemo(props.name, resolvedSourcesConfig, { components: previewVueLoaders });
+const resolvedPath = demo?.key ?? null;
+const Component = demo
+  ? defineAsyncComponent(demo.loadComponent as () => Promise<{ default: VueComponent }>)
+  : null;
 </script>
 
 <template>
@@ -33,11 +42,21 @@ const Component = loader ? defineAsyncComponent(loader as any) : null;
     <code class="relative rounded-sm bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">
       {{ name }}
     </code>
-    not found in <code class="font-mono text-xs">components/demo</code> or
-    <code class="font-mono text-xs">components/ui</code>.
+    not found.
   </p>
 
-  <ComponentPreviewTabs v-else :class="props.class" :align :hide-code :component="Component">
-    <ComponentSource v-if="!hideCode" :name :collapsible="false" />
+  <ComponentPreviewTabs
+    v-else
+    :class="props.class"
+    :align
+    :hide-code
+    :component="Component"
+    :component-name="name"
+    :resolved-path="resolvedPath"
+    :customize
+    :replay
+    :values
+  >
+    <ComponentSource v-if="!hideCode" :name="name" :revealable="revealable" />
   </ComponentPreviewTabs>
 </template>

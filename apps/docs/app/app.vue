@@ -2,15 +2,55 @@
 import { Toaster } from "@sulaf/ui/components/ui/sonner";
 import { ConfigProvider, TooltipProvider } from "reka-ui";
 
+import { siteConfig } from "~/lib/siteConfig";
+
+const projectName = "Sulaf";
+const title = `${projectName} - shadcn-vue registry`;
+const description = `Discover beautiful, accessible, and customizable Vue components built with shadcn-vue. Build modern and stunning applications with ease using Sulaf.`;
+
 useHead({
+  title,
+  titleTemplate: (titleChunk) => {
+    if (!titleChunk || titleChunk === title || titleChunk === projectName) {
+      return title;
+    }
+    return `${projectName} - ${titleChunk}`;
+  },
+  meta: [
+    { name: "description", content: description },
+    {
+      name: "keywords",
+      content: `vue, vuejs, shadcn-vue, ui components, vue components, tailwindcss, accessible components, vue ui library, ${projectName.toLowerCase()}`,
+    },
+    { name: "author", content: "Ebraheem Alhetrai" },
+    { name: "robots", content: "index, follow" },
+    { property: "og:type", content: "website" },
+    { property: "og:url", content: siteConfig.url },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:site_name", content: projectName },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:url", content: siteConfig.url },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+  ],
+  link: [
+    { rel: "canonical", href: siteConfig.url },
+    { rel: "shortcut icon", type: "image/x-icon", href: "/favicon.ico" },
+    { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+  ],
   htmlAttrs: {
     lang: "en",
+    dir: "ltr",
   },
 });
+
 const colorMode = useColorMode();
 </script>
 
 <template>
+  <NuxtAnnouncer />
+  <NuxtRouteAnnouncer />
   <SiteBody>
     <ConfigProvider>
       <TooltipProvider>
@@ -23,7 +63,7 @@ const colorMode = useColorMode();
     <ClientOnly>
       <Toaster
         class="pointer-events-auto"
-        :theme="(colorMode.preference as any) || 'system'"
+        :theme="(colorMode.preference as 'light' | 'dark' | 'system') || 'system'"
         position="top-center"
       />
     </ClientOnly>

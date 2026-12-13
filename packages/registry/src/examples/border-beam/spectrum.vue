@@ -1,0 +1,27 @@
+<script setup lang="ts">
+import { Card, CardTitle } from "@sulaf/ui/components/ui/card";
+
+import type { BorderBeamProps } from "../../components/border-beam";
+
+const props = withDefaults(defineProps<BorderBeamProps>(), {
+  color: () => ["#f87171", "#fbbf24", "#4ade80", "#22d3ee", "#60a5fa", "#a78bfa"],
+  length: 10,
+  lengthEnd: undefined,
+  thickness: 2,
+  duration: 10,
+  delay: 0,
+  revealOn: "always",
+  showOnTouch: false,
+  colorMode: "spectrum",
+});
+</script>
+
+<template>
+  <BorderBeam
+    v-bind="props"
+    :as="Card"
+    class="flex min-h-40 w-full max-w-sm flex-col items-center justify-center gap-1 p-6 text-center"
+  >
+    <CardTitle class="text-sm font-medium">Rainbow spectrum</CardTitle>
+  </BorderBeam>
+</template>

@@ -1,5 +1,14 @@
 import { rawConfigSchema } from "shadcn-vue/schema";
 
+import { moduleSpecifierFromInstallerOutput } from "./regexp/imports";
+import {
+  REGISTRY_COMPONENTS_SEGMENT,
+  REGISTRY_COMPOSABLES_SEGMENT,
+  REGISTRY_LIB_SEGMENT,
+  REGISTRY_ROOT_SEGMENT,
+  REGISTRY_UI_SEGMENT,
+} from "./regexp/paths";
+
 export type InstallerAliases = Required<
   Pick<
     typeof rawConfigSchema._output.aliases,
@@ -18,21 +27,27 @@ export type InstallerAliasInput = {
 
 const aliasPathRoot = (alias: string): string => alias.split("/")[0]!;
 
+const replacePrefix = (value: string, prefix: string, replacement: string): string =>
+  value.startsWith(prefix) ? `${replacement}${value.slice(prefix.length)}` : value;
+
+const replaceSuffix = (value: string, suffix: string, replacement: string): string =>
+  value.endsWith(suffix) ? `${value.slice(0, -suffix.length)}${replacement}` : value;
+
 /**
  * Fills optional alias keys the way `shadcn-vue` init writes `components.json`
- * (`components.replace(/\/components$/, "/lib"|"/composables")`) and the way
- * `updateImportAliases` defaults `ui`.
+ * (a components path ending in `/components` becomes `/lib` or `/composables`)
+ * and the way `updateImportAliases` defaults `ui`.
  */
 export function resolveInstallerAliases(aliases: InstallerAliasInput): InstallerAliases {
   const composables =
     aliases.composables ??
     aliases.hooks ??
-    aliases.components.replace(/\/components$/, "/composables");
+    replaceSuffix(aliases.components, "/components", "/composables");
   return {
     components: aliases.components,
     utils: aliases.utils,
     ui: aliases.ui ?? `${aliases.components}/ui`,
-    lib: aliases.lib ?? aliases.components.replace(/\/components$/, "/lib"),
+    lib: aliases.lib ?? replaceSuffix(aliases.components, "/components", "/lib"),
     hooks: composables,
     composables,
   };
@@ -52,38 +67,35 @@ export function updateImportAliases(
   if (!moduleSpecifier.startsWith("@/") && !isRemote) return moduleSpecifier;
 
   if (isRemote && moduleSpecifier.startsWith("@/")) {
-    moduleSpecifier = moduleSpecifier.replace(/^@\//, `@/registry/new-york/`);
+    moduleSpecifier = replacePrefix(moduleSpecifier, "@/", "@/registry/new-york/");
   }
 
-  if (moduleSpecifier.match(/^@\/styles\//)) {
-    moduleSpecifier = moduleSpecifier.replace(/^@\/styles\//, "@/registry/");
+  if (moduleSpecifier.startsWith("@/styles/")) {
+    moduleSpecifier = replacePrefix(moduleSpecifier, "@/styles/", "@/registry/");
   }
 
   if (!moduleSpecifier.startsWith("@/registry/")) {
     const root = aliases.components.split("/")[0]!;
-    return moduleSpecifier.replace(/^@\//, `${root}/`);
+    return replacePrefix(moduleSpecifier, "@/", `${root}/`);
   }
 
-  if (moduleSpecifier.match(/^@\/registry\/(.+)\/ui/)) {
-    return moduleSpecifier.replace(
-      /^@\/registry\/(.+)\/ui/,
-      aliases.ui ?? `${aliases.components}/ui`,
-    );
+  if (REGISTRY_UI_SEGMENT.test(moduleSpecifier)) {
+    return moduleSpecifier.replace(REGISTRY_UI_SEGMENT, aliases.ui ?? `${aliases.components}/ui`);
   }
 
-  if (aliases.components && moduleSpecifier.match(/^@\/registry\/(.+)\/components/)) {
-    return moduleSpecifier.replace(/^@\/registry\/(.+)\/components/, aliases.components);
+  if (aliases.components && REGISTRY_COMPONENTS_SEGMENT.test(moduleSpecifier)) {
+    return moduleSpecifier.replace(REGISTRY_COMPONENTS_SEGMENT, aliases.components);
   }
 
-  if (aliases.lib && moduleSpecifier.match(/^@\/registry\/(.+)\/lib/)) {
-    return moduleSpecifier.replace(/^@\/registry\/(.+)\/lib/, aliases.lib);
+  if (aliases.lib && REGISTRY_LIB_SEGMENT.test(moduleSpecifier)) {
+    return moduleSpecifier.replace(REGISTRY_LIB_SEGMENT, aliases.lib);
   }
 
-  if (aliases.composables && moduleSpecifier.match(/^@\/registry\/(.+)\/composables/)) {
-    return moduleSpecifier.replace(/^@\/registry\/(.+)\/composables/, aliases.composables);
+  if (aliases.composables && REGISTRY_COMPOSABLES_SEGMENT.test(moduleSpecifier)) {
+    return moduleSpecifier.replace(REGISTRY_COMPOSABLES_SEGMENT, aliases.composables);
   }
 
-  return moduleSpecifier.replace(/^@\/registry\/[^/]+/, aliases.components);
+  return moduleSpecifier.replace(REGISTRY_ROOT_SEGMENT, aliases.components);
 }
 
 const importStub = (moduleSpecifier: string, named?: "cn"): string => {
@@ -122,8 +134,7 @@ const specifierFromInstaller = async (
     config,
     isRemote: false,
   });
-  const match = code.match(/from\s+(["'])(.+?)\1/s) ?? code.match(/import\s*\(\s*(["'])(.+?)\1/s);
-  return match?.[2] ?? "";
+  return moduleSpecifierFromInstallerOutput(code);
 };
 
 /** shadcn-vue `transformImport` utils branch; uses the published installer transform. */

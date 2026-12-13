@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import {
   DEFAULT_ALIASES,
   STAGED_UTILS_CANONICAL_SPEC,
-  STAGED_UTILS_REGISTRY_SPEC,
   STAGED_UTILS_SPEC,
   rewriteImports,
 } from "./imports";
+import { moduleSpecifierFromInstallerOutput } from "./regexp/imports";
 import {
   applyUtilsImportRetarget,
   installerAliasRootsCompatible,
@@ -17,9 +17,9 @@ import {
 const file = "src/ui/foo/Foo.vue";
 
 const utilsSpecifierFromRewrite = (): string =>
-  rewriteImports(`import { cn } from "@sulaf/ui/lib/utils"`, { file }).code.match(
-    /from "([^"]+)"/,
-  )![1]!;
+  moduleSpecifierFromInstallerOutput(
+    rewriteImports(`import { cn } from "@sulaf/ui/lib/utils"`, { file }).code,
+  );
 
 describe("rewriteImports", () => {
   it("maps a primitive and records it", () => {
@@ -32,7 +32,7 @@ describe("rewriteImports", () => {
       `import { cn } from "@/registry/sulaf/lib/utils"`,
     );
     expect(utilsSpecifierFromRewrite()).toBe(STAGED_UTILS_SPEC);
-    expect(STAGED_UTILS_REGISTRY_SPEC).toBe("@/registry/sulaf/lib/utils");
+    expect(STAGED_UTILS_SPEC).toBe("@/registry/sulaf/lib/utils");
   });
   it("stages utils for shadcn-vue aliases.utils retarget via local cn", async () => {
     expect(
@@ -92,7 +92,7 @@ describe("rewriteImports", () => {
   });
   it("maps registry lib utils to aliases.lib when lib is customized (no utils retarget)", async () => {
     expect(
-      await applyUtilsImportRetarget(STAGED_UTILS_REGISTRY_SPEC, {
+      await applyUtilsImportRetarget(STAGED_UTILS_SPEC, {
         aliases: {
           ...DEFAULT_ALIASES,
           lib: "@/helpers",
