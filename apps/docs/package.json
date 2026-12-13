@@ -11,6 +11,7 @@
     "start": "node .output/server/index.mjs",
     "postinstall": "node scripts/sync-fonts.mjs && nuxt prepare",
     "typecheck": "nuxt typecheck",
+    "check": "tsx scripts/check-pages.ts",
     "test": "vitest run"
   },
   "dependencies": {

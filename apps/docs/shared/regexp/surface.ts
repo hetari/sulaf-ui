@@ -6,6 +6,8 @@ import {
   exactly,
   global,
   letter,
+  multiline,
+  not,
   oneOrMore,
 } from "magic-regexp";
 
@@ -31,4 +33,17 @@ export const FILE_EXT_RE = createRegExp(exactly(".", anyOf("vue", "ts")).at.line
 export const LUCIDE_PASCAL_SEGMENT_RE = createRegExp(
   exactly(anyOf(digit, letter.lowercase).grouped(), letter.uppercase),
   [global],
+);
+
+/** The opening line of an `::install-tabs` block. Groups: the line, the item name. */
+export const INSTALL_TABS_RE = createRegExp(
+  exactly('::install-tabs{item="', oneOrMore(charNotIn('"')).grouped(), '"}').grouped(),
+  [global],
+);
+
+/** `item: <name>` in a page's front matter. Group: the name. */
+export const FRONTMATTER_ITEM_RE = createRegExp(
+  exactly("item: ").at.lineStart(),
+  oneOrMore(not.whitespace).grouped(),
+  [multiline],
 );

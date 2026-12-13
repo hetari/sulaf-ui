@@ -18,6 +18,7 @@ links:
   VueUse:
     reactiveOmit: https://vueuse.org/shared/reactiveomit/
     useCloned: https://vueuse.org/core/usecloned/
+item: color-picker
 ---
 
 ::component-preview
@@ -33,66 +34,82 @@ Use `ColorPicker` to let people choose a color. `v-model` is a hex string. Put `
 
 ## Installation
 
-::::doc-tabs{default-value="cli"}
-:::doc-tabs-list
-::doc-tabs-trigger{value="cli"}
-CLI
+::install-tabs{item="color-picker"}
 ::
 
-::doc-tabs-trigger{value="manual"}
-Manual
-::
-:::
+## Usage
 
-:::doc-tabs-content{value="cli"}
-Add the component directly by registry URL:
+```vue
+<script setup lang="ts">
+import { ColorPicker, ColorPickerContent, ColorPickerTrigger } from "@/components/color-picker";
+import { ref } from "vue";
 
-::code-block-command{code="npx shadcn-vue@latest add <NUXT_PUBLIC_REGISTRY_URL>/color-picker.json"}
-::
+const color = ref("#41b883");
+</script>
 
-Or register the Sulaf namespace once in `components.json`, then install by name:
-
-```json
-{
-  "registries": {
-    "@sulaf": "<NUXT_PUBLIC_REGISTRY_URL>/{name}.json"
-  }
-}
+<template>
+  <ColorPicker v-model="color">
+    <ColorPickerTrigger />
+    <ColorPickerContent />
+  </ColorPicker>
+</template>
 ```
 
-::code-block-command{code="npx shadcn-vue@latest add @sulaf/color-picker"}
-::
+## Examples
 
-:::
+### Square swatch trigger
 
-:::doc-tabs-content{value="manual"}
-::steps
-::step
-Install dependencies:
-::
+A square button without the hex text.
 
-```bash
-npm install @vueuse/core reka-ui
-```
+::component-preview
+---
 
-::step
-Add the `button` and `popover` components:
-::
-
-```bash
-npx shadcn-vue@latest add button popover
-```
-
-::manual-install{folder="color-picker"}
-::
-
-::step
-Update import paths (`@/lib/utils`, `@/components/ui/popover`, and so on) to match your project.
-::
+name: color-picker/swatch
+customize: true
+align: center
+---
 
 ::
-:::
-::::
+
+### Minimal panel
+
+Only the color area and sliders, for tight spaces.
+
+::component-preview
+---
+
+name: color-picker/minimal
+customize: true
+align: center
+---
+
+::
+
+### Alpha channel
+
+Add a slider for opacity.
+
+::component-preview
+---
+
+name: color-picker/with-alpha
+customize: true
+---
+
+::
+
+### Pickers in a form
+
+Wrap each picker in a `<label>` to give it a visible label. Set `ariaLabel` on the trigger to name it for screen readers. The picker has no `name` prop, so read the value from `v-model`.
+
+::component-preview
+---
+
+name: color-picker/inline-fields
+customize: true
+---
+
+::
 
 ## API Reference
 
@@ -173,62 +190,6 @@ export type {
 } from "@/components/color-picker";
 ```
 
-## Examples
-
-### Square swatch trigger
-
-A square button without the hex text.
-
-::component-preview
----
-
-name: color-picker/swatch
-customize: true
-align: center
----
-
-::
-
-### Minimal panel
-
-Only the color area and sliders, for tight spaces.
-
-::component-preview
----
-
-name: color-picker/minimal
-customize: true
-align: center
----
-
-::
-
-### Alpha channel
-
-Add a slider for opacity.
-
-::component-preview
----
-
-name: color-picker/with-alpha
-customize: true
----
-
-::
-
-### Pickers in a form
-
-Wrap each picker in a `<label>` to give it a visible label. Set `ariaLabel` on the trigger to name it for screen readers. The picker has no `name` prop, so read the value from `v-model`.
-
-::component-preview
----
-
-name: color-picker/inline-fields
-customize: true
----
-
-::
-
 ## Accepted colors
 
 `v-model` accepts these strings:
@@ -240,4 +201,17 @@ The picker ignores other strings, such as `red`, `var(--primary)`, or `ff0000` w
 
 ## Accessibility
 
-Every control works with the keyboard. In the area and the sliders, use the arrow keys, Page Up, Page Down, Home, and End. Press Escape to close the panel.
+Every control works with the keyboard.
+
+::item-docs{name="color-picker"}
+::
+
+## RTL
+
+Pass the direction to Reka with `ConfigProvider`, so the popover lines up with its trigger. Hex values stay left to right.
+
+```vue
+<ConfigProvider dir="rtl">
+  <ColorPicker />
+</ConfigProvider>
+```

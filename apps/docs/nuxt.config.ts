@@ -9,6 +9,7 @@ import { NAVIGATION } from "./app/lib/navigation";
 import { payloadExtractionForNuxtCommand } from "./app/lib/nuxt-payload-extraction";
 import { siteConfig } from "./app/lib/siteConfig";
 import { REKA_UI_CHUNK_RE, VUE_VENDOR_CHUNK_RE } from "./shared/regexp/path";
+import { INSTALL_TABS_RE } from "./shared/regexp/surface";
 
 // apps/docs/nuxt.config.ts -> repo root is two levels up
 const fromRoot = (p: string) => fileURLToPath(new URL(`../../${p}`, import.meta.url));
@@ -127,6 +128,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     docsVersion: DOCS_VERSION,
     public: {
+      registryUrl,
       githubRepo: process.env.NUXT_PUBLIC_GITHUB_REPO ?? "",
     },
   },
@@ -439,7 +441,14 @@ export default defineNuxtConfig({
   hooks: {
     "content:file:beforeParse"({ file }) {
       if (!file.path?.endsWith(".md")) return;
-      file.body = file.body.replaceAll(REGISTRY_URL_PLACEHOLDER, registryUrl);
+      // The install command is real Markdown, so Copy Page, llms.txt and search have it too.
+      file.body = file.body
+        .replace(
+          INSTALL_TABS_RE,
+          (_match, line: string, item: string) =>
+            `${line}\n\`\`\`bash\nnpx shadcn-vue@latest add ${registryUrl}/${item}.json\n\`\`\``,
+        )
+        .replaceAll(REGISTRY_URL_PLACEHOLDER, registryUrl);
     },
     "content:file:afterParse"({ file, content }) {
       if (file.path?.endsWith(".md")) {

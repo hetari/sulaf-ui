@@ -25,6 +25,7 @@ links:
     useRuntimeConfig: https://nuxt.com/docs/4.x/api/composables/use-runtime-config
   GitHub:
     REST repositories: https://docs.github.com/en/rest/repos/repos
+item: github-stars
 ---
 
 ::component-preview
@@ -37,73 +38,120 @@ replay: true
 
 ::
 
-`GitHubStars` shows the star count of a repository. Put the number, star icon, particles, and GitHub logo inside it, in any layout. Pass a fixed `value`, or pass `username` and `repo` to get the count from GitHub in the browser. In Nuxt, you can also add [a cached fetch](#nuxt-usegithubstars).
+`GitHubStars` shows the star count of a repository. Put the number, star icon, particles, and GitHub logo inside it, in any layout. Pass a fixed `value`, or pass `username` and `repo` to get the count from GitHub in the browser. In Nuxt, you can also add [a cached fetch](#nuxt).
 
 ## Installation
 
-::::doc-tabs{default-value="cli"}
-:::doc-tabs-list
-::doc-tabs-trigger{value="cli"}
-CLI
+::install-tabs{item="github-stars"}
+In Nuxt, you can also add the [`useGitHubStars`](#nuxt) composable.
 ::
 
-::doc-tabs-trigger{value="manual"}
-Manual
-::
-:::
+## Usage
 
-:::doc-tabs-content{value="cli"}
-Add the component directly by registry URL:
+```vue
+<script setup lang="ts">
+import { GitHubStars, GitHubStarsIcon, GitHubStarsNumber } from "@/components/github-stars";
+</script>
 
-::code-block-command{code="npx shadcn-vue@latest add <NUXT_PUBLIC_REGISTRY_URL>/github-stars.json"}
-::
-
-Or register the Sulaf namespace once in `components.json`, then install by name:
-
-```json
-{
-  "registries": {
-    "@sulaf": "<NUXT_PUBLIC_REGISTRY_URL>/{name}.json"
-  }
-}
+<template>
+  <GitHubStars username="hetari" repo="sulaf-ui" class="flex items-center gap-1">
+    <GitHubStarsIcon />
+    <GitHubStarsNumber />
+  </GitHubStars>
+</template>
 ```
 
-::code-block-command{code="npx shadcn-vue@latest add @sulaf/github-stars"}
+## Examples
+
+### Full numbers
+
+Pass `format` to show `8,421` instead of the short `8.4k`.
+
+::component-preview
+---
+
+name: github-stars/minimal
+customize: true
+replay: true
+---
+
 ::
 
-In Nuxt, you can also add [`useGitHubStars`](#nuxt-usegithubstars). It installs `github-stars` too:
+### Fetch from GitHub
 
-::code-block-command{code="npx shadcn-vue@latest add @sulaf/github-stars-nuxt"}
+Shows the live count of a public repository. The request waits at least 0.5 s, so typing does not use up the GitHub rate limit.
+
+::component-preview
+---
+
+name: github-stars/fetch
+customize: true
+replay: true
+---
+
 ::
-:::
 
-:::doc-tabs-content{value="manual"}
-::steps
-::step
-Install dependencies:
+### CTA (icon only)
+
+A "Star on GitHub" button with no visible count. The star still fills and bursts.
+
+::component-preview
+---
+
+name: github-stars/cta
+customize: true
+replay: true
+---
+
 ::
 
-```bash
-npm install @number-flow/vue @vueuse/core motion-v reka-ui
+### Colors
+
+The particles take the color of the star. Set `particlesColor` on `GitHubStarsParticles` to give them another one.
+
+::component-preview
+---
+
+name: github-stars/colors
+customize: true
+replay: true
+---
+
+::
+
+## Nuxt
+
+`useGitHubStars` is for Nuxt only. It caches the count in `localStorage`, so a visitor does not send a request on every page load. It installs `GitHubStars` too.
+
+::install-tabs{item="github-stars-nuxt"}
+::
+
+```vue
+<script setup lang="ts">
+import { GitHubStars, GitHubStarsNumber } from "@/components/github-stars";
+import { useGitHubStars } from "@/components/github-stars-nuxt/useGitHubStarsNuxt";
+
+const { stars } = useGitHubStars({
+  apiUrl: "https://api.github.com/repos/hetari/sulaf-ui",
+});
+</script>
+
+<template>
+  <GitHubStars :value="stars ?? undefined">
+    <GitHubStarsNumber />
+  </GitHubStars>
+</template>
 ```
 
-::manual-install{folder="github-stars"}
-::
+| Option   | Type     | Description                |
+| :------- | :------- | :------------------------- |
+| `apiUrl` | `string` | Full GitHub REST repo URL. |
 
-::step
-Nuxt only, optional: add [`useGitHubStars`](#nuxt-usegithubstars). Put the next two files in `components/github-stars-nuxt`.
-::
+It returns `stars`, a `ComputedRef<number | null>`. It is `null` on the server and until a count is known, and the number shows `0`. To show a placeholder instead, check `stars == null`.
 
-::manual-install{folder="github-stars-nuxt"}
-::
-
-::step
-Update import paths (`@/lib/utils` and so on) to match your project setup.
-::
-
-::
-:::
-::::
+- The cache key is `github-stargazers-cache:{owner/repo}`. A cached count is used for 30 minutes.
+- If a request fails, such as at the rate limit, the old cached count stays.
+- `runtimeConfig.public.githubRepo`, set to `owner/repo`, replaces the repository in `apiUrl`.
 
 ## API Reference
 
@@ -244,92 +292,3 @@ import type {
   GitHubStarsStarState,
 } from "@/components/github-stars";
 ```
-
-## Examples
-
-### Full numbers
-
-Pass `format` to show `8,421` instead of the short `8.4k`.
-
-::component-preview
----
-
-name: github-stars/minimal
-customize: true
-replay: true
----
-
-::
-
-### Fetch from GitHub
-
-Shows the live count of a public repository. The request waits at least 0.5 s, so typing does not use up the GitHub rate limit.
-
-::component-preview
----
-
-name: github-stars/fetch
-customize: true
-replay: true
----
-
-::
-
-### CTA (icon only)
-
-A "Star on GitHub" button with no visible count. The star still fills and bursts.
-
-::component-preview
----
-
-name: github-stars/cta
-customize: true
-replay: true
----
-
-::
-
-### Colors
-
-The particles take the color of the star. Set `particlesColor` on `GitHubStarsParticles` to give them another one.
-
-::component-preview
----
-
-name: github-stars/colors
-customize: true
-replay: true
----
-
-::
-
-## Nuxt: `useGitHubStars`
-
-This composable is a separate item for Nuxt only. It caches the count in `localStorage`, so a visitor does not send a request on every page load. To add it, see [Installation](#installation).
-
-```vue
-<script setup lang="ts">
-import { GitHubStars, GitHubStarsNumber } from "@/components/github-stars";
-import { useGitHubStars } from "@/components/github-stars-nuxt/useGitHubStarsNuxt";
-
-const { stars } = useGitHubStars({
-  apiUrl: "https://api.github.com/repos/hetari/sulaf-ui",
-});
-</script>
-
-<template>
-  <GitHubStars :value="stars ?? undefined">
-    <GitHubStarsNumber />
-  </GitHubStars>
-</template>
-```
-
-| Option   | Type     | Description                |
-| :------- | :------- | :------------------------- |
-| `apiUrl` | `string` | Full GitHub REST repo URL. |
-
-It returns `stars`, a `ComputedRef<number | null>`. It is `null` on the server and until a count is known, and the number shows `0`. To show a placeholder instead, check `stars == null`.
-
-- The cache key is `github-stargazers-cache:{owner/repo}`. A cached count is used for 30 minutes.
-- If a request fails, such as at the rate limit, the old cached count stays.
-- `runtimeConfig.public.githubRepo`, set to `owner/repo`, replaces the repository in `apiUrl`.

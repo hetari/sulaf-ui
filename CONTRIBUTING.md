@@ -1,6 +1,29 @@
 # Contributing to Sulaf
 
-Draft. These rules come from [ADR-0003](docs/adr/0003-cli-behaviour.md), which records how `shadcn-vue` 2.8.2 behaves.
+## Setup
+
+Node 22.13 or later (CI uses 24), and pnpm 12.14.
+
+```bash
+corepack enable && pnpm install && pnpm dev
+```
+
+| Folder                | Content                                        |
+| :-------------------- | :--------------------------------------------- |
+| `packages/registry`   | The items, their demos and the registry build  |
+| `packages/ui`         | shadcn-vue primitives, written only by the CLI |
+| `packages/transforms` | Import rewriting for the build                 |
+| `apps/docs`           | The docs site                                  |
+| `e2e`                 | Installs every item into fresh apps            |
+| `skills/sulaf`        | The agent skill for users of the registry      |
+
+## Commits and agent files
+
+Write commits as `type(scope): description`. The scope is the item or package name, `docs` or `shared`. The types are `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf` and `ci`.
+
+`AGENTS.md` holds the hard rules for agents. After you change them, run `pnpm agents:sync`. After you change an item name or description, run `pnpm build && pnpm skill:sync`.
+
+These rules come from [ADR-0003](docs/adr/0003-cli-behaviour.md), which records how `shadcn-vue` 2.8.2 behaves.
 
 ## New items
 
@@ -124,7 +147,7 @@ pnpm test
 pnpm e2e     # installs every item into fresh apps; `--only="vite / lucide / default"` runs one row
 ```
 
-A new item needs a spec beside its files, with at least one behaviour test. Components that portal (dialogs, popovers) need `attachTo: document.body`.
+A component or hook also needs a docs page with `item: <name>` and `::install-tabs`. A new item needs a spec beside its files, with at least one behaviour test. Components that portal (dialogs, popovers) need `attachTo: document.body`.
 
 ## Updating dependencies
 

@@ -9,6 +9,7 @@ links:
   VueUse:
     createSharedComposable: https://vueuse.org/shared/createSharedComposable/
     tryOnMounted: https://vueuse.org/shared/tryOnMounted/
+item: use-is-mac
 ---
 
 ::component-preview
@@ -24,59 +25,9 @@ align: center
 
 ## Installation
 
-::::doc-tabs{default-value="cli"}
-:::doc-tabs-list
-::doc-tabs-trigger{value="cli"}
-CLI
+::install-tabs{item="use-is-mac"}
+The CLI writes `useIsMac.ts` and `index.ts` to `use-is-mac/` in your composables directory (default `@/composables`). If you copy the files by hand, use the same folder.
 ::
-
-::doc-tabs-trigger{value="manual"}
-Manual
-::
-:::
-
-:::doc-tabs-content{value="cli"}
-Add the composable directly by registry URL:
-
-::code-block-command{code="npx shadcn-vue@latest add <NUXT_PUBLIC_REGISTRY_URL>/use-is-mac.json"}
-::
-
-Or register the Sulaf namespace once in `components.json`, then install by name:
-
-```json
-{
-  "registries": {
-    "@sulaf": "<NUXT_PUBLIC_REGISTRY_URL>/{name}.json"
-  }
-}
-```
-
-::code-block-command{code="npx shadcn-vue@latest add @sulaf/use-is-mac"}
-::
-
-The CLI writes `useIsMac.ts` and `index.ts` to `use-is-mac/` in your composables directory (default `@/composables`).
-:::
-
-:::doc-tabs-content{value="manual"}
-::steps
-::step
-Install the dependency:
-::
-
-```bash
-npm install @vueuse/core
-```
-
-::manual-install{folder="hooks/use-is-mac"}
-::
-
-::step
-Save the files in `composables/use-is-mac/`, the same folder that the CLI uses.
-::
-
-::
-:::
-::::
 
 ## API
 

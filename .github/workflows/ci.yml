@@ -17,6 +17,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm dedupe --check
       - run: pnpm build
+      - run: pnpm skill:check
       # Format, lint, workspace guards and registry rules.
       - run: pnpm check
       - run: pnpm typecheck

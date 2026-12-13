@@ -1,0 +1,14 @@
+name: New component
+description: Propose a component for the registry
+labels: [component-request]
+body:
+  - type: input
+    attributes: { label: Name, placeholder: tags-input-plus }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What problem does it solve? }
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Prior art
+      description: Links to React or Vue equivalents, extended.shadcn-vue.com, and so on.
