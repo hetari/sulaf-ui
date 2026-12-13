@@ -1,0 +1,39 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits"],
+  "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on monday"] },
+  "packageRules": [
+    {
+      "groupName": "vue ecosystem",
+      "matchPackageNames": [
+        "vue",
+        "vue-tsc",
+        "vue-router",
+        "@vue/compiler-sfc",
+        "@vue/compiler-dom",
+        "reka-ui",
+        "@vueuse/core",
+        "@vueuse/nuxt",
+        "nuxt",
+        "@nuxt/kit"
+      ]
+    },
+    {
+      "groupName": "tailwind",
+      "matchPackageNames": ["tailwindcss", "@tailwindcss/vite", "tw-animate-css", "tailwind-merge"]
+    },
+    { "groupName": "icons", "matchPackageNames": ["@lucide/vue"] },
+    {
+      "groupName": "tooling",
+      "matchPackageNames": ["turbo", "oxlint", "oxlint-tsgolint", "oxfmt", "vitest", "typescript"]
+    },
+    {
+      "groupName": "shadcn-vue",
+      "matchPackageNames": ["shadcn-vue", "shadcn-nuxt"],
+      "labels": ["upstream"],
+      "automerge": false
+    },
+    { "matchPackageNames": ["zod"], "matchUpdateTypes": ["major"], "enabled": false }
+  ]
+}

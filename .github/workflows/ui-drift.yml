@@ -1,0 +1,29 @@
+# Nobody hand-edits @sulaf/ui: a re-sync from upstream must leave it unchanged.
+name: UI drift
+on:
+  schedule: [{ cron: "0 7 * * 1" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm ui:sync
+      # The same fixes as the committed files, so a lint or format difference is not drift.
+      - run: pnpm exec oxlint packages/ui --fix || true
+      - run: pnpm exec oxfmt packages/ui
+      - name: Compare with the committed files
+        run: |
+          if [ -n "$(git status --porcelain packages/ui)" ]; then
+            git status --short packages/ui
+            git diff packages/ui
+            echo "::error::@sulaf/ui differs from upstream"
+            exit 1
+          fi

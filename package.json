@@ -19,15 +19,10 @@
     "ui:sync": "pnpm --filter @sulaf/ui ui:sync",
     "new:component": "pnpm --filter @sulaf/registry new",
     "stage": "pnpm --filter @sulaf/transforms run typecheck && pnpm --filter @sulaf/registry run build",
-    "changeset": "changeset",
-    "version-packages": "changeset version",
-    "release": "turbo run build --filter=sulaf && changeset publish",
     "prepare": "husky",
     "guards": "tsx scripts/check-catalog.ts && tsx scripts/check-vue-unique.ts && tsx scripts/check-boundaries.ts"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "catalog:",
-    "@changesets/cli": "catalog:",
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
     "@types/node": "catalog:",

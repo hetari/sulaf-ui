@@ -126,6 +126,39 @@ pnpm e2e     # installs every item into fresh apps; `--only="vite / lucide / def
 
 A new item needs a spec beside its files, with at least one behaviour test. Components that portal (dialogs, popovers) need `attachTo: document.body`.
 
+## Updating dependencies
+
+Renovate opens grouped pull requests (`renovate.json`). To do a bump by hand:
+
+```bash
+pnpm up -r -L   # moves catalog entries to the latest version, so review the diff
+pnpm install
+pnpm check && pnpm typecheck && pnpm test && pnpm build && pnpm e2e
+```
+
+Do not take a new `zod` major, because `@vee-validate/zod` needs zod 3. Bump `shadcn-vue` on its own, as below.
+
+The apps in `e2e/fixtures` are not part of the workspace. Each has its own `package.json` and lockfile.
+
+### Bumping shadcn-vue
+
+This bump changes what users get.
+
+1. Set the exact version in the catalog, and set `shadcn-nuxt` in `e2e/fixtures/nuxt/package.json` to match. Run `pnpm install`.
+2. Run `init` with the new version in a scratch copy of each fixture. Compare `components.json` and the CSS tokens, and update the fixtures if the defaults changed.
+3. Run `pnpm ui:sync`, then `pnpm exec oxlint packages/ui --fix` and `pnpm exec oxfmt packages/ui`. Review `git diff packages/ui`: it is the upstream changelog.
+4. Run `pnpm typecheck` and `pnpm test`, then build the docs. Fix what breaks.
+5. Check the items that build on an upstream component (a bare name in `registryDependencies`).
+6. Run `pnpm e2e`. Re-run the spikes in [ADR-0003](docs/adr/0003-cli-behaviour.md), at least S1 to S3, and update the versions written there and here.
+
+### Bumping Vue
+
+Change one line in the catalog, then run the full pipeline. `@vue/compiler-dom` and `@vue/compiler-sfc` move with it. If `check-vue-unique` fails, run `pnpm why vue -r` to find the package that brings a second copy, and add an `overrides` entry.
+
+### Shared primitives
+
+Do not edit `packages/ui/src/components/ui` by hand. The `UI drift` workflow syncs from upstream every week and fails if anything changes. That means a hand edit or an upstream change. To customise a primitive, wrap it in the app or item that needs it.
+
 ## Deploying
 
 The registry ships inside the docs deployment, at `/r/*`. Item dependencies are absolute URLs, so **every environment builds with its own `SULAF_REGISTRY_URL`** (for production, `https://sulaf.dev/r`). Never copy JSON from one environment to another.

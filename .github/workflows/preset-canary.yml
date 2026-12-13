@@ -1,7 +1,7 @@
 # Every preset against the pinned shadcn-vue, so a style-specific break never reaches users unseen.
 name: Preset canary
 on:
-  schedule: [{ cron: "0 3 * * *" }]
+  schedule: [{ cron: "0 3 1 * *" }]
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           gh label create upstream --force
-          # One open issue per preset, not one per night.
+          # One open issue per preset, not one per run.
           if [ -z "$(gh issue list --label upstream --search "\"$TITLE\" in:title" --json number --jq '.[].number')" ]; then
             gh issue create --label upstream --title "$TITLE" --body "$RUN_URL"
           fi
