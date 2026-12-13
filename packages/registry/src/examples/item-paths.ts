@@ -2,6 +2,7 @@
 const itemPathGlob = import.meta.glob(
   [
     "../components/**/*.{vue,ts}",
+    "../ui/**/*.{vue,ts}",
     "../hooks/**/*.{vue,ts}",
     "../shared/**/*.{vue,ts}",
     "../lib/**/*.{vue,ts}",

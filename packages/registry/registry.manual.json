@@ -4,6 +4,17 @@
   "homepage": "https://sulaf.dev",
   "items": [
     {
+      "name": "hello-world",
+      "type": "registry:ui",
+      "title": "Hello World",
+      "description": "A simple hello world component.",
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/ui/hello-world/HelloWorld.vue", "type": "registry:ui" },
+        { "path": "src/ui/hello-world/index.ts", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "border-beam",
       "type": "registry:component",
       "title": "Border Beam",
@@ -94,6 +105,10 @@
         {
           "path": "src/components/github-stars-nuxt/useGitHubStarsNuxt.ts",
           "type": "registry:component"
+        },
+        {
+          "path": "src/components/github-stars-nuxt/index.ts",
+          "type": "registry:component"
         }
       ]
     },
@@ -107,6 +122,10 @@
       "files": [
         {
           "path": "src/hooks/use-is-mac/useIsMac.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "src/hooks/use-is-mac/index.ts",
           "type": "registry:hook"
         }
       ]

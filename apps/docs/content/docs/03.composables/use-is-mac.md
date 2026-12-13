@@ -54,7 +54,7 @@ Or register the Sulaf namespace once in `components.json`, then install by name:
 ::code-block-command{code="npx shadcn-vue@latest add @sulaf/use-is-mac"}
 ::
 
-The CLI writes the file to `use-is-mac/useIsMac.ts` in your composables directory (default `@/composables`).
+The CLI writes `useIsMac.ts` and `index.ts` to `use-is-mac/` in your composables directory (default `@/composables`).
 :::
 
 :::doc-tabs-content{value="manual"}
@@ -71,7 +71,7 @@ npm install @vueuse/core
 ::
 
 ::step
-Save the file as `composables/use-is-mac/useIsMac.ts`, the same path that the CLI uses.
+Save the files in `composables/use-is-mac/`, the same folder that the CLI uses.
 ::
 
 ::
