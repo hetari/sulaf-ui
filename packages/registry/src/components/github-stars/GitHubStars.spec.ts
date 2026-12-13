@@ -34,6 +34,37 @@ describe("GitHubStars", () => {
     expect(number.props("format")).toEqual({ notation: "compact", maximumFractionDigits: 1 });
   });
 
+  it("passes NumberFlow props and events through", async () => {
+    const onAnimationsfinish = vi.fn();
+    const transformTiming = { duration: 500 };
+    const wrapper = mount(GitHubStars, {
+      props: { value: 5 },
+      slots: {
+        default: () =>
+          h(GitHubStarsNumber, {
+            prefix: "~",
+            suffix: "+",
+            trend: -1,
+            animated: false,
+            respectMotionPreference: false,
+            transformTiming,
+            onAnimationsfinish,
+          }),
+      },
+    });
+    const number = wrapper.findComponent(NumberFlow);
+    expect(number.props()).toMatchObject({
+      prefix: "~",
+      suffix: "+",
+      trend: -1,
+      animated: false,
+      respectMotionPreference: false,
+      transformTiming,
+    });
+    number.vm.$emit("animationsfinish");
+    expect(onAnimationsfinish).toHaveBeenCalledOnce();
+  });
+
   it("drives fill and particles without GitHubStarsNumber", async () => {
     const wrapper = mount(GitHubStars, {
       props: { value: 50 },

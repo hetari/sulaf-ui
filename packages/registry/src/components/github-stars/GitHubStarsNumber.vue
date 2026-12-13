@@ -5,7 +5,7 @@ import { useMounted } from "@vueuse/core";
 import type { GitHubStarsNumberProps } from "./types";
 import { useGitHubStarsContext } from "./useGitHubStars";
 
-// Other attributes, such as `prefix` or `trend`, go to NumberFlow.
+// NumberFlow props and events, such as `prefix` or `trend`, go to NumberFlow.
 defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(defineProps<GitHubStarsNumberProps>(), {

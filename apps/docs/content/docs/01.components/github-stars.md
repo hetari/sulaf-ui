@@ -115,7 +115,7 @@ The root. It shares the count with the parts inside it. It renders a `div` and s
 
 ### GitHubStarsNumber
 
-Counts from 0 to the star count with `NumberFlow`, in GitHub style (`3.2k`). Other attributes, such as `prefix`, `suffix`, or `trend`, go to `NumberFlow`.
+Counts from 0 to the star count with `NumberFlow`, in GitHub style (`3.2k`).
 
 | Prop      | Type                   | Default                                             | Description                  |
 | :-------- | :--------------------- | :-------------------------------------------------- | :--------------------------- |
@@ -123,6 +123,12 @@ Counts from 0 to the star count with `NumberFlow`, in GitHub style (`3.2k`). Oth
 | `locales` | `Intl.LocalesArgument` | `"en"`                                              | `Intl.NumberFormat` locales. |
 
 A screen reader hears the count, then "GitHub stars".
+
+::callout{type="info" title="All NumberFlow props work here"}
+`GitHubStarsNumber` passes its attributes to [NumberFlow](https://number-flow.barvian.me/vue). It sets `value` for you, and changes the defaults of `format` and `locales` as the table shows. All other defaults come from NumberFlow.
+
+To style it, use `class` with `::part(suffix)`, or the `--number-flow-mask-height` and `--number-flow-mask-width` variables. NumberFlow does not support scientific notation, non-Latin digits, or right-to-left locales.
+::
 
 ### GitHubStarsIcon
 

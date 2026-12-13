@@ -1,3 +1,4 @@
+import type NumberFlow from "@number-flow/vue";
 import type { Format } from "@number-flow/vue";
 import type { Color } from "reka-ui";
 import type { HTMLAttributes } from "vue";
@@ -16,7 +17,14 @@ export type UseGitHubStarsProviderOptions = Pick<
   "username" | "repo" | "value" | "delay"
 >;
 
-export interface GitHubStarsNumberProps {
+/** Every NumberFlow prop and event. The count and the two props below are set by the component. */
+type NumberFlowProps = Omit<
+  InstanceType<typeof NumberFlow>["$props"],
+  "value" | "format" | "locales"
+>;
+
+// `@vue-ignore` keeps these as attributes, so NumberFlow gets them and keeps its own defaults.
+export interface GitHubStarsNumberProps extends /* @vue-ignore */ NumberFlowProps {
   /** `Intl.NumberFormat` options. Defaults to GitHub style: 3200 → 3.2k */
   format?: Format;
   locales?: Intl.LocalesArgument;
