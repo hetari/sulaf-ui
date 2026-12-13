@@ -107,10 +107,6 @@ export default defineNuxtConfig({
     uiRoots: ["../../packages/ui/src/components/ui"],
     componentRoots: ["../../packages/registry/src/components"],
     installRoots: ["../../packages/ui/src", "../../packages/registry/src"],
-    display: {
-      ui: "@sulaf/ui/",
-      components: "@sulaf/registry/",
-    },
     specifiers: {
       "@sulaf/ui/": "../../packages/ui/src",
       "@sulaf/registry/": "../../packages/registry/src",
@@ -167,6 +163,7 @@ export default defineNuxtConfig({
           fromRoot("packages/registry/src/examples/**/*.vue"),
           fromRoot("packages/ui/src/components/ui/**/*.{vue,ts}"),
           `!**/*.{test,spec}.ts`,
+          `!**/item.ts`,
         ],
       },
     },

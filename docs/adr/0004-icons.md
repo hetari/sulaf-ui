@@ -1,4 +1,4 @@
-# ADR-0006: Icons are translated by the shadcn-vue CLI
+# ADR-0004: Icons are translated by the shadcn-vue CLI
 
 ## Status
 
@@ -32,7 +32,7 @@ A throwaway item was added to empty projects.
 
 ## Consequences
 
-- Only icons in shadcn-vue's map can be used. `check-icons.spec.ts` checks for a `tabler` equivalent.
+- Only icons in shadcn-vue's map can be used. The registry `check` script requires a `tabler` equivalent.
 - `hugeicons` users get broken icon imports until shadcn-vue fixes it.
 - `radix` and `remixicon` were not run.
 - Run these cases again when the CLI pin changes.

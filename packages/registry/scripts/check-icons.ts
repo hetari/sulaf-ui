@@ -2,12 +2,6 @@ import { LUCIDE_IMPORT, OTHER_ICON_PACKAGE, TAG, WHITESPACE, WORD } from "./rege
 
 export type IconMap = Record<string, Record<string, string>>;
 
-export type IconItem = {
-  name: string;
-  dependencies?: string[];
-  files: { path: string }[];
-};
-
 /** Libraries every icon must have an equivalent in. Lucide is the source, so it is not listed. */
 const REQUIRED_LIBRARIES = ["tabler"];
 
@@ -52,21 +46,4 @@ export function iconProblems(file: string, source: string, map: IconMap): string
     }
   }
   return problems;
-}
-
-export function findIconProblems(
-  items: IconItem[],
-  readSource: (path: string) => string | undefined,
-  map: IconMap,
-): string[] {
-  return items.flatMap((item) =>
-    item.files.flatMap(({ path }) => {
-      const source = readSource(path) ?? "";
-      const problems = iconProblems(path, source, map);
-      if (source.includes("@lucide/vue") && !item.dependencies?.includes("@lucide/vue")) {
-        problems.push("add @lucide/vue to the item's dependencies");
-      }
-      return problems.map((problem) => `${item.name}: ${path}: ${problem}`);
-    }),
-  );
 }

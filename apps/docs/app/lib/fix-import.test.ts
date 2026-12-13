@@ -68,4 +68,23 @@ describe("fixImport display rewrite", () => {
     const input = 'import { Button } from "@/components/ui/button"';
     expect(fixImport(input, display)).toBe('import { Button } from "@/components/ui/button"');
   });
+
+  it("shows Sulaf imports as they land in the user's project", () => {
+    const input = [
+      'import { Button } from "@sulaf/ui/components/ui/button";',
+      'import { cn } from "@sulaf/ui/lib/utils";',
+      'import { Stepper } from "@sulaf/registry/ui/stepper";',
+      "import { useIsMac } from '@sulaf/registry/hooks/use-is-mac/useIsMac';",
+      'import type { BorderBeamProps } from "../../components/border-beam";',
+    ].join("\n");
+    expect(fixImport(input, resolveSourcesConfig().display)).toBe(
+      [
+        'import { Button } from "@/components/ui/button";',
+        'import { cn } from "@/lib/utils";',
+        'import { Stepper } from "@/components/ui/stepper";',
+        "import { useIsMac } from '@/composables/use-is-mac/useIsMac';",
+        'import type { BorderBeamProps } from "@/components/border-beam";',
+      ].join("\n"),
+    );
+  });
 });

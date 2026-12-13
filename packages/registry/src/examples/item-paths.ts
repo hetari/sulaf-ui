@@ -6,6 +6,7 @@ const itemPathGlob = import.meta.glob(
     "../hooks/**/*.{vue,ts}",
     "../shared/**/*.{vue,ts}",
     "../lib/**/*.{vue,ts}",
+    "!../**/item.ts",
   ],
   { import: "default" },
 );

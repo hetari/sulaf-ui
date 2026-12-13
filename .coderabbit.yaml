@@ -52,7 +52,7 @@ reviews:
         Full specifier builtins (e.g. buffer/index.js) must remain npm dependencies when not isBuiltin(spec).
     - path: "packages/registry/**"
       instructions: |
-        scripts/stage.ts runs rewriteImports then shadcn-vue build; outputs packages/registry/dist/{r,.stage}.
+        registry.json is generated from each item.ts. scripts/build.ts runs rewriteImports then shadcn-vue build into dist/.
         Turbo task @sulaf/registry#build depends on dist/** outputs at repo root turbo.json.
     - path: "apps/docs/**"
       instructions: |

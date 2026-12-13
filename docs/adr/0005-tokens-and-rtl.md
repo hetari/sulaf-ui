@@ -1,4 +1,4 @@
-# ADR-0007: Token contract and RTL
+# ADR-0005: Token contract and RTL
 
 ## Status
 
@@ -30,5 +30,5 @@ In a `reka-nova` project on 2026-12-13, `hello-world`, `border-beam`, `github-st
 
 ## Consequences
 
-- A check that flags physical classes in registry files is still to be written. Until then, review catches them.
+- The registry `check` script flags physical classes in item files.
 - A default colour passed as a prop, such as the Border Beam colour, is not a token utility and stays allowed.

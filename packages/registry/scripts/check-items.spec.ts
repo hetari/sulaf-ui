@@ -1,6 +1,3 @@
-import { readFileSync } from "node:fs";
-
-import { resolve } from "pathe";
 import { describe, expect, it } from "vitest";
 
 import { findItemFileProblems, relativeImports } from "./check-items";
@@ -50,22 +47,5 @@ describe("findItemFileProblems", () => {
     expect(findItemFileProblems([a([]), b], read)).toMatchObject([{ reason: "other-item" }]);
     expect(findItemFileProblems([a(["b"]), b], read)).toEqual([]);
     expect(findItemFileProblems([a(["https://sulaf.dev/r/b.json"]), b], read)).toEqual([]);
-  });
-});
-
-describe("registry.manual.json", () => {
-  it("lists every file its items import", () => {
-    const manifest = JSON.parse(
-      readFileSync(resolve(import.meta.dirname, "../registry.manual.json"), "utf8"),
-    ) as { items: Parameters<typeof findItemFileProblems>[0] };
-    const root = resolve(import.meta.dirname, "..");
-    const readDisk = (path: string) => {
-      try {
-        return readFileSync(resolve(root, path), "utf8");
-      } catch {
-        return undefined;
-      }
-    };
-    expect(findItemFileProblems(manifest.items, readDisk)).toEqual([]);
   });
 });

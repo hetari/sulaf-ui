@@ -24,7 +24,7 @@ We need one consistent pattern for new component pages so sidebar navigation, se
 6. **Installation blocks:** `::code-tabs` with CLI (`https://sulaf.dev/r/{name}.json` or `@sulaf/{name}`) and Manual (`::steps` + `::manual-install{folder="..."}`).
 7. **Component page section order:** Installation → optional **A vs B** (when a sibling registry item overlaps) → Usage (with **Basic Usage** subsection) → Examples → Utilities → API Reference → Accessibility.
 8. **Live preview chrome:** `::component-preview` supports `hideCode: true` to start with source collapsed behind **View code**; expanded panels use copy buttons and `no-scrollbar` code (see `ComponentPreviewTabs.vue`).
-9. **Registry is source of truth** for props, dependencies, and file lists; docs are updated when `registry.manual.json` or component APIs change.
+9. **Registry is source of truth** for props, dependencies, and file lists; docs are updated when an `item.ts` or component API changes.
 
 ## Alternatives considered
 
@@ -40,6 +40,6 @@ We need one consistent pattern for new component pages so sidebar navigation, se
 
 ## Consequences
 
-- Adding a registry component requires: a `registry.manual.json` entry, at least one demo under `examples/<component>/`, and a `.md` named after the item under `01.components/` (no number prefix; pages sort by file name).
+- Adding a registry component requires: an `item.ts`, at least one demo under `examples/<component>/`, and a `.md` named after the item under `01.components/` (no number prefix; pages sort by file name).
 - Docs builds depend on importing registry source (including `?raw` for manual install); SSR/build issues in registry packages affect the docs app.
 - Agents and contributors should read this ADR before inventing a second docs layout.

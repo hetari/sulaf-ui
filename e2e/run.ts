@@ -12,7 +12,7 @@ const shadcn = resolve(root, "packages/registry/node_modules/.bin/shadcn-vue");
  * sulaf item (github-stars-nuxt) are left out: the URL points at the published site, not the local
  * files.
  */
-const ITEMS = ["hello-world", "github-stars", "border-beam", "use-is-mac"];
+const ITEMS = ["github-stars", "border-beam", "use-is-mac"];
 
 // 1. Stage the registry exactly as published.
 execSync("pnpm --filter @sulaf/registry run build", { cwd: root, stdio: "inherit" });

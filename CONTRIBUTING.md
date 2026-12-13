@@ -2,22 +2,40 @@
 
 Draft. These rules come from [ADR-0003](docs/adr/0003-cli-behaviour.md), which records how `shadcn-vue` 2.8.2 behaves.
 
+## New items
+
+```bash
+pnpm new:component tags-input-plus          # kind: ui
+pnpm new:component use-debounce hooks       # also blocks, components, lib, themes, styles
+```
+
+An item is a folder under `packages/registry/src/<kind>/` with an `item.ts`. `registry.json` is built from it into `dist/`, so never write that file by hand.
+
+- The build reads the files, `dependencies` and `registryDependencies` from the folder and its imports. List only extras in `item.ts`.
+- `description` has 40 to 160 characters.
+- `meta.docs` holds `anatomy`, `dataAttributes` and `a11y`. A `ui` item with a `useX.ts` or `context.ts` needs `a11y.keys`.
+- A `ui`, `blocks` or `components` item needs a demo in `src/examples/<name>/`.
+- Keep `useX.ts` and `context.ts` free of classes and `cn()`.
+- Import npm packages that are listed in `packages/registry/package.json`.
+
+`pnpm --filter @sulaf/registry check` enforces these rules and the ones below.
+
 ## Item files
 
 - Give every file in one folder the same `type`. The CLI chooses the install folder from the file's type.
 - Put at least two files in every item folder. For a hook, add an `index.ts`.
 - Make a shared hook or lib its own item, and name it in `registryDependencies`.
-- Sibling imports such as `../hello-world` are fine when the item is in `registryDependencies`.
+- Sibling imports such as `../github-stars` are fine. The build adds that item to `registryDependencies`.
 
 ## Dependencies
 
-- Name another Sulaf item by its absolute URL: `https://sulaf.dev/r/<name>.json`.
+- To name a Sulaf item that you do not import, write `@sulaf/<name>`. The build turns it into an absolute URL.
 - A bare name such as `button` means the upstream shadcn-vue component.
 - Do not pin versions. A pin replaces the user's own range.
 
 ## Icons
 
-Write Lucide icons. `shadcn-vue add` swaps them for the user's `iconLibrary` ([ADR-0006](docs/adr/0006-icons.md)).
+Write Lucide icons. `shadcn-vue add` swaps them for the user's `iconLibrary` ([ADR-0004](docs/adr/0004-icons.md)).
 
 ```vue
 <script setup lang="ts">
@@ -29,18 +47,15 @@ import { CheckIcon } from "@lucide/vue";
 </template>
 ```
 
-- Add `@lucide/vue` to the item's `dependencies`.
 - Use an icon only as a template tag. Do not pass it through script, `:is` or a `.ts` file, because those references are not renamed.
 - Use only icons in `packages/registry/scripts/icon-map.json`. Others keep their Lucide name and break the install.
 - To refresh the map, download `https://shadcn-vue.com/r/icons/index.json` to that file.
-
-`check-icons.spec.ts` enforces these rules.
 
 ## Styling
 
 ### Tokens
 
-Use only the standard shadcn tokens: `background`, `foreground`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive` (each with `-foreground` where it exists), `border`, `input`, `ring`, `chart-*`, `sidebar-*` and `radius` ([ADR-0007](docs/adr/0007-tokens-and-rtl.md)).
+Use only the standard shadcn tokens: `background`, `foreground`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive` (each with `-foreground` where it exists), `border`, `input`, `ring`, `chart-*`, `sidebar-*` and `radius` ([ADR-0005](docs/adr/0005-tokens-and-rtl.md)).
 
 - Write token utilities such as `bg-primary`, `text-muted-foreground` and `rounded-md`. No palette colours such as `bg-zinc-900`.
 - Do not use `dark:` for a colour that a token can express.
@@ -48,12 +63,12 @@ Use only the standard shadcn tokens: `background`, `foreground`, `card`, `popove
 - A component may add CSS variables. It must not change existing tokens.
 - Ship a token that upstream does not have with the item, and map it for Tailwind:
 
-```json
-"cssVars": {
-  "light": { "success": "oklch(0.62 0.17 150)" },
-  "dark": { "success": "oklch(0.72 0.17 150)" },
-  "theme": { "color-success": "var(--success)" }
-}
+```ts
+cssVars: {
+  light: { success: "oklch(0.62 0.17 150)" },
+  dark: { success: "oklch(0.72 0.17 150)" },
+  theme: { "color-success": "var(--success)" },
+},
 ```
 
 ### Parts
