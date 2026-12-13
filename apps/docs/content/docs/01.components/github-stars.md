@@ -70,6 +70,11 @@ Or register the Sulaf namespace once in `components.json`, then install by name:
 
 ::code-block-command{code="npx shadcn-vue@latest add @sulaf/github-stars"}
 ::
+
+In Nuxt, you can also add [`useGitHubStars`](#nuxt-usegithubstars). It installs `github-stars` too:
+
+::code-block-command{code="npx shadcn-vue@latest add @sulaf/github-stars-nuxt"}
+::
 :::
 
 :::doc-tabs-content{value="manual"}
@@ -83,6 +88,13 @@ npm install @number-flow/vue @vueuse/core motion-v reka-ui
 ```
 
 ::manual-install{folder="github-stars"}
+::
+
+::step
+Nuxt only, optional: add [`useGitHubStars`](#nuxt-usegithubstars). Put the next two files in `components/github-stars-nuxt`.
+::
+
+::manual-install{folder="github-stars-nuxt"}
 ::
 
 ::step
@@ -293,10 +305,7 @@ replay: true
 
 ## Nuxt: `useGitHubStars`
 
-This composable is a separate item for Nuxt only. It caches the count in `localStorage`, so a visitor does not send a request on every page load.
-
-::code-block-command{code="npx shadcn-vue@latest add @sulaf/github-stars-nuxt"}
-::
+This composable is a separate item for Nuxt only. It caches the count in `localStorage`, so a visitor does not send a request on every page load. To add it, see [Installation](#installation).
 
 ```vue
 <script setup lang="ts">
