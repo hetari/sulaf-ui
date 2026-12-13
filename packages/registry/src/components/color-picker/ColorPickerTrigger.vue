@@ -42,7 +42,7 @@ const accessibleName = computed(() => {
         :color="hex"
         :class="props.variant === 'swatch' ? 'size-full rounded-[inherit]' : 'size-4'"
       />
-      <span v-if="props.variant !== 'swatch'" class="truncate">{{ hex }}</span>
+      <span v-if="props.variant !== 'swatch'" dir="ltr" class="truncate">{{ hex }}</span>
     </Button>
   </PopoverTrigger>
 </template>

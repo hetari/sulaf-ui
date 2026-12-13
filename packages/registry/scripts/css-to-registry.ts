@@ -19,6 +19,12 @@ function containerToRegistryCss(container: Container): RegistryCss {
   const css: RegistryCss = {};
 
   for (const node of container.nodes ?? []) {
+    // `@utility x { tab-size: 4 }` holds declarations with no selector around them.
+    if (node.type === "decl") {
+      css[node.prop] = node.important ? `${node.value} !important` : node.value;
+      continue;
+    }
+
     if (node.type === "atrule") {
       const atRule = node as AtRule;
       const key = `@${atRule.name}${atRule.params ? ` ${atRule.params}` : ""}`;

@@ -72,7 +72,7 @@ const particles = computed(() => {
       v-for="(particle, index) in show ? particles : []"
       :key="index"
       aria-hidden="true"
-      class="pointer-events-none absolute top-1/2 left-1/2 rounded-full"
+      class="pointer-events-none absolute start-1/2 top-1/2 rounded-full"
       :style="{
         backgroundColor: burst.color,
         width: `${burst.size}px`,

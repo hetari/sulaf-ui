@@ -78,7 +78,9 @@ const inputClass =
         <ColorPickerSwatch :color="hex" class="size-8 rounded-md" />
         <div class="flex min-w-0 flex-col gap-0.5">
           <span class="text-xs font-medium text-foreground">Color</span>
-          <code class="truncate text-[0.65rem] text-muted-foreground">{{ hex }}</code>
+          <code dir="ltr" class="truncate text-start text-[0.65rem] text-muted-foreground">{{
+            hex
+          }}</code>
         </div>
       </div>
 
@@ -120,7 +122,11 @@ const inputClass =
         <div class="flex min-w-0 flex-[2] flex-col gap-1">
           <span :class="labelClass">Hex</span>
           <ColorFieldRoot :model-value="hex" :disabled="disabled" @update:model-value="commitHex">
-            <ColorFieldInput :class="cn(inputClass, 'font-mono')" aria-label="Hex color" />
+            <ColorFieldInput
+              dir="ltr"
+              :class="cn(inputClass, 'font-mono')"
+              aria-label="Hex color"
+            />
           </ColorFieldRoot>
         </div>
         <div

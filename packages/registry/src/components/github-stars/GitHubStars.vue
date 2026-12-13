@@ -18,7 +18,12 @@ const { isLoading } = useGitHubStarsProvider(() => ({
 </script>
 
 <template>
-  <Primitive as="div" :as-child="props.asChild" :aria-busy="isLoading || undefined">
+  <Primitive
+    as="div"
+    data-slot="github-stars"
+    :as-child="props.asChild"
+    :aria-busy="isLoading || undefined"
+  >
     <slot />
   </Primitive>
 </template>

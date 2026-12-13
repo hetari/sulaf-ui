@@ -40,11 +40,12 @@ const fillStyle = computed(() => {
 
 <template>
   <div
+    data-slot="github-stars-icon"
     :class="cn('relative size-[18px]', props.class)"
     :style="props.size ? { width: `${props.size}px`, height: `${props.size}px` } : undefined"
   >
     <GitHubStarsStar
-      class="size-full fill-neutral-300 stroke-neutral-300 dark:fill-neutral-700 dark:stroke-neutral-700 [&_path]:[stroke:inherit]"
+      class="size-full fill-muted-foreground/30 stroke-muted-foreground/30 [&_path]:[stroke:inherit]"
     />
     <GitHubStarsStar
       class="absolute inset-0 size-full fill-current stroke-current [&_path]:[stroke:inherit]"

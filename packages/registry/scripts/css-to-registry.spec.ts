@@ -33,3 +33,11 @@ describe("cssSourceToRegistryCss", () => {
     });
   });
 });
+
+it("keeps declarations written directly inside an at-rule", () => {
+  expect(
+    cssSourceToRegistryCss("@utility tab-4 { tab-size: 4; &::before { color: red } }"),
+  ).toEqual({
+    "@utility tab-4": { "tab-size": "4", "&::before": { color: "red" } },
+  });
+});

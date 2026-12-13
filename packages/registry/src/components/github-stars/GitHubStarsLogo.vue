@@ -1,5 +1,6 @@
 <template>
   <svg
+    data-slot="github-stars-logo"
     role="img"
     viewBox="0 0 24 24"
     fill="currentColor"
