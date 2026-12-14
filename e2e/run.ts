@@ -38,10 +38,10 @@ const MATRIX: Row[] = [
   { fixture: "nuxt", icons: "lucide", extra: "apply" },
 ];
 
-/** Where each fixture keeps its source, and the items it cannot use. */
+/** Where each fixture keeps its source. */
 const FIXTURES = {
-  nuxt: { source: "app", skip: [] as string[] },
-  vite: { source: "src", skip: ["github-stars-nuxt"] },
+  nuxt: { source: "app" },
+  vite: { source: "src" },
 };
 
 /** The folder the CLI picks from a file's type (ADR-0003, S1). */
@@ -105,7 +105,7 @@ type BuiltItem = { dependencies?: string[]; files: { path: string; type: string 
 
 /** Run one row in an empty copy of its fixture. Throws on the first broken promise. */
 async function check(row: Row, preset: string | undefined, dir: string, registry: string) {
-  const { source, skip } = FIXTURES[row.fixture];
+  const { source } = FIXTURES[row.fixture];
   const generated = ["node_modules", ".nuxt", ".output", ".data", "dist"];
   const fixture = resolve(root, "e2e/fixtures", row.fixture);
   await cp(fixture, dir, {
@@ -128,7 +128,7 @@ async function check(row: Row, preset: string | undefined, dir: string, registry
 
   // `id` is the path under /r/: `reka/<name>`, or `<name>` for a shared item.
   const index = await readJson<{ id: string; name: string }[]>(resolve(served, "r/index.json"));
-  const ids = index.filter((item) => !skip.includes(item.name)).map((item) => item.id);
+  const ids = index.map((item) => item.id);
   await shadcn(["add", ...ids.map((id) => `${registry}/${id}.json`), "--yes", "--overwrite"], dir);
 
   // The product promises.

@@ -36,6 +36,25 @@ customize: true
 ::install-tabs{item="reka/show-more"}
 ::
 
+## Layout
+
+Import the parts and compose them together.
+
+```vue
+<script setup lang="ts">
+import { ShowMore, ShowMoreItem, ShowMoreContent, ShowMoreButton } from "@/components/show-more";
+</script>
+
+<template>
+  <ShowMore>
+    <ShowMoreItem value="item">
+      <ShowMoreContent />
+      <ShowMoreButton />
+    </ShowMoreItem>
+  </ShowMore>
+</template>
+```
+
 ## API Reference
 
 ::item-docs{name="reka/show-more"}

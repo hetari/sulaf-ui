@@ -143,7 +143,6 @@ export default defineNuxtConfig({
     docsVersion: DOCS_VERSION,
     public: {
       registryUrl,
-      githubRepo: process.env.NUXT_PUBLIC_GITHUB_REPO ?? "",
     },
   },
 

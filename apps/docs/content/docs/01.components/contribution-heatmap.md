@@ -41,6 +41,48 @@ customize: true
 The CLI also installs [`useGithub`](/docs/composables/use-github), which the `githubUsername` prop uses.
 ::
 
+## Layout
+
+Import the parts and compose them together.
+
+```vue
+<script setup lang="ts">
+import {
+  Heatmap,
+  HeatmapCell,
+  HeatmapContent,
+  HeatmapFooter,
+  HeatmapGrid,
+  HeatmapHeader,
+  HeatmapLegend,
+  HeatmapMain,
+  HeatmapMonths,
+  HeatmapRow,
+  HeatmapWeekdays,
+} from "@/components/contribution-heatmap";
+</script>
+
+<template>
+  <Heatmap>
+    <HeatmapHeader />
+    <HeatmapContent>
+      <HeatmapMain>
+        <HeatmapMonths />
+        <HeatmapWeekdays />
+        <HeatmapGrid>
+          <HeatmapRow>
+            <HeatmapCell />
+          </HeatmapRow>
+        </HeatmapGrid>
+      </HeatmapMain>
+    </HeatmapContent>
+    <HeatmapFooter>
+      <HeatmapLegend />
+    </HeatmapFooter>
+  </Heatmap>
+</template>
+```
+
 ## API Reference
 
 ::item-docs{name="reka/contribution-heatmap"}

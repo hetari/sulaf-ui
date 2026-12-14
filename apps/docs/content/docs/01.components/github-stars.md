@@ -18,10 +18,7 @@ links:
     useTimeoutFn: https://vueuse.org/shared/useTimeoutFn/
     watchImmediate: https://vueuse.org/shared/watchImmediate/
     tryOnScopeDispose: https://vueuse.org/shared/tryOnScopeDispose/
-    useLocalStorage: https://vueuse.org/core/useLocalStorage/
     useFetch: https://vueuse.org/core/useFetch/
-  Nuxt:
-    useRuntimeConfig: https://nuxt.com/docs/4.x/api/composables/use-runtime-config
   GitHub:
     REST repositories: https://docs.github.com/en/rest/repos/repos
 item: reka/github-stars
@@ -37,26 +34,36 @@ replay: true
 
 ::
 
-`GitHubStars` shows the star count of a repository. Put the number, star icon, particles, and GitHub logo inside it, in any layout. Pass a fixed `value`, or pass `username` and `repo` to get the count from GitHub in the browser. In Nuxt, you can also add [a cached fetch](#nuxt).
+`GitHubStars` shows the star count of a repository. Put the number, star icon, particles, and GitHub logo inside it, in any layout. Pass a fixed `value`, or pass `username` and `repo` to get the count from GitHub in the browser.
 
 ## Installation
 
 ::install-tabs{item="reka/github-stars"}
 The CLI also installs [`useGithub`](/docs/composables/use-github), which gets the count.
-In Nuxt, you can also add the [`useGitHubStars`](#nuxt) composable.
 ::
 
-## Usage
+## Layout
+
+Import the parts and compose them together.
 
 ```vue
 <script setup lang="ts">
-import { GitHubStars, GitHubStarsIcon, GitHubStarsNumber } from "@/components/github-stars";
+import {
+  GitHubStars,
+  GitHubStarsIcon,
+  GitHubStarsLogo,
+  GitHubStarsNumber,
+  GitHubStarsParticles,
+} from "@/components/github-stars";
 </script>
 
 <template>
-  <GitHubStars username="hetari" repo="sulaf-ui" class="flex items-center gap-1">
-    <GitHubStarsIcon />
+  <GitHubStars>
+    <GitHubStarsLogo />
     <GitHubStarsNumber />
+    <GitHubStarsParticles>
+      <GitHubStarsIcon />
+    </GitHubStarsParticles>
   </GitHubStars>
 </template>
 ```
@@ -118,40 +125,6 @@ replay: true
 ---
 
 ::
-
-## Nuxt
-
-`useGitHubStars` is for Nuxt only. It caches the count in `localStorage`, so a visitor does not send a request on every page load. It installs `GitHubStars` too.
-
-::install-tabs{item="reka/github-stars-nuxt"}
-::
-
-```vue
-<script setup lang="ts">
-import { GitHubStars, GitHubStarsNumber } from "@/components/github-stars";
-import { useGitHubStars } from "@/components/github-stars-nuxt/useGitHubStarsNuxt";
-
-const { stars } = useGitHubStars({
-  apiUrl: "https://api.github.com/repos/hetari/sulaf-ui",
-});
-</script>
-
-<template>
-  <GitHubStars :value="stars ?? undefined">
-    <GitHubStarsNumber />
-  </GitHubStars>
-</template>
-```
-
-| Option   | Type     | Description                |
-| :------- | :------- | :------------------------- |
-| `apiUrl` | `string` | Full GitHub REST repo URL. |
-
-It returns `stars`, a `ComputedRef<number | null>`. It is `null` on the server and until a count is known, and the number shows `0`. To show a placeholder instead, check `stars == null`.
-
-- The cache key is `github-stargazers-cache:{owner/repo}`. A cached count is used for 30 minutes.
-- If a request fails, such as at the rate limit, the old cached count stays.
-- `runtimeConfig.public.githubRepo`, set to `owner/repo`, replaces the repository in `apiUrl`.
 
 ## API Reference
 

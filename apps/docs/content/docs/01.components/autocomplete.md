@@ -39,6 +39,49 @@ For free text with suggestions, use [Reka UI Autocomplete](https://reka-ui.com/d
 ::install-tabs{item="reka/autocomplete"}
 ::
 
+## Layout
+
+Import the parts and compose them together.
+
+```vue
+<script setup lang="ts">
+import {
+  Autocomplete,
+  AutocompleteClear,
+  AutocompleteContent,
+  AutocompleteControl,
+  AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteLabel,
+  AutocompleteList,
+  AutocompleteLoading,
+  AutocompleteTrigger,
+} from "@/components/autocomplete";
+</script>
+
+<template>
+  <Autocomplete>
+    <AutocompleteControl>
+      <AutocompleteInput />
+      <AutocompleteClear />
+      <AutocompleteTrigger />
+    </AutocompleteControl>
+    <AutocompleteContent>
+      <AutocompleteLoading />
+      <AutocompleteEmpty />
+      <AutocompleteList>
+        <AutocompleteGroup>
+          <AutocompleteLabel />
+          <AutocompleteItem />
+        </AutocompleteGroup>
+      </AutocompleteList>
+    </AutocompleteContent>
+  </Autocomplete>
+</template>
+```
+
 ## API Reference
 
 Each part takes a `class`. Each part with a Reka UI part also takes all its props and events.

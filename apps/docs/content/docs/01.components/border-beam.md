@@ -35,7 +35,9 @@ The CLI **adds the rules from `border-beam.css` to your global stylesheet**. You
 ::
 ::
 
-## Usage
+## Layout
+
+Import the component and wrap your content.
 
 ```vue
 <script setup lang="ts">
@@ -43,7 +45,7 @@ import { BorderBeam } from "@/components/border-beam";
 </script>
 
 <template>
-  <BorderBeam class="rounded-lg p-6">Content</BorderBeam>
+  <BorderBeam> Content </BorderBeam>
 </template>
 ```
 

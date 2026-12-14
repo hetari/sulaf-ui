@@ -5,4 +5,12 @@ export default defineItem({
   title: "Border Beam",
   description:
     "A conic beam clipped to the border ring. Set color, length, thickness, duration, and reveal modes.",
+
+  meta: {
+    docs: {
+      anatomy: `<BorderBeam>
+  Content
+</BorderBeam>`,
+    },
+  },
 });

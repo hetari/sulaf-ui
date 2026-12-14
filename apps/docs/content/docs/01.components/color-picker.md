@@ -36,18 +36,17 @@ Use `ColorPicker` to let people choose a color. `v-model` is a hex string. Put `
 ::install-tabs{item="reka/color-picker"}
 ::
 
-## Usage
+## Layout
+
+Import the parts and compose them together.
 
 ```vue
 <script setup lang="ts">
-import { ColorPicker, ColorPickerContent, ColorPickerTrigger } from "@/components/color-picker";
-import { ref } from "vue";
-
-const color = ref("#41b883");
+import { ColorPicker, ColorPickerTrigger, ColorPickerContent } from "@/components/color-picker";
 </script>
 
 <template>
-  <ColorPicker v-model="color">
+  <ColorPicker>
     <ColorPickerTrigger />
     <ColorPickerContent />
   </ColorPicker>

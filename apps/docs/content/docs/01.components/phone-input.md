@@ -48,6 +48,29 @@ align: center
 The CLI adds the `success` and `warning` colors to your CSS.
 ::
 
+## Layout
+
+Import the parts and compose them together.
+
+```vue
+<script setup lang="ts">
+import {
+  PhoneInput,
+  PhoneInputClear,
+  PhoneInputCountrySelect,
+  PhoneInputField,
+} from "@/components/phone-input";
+</script>
+
+<template>
+  <PhoneInput>
+    <PhoneInputCountrySelect />
+    <PhoneInputField />
+    <PhoneInputClear />
+  </PhoneInput>
+</template>
+```
+
 ## API Reference
 
 ::item-docs{name="reka/phone-input"}
