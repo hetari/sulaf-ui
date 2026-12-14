@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
+import { fromRoot } from "~~/shared/from-root";
+import { REGISTRY_SRC } from "~~/shared/repo-paths";
 
 import type { GroupedControls } from "./preview-controls";
 import {
@@ -158,13 +159,10 @@ const props = withDefaults(defineProps<{ color?: string[] }>(), {
   });
 
   it("reads border beam basic demo color default for the customize panel", () => {
-    const root = resolve(
-      dirname(fileURLToPath(import.meta.url)),
-      "../../../../packages/registry/src/reka",
-    );
+    const root = fromRoot(`${REGISTRY_SRC}/reka`);
     const barrel = readFileSync(resolve(root, "components/border-beam/index.ts"), "utf8");
     const types = readFileSync(resolve(root, "components/border-beam/types.ts"), "utf8");
-    const demo = readFileSync(resolve(root, "examples/border-beam/basic.vue"), "utf8");
+    const demo = readFileSync(resolve(root, "components/border-beam/examples/basic.vue"), "utf8");
     expect(inferControlsFromSource(demo, "", barrel)).toEqual({});
     const importedTypes = `${barrel}\n${types}`;
     const controls = inferControlsFromSource(demo, "", importedTypes);
@@ -177,16 +175,16 @@ const props = withDefaults(defineProps<{ color?: string[] }>(), {
   it.each(["basic", "comet", "gradient", "hover", "press", "spectrum", "theme"])(
     "offers every border beam prop, color included, in the %s demo",
     (name) => {
-      const root = resolve(
-        dirname(fileURLToPath(import.meta.url)),
-        "../../../../packages/registry/src/reka",
-      );
+      const root = fromRoot(`${REGISTRY_SRC}/reka`);
       const types = readFileSync(resolve(root, "components/border-beam/types.ts"), "utf8");
       const component = readFileSync(
         resolve(root, "components/border-beam/BorderBeam.vue"),
         "utf8",
       );
-      const demo = readFileSync(resolve(root, `examples/border-beam/${name}.vue`), "utf8");
+      const demo = readFileSync(
+        resolve(root, `components/border-beam/examples/${name}.vue`),
+        "utf8",
+      );
       const demoRoots = new Set(Object.keys(inferControlsFromSource(demo, "", types)));
       const panel = applyStructuredColorDefaults(
         inferControlsFromSource(component, "", types, demoRoots),
@@ -209,13 +207,10 @@ const props = withDefaults(defineProps<{ color?: string[] }>(), {
   );
 
   it("reads border beam theme colors as one swatch per stop", () => {
-    const root = resolve(
-      dirname(fileURLToPath(import.meta.url)),
-      "../../../../packages/registry/src/reka",
-    );
+    const root = fromRoot(`${REGISTRY_SRC}/reka`);
     const types = readFileSync(resolve(root, "components/border-beam/types.ts"), "utf8");
     const component = readFileSync(resolve(root, "components/border-beam/BorderBeam.vue"), "utf8");
-    const theme = readFileSync(resolve(root, "examples/border-beam/theme.vue"), "utf8");
+    const theme = readFileSync(resolve(root, "components/border-beam/examples/theme.vue"), "utf8");
     const next = applyStructuredColorDefaults(
       inferControlsFromSource(component, "", types),
       literalStructuredDefaults(theme),

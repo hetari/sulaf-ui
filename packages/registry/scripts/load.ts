@@ -56,7 +56,7 @@ async function loadItem(abs: string): Promise<LoadedItem> {
     (
       await glob("**/*.{vue,ts,css}", {
         cwd: dirname(abs),
-        ignore: ["item.ts", "**/*.{spec,test}.ts", "**/__tests__/**"],
+        ignore: ["item.ts", "**/*.{spec,test}.ts", "**/__tests__/**", "examples/**"],
       })
     )
       .sort()

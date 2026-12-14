@@ -18,7 +18,7 @@ function problems(
 ) {
   const root = mkdtempSync(resolve(tmpdir(), "check-"));
   const all = { "src/reka/ui/a/A.vue": good, "src/reka/ui/a/index.ts": "export {}", ...files };
-  if (demo) Object.assign(all, { "src/reka/examples/a/basic.vue": "<template />" });
+  if (demo) Object.assign(all, { "src/reka/ui/a/examples/basic.vue": "<template />" });
   for (const [path, content] of Object.entries(all)) {
     mkdirSync(dirname(resolve(root, path)), { recursive: true });
     writeFileSync(resolve(root, path), content);
@@ -31,7 +31,7 @@ function problems(
     id: "reka/a",
     dir: "src/reka/ui/a",
     files: Object.keys(all)
-      .filter((path) => path.startsWith("src/reka/ui/a/"))
+      .filter((path) => path.startsWith("src/reka/ui/a/") && !path.includes("/examples/"))
       .map((path) => ({ path, type: "registry:ui" })),
   };
   return findProblems({

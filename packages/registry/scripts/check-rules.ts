@@ -20,16 +20,9 @@ export type CheckOptions = {
 const NEEDS_DEMO = new Set(["registry:ui", "registry:block", "registry:component"]);
 const FILELESS_KINDS = new Set(["themes", "styles"]);
 
-/** Demos live beside the items of their base: `src/<base>/examples/<name>/`. */
-const demoFolder = (base: string, name: string) => `src/${base}/examples/${name}`;
-
-const hasDemo = (root: string, base: string, name: string) => {
-  const folder = resolve(root, demoFolder(base, name));
-  return (
-    existsSync(resolve(root, `${demoFolder(base, name)}-demo.vue`)) ||
-    (existsSync(folder) && readdirSync(folder).some((file) => file.endsWith(".vue")))
-  );
-};
+/** Demos live inside their item: `src/<base>/<kind>/<name>/examples/`. */
+const hasDemo = (folder: string) =>
+  existsSync(folder) && readdirSync(folder).some((file) => file.endsWith(".vue"));
 
 /** Everything that must hold before an item ships. Returns one line per problem. */
 export function findProblems({ root, items, packages, icons }: CheckOptions): string[] {
@@ -40,7 +33,7 @@ export function findProblems({ root, items, packages, icons }: CheckOptions): st
   const unreadable = new Set<string>();
   const imports: { name: string; files: { path: string }[]; registryDependencies: string[] }[] = [];
 
-  for (const { item, type, kind, base, id, dir, files } of items) {
+  for (const { item, type, kind, id, dir, files } of items) {
     const err = (message: string) => errors.push(`${id}: ${message}`);
 
     if (item.name !== basename(dir)) err(`name must equal its folder name "${basename(dir)}"`);
@@ -54,8 +47,8 @@ export function findProblems({ root, items, packages, icons }: CheckOptions): st
     if (new Set(files.map((file) => file.type)).size > 1) {
       err("every file must have the same type");
     }
-    if (NEEDS_DEMO.has(type) && !hasDemo(root, base, item.name)) {
-      err(`missing demo in ${demoFolder(base, item.name)}/`);
+    if (NEEDS_DEMO.has(type) && !hasDemo(resolve(root, dir, "examples"))) {
+      err(`missing demo in ${dir}/examples/`);
     }
 
     const length = item.description?.length ?? 0;

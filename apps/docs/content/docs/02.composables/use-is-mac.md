@@ -16,6 +16,7 @@ item: use-is-mac
 
 name: use-is-mac/basic
 align: center
+customize: true
 ---
 
 ::

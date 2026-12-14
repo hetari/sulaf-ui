@@ -3,6 +3,9 @@ import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "vitest/config";
 
+import { fromRoot } from "./shared/from-root";
+import { REGISTRY_SRC } from "./shared/repo-paths";
+
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
 
 export default defineConfig({
@@ -10,7 +13,7 @@ export default defineConfig({
     alias: [
       { find: "~~", replacement: root },
       { find: "~", replacement: resolve(root, "app") },
-      { find: "@sulaf/registry", replacement: resolve(root, "../../packages/registry/src") },
+      { find: "@sulaf/registry", replacement: fromRoot(REGISTRY_SRC) },
     ],
   },
   test: {

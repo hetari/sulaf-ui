@@ -42,7 +42,7 @@ To add a base, create `src/<base>/`, add the library to `packages/registry/packa
 - The build reads the files, `dependencies` and `registryDependencies` from the folder and its imports. List only extras in `item.ts`.
 - `description` has 40 to 160 characters.
 - `meta.docs` holds `anatomy`, `dataAttributes` and `a11y`. A `ui` item with a `useX.ts` or `context.ts` needs `a11y.keys`.
-- A `ui`, `blocks` or `components` item needs a demo in `src/<base>/examples/<name>/`.
+- A `ui`, `blocks` or `components` item needs a demo in its own `examples/` folder.
 - Keep `useX.ts` and `context.ts` free of classes and `cn()`.
 - Import npm packages that are listed in `packages/registry/package.json`.
 

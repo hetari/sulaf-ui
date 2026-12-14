@@ -2,13 +2,16 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
+import { fromRoot } from "../shared/from-root";
 import { FRONTMATTER_ITEM_RE, INSTALL_TABS_RE } from "../shared/regexp/surface";
+import { REGISTRY_DIST } from "../shared/repo-paths";
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 
-const index = JSON.parse(
-  readFileSync(path("../../../packages/registry/dist/r/index.json"), "utf8"),
-) as { id: string; type: string }[];
+const index = JSON.parse(readFileSync(fromRoot(`${REGISTRY_DIST}/r/index.json`), "utf8")) as {
+  id: string;
+  type: string;
+}[];
 
 const PAGE_TYPES = new Set([
   "registry:ui",

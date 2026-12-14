@@ -82,7 +82,7 @@ describe("${Pascal}", () => {
 `,
   );
   await put(
-    `src/${base}/examples/${name}/basic.vue`,
+    `${dir}/examples/basic.vue`,
     `<script setup lang="ts">
 import { ${Pascal} } from "@sulaf/registry/${base}/${kind}/${name}";
 </script>

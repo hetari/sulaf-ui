@@ -284,7 +284,7 @@ export default () => <div>import("@sulaf/ui/components/ui/button")</div>;
   });
   it("in demo mode maps registry aliases and records sibling items", () => {
     const r = rewriteImports(`import { Foo } from '@sulaf/registry/reka/ui/foo'`, {
-      file: "src/reka/examples/foo-demo.vue",
+      file: "src/reka/ui/foo/examples/basic.vue",
       mode: "demo",
     });
     expect(r.code).toBe(`import { Foo } from '@/registry/sulaf/ui/foo'`);

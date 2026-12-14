@@ -21,7 +21,7 @@ Two reference registries solve this:
 
 - Items live in `packages/registry/src/<base>/<kind>/<name>/`. A base is a primitive library folder, such as `reka`. The kind folders stay as they are.
 - Items that use no primitive library (hooks, lib, themes) live in the `shared` base. Any base may import a shared item. A shared item imports no other base, and a base item imports only its own base and `shared`. The import transform enforces this.
-- Demos live beside their base, in `src/<base>/examples/<name>/`.
+- Demos live inside their item, in `src/<base>/<kind>/<name>/examples/`.
 - An item's id is `<base>/<name>`, or just `<name>` in `shared`. Ids are unique; names are unique only inside a base. The id is the item's path under `/r/`:
   - `https://sulaf.dev/r/reka/autocomplete.json`
   - `https://sulaf.dev/r/use-github.json`

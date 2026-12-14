@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
+import { fromRoot } from "~~/shared/from-root";
+import { REGISTRY_SRC } from "~~/shared/repo-paths";
 import { resolveRelativeImportPath } from "~~/shared/utils/resolve-relative";
 
 import { appPathToPreviewGlobKey } from "~/lib/sources/glob-keys";
@@ -39,10 +40,7 @@ const props = withDefaults(
   });
 
   it("bundles border-beam registry props for customize filtering", async () => {
-    const root = resolve(
-      dirname(fileURLToPath(import.meta.url)),
-      "../../../../packages/registry/src/reka/components/border-beam",
-    );
+    const root = fromRoot(`${REGISTRY_SRC}/reka/components/border-beam`);
     const files: Record<string, string> = {
       [`${root}/index.ts`]: readFileSync(resolve(root, "index.ts"), "utf8"),
       [`${root}/types.ts`]: readFileSync(resolve(root, "types.ts"), "utf8"),
@@ -50,11 +48,11 @@ const props = withDefaults(
     const load = async (path: string) => files[path];
 
     const bundled = await bundlePreviewTypeSources(root, load);
-    const demoRoot = resolve(
-      dirname(fileURLToPath(import.meta.url)),
-      "../../../../packages/registry/src/reka",
+    const demoRoot = fromRoot(`${REGISTRY_SRC}/reka`);
+    const demo = readFileSync(
+      resolve(demoRoot, "components/border-beam/examples/basic.vue"),
+      "utf8",
     );
-    const demo = readFileSync(resolve(demoRoot, "examples/border-beam/basic.vue"), "utf8");
     const component = readFileSync(resolve(root, "BorderBeam.vue"), "utf8");
 
     const demoControls = inferControlsFromSource(demo, "", bundled);
@@ -74,7 +72,7 @@ const props = withDefaults(
 
   it("bundles types using preview glob keys like the docs app", async () => {
     const demoVue = appPathToPreviewGlobKey(
-      "../../packages/registry/src/reka/examples/border-beam/basic.vue",
+      "../../packages/registry/src/reka/components/border-beam/examples/basic.vue",
     );
     const beamIndex = appPathToPreviewGlobKey(
       "../../packages/registry/src/reka/components/border-beam/index.ts",
@@ -82,19 +80,19 @@ const props = withDefaults(
     const beamTypes = appPathToPreviewGlobKey(
       "../../packages/registry/src/reka/components/border-beam/types.ts",
     );
-    const registryRoot = resolve(
-      dirname(fileURLToPath(import.meta.url)),
-      "../../../../packages/registry/src/reka",
-    );
+    const registryRoot = fromRoot(`${REGISTRY_SRC}/reka`);
     const files: Record<string, string> = {
       [beamIndex]: readFileSync(resolve(registryRoot, "components/border-beam/index.ts"), "utf8"),
       [beamTypes]: readFileSync(resolve(registryRoot, "components/border-beam/types.ts"), "utf8"),
     };
     const load = async (path: string) => files[path];
 
-    const entry = resolveRelativeImportPath(demoVue, "../../components/border-beam");
+    const entry = resolveRelativeImportPath(demoVue, "..");
     const bundled = await bundlePreviewTypeSources(entry, load);
-    const demo = readFileSync(resolve(registryRoot, "examples/border-beam/basic.vue"), "utf8");
+    const demo = readFileSync(
+      resolve(registryRoot, "components/border-beam/examples/basic.vue"),
+      "utf8",
+    );
     const controls = inferControlsFromSource(demo, "", bundled);
 
     expect(controls.delay?.value).toBe(0);

@@ -25,7 +25,7 @@ Sulaf is a shadcn-vue registry: a pnpm monorepo with the registry, a shared UI p
 ## Where things live
 
 - Items: `packages/registry/src/<base>/{ui,blocks,components,hooks,lib,themes,styles}/<name>/`. A base is a primitive library (`reka`); items that need none go in `shared`.
-- Demos: `packages/registry/src/<base>/examples/<name>/`
+- Demos: `examples/` inside the item's folder
 - Docs pages: `apps/docs/content/docs/`
 - Decisions: `docs/adr/`. Full rules: `CONTRIBUTING.md`.
 
