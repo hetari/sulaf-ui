@@ -6,10 +6,15 @@ const INSTALLER_KIND = anyOf("ui", "components", "composables", "lib");
 /** A slash before a subpath, or the end of the path. */
 const slashOrEnd = anyOf("/", exactly("").at.lineEnd());
 
-/** repo-relative path of a file inside an item folder: `src/<kind>/<name>/...` */
+/** A base folder name, such as `reka`, `ark` or `shared`. */
+const BASE = oneOrMore(charNotIn("/"));
+
+/** repo-relative path of a file inside an item folder: `src/<base>/<kind>/<name>/...` */
 export const ITEM_PATH = createRegExp(
   exactly(
     "src/",
+    BASE.grouped(),
+    "/",
     ITEM_KIND.grouped(),
     "/",
     oneOrMore(charNotIn("/")).grouped(),

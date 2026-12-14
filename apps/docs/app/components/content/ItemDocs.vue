@@ -8,21 +8,23 @@ interface ItemDocsData {
 }
 
 const props = defineProps<{
-  /** Registry item name. The tables come from `meta.docs` in its item.ts. */
+  /** Registry item id, such as `reka/autocomplete`. The tables come from `meta.docs` in its item.ts. */
   name: string;
 }>();
 
 const docs = computed(() => (itemDocs as Record<string, ItemDocsData>)[props.name]);
+// `reka/foo` -> `foo`, so heading ids stay valid anchors.
+const slug = computed(() => props.name.split("/").pop()!);
 </script>
 
 <template>
   <template v-if="docs?.anatomy">
-    <ProseH3 :id="`${name}-layout`">Layout</ProseH3>
+    <ProseH3 :id="`${slug}-layout`">Layout</ProseH3>
     <DocsCodeBlock :code="docs.anatomy" language="vue" />
   </template>
 
   <template v-if="docs?.dataAttributes?.length">
-    <ProseH3 :id="`${name}-data-attributes`">Data attributes</ProseH3>
+    <ProseH3 :id="`${slug}-data-attributes`">Data attributes</ProseH3>
     <ProseTable>
       <thead>
         <ProseTr>
@@ -44,7 +46,7 @@ const docs = computed(() => (itemDocs as Record<string, ItemDocsData>)[props.nam
   </template>
 
   <template v-if="docs?.a11y">
-    <ProseH3 :id="`${name}-keyboard`">Keyboard interactions</ProseH3>
+    <ProseH3 :id="`${slug}-keyboard`">Keyboard interactions</ProseH3>
     <p class="mt-4 leading-7">
       Follows the
       <ProseA :href="docs.a11y.pattern">WAI-ARIA pattern</ProseA>.

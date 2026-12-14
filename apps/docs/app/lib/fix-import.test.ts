@@ -73,9 +73,10 @@ describe("fixImport display rewrite", () => {
     const input = [
       'import { Button } from "@sulaf/ui/components/ui/button";',
       'import { cn } from "@sulaf/ui/lib/utils";',
-      'import { Stepper } from "@sulaf/registry/ui/stepper";',
-      "import { useIsMac } from '@sulaf/registry/hooks/use-is-mac/useIsMac';",
+      'import { Stepper } from "@sulaf/registry/reka/ui/stepper";',
+      "import { useIsMac } from '@sulaf/registry/shared/hooks/use-is-mac/useIsMac';",
       'import type { BorderBeamProps } from "../../components/border-beam";',
+      'import { useGithub } from "../../../shared/hooks/use-github";',
     ].join("\n");
     expect(fixImport(input, resolveSourcesConfig().display)).toBe(
       [
@@ -84,6 +85,7 @@ describe("fixImport display rewrite", () => {
         'import { Stepper } from "@/components/ui/stepper";',
         "import { useIsMac } from '@/composables/use-is-mac/useIsMac';",
         'import type { BorderBeamProps } from "@/components/border-beam";',
+        'import { useGithub } from "@/composables/use-github";',
       ].join("\n"),
     );
   });

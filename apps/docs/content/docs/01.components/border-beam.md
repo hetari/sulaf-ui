@@ -9,7 +9,7 @@ links:
   shadcn-vue:
     Card: https://www.shadcn-vue.com/docs/components/card
     Button: https://www.shadcn-vue.com/docs/components/button
-item: border-beam
+item: reka/border-beam
 ---
 
 ::component-preview
@@ -29,7 +29,7 @@ The root is a [Reka UI Primitive](https://reka-ui.com/docs/utilities/primitive),
 
 ## Installation
 
-::install-tabs{item="border-beam"}
+::install-tabs{item="reka/border-beam"}
 ::callout{type="tip" title="Global CSS"}
 The CLI **adds the rules from `border-beam.css` to your global stylesheet**. You do not need to import a CSS file.
 ::

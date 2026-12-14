@@ -48,4 +48,17 @@ describe("findItemFileProblems", () => {
     expect(findItemFileProblems([a(["b"]), b], read)).toEqual([]);
     expect(findItemFileProblems([a(["https://sulaf.dev/r/b.json"]), b], read)).toEqual([]);
   });
+
+  it("finds a dependency by its base id before a shared item of the same name", () => {
+    const shared = { name: "b", files: [{ path: "src/a/x.ts" }] };
+    const based = { name: "reka/b", files: [{ path: "src/b/B.ts" }] };
+    const a = {
+      name: "a",
+      registryDependencies: ["https://sulaf.dev/r/reka/b.json"],
+      files: [{ path: "src/a/A.vue" }],
+    };
+    expect(findItemFileProblems([a, shared, based], read)).toMatchObject([
+      { specifier: "./x", reason: "other-item" },
+    ]);
+  });
 });

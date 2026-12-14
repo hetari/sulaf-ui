@@ -24,7 +24,7 @@ links:
     useCloned: https://vueuse.org/core/usecloned/
   libphonenumber-js:
     README: https://gitlab.com/catamphetamine/libphonenumber-js
-item: phone-input
+item: reka/phone-input
 ---
 
 ::component-preview
@@ -41,7 +41,7 @@ align: center
 
 ## Installation
 
-::install-tabs{item="phone-input"}
+::install-tabs{item="reka/phone-input"}
 ::
 
 ::callout
@@ -50,7 +50,7 @@ The CLI adds the `success` and `warning` colors to your CSS.
 
 ## API Reference
 
-::item-docs{name="phone-input"}
+::item-docs{name="reka/phone-input"}
 ::
 
 ### PhoneInput

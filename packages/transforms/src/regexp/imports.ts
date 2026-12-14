@@ -10,9 +10,16 @@ import {
 
 const ITEM_KIND = anyOf("ui", "blocks", "components", "hooks", "lib");
 
-/** `@sulaf/registry/<kind>/<name>` with nothing after the item name. */
+/** `@sulaf/registry/<base>/<kind>/<name>` with nothing after the item name. */
 export const REGISTRY_PREFIX = createRegExp(
-  exactly("@sulaf/registry/", ITEM_KIND.grouped(), "/", oneOrMore(charNotIn("/")).grouped())
+  exactly(
+    "@sulaf/registry/",
+    oneOrMore(charNotIn("/")).grouped(),
+    "/",
+    ITEM_KIND.grouped(),
+    "/",
+    oneOrMore(charNotIn("/")).grouped(),
+  )
     .at.lineStart()
     .at.lineEnd(),
 );

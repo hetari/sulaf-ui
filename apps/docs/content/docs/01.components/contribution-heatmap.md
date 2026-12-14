@@ -20,7 +20,7 @@ links:
     refDebounced: https://vueuse.org/shared/refDebounced/
   GitHub:
     Contributions API: https://github.com/grubersjoe/github-contributions-api
-item: contribution-heatmap
+item: reka/contribution-heatmap
 ---
 
 ::component-preview
@@ -37,13 +37,13 @@ customize: true
 
 ## Installation
 
-::install-tabs{item="contribution-heatmap"}
+::install-tabs{item="reka/contribution-heatmap"}
 The CLI also installs [`useGithub`](/docs/composables/use-github), which the `githubUsername` prop uses.
 ::
 
 ## API Reference
 
-::item-docs{name="contribution-heatmap"}
+::item-docs{name="reka/contribution-heatmap"}
 ::
 
 ### Heatmap

@@ -4,24 +4,28 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "pathe";
 
 import { KIND_TYPE } from "./define";
-import { root } from "./load";
+import { SHARED_BASE, root } from "./load";
 import { KEBAB_NAME } from "./regexp/items";
 
-const [name = "", kind = "ui"] = process.argv.slice(2);
-const usage = `usage: pnpm new:component <kebab-name> [${Object.keys(KIND_TYPE).join("|")}]`;
+/** Kinds that need no primitive library default to the shared base. */
+const SHARED_KINDS = new Set(["hooks", "lib", "themes", "styles"]);
+
+const [name = "", kind = "ui", base = SHARED_KINDS.has(kind) ? SHARED_BASE : "reka"] =
+  process.argv.slice(2);
+const usage = `usage: pnpm new:component <kebab-name> [${Object.keys(KIND_TYPE).join("|")}] [base: reka|${SHARED_BASE}|<library>]`;
 
 const fail = (message: string): never => {
   console.error(message);
   process.exit(1);
 };
 
-if (!KEBAB_NAME.test(name) || !(kind in KIND_TYPE)) fail(usage);
+if (!KEBAB_NAME.test(name) || !(kind in KIND_TYPE) || !KEBAB_NAME.test(base)) fail(usage);
 if (kind === "hooks" && !name.startsWith("use-")) fail("hooks are named use-<thing>");
 
 const words = name.split("-").map((word) => word[0]!.toUpperCase() + word.slice(1));
 const Pascal = words.join("");
 const camel = Pascal[0]!.toLowerCase() + Pascal.slice(1);
-const dir = `src/${kind}/${name}`;
+const dir = `src/${base}/${kind}/${name}`;
 if (existsSync(resolve(root, dir))) fail(`${dir} already exists`);
 
 const put = async (path: string, content: string) => {
@@ -30,7 +34,7 @@ const put = async (path: string, content: string) => {
   await writeFile(dest, content, { flag: "wx" });
 };
 
-const item = (extra = "") => `import { defineItem } from "../../../scripts/define";
+const item = (extra = "") => `import { defineItem } from "../../../../scripts/define";
 
 export default defineItem({
   name: "${name}",
@@ -74,9 +78,9 @@ describe("${Pascal}", () => {
 `,
   );
   await put(
-    `src/examples/${name}/basic.vue`,
+    `src/${base}/examples/${name}/basic.vue`,
     `<script setup lang="ts">
-import { ${Pascal} } from "@sulaf/registry/${kind}/${name}";
+import { ${Pascal} } from "@sulaf/registry/${base}/${kind}/${name}";
 </script>
 
 <template>

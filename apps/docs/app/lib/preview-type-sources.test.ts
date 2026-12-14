@@ -41,7 +41,7 @@ const props = withDefaults(
   it("bundles border-beam registry props for customize filtering", async () => {
     const root = resolve(
       dirname(fileURLToPath(import.meta.url)),
-      "../../../../packages/registry/src/components/border-beam",
+      "../../../../packages/registry/src/reka/components/border-beam",
     );
     const files: Record<string, string> = {
       [`${root}/index.ts`]: readFileSync(resolve(root, "index.ts"), "utf8"),
@@ -52,7 +52,7 @@ const props = withDefaults(
     const bundled = await bundlePreviewTypeSources(root, load);
     const demoRoot = resolve(
       dirname(fileURLToPath(import.meta.url)),
-      "../../../../packages/registry/src",
+      "../../../../packages/registry/src/reka",
     );
     const demo = readFileSync(resolve(demoRoot, "examples/border-beam/basic.vue"), "utf8");
     const component = readFileSync(resolve(root, "BorderBeam.vue"), "utf8");
@@ -74,17 +74,17 @@ const props = withDefaults(
 
   it("bundles types using preview glob keys like the docs app", async () => {
     const demoVue = appPathToPreviewGlobKey(
-      "../../packages/registry/src/examples/border-beam/basic.vue",
+      "../../packages/registry/src/reka/examples/border-beam/basic.vue",
     );
     const beamIndex = appPathToPreviewGlobKey(
-      "../../packages/registry/src/components/border-beam/index.ts",
+      "../../packages/registry/src/reka/components/border-beam/index.ts",
     );
     const beamTypes = appPathToPreviewGlobKey(
-      "../../packages/registry/src/components/border-beam/types.ts",
+      "../../packages/registry/src/reka/components/border-beam/types.ts",
     );
     const registryRoot = resolve(
       dirname(fileURLToPath(import.meta.url)),
-      "../../../../packages/registry/src",
+      "../../../../packages/registry/src/reka",
     );
     const files: Record<string, string> = {
       [beamIndex]: readFileSync(resolve(registryRoot, "components/border-beam/index.ts"), "utf8"),

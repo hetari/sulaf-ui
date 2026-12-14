@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -40,6 +40,15 @@ function computeDocsVersion(): string {
 }
 
 const DOCS_VERSION = computeDocsVersion();
+
+// Registry bases (`packages/registry/src/<base>/`) whose demos and components the docs load.
+// A new primitive library adds its folder name here.
+const REGISTRY_BASES = ["reka", "shared"];
+/** `packages/registry/src/<base>/<folder>` for each base that has that folder, from the repo root. */
+const registryFolders = (folder: string) =>
+  REGISTRY_BASES.map((base) => `packages/registry/src/${base}/${folder}`).filter((path) =>
+    existsSync(fromRoot(path)),
+  );
 
 // The docs pages write a placeholder. Each build fills in the URL it serves the registry from.
 const REGISTRY_URL_PLACEHOLDER = "<NUXT_PUBLIC_REGISTRY_URL>";
@@ -113,9 +122,9 @@ export default defineNuxtConfig({
   },
 
   sources: {
-    demoRoots: ["../../packages/registry/src/examples"],
+    demoRoots: registryFolders("examples").map((path) => `../../${path}`),
     uiRoots: ["../../packages/ui/src/components/ui"],
-    componentRoots: ["../../packages/registry/src/components"],
+    componentRoots: registryFolders("components").map((path) => `../../${path}`),
     installRoots: ["../../packages/ui/src", "../../packages/registry/src"],
     specifiers: {
       "@sulaf/ui/": "../../packages/ui/src",
@@ -170,8 +179,8 @@ export default defineNuxtConfig({
         clientFiles: [
           "./components/**/*.vue",
           "./pages/**/*.vue",
-          fromRoot("packages/registry/src/components/**/*.{vue,ts}"),
-          fromRoot("packages/registry/src/examples/**/*.vue"),
+          fromRoot("packages/registry/src/*/components/**/*.{vue,ts}"),
+          fromRoot("packages/registry/src/*/examples/**/*.vue"),
           fromRoot("packages/ui/src/components/ui/**/*.{vue,ts}"),
           `!**/*.{test,spec}.ts`,
           `!**/item.ts`,
@@ -249,13 +258,13 @@ export default defineNuxtConfig({
       pathPrefix: false,
       extensions: ["vue"],
     },
-    {
-      path: fromRoot("packages/registry/src/components"),
+    ...registryFolders("components").map((path) => ({
+      path: fromRoot(path),
       pathPrefix: false,
       extensions: ["vue"],
       global: true,
       ignore: ["**/*.spec.vue"],
-    },
+    })),
     {
       path: "~/components",
       ignore: ["_internal/*", "_internal/**/*", "examples/*", "examples/**/*"],

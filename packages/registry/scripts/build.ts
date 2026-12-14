@@ -10,16 +10,17 @@ import { stageRegistry } from "./staging";
 const url = process.env.SULAF_REGISTRY_URL ?? "https://sulaf.dev/r";
 // A trailing slash would double up in every item URL.
 const baseUrl = url.endsWith("/") ? url.slice(0, -1) : url;
+const homepage = process.env.SULAF_HOMEPAGE ?? "https://sulaf.dev";
 
 const items = await loadItems();
 
-const { manifest } = await stageRegistry({
+const { registries } = await stageRegistry({
   root,
   items,
   baseUrl,
-  homepage: process.env.SULAF_HOMEPAGE ?? "https://sulaf.dev",
-  build: async (cwd) => {
-    await execa("shadcn-vue", ["build", "registry.json", "--output", "../r"], {
+  homepage,
+  build: async (cwd, output) => {
+    await execa("shadcn-vue", ["build", "registry.json", "--output", output], {
       cwd,
       preferLocal: true,
       stdio: "inherit",
@@ -27,17 +28,34 @@ const { manifest } = await stageRegistry({
   },
 });
 
+const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
+const built = registries.flatMap(({ base, manifest }) =>
+  manifest.items.map((entry, i) => ({ entry, loaded: items.filter((l) => l.base === base)[i]! })),
+);
+
+// Every item of every base. `id` is the path under /r/ without `.json`.
 await writeFile(
   resolve(root, "dist/r/index.json"),
-  JSON.stringify(
-    manifest.items.map(({ name, type, title, description }) => ({
+  json(
+    built.map(({ entry: { name, type, title, description }, loaded: { id, base } }) => ({
+      id,
       name,
+      base,
       type,
       title,
       description,
     })),
-    null,
-    2,
   ),
+);
+// `shadcn-vue search @sulaf` reads `/r/registry.json`, which the shared build wrote with only its
+// own items. List every base there, named by id so `@sulaf/<id>` resolves to `/r/<id>.json`.
+await writeFile(
+  resolve(root, "dist/r/registry.json"),
+  json({
+    $schema: "https://shadcn-vue.com/schema/registry.json",
+    name: "sulaf",
+    homepage,
+    items: built.map(({ entry, loaded }) => ({ ...entry, name: loaded.id })),
+  }),
 );
 await emitAgentFiles(items, resolve(root, "dist"), baseUrl);

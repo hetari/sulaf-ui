@@ -17,8 +17,8 @@ function problems(
   { item = {}, demo = true }: { item?: Partial<ItemInput>; demo?: boolean } = {},
 ) {
   const root = mkdtempSync(resolve(tmpdir(), "check-"));
-  const all = { "src/ui/a/A.vue": good, "src/ui/a/index.ts": "export {}", ...files };
-  if (demo) Object.assign(all, { "src/examples/a/basic.vue": "<template />" });
+  const all = { "src/reka/ui/a/A.vue": good, "src/reka/ui/a/index.ts": "export {}", ...files };
+  if (demo) Object.assign(all, { "src/reka/examples/a/basic.vue": "<template />" });
   for (const [path, content] of Object.entries(all)) {
     mkdirSync(dirname(resolve(root, path)), { recursive: true });
     writeFileSync(resolve(root, path), content);
@@ -27,9 +27,11 @@ function problems(
     item: defineItem({ name: "a", description, ...item }),
     type: "registry:ui",
     kind: "ui",
-    dir: "src/ui/a",
+    base: "reka",
+    id: "reka/a",
+    dir: "src/reka/ui/a",
     files: Object.keys(all)
-      .filter((path) => path.startsWith("src/ui/a/"))
+      .filter((path) => path.startsWith("src/reka/ui/a/"))
       .map((path) => ({ path, type: "registry:ui" })),
   };
   return findProblems({
@@ -58,12 +60,12 @@ describe("findProblems", () => {
     ["an unlisted package", `import x from "left-pad";`, "add it to the registry package.json"],
     ["an unshipped file", `import x from "./missing";`, "no file found"],
   ])("rejects %s", (_, code, message) => {
-    expect(problems({ "src/ui/a/A.vue": script(code) })).toContain(message);
+    expect(problems({ "src/reka/ui/a/A.vue": script(code) })).toContain(message);
   });
 
   it("rejects a physical class unless the line says rtl-ok", () => {
     const vue = (extra: string) => ({
-      "src/ui/a/A.vue": `<template><div class="ml-2" />${extra}</template>`,
+      "src/reka/ui/a/A.vue": `<template><div class="ml-2" />${extra}</template>`,
     });
     expect(problems(vue(""))).toContain("physical direction class");
     expect(problems(vue("<!-- rtl-ok -->"))).toBe("");
@@ -79,7 +81,7 @@ describe("findProblems", () => {
   });
 
   it("keeps headless files unstyled and asks for a keyboard table", () => {
-    const found = problems({ "src/ui/a/useA.ts": `export const c = cn("p-2");` });
+    const found = problems({ "src/reka/ui/a/useA.ts": `export const c = cn("p-2");` });
     expect(found).toContain("headless");
     expect(found).toContain("a11y.keys");
   });

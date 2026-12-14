@@ -24,7 +24,7 @@ links:
     useRuntimeConfig: https://nuxt.com/docs/4.x/api/composables/use-runtime-config
   GitHub:
     REST repositories: https://docs.github.com/en/rest/repos/repos
-item: github-stars
+item: reka/github-stars
 ---
 
 ::component-preview
@@ -41,7 +41,7 @@ replay: true
 
 ## Installation
 
-::install-tabs{item="github-stars"}
+::install-tabs{item="reka/github-stars"}
 The CLI also installs [`useGithub`](/docs/composables/use-github), which gets the count.
 In Nuxt, you can also add the [`useGitHubStars`](#nuxt) composable.
 ::
@@ -123,7 +123,7 @@ replay: true
 
 `useGitHubStars` is for Nuxt only. It caches the count in `localStorage`, so a visitor does not send a request on every page load. It installs `GitHubStars` too.
 
-::install-tabs{item="github-stars-nuxt"}
+::install-tabs{item="reka/github-stars-nuxt"}
 ::
 
 ```vue

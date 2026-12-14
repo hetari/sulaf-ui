@@ -7,16 +7,16 @@ interface RegistryItem {
 }
 
 const props = defineProps<{
-  /** Registry item name. The manual steps come from its built JSON. */
+  /** Registry item id: `reka/<name>`, or `<name>` for a shared item. The manual steps come from its built JSON. */
   item: string;
 }>();
 
-const registryItems = import.meta.glob<RegistryItem>("@sulaf/registry-dist/r/*.json", {
+const registryItems = import.meta.glob<RegistryItem>("@sulaf/registry-dist/r/**/*.json", {
   import: "default",
 });
 
 const { data } = await useAsyncData(`registry-item:${props.item}`, async () => {
-  const key = Object.keys(registryItems).find((path) => path.endsWith(`/${props.item}.json`));
+  const key = Object.keys(registryItems).find((path) => path.endsWith(`/r/${props.item}.json`));
   return key ? await registryItems[key]!() : null;
 });
 
@@ -27,10 +27,11 @@ const namespace = JSON.stringify(
   2,
 );
 
-// `src/components/<name>/…` or `src/hooks/<name>/…`
+// Built paths drop the base (`src/<kind>/<name>/…`); the sources live in `src/<base>/<kind>/<name>/`.
 const folder = computed(() => {
   const [, kind, name] = data.value?.files[0]?.path.split("/") ?? [];
-  return kind === "components" ? name : `${kind}/${name}`;
+  const base = props.item.includes("/") ? props.item.split("/")[0] : "shared";
+  return `${base}/${kind}/${name}`;
 });
 
 const install = computed(() => data.value?.dependencies?.join(" "));

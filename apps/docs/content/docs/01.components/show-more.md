@@ -17,7 +17,7 @@ links:
     usePreferredReducedMotion: https://vueuse.org/core/usePreferredReducedMotion/
     reactiveOmit: https://vueuse.org/shared/reactiveomit/
     useCloned: https://vueuse.org/core/useCloned/
-item: show-more
+item: reka/show-more
 ---
 
 ::component-preview
@@ -33,12 +33,12 @@ customize: true
 
 ## Installation
 
-::install-tabs{item="show-more"}
+::install-tabs{item="reka/show-more"}
 ::
 
 ## API Reference
 
-::item-docs{name="show-more"}
+::item-docs{name="reka/show-more"}
 ::
 
 ### ShowMore

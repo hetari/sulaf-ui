@@ -126,12 +126,10 @@ async function check(row: Row, preset: string | undefined, dir: string, registry
   await writeFile(configFile, `${JSON.stringify(config, null, 2)}\n`);
   if (preset) await shadcn(["apply", preset, "--yes"], dir);
 
-  const index = await readJson<{ name: string }[]>(resolve(served, "r/index.json"));
-  const names = index.map((item) => item.name).filter((name) => !skip.includes(name));
-  await shadcn(
-    ["add", ...names.map((name) => `${registry}/${name}.json`), "--yes", "--overwrite"],
-    dir,
-  );
+  // `id` is the path under /r/: `reka/<name>`, or `<name>` for a shared item.
+  const index = await readJson<{ id: string; name: string }[]>(resolve(served, "r/index.json"));
+  const ids = index.filter((item) => !skip.includes(item.name)).map((item) => item.id);
+  await shadcn(["add", ...ids.map((id) => `${registry}/${id}.json`), "--yes", "--overwrite"], dir);
 
   // The product promises.
   const installed = await readJson<Record<string, Record<string, string>>>(
@@ -139,11 +137,11 @@ async function check(row: Row, preset: string | undefined, dir: string, registry
   );
   const packages = { ...installed.dependencies, ...installed.devDependencies };
   const itemFiles: string[] = [];
-  for (const name of names) {
-    const item = await readJson<BuiltItem>(resolve(served, `r/${name}.json`));
+  for (const id of ids) {
+    const item = await readJson<BuiltItem>(resolve(served, `r/${id}.json`));
     for (const dependency of item.dependencies ?? []) {
       const expected = dependency === ICON_PACKAGE.lucide ? ICON_PACKAGE[row.icons] : dependency;
-      if (!packages[expected]) throw new Error(`${name}: dependency ${expected} was not installed`);
+      if (!packages[expected]) throw new Error(`${id}: dependency ${expected} was not installed`);
     }
     for (const { path, type } of item.files) {
       // `src/<kind>/<item>/<file>` installs as `<folder for its type>/<item>/<file>`.

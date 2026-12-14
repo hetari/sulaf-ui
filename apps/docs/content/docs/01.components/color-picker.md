@@ -17,7 +17,7 @@ links:
   VueUse:
     reactiveOmit: https://vueuse.org/shared/reactiveomit/
     useCloned: https://vueuse.org/core/usecloned/
-item: color-picker
+item: reka/color-picker
 ---
 
 ::component-preview
@@ -33,7 +33,7 @@ Use `ColorPicker` to let people choose a color. `v-model` is a hex string. Put `
 
 ## Installation
 
-::install-tabs{item="color-picker"}
+::install-tabs{item="reka/color-picker"}
 ::
 
 ## Usage
@@ -204,7 +204,7 @@ The picker ignores other strings, such as `red`, `var(--primary)`, or `ff0000` w
 
 Every control works with the keyboard.
 
-::item-docs{name="color-picker"}
+::item-docs{name="reka/color-picker"}
 ::
 
 ## RTL

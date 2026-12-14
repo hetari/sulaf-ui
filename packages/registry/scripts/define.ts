@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { KEBAB_NAME } from "./regexp/items";
 
-/** Folder under src/ -> default registry type */
+/** Folder under src/<base>/ -> default registry type */
 export const KIND_TYPE = {
   ui: "registry:ui",
   blocks: "registry:block",
@@ -48,7 +48,7 @@ export const itemSchema = z
     /** Extras only. Imports are read from the files. */
     dependencies: z.array(z.string()).default([]),
     devDependencies: z.array(z.string()).default([]),
-    /** Extras only: `@sulaf/<name>`, an upstream name, or a URL. */
+    /** Extras only: `@sulaf/<id>` (such as `@sulaf/reka/foo` or `@sulaf/use-bar`), an upstream name, or a URL. */
     registryDependencies: z.array(z.string()).default([]),
     files: z.array(fileSchema).optional(),
     cssVars: z.record(z.string(), z.any()).optional(),

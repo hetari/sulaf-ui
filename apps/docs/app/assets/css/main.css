@@ -1,6 +1,6 @@
 @import "shadcn-vue/tailwind.css";
 @import "../../../../../packages/ui/src/styles/globals.css";
-@import "../../../../../packages/registry/src/components/border-beam/border-beam.css";
+@import "../../../../../packages/registry/src/reka/components/border-beam/border-beam.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant fixed (&:is(.layout-fixed *));

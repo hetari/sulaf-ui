@@ -17,7 +17,7 @@ links:
     reactiveOmit: https://vueuse.org/shared/reactiveomit/
     refDebounced: https://vueuse.org/shared/refdebounced/
     useFetch: https://vueuse.org/core/usefetch/
-item: autocomplete
+item: reka/autocomplete
 ---
 
 ::component-preview
@@ -36,7 +36,7 @@ For free text with suggestions, use [Reka UI Autocomplete](https://reka-ui.com/d
 
 ## Installation
 
-::install-tabs{item="autocomplete"}
+::install-tabs{item="reka/autocomplete"}
 ::
 
 ## API Reference
@@ -175,7 +175,7 @@ align: center
 
 Give the input a name with a `<label>` or `aria-label`. A placeholder is not a name.
 
-::item-docs{name="autocomplete"}
+::item-docs{name="reka/autocomplete"}
 ::
 
 ## RTL

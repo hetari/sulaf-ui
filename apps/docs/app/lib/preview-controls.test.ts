@@ -160,7 +160,7 @@ const props = withDefaults(defineProps<{ color?: string[] }>(), {
   it("reads border beam basic demo color default for the customize panel", () => {
     const root = resolve(
       dirname(fileURLToPath(import.meta.url)),
-      "../../../../packages/registry/src",
+      "../../../../packages/registry/src/reka",
     );
     const barrel = readFileSync(resolve(root, "components/border-beam/index.ts"), "utf8");
     const types = readFileSync(resolve(root, "components/border-beam/types.ts"), "utf8");
@@ -179,7 +179,7 @@ const props = withDefaults(defineProps<{ color?: string[] }>(), {
     (name) => {
       const root = resolve(
         dirname(fileURLToPath(import.meta.url)),
-        "../../../../packages/registry/src",
+        "../../../../packages/registry/src/reka",
       );
       const types = readFileSync(resolve(root, "components/border-beam/types.ts"), "utf8");
       const component = readFileSync(
@@ -211,7 +211,7 @@ const props = withDefaults(defineProps<{ color?: string[] }>(), {
   it("reads border beam theme colors as one swatch per stop", () => {
     const root = resolve(
       dirname(fileURLToPath(import.meta.url)),
-      "../../../../packages/registry/src",
+      "../../../../packages/registry/src/reka",
     );
     const types = readFileSync(resolve(root, "components/border-beam/types.ts"), "utf8");
     const component = readFileSync(resolve(root, "components/border-beam/BorderBeam.vue"), "utf8");

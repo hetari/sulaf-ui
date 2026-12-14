@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { cssSourceToRegistryCss } from "./css-to-registry";
 
 const borderBeamCss = readFileSync(
-  resolve(import.meta.dirname, "../src/components/border-beam/border-beam.css"),
+  resolve(import.meta.dirname, "../src/reka/components/border-beam/border-beam.css"),
   "utf8",
 );
 

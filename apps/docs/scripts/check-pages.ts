@@ -8,7 +8,7 @@ const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.u
 
 const index = JSON.parse(
   readFileSync(path("../../../packages/registry/dist/r/index.json"), "utf8"),
-) as { name: string; type: string }[];
+) as { id: string; type: string }[];
 
 const PAGE_TYPES = new Set([
   "registry:ui",
@@ -16,7 +16,8 @@ const PAGE_TYPES = new Set([
   "registry:component",
   "registry:hook",
 ]);
-const need = new Set(index.filter((i) => PAGE_TYPES.has(i.type)).map((i) => i.name));
+// Pages name items by id: `reka/<name>`, or `<name>` for a shared item.
+const need = new Set(index.filter((i) => PAGE_TYPES.has(i.type)).map((i) => i.id));
 
 const content = path("../content/docs");
 const pages = new Map<string, string>();

@@ -22,7 +22,7 @@ function page(loaded: LoadedItem, baseUrl: string): string {
     "## Installation",
     "",
     "```bash",
-    `npx shadcn-vue@latest add ${baseUrl}/${loaded.item.name}.json`,
+    `npx shadcn-vue@latest add ${baseUrl}/${loaded.id}.json`,
     "```",
   ];
   if (docs.anatomy) lines.push("", "## Layout", "", "```vue", docs.anatomy, "```");
@@ -53,24 +53,24 @@ function page(loaded: LoadedItem, baseUrl: string): string {
 
 /** Write what agents and the docs read, from the same items the registry is built from. */
 export async function emitAgentFiles(items: LoadedItem[], distDir: string, baseUrl: string) {
-  const all = [...items].sort((a, b) => a.item.name.localeCompare(b.item.name));
+  const all = [...items].sort((a, b) => a.id.localeCompare(b.id));
   const write = async (path: string, content: string) => {
     const dest = resolve(distDir, path);
     await mkdir(resolve(dest, ".."), { recursive: true });
     await writeFile(dest, content);
   };
 
-  const rows = all.map((i) => [`\`${i.item.name}\``, i.kind, cell(i.item.description ?? "")]);
+  const rows = all.map((i) => [`\`${i.id}\``, i.kind, cell(i.item.description ?? "")]);
 
   await Promise.all([
-    ...all.map((i) => write(`md/${i.item.name}.md`, page(i, baseUrl))),
+    ...all.map((i) => write(`md/${i.id}.md`, page(i, baseUrl))),
     write(
       "skill/items.md",
-      `# Sulaf items (generated; do not edit)\n\n${table(["Name", "Kind", "Description"], rows).join("\n")}\n`,
+      `# Sulaf items (generated; do not edit)\n\nInstall one with \`npx shadcn-vue@latest add @sulaf/<id>\`.\n\n${table(["Id", "Kind", "Description"], rows).join("\n")}\n`,
     ),
     write(
       "docs/item-docs.json",
-      JSON.stringify(Object.fromEntries(all.map((i) => [i.item.name, docsOf(i)])), null, 2),
+      JSON.stringify(Object.fromEntries(all.map((i) => [i.id, docsOf(i)])), null, 2),
     ),
   ]);
 }

@@ -3,6 +3,7 @@ import ts from "typescript";
 import { parse as parseSFC } from "vue/compiler-sfc";
 
 export type ManifestItem = {
+  /** The item id (`reka/foo`, or `use-bar` for a shared item), unique across bases. */
   name: string;
   registryDependencies?: string[];
   files: { path: string }[];
@@ -45,6 +46,16 @@ export function findItemFileProblems(
   readSource: (path: string) => string | undefined,
 ): ItemFileProblem[] {
   const byName = new Map(items.map((item) => [item.name, item]));
+  // Longest first, so `https://x/r/reka/foo.json` finds `reka/foo` before a shared `foo`.
+  const ids = [...byName.keys()].sort((a, b) => b.length - a.length);
+  /** A dependency is an id, `@sulaf/<id>`, or a published URL such as `https://sulaf.dev/r/<id>.json`. */
+  const targetOf = (dep: string) => {
+    const id = ids.find(
+      (candidate) =>
+        dep === candidate || dep === `@sulaf/${candidate}` || dep.endsWith(`/${candidate}.json`),
+    );
+    return id === undefined ? undefined : byName.get(id);
+  };
   const problems: ItemFileProblem[] = [];
 
   const reachable = (item: ManifestItem, seen = new Set<string>()): Set<string> => {
@@ -53,9 +64,7 @@ export function findItemFileProblems(
     seen.add(item.name);
     for (const file of item.files) paths.add(file.path);
     for (const dep of item.registryDependencies ?? []) {
-      // A sibling is named by its published URL, such as `https://sulaf.dev/r/<name>.json`.
-      const fileName = dep.slice(dep.lastIndexOf("/") + 1);
-      const target = byName.get(fileName.endsWith(".json") ? fileName.slice(0, -5) : fileName);
+      const target = targetOf(dep);
       if (target) for (const path of reachable(target, seen)) paths.add(path);
     }
     return paths;

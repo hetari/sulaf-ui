@@ -28,16 +28,21 @@ These rules come from [ADR-0003](docs/adr/0003-cli-behaviour.md), which records 
 ## New items
 
 ```bash
-pnpm new:component tags-input-plus          # kind: ui
+pnpm new:component tags-input-plus          # kind: ui, base: reka
 pnpm new:component use-debounce hooks       # also blocks, components, lib, themes, styles
+pnpm new:component date-picker ui ark       # a third argument picks the base
 ```
 
-An item is a folder under `packages/registry/src/<kind>/` with an `item.ts`. `registry.json` is built from it into `dist/`, so never write that file by hand.
+An item is a folder under `packages/registry/src/<base>/<kind>/` with an `item.ts`. `registry.json` is built from it into `dist/`, so never write that file by hand.
+
+A base is the primitive library the item is built on, such as `reka` ([ADR-0007](docs/adr/0007-registry-bases.md)). Hooks, lib and themes that use none go in `shared`, which is the default for those kinds. Item names are unique inside a base. An item is published at `/r/<base>/<name>.json`, or `/r/<name>.json` in `shared`.
+
+To add a base, create `src/<base>/`, add the library to `packages/registry/package.json` with `catalog:`, and add the folder name to `REGISTRY_BASES` in `apps/docs/nuxt.config.ts`.
 
 - The build reads the files, `dependencies` and `registryDependencies` from the folder and its imports. List only extras in `item.ts`.
 - `description` has 40 to 160 characters.
 - `meta.docs` holds `anatomy`, `dataAttributes` and `a11y`. A `ui` item with a `useX.ts` or `context.ts` needs `a11y.keys`.
-- A `ui`, `blocks` or `components` item needs a demo in `src/examples/<name>/`.
+- A `ui`, `blocks` or `components` item needs a demo in `src/<base>/examples/<name>/`.
 - Keep `useX.ts` and `context.ts` free of classes and `cn()`.
 - Import npm packages that are listed in `packages/registry/package.json`.
 
@@ -49,10 +54,11 @@ An item is a folder under `packages/registry/src/<kind>/` with an `item.ts`. `re
 - Put at least two files in every item folder. For a hook, add an `index.ts`.
 - Make a shared hook or lib its own item, and name it in `registryDependencies`.
 - Sibling imports such as `../github-stars` are fine. The build adds that item to `registryDependencies`.
+- An item imports items of its own base and of `shared`, such as `../../../shared/hooks/use-github`. A `shared` item imports no other base.
 
 ## Dependencies
 
-- To name a Sulaf item that you do not import, write `@sulaf/<name>`. The build turns it into an absolute URL.
+- To name a Sulaf item that you do not import, write `@sulaf/<id>`: `@sulaf/reka/<name>`, or `@sulaf/<name>` for a shared item. The build turns it into an absolute URL.
 - A bare name such as `button` means the upstream shadcn-vue component.
 - Do not pin versions. A pin replaces the user's own range.
 

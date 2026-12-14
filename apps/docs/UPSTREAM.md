@@ -17,13 +17,13 @@ When syncing upstream into `apps/docs`, bring in **app plumbing** (preview, `sou
 
 Merge by hand if upstream changed the same file.
 
-| Area          | Path                                                                       |
-| ------------- | -------------------------------------------------------------------------- |
-| Landing       | `app/pages/index.vue` (Sulaf registry homepage—not the template stub)      |
-| All docs copy | `content/docs/**`                                                          |
-| Site & SEO    | `app/lib/siteConfig.ts`, `app/app.vue`                                     |
-| Monorepo      | `nuxt.config.ts`, `package.json`, `README.md`                              |
-| Demos         | No `app/components/demo/` — demos live in `packages/registry/src/examples` |
+| Area          | Path                                                                              |
+| ------------- | --------------------------------------------------------------------------------- |
+| Landing       | `app/pages/index.vue` (Sulaf registry homepage—not the template stub)             |
+| All docs copy | `content/docs/**`                                                                 |
+| Site & SEO    | `app/lib/siteConfig.ts`, `app/app.vue`                                            |
+| Monorepo      | `nuxt.config.ts`, `package.json`, `README.md`                                     |
+| Demos         | No `app/components/demo/` — demos live in `packages/registry/src/<base>/examples` |
 
 Also skip on sync: `**/__fixtures__/**`, `bun.lock`, template `eslint.config.mjs`, bulk `git apply`, or copying upstream `content/` wholesale.
 

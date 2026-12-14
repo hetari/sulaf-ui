@@ -5,7 +5,7 @@ import { dirname, resolve } from "pathe";
 
 import { findItemFileProblems, formatItemFileProblems } from "./check-items";
 import { type RegistryCss, mergeRegistryCssFromFiles } from "./css-to-registry";
-import type { LoadedItem } from "./load";
+import { type LoadedItem, SHARED_BASE, itemId, publishedPath } from "./load";
 
 export type ManifestItem = {
   name: string;
@@ -19,6 +19,16 @@ export type ManifestItem = {
 
 export type Manifest = { items: ManifestItem[] } & Record<string, unknown>;
 
+/** One `registry.json` per base, built into its own folder under `dist/r`. */
+export type StagedRegistry = {
+  base: string;
+  /** `dist/.stage/<base>`: the rewritten files and `registry.json`. */
+  stageDir: string;
+  /** `dist/r` for the shared base, `dist/r/<base>` for the others. */
+  outDir: string;
+  manifest: Manifest;
+};
+
 export type StageOptions = {
   /** Package root, which the item paths are relative to. */
   root: string;
@@ -26,8 +36,8 @@ export type StageOptions = {
   /** Where the built JSON is served, such as `https://sulaf.dev/r`. */
   baseUrl: string;
   homepage: string;
-  /** Runs the final registry build inside the staged tree (the `shadcn-vue build` adapter). */
-  build: (stageDir: string) => Promise<void>;
+  /** Builds one staged base into `outDir` (the `shadcn-vue build` adapter). */
+  build: (stageDir: string, outDir: string) => Promise<void>;
 };
 
 /** The framework the user already has. The CLI must not install it. */
@@ -37,16 +47,17 @@ const unique = (values: string[]) => [...new Set(values)].sort();
 
 /**
  * Stage the registry: derive the manifest from the items and their imports, fold CSS files into
- * `item.css`, rewrite imports into `<root>/dist/.stage`, then hand over to `build`.
+ * `item.css`, rewrite imports into `<root>/dist/.stage/<base>`, then hand each base to `build`.
+ * Staged paths drop the base (`src/<kind>/<name>/...`), so the CLI installs every base the same way.
  */
 export async function stageRegistry({ root, items, baseUrl, homepage, build }: StageOptions) {
-  const stageDir = resolve(root, "dist/.stage");
-  const urlFor = (name: string) => `${baseUrl}/${name}.json`;
+  const urlFor = (id: string) => `${baseUrl}/${id}.json`;
   const sources = new Map<string, string>();
+  /** Source path -> rewritten code. */
   const staged = new Map<string, string>();
 
-  const names = items.map(({ item }) => item.name);
-  const duplicates = names.filter((name, i) => names.indexOf(name) !== i);
+  const ids = items.map(({ id }) => id);
+  const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (duplicates.length) throw new Error(`Duplicate item names: ${duplicates.join(", ")}`);
 
   const manifestItems: ManifestItem[] = [];
@@ -74,7 +85,7 @@ export async function stageRegistry({ root, items, baseUrl, homepage, build }: S
       }
       const result = rewriteImports(source, { file: file.path });
       primitives.push(...result.primitives);
-      siblings.push(...result.siblings.map((sibling) => sibling.name));
+      siblings.push(...result.siblings.map((sibling) => itemId(sibling.base, sibling.name)));
       packages.push(...result.packages.filter((name) => !FRAMEWORK_PACKAGES.has(name)));
       staged.set(file.path, result.code);
     }
@@ -95,7 +106,9 @@ export async function stageRegistry({ root, items, baseUrl, homepage, build }: S
           dep.startsWith("@sulaf/") ? urlFor(dep.slice("@sulaf/".length)) : dep,
         ),
       ]),
-      files: files.filter((file) => !file.path.endsWith(".css")),
+      files: files
+        .filter((file) => !file.path.endsWith(".css"))
+        .map((file) => ({ ...file, path: publishedPath(file.path) })),
       cssVars: item.cssVars,
       css: mergeRegistryCssFromFiles(item.css, cssSources),
       docs: item.docs,
@@ -105,7 +118,7 @@ export async function stageRegistry({ root, items, baseUrl, homepage, build }: S
   }
 
   const problems = findItemFileProblems(
-    items.map(({ files }, i) => ({ ...manifestItems[i]!, files })),
+    items.map(({ id, files }, i) => ({ ...manifestItems[i]!, name: id, files })),
     (path) => sources.get(path),
   );
   if (problems.length > 0) {
@@ -115,22 +128,41 @@ export async function stageRegistry({ root, items, baseUrl, homepage, build }: S
   }
 
   await rm(resolve(root, "dist"), { recursive: true, force: true });
-  await mkdir(stageDir, { recursive: true });
-  await Promise.all(
-    [...staged].map(async ([path, code]) => {
-      const dest = resolve(stageDir, path);
-      await mkdir(dirname(dest), { recursive: true });
-      await writeFile(dest, code);
-    }),
-  );
 
-  const manifest: Manifest = {
-    $schema: "https://shadcn-vue.com/schema/registry.json",
-    name: "sulaf",
-    homepage,
-    items: manifestItems,
-  };
-  await writeFile(resolve(stageDir, "registry.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-  await build(stageDir);
-  return { manifest, stageDir };
+  const bases = unique(items.map(({ base }) => base));
+  const registries: StagedRegistry[] = [];
+  for (const base of bases) {
+    const stageDir = resolve(root, "dist/.stage", base);
+    const outDir = resolve(root, "dist/r", base === SHARED_BASE ? "" : base);
+    const inBase = items.flatMap((loaded, i) => (loaded.base === base ? [i] : []));
+
+    await mkdir(stageDir, { recursive: true });
+    await Promise.all(
+      inBase
+        .flatMap((i) => items[i]!.files)
+        .filter((file) => staged.has(file.path))
+        .map(async (file) => {
+          const dest = resolve(stageDir, publishedPath(file.path));
+          await mkdir(dirname(dest), { recursive: true });
+          await writeFile(dest, staged.get(file.path)!);
+        }),
+    );
+
+    const manifest: Manifest = {
+      $schema: "https://shadcn-vue.com/schema/registry.json",
+      name: "sulaf",
+      homepage,
+      items: inBase.map((i) => manifestItems[i]!),
+    };
+    await writeFile(resolve(stageDir, "registry.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+    registries.push({ base, stageDir, outDir, manifest });
+  }
+
+  // Shared first: it builds into `dist/r`, the parent of every other base's folder.
+  for (const { stageDir, outDir } of [...registries].sort(
+    (a, b) => Number(b.base === SHARED_BASE) - Number(a.base === SHARED_BASE),
+  )) {
+    await build(stageDir, outDir);
+  }
+  return { registries };
 }

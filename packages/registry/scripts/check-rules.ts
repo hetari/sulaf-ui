@@ -6,7 +6,7 @@ import { basename, resolve } from "pathe";
 import { type IconMap, iconProblems } from "./check-icons";
 import { findItemFileProblems, formatItemFileProblems } from "./check-items";
 import { docsSchema } from "./docs-schema";
-import type { LoadedItem } from "./load";
+import { type LoadedItem, itemId } from "./load";
 import { HEADLESS_FILE, PHYSICAL_CLASS, STYLING } from "./regexp/items";
 
 export type CheckOptions = {
@@ -20,10 +20,13 @@ export type CheckOptions = {
 const NEEDS_DEMO = new Set(["registry:ui", "registry:block", "registry:component"]);
 const FILELESS_KINDS = new Set(["themes", "styles"]);
 
-const hasDemo = (root: string, name: string) => {
-  const folder = resolve(root, "src/examples", name);
+/** Demos live beside the items of their base: `src/<base>/examples/<name>/`. */
+const demoFolder = (base: string, name: string) => `src/${base}/examples/${name}`;
+
+const hasDemo = (root: string, base: string, name: string) => {
+  const folder = resolve(root, demoFolder(base, name));
   return (
-    existsSync(resolve(root, `src/examples/${name}-demo.vue`)) ||
+    existsSync(resolve(root, `${demoFolder(base, name)}-demo.vue`)) ||
     (existsSync(folder) && readdirSync(folder).some((file) => file.endsWith(".vue")))
   );
 };
@@ -37,12 +40,12 @@ export function findProblems({ root, items, packages, icons }: CheckOptions): st
   const unreadable = new Set<string>();
   const imports: { name: string; files: { path: string }[]; registryDependencies: string[] }[] = [];
 
-  for (const { item, type, kind, dir, files } of items) {
-    const err = (message: string) => errors.push(`${item.name}: ${message}`);
+  for (const { item, type, kind, base, id, dir, files } of items) {
+    const err = (message: string) => errors.push(`${id}: ${message}`);
 
     if (item.name !== basename(dir)) err(`name must equal its folder name "${basename(dir)}"`);
-    if (seen.has(item.name)) err("duplicate item name");
-    seen.add(item.name);
+    if (seen.has(id)) err("duplicate item name in its base");
+    seen.add(id);
 
     // ADR-0003, S1: one folder, one type, at least two files, or the CLI puts files elsewhere.
     if (!FILELESS_KINDS.has(kind) && files.length < 2) {
@@ -51,8 +54,8 @@ export function findProblems({ root, items, packages, icons }: CheckOptions): st
     if (new Set(files.map((file) => file.type)).size > 1) {
       err("every file must have the same type");
     }
-    if (NEEDS_DEMO.has(type) && !hasDemo(root, item.name)) {
-      err(`missing demo in src/examples/${item.name}/`);
+    if (NEEDS_DEMO.has(type) && !hasDemo(root, base, item.name)) {
+      err(`missing demo in ${demoFolder(base, item.name)}/`);
     }
 
     const length = item.description?.length ?? 0;
@@ -92,7 +95,7 @@ export function findProblems({ root, items, packages, icons }: CheckOptions): st
 
       try {
         const result = rewriteImports(source, { file: path });
-        siblings.push(...result.siblings.map((sibling) => sibling.name));
+        siblings.push(...result.siblings.map((sibling) => itemId(sibling.base, sibling.name)));
         for (const name of result.packages) {
           if (!packages.has(name)) {
             err(`${path} imports "${name}": add it to the registry package.json with "catalog:"`);
@@ -100,11 +103,11 @@ export function findProblems({ root, items, packages, icons }: CheckOptions): st
         }
       } catch (error) {
         err((error as Error).message);
-        unreadable.add(item.name);
+        unreadable.add(id);
       }
     }
     imports.push({
-      name: item.name,
+      name: id,
       files: files.filter((file) => sources.has(file.path)),
       registryDependencies: [...siblings, ...item.registryDependencies],
     });
