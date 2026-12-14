@@ -3,6 +3,6 @@
  * The installer adapter (`shadcn-import-aliases`, `shadcn-cli-runtime`) is an internal seam
  * used by the parity spec, not part of this interface.
  */
-export { rewriteImports } from "./imports";
-export type { ItemKind, RewriteResult } from "./imports";
+export { SHARED_BASE, rewriteImports } from "./imports";
+export type { ItemKind, RewriteResult, Sibling } from "./imports";
 export { normalizeUiImports } from "./normalize";

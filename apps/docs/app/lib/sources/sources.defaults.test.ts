@@ -72,20 +72,23 @@ describe("sources defaults", () => {
     );
     const source = generatePreviewGlobsModule(
       resolveSourcesConfig({
-        demoRoots: ["../../packages/registry/src/examples"],
+        demoRoots: ["../../packages/registry/src/reka/components/*/examples"],
         uiRoots: ["../../packages/ui/src/components/ui"],
-        componentRoots: ["../../packages/registry/src/components"],
+        componentRoots: ["../../packages/registry/src/reka/components"],
       }),
     );
     expect(source).toContain(
-      'import.meta.glob("../../../../packages/registry/src/examples/**/*.vue"',
+      'import.meta.glob("../../../../packages/registry/src/reka/components/*/examples/**/*.vue"',
     );
-    expect(source).toContain('"../../../../packages/registry/src/components/**/types.ts"');
+    expect(source).toContain('"../../../../packages/registry/src/reka/components/**/types.ts"');
   });
 
   it("resolves a registry example file on disk", async () => {
     await access(
-      resolve(rootDir, `../../packages/registry/src/examples/${exampleName}.vue`),
+      resolve(
+        rootDir,
+        `../../packages/registry/src/reka/components/${exampleName.replace("/", "/examples/")}.vue`,
+      ),
       constants.R_OK,
     );
   });

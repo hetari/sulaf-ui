@@ -6,11 +6,13 @@ card
 checkbox
 code-block
 collapsible
+combobox
 command
 dialog
 drawer
 dropdown-menu
 input
+input-group
 kbd
 label
 navigation-menu
@@ -24,6 +26,8 @@ sidebar
 skeleton
 slider
 sonner
+spinner
 switch
 tabs
+textarea
 tooltip

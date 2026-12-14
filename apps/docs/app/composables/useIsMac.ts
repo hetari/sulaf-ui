@@ -1,1 +1,1 @@
-export { useIsMac } from "@sulaf/registry/hooks/use-is-mac/useIsMac";
+export { useIsMac } from "@sulaf/registry/shared/hooks/use-is-mac/useIsMac";

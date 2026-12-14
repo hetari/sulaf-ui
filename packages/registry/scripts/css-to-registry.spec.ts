@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { cssSourceToRegistryCss } from "./css-to-registry";
 
 const borderBeamCss = readFileSync(
-  resolve(import.meta.dirname, "../src/components/border-beam/border-beam.css"),
+  resolve(import.meta.dirname, "../src/reka/components/border-beam/border-beam.css"),
   "utf8",
 );
 
@@ -31,5 +31,13 @@ describe("cssSourceToRegistryCss", () => {
     expect(css["@media (prefers-reduced-motion: reduce)"]).toMatchObject({
       '[data-slot="border-beam-ring"]': { display: "none !important" },
     });
+  });
+});
+
+it("keeps declarations written directly inside an at-rule", () => {
+  expect(
+    cssSourceToRegistryCss("@utility tab-4 { tab-size: 4; &::before { color: red } }"),
+  ).toEqual({
+    "@utility tab-4": { "tab-size": "4", "&::before": { color: "red" } },
   });
 });

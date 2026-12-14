@@ -2,7 +2,6 @@
 title: GitHub Stars
 description: Animated GitHub star count with NumberFlow digits, fill icon sync, burst particles, and optional live fetch from the GitHub REST API.
 new: true
-beta: true
 component: true
 links:
   Reka UI:
@@ -19,12 +18,10 @@ links:
     useTimeoutFn: https://vueuse.org/shared/useTimeoutFn/
     watchImmediate: https://vueuse.org/shared/watchImmediate/
     tryOnScopeDispose: https://vueuse.org/shared/tryOnScopeDispose/
-    useLocalStorage: https://vueuse.org/core/useLocalStorage/
-  Nuxt:
-    useAsyncData: https://nuxt.com/docs/4.x/api/composables/use-async-data
-    useRuntimeConfig: https://nuxt.com/docs/4.x/api/composables/use-runtime-config
+    useFetch: https://vueuse.org/core/useFetch/
   GitHub:
     REST repositories: https://docs.github.com/en/rest/repos/repos
+item: reka/github-stars
 ---
 
 ::component-preview
@@ -37,61 +34,97 @@ replay: true
 
 ::
 
-`GitHubStars` shows the star count of a repository. Put the number, star icon, particles, and GitHub logo inside it, in any layout. Pass a fixed `value`, or pass `username` and `repo` to get the count from GitHub in the browser. In Nuxt, you can also add [a cached fetch](#nuxt-usegithubstars).
+`GitHubStars` shows the star count of a repository. Put the number, star icon, particles, and GitHub logo inside it, in any layout. Pass a fixed `value`, or pass `username` and `repo` to get the count from GitHub in the browser.
 
 ## Installation
 
-::::doc-tabs{default-value="cli"}
-:::doc-tabs-list
-::doc-tabs-trigger{value="cli"}
-CLI
+::install-tabs{item="reka/github-stars"}
+The CLI also installs [`useGithub`](/docs/composables/use-github), which gets the count.
 ::
 
-::doc-tabs-trigger{value="manual"}
-Manual
-::
-:::
+## Layout
 
-:::doc-tabs-content{value="cli"}
-Add the component directly by registry URL:
+Import the parts and compose them together.
 
-::code-block-command{code="npx shadcn-vue@latest add https://sulaf.dev/r/github-stars.json"}
-::
+```vue
+<script setup lang="ts">
+import {
+  GitHubStars,
+  GitHubStarsIcon,
+  GitHubStarsLogo,
+  GitHubStarsNumber,
+  GitHubStarsParticles,
+} from "@/components/github-stars";
+</script>
 
-Or register the Sulaf namespace once in `components.json`, then install by name:
-
-```json
-{
-  "registries": {
-    "@sulaf": "https://sulaf.dev/r/{name}.json"
-  }
-}
+<template>
+  <GitHubStars>
+    <GitHubStarsLogo />
+    <GitHubStarsNumber />
+    <GitHubStarsParticles>
+      <GitHubStarsIcon />
+    </GitHubStarsParticles>
+  </GitHubStars>
+</template>
 ```
 
-::code-block-command{code="npx shadcn-vue@latest add @sulaf/github-stars"}
-::
-:::
+## Examples
 
-:::doc-tabs-content{value="manual"}
-::steps
-::step
-Install dependencies:
-::
+### Full numbers
 
-```bash
-npm install @number-flow/vue @vueuse/core motion-v reka-ui
-```
+Pass `format` to show `8,421` instead of the short `8.4k`.
 
-::manual-install{folder="github-stars"}
-::
+::component-preview
+---
 
-::step
-Update import paths (`@/lib/utils` and so on) to match your project setup.
-::
+name: github-stars/minimal
+customize: true
+replay: true
+---
 
 ::
-:::
-::::
+
+### Fetch from GitHub
+
+Shows the live count of a public repository. The request waits at least 0.5 s, so typing does not use up the GitHub rate limit.
+
+::component-preview
+---
+
+name: github-stars/fetch
+customize: true
+replay: true
+---
+
+::
+
+### CTA (icon only)
+
+A "Star on GitHub" button with no visible count. The star still fills and bursts.
+
+::component-preview
+---
+
+name: github-stars/cta
+customize: true
+replay: true
+---
+
+::
+
+### Colors
+
+The particles take the color of the star. Set `particlesColor` on `GitHubStarsParticles` to give them another one.
+
+::component-preview
+---
+
+name: github-stars/colors
+customize: true
+replay: true
+---
+
+::
 
 ## API Reference
 
@@ -105,7 +138,9 @@ The root. It shares the count with the parts inside it. It renders a `div` and s
 | `repo`     | `string`  | —       | Repository name for REST fetch.                                                                   |
 | `value`    | `number`  | —       | Fixed star count; when set, fetch is skipped.                                                     |
 | `delay`    | `number`  | `0`     | Seconds to wait before the count starts. A fetch always waits at least 0.5 s for input to settle. |
+| `as`       | `string`  | `"div"` | Element or component to render.                                                                   |
 | `asChild`  | `boolean` | `false` | Merge onto a single child via Reka UI `Primitive` `as-child`.                                     |
+| `class`    | `string`  | —       | Classes on the root.                                                                              |
 
 #### Slots
 
@@ -200,13 +235,11 @@ Injected by `GitHubStars` (`useGitHubStarsContext`).
 
 #### Composables and functions
 
-| Name                      | Parameters                                                      | Returns                   | Description                                                         |
-| :------------------------ | :-------------------------------------------------------------- | :------------------------ | :------------------------------------------------------------------ |
-| `fetchGitHubStarsFromUrl` | `url`: `string`, `init?`: `RequestInit`                         | `Promise<number \| null>` | GitHub REST URL; 3s timeout; `Accept: application/vnd.github+json`. |
-| `fetchGitHubRepoStars`    | `username`: `string`, `repo`: `string`, `init?`: `RequestInit`  | `Promise<number \| null>` | Standard `repos/{owner}/{repo}` URL.                                |
-| `useGitHubStarsProvider`  | `options`: `MaybeRefOrGetter<object>`                           | `GitHubStarsContext`      | Used by `GitHubStars`. Takes `username`, `repo`, `value`, `delay`.  |
-| `useGitHubStarsContext`   | —                                                               | `GitHubStarsContext`      | Inject context; throws outside `GitHubStars`.                       |
-| `useAnimatedStarCount`    | `starsSource`: `Ref<number>`, `options?`: `{ delay, duration }` | `Ref<number>`             | Counts from 0, then from old to new. In seconds. Default 0.9 s.     |
+| Name                     | Parameters                                                      | Returns              | Description                                                        |
+| :----------------------- | :-------------------------------------------------------------- | :------------------- | :----------------------------------------------------------------- |
+| `useGitHubStarsProvider` | `options`: `MaybeRefOrGetter<object>`                           | `GitHubStarsContext` | Used by `GitHubStars`. Takes `username`, `repo`, `value`, `delay`. |
+| `useGitHubStarsContext`  | —                                                               | `GitHubStarsContext` | Inject context; throws outside `GitHubStars`.                      |
+| `useAnimatedStarCount`   | `starsSource`: `Ref<number>`, `options?`: `{ delay, duration }` | `Ref<number>`        | Counts from 0, then from old to new. In seconds. Default 0.9 s.    |
 
 ### Package exports
 
@@ -217,8 +250,6 @@ import {
   GitHubStarsIcon,
   GitHubStarsParticles,
   GitHubStarsLogo,
-  fetchGitHubRepoStars,
-  fetchGitHubStarsFromUrl,
   useAnimatedStarCount,
   useGitHubStarsContext,
   useGitHubStarsProvider,
@@ -232,95 +263,3 @@ import type {
   GitHubStarsStarState,
 } from "@/components/github-stars";
 ```
-
-## Examples
-
-### Full numbers
-
-Pass `format` to show `8,421` instead of the short `8.4k`.
-
-::component-preview
----
-
-name: github-stars/minimal
-customize: true
-replay: true
----
-
-::
-
-### Fetch from GitHub
-
-Shows the live count of a public repository. The request waits at least 0.5 s, so typing does not use up the GitHub rate limit.
-
-::component-preview
----
-
-name: github-stars/fetch
-customize: true
-replay: true
----
-
-::
-
-### CTA (icon only)
-
-A "Star on GitHub" button with no visible count. The star still fills and bursts.
-
-::component-preview
----
-
-name: github-stars/cta
-customize: true
-replay: true
----
-
-::
-
-### Colors
-
-The particles take the color of the star. Set `particlesColor` on `GitHubStarsParticles` to give them another one.
-
-::component-preview
----
-
-name: github-stars/colors
-customize: true
-replay: true
----
-
-::
-
-## Nuxt: `useGitHubStars`
-
-This composable is a separate item for Nuxt only. It caches the count in `localStorage`, so a visitor does not send a request on every page load.
-
-::code-block-command{code="npx shadcn-vue@latest add @sulaf/github-stars-nuxt"}
-::
-
-```vue
-<script setup lang="ts">
-import { GitHubStars, GitHubStarsNumber } from "@/components/github-stars";
-import { useGitHubStars } from "@/components/github-stars-nuxt/useGitHubStarsNuxt";
-
-const { stars } = useGitHubStars({
-  apiUrl: "https://api.github.com/repos/hetari/sulaf-ui",
-});
-</script>
-
-<template>
-  <GitHubStars :value="stars ?? undefined">
-    <GitHubStarsNumber />
-  </GitHubStars>
-</template>
-```
-
-| Option   | Type     | Description                |
-| :------- | :------- | :------------------------- |
-| `apiUrl` | `string` | Full GitHub REST repo URL. |
-
-It returns `stars`, a `ComputedRef<number | null>`. It is `null` on the server and until a count is known, and the number shows `0`. To show a placeholder instead, check `stars == null`.
-
-- The cache key is `github-stargazers-cache:{owner/repo}`. A cached count is used for 30 minutes.
-- If a request fails, such as at the rate limit, the old cached count stays.
-- `runtimeConfig.public.githubRepo`, set to `owner/repo`, replaces the repository in `apiUrl`.

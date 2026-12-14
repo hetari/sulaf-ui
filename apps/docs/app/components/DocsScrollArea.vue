@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ScrollArea } from "@sulaf/ui/components/ui/scroll-area";
+import { ScrollBar } from "@sulaf/ui/components/ui/scroll-area";
 import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
 import type { ScrollAreaRootProps } from "reka-ui";
+import { ScrollAreaCorner, ScrollAreaRoot, ScrollAreaViewport } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
 const props = defineProps<
@@ -19,14 +20,11 @@ const delegatedProps = reactiveOmit(props, "class", "viewportClass", "horizontal
 const rootClass = computed(() => cn("docs-scroll-area-root", props.class));
 
 // Horizontal previews: contain only x-axis so wheel scroll chains to the page when y has no overflow.
-const mergedViewportClass = computed(() =>
-  cn(props.horizontal && "pb-2.5 overscroll-x-contain", props.viewportClass),
-);
-
-const fallbackViewportClass = computed(() =>
+const viewportClasses = computed(() =>
   cn(
     "size-full min-h-0 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1",
-    mergedViewportClass.value,
+    props.horizontal && "pb-2.5 overscroll-x-contain",
+    props.viewportClass,
   ),
 );
 
@@ -43,17 +41,21 @@ onNuxtReady(() => {
 </script>
 
 <template>
-  <ScrollArea
+  <ScrollAreaRoot
     v-if="rekaScrollActive"
+    data-slot="scroll-area"
     v-bind="delegatedProps"
-    :horizontal="horizontal"
-    :class="rootClass"
-    :viewport-class="mergedViewportClass"
+    :class="cn('relative', rootClass)"
   >
-    <slot />
-  </ScrollArea>
+    <ScrollAreaViewport data-slot="scroll-area-viewport" :class="viewportClasses">
+      <slot />
+    </ScrollAreaViewport>
+    <ScrollBar />
+    <ScrollBar v-if="horizontal" orientation="horizontal" />
+    <ScrollAreaCorner />
+  </ScrollAreaRoot>
   <div v-else :class="cn('relative overflow-clip', rootClass)">
-    <div :class="fallbackViewportClass">
+    <div :class="viewportClasses">
       <slot />
     </div>
   </div>

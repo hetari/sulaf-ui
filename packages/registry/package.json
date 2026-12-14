@@ -6,16 +6,20 @@
     "./*": "./src/*"
   },
   "scripts": {
-    "build": "tsx scripts/stage.ts",
+    "build": "tsx scripts/build.ts",
+    "dev": "tsx watch --include 'src/**/*' scripts/build.ts",
+    "check": "tsx scripts/check.ts && pnpm typecheck && pnpm test",
+    "new": "tsx scripts/new.ts",
     "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run",
-    "check": "pnpm typecheck && pnpm test"
+    "test": "vitest run"
   },
   "dependencies": {
     "@lucide/vue": "catalog:",
     "@number-flow/vue": "catalog:",
     "@sulaf/ui": "workspace:*",
     "@vueuse/core": "catalog:",
+    "class-variance-authority": "catalog:",
+    "libphonenumber-js": "catalog:",
     "magic-regexp": "catalog:",
     "motion-v": "catalog:",
     "reka-ui": "catalog:",
@@ -24,17 +28,19 @@
   "devDependencies": {
     "@sulaf/transforms": "workspace:*",
     "@vitejs/plugin-vue": "catalog:",
-    "@vue/test-utils": "^2.4.6",
+    "@vue/test-utils": "catalog:",
     "execa": "catalog:",
-    "jsdom": "^26.1.0",
+    "jsdom": "catalog:",
     "nuxt": "catalog:",
     "pathe": "catalog:",
     "postcss": "^8.5.19",
     "shadcn-vue": "catalog:",
+    "tinyglobby": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vitest": "^5.1.0",
-    "vue-tsc": "catalog:"
+    "vitest": "catalog:",
+    "vue-tsc": "catalog:",
+    "zod": "catalog:"
   }
 }

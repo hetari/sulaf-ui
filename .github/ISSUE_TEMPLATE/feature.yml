@@ -1,0 +1,9 @@
+name: Feature
+description: Suggest a change to an item, the docs or the build
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: What problem does it solve? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Proposed solution }

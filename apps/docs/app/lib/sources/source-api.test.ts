@@ -15,14 +15,14 @@ const rootDir = resolve(import.meta.dirname, "../../..");
 const config = resolveSourcesConfig();
 // The roots nuxt.config.ts uses: demos and UI live in the workspace packages.
 const workspace = resolveSourcesConfig({
-  demoRoots: ["../../packages/registry/src/examples"],
-  installRoots: ["../../packages/ui/src", "../../packages/registry/src"],
+  demoRoots: ["../../packages/registry/src/reka/components/*/examples"],
+  installRoots: ["../../packages/ui/src", "../../packages/registry/src/reka"],
 });
 
 describe("source API confinement", () => {
   it("returns file text for a readable source path", async () => {
     const text = await readSourceAtPath(
-      `../../packages/registry/src/examples/${exampleName}.vue`,
+      `../../packages/registry/src/reka/components/${exampleName.replace("/", "/examples/")}.vue`,
       workspace,
       rootDir,
     );

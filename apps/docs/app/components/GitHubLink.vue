@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-import { useGitHubStars } from "@sulaf/registry/components/github-stars-nuxt/useGitHubStarsNuxt";
+import { useGithub } from "@sulaf/registry/shared/hooks/use-github";
 
 import { siteConfig } from "~/lib/siteConfig";
 
-const { stars } = useGitHubStars({ apiUrl: siteConfig.links.githubAPI });
+const { stars } = useGithub({ repo: siteConfig.repo });
 
 const revealStars = shallowRef(false);
 onNuxtReady(() => {

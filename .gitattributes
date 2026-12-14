@@ -1,3 +1,6 @@
 * text=auto eol=lf
 pnpm-lock.yaml -diff linguist-generated
 packages/ui/src/components/ui/** linguist-generated=true
+skills/rules/00-project.mdc linguist-generated
+.github/copilot-instructions.md linguist-generated
+skills/sulaf/items.md linguist-generated

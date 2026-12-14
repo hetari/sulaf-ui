@@ -1,6 +1,3 @@
-import { readFileSync } from "node:fs";
-
-import { resolve } from "pathe";
 import { describe, expect, it } from "vitest";
 
 import { findItemFileProblems, relativeImports } from "./check-items";
@@ -51,21 +48,17 @@ describe("findItemFileProblems", () => {
     expect(findItemFileProblems([a(["b"]), b], read)).toEqual([]);
     expect(findItemFileProblems([a(["https://sulaf.dev/r/b.json"]), b], read)).toEqual([]);
   });
-});
 
-describe("registry.manual.json", () => {
-  it("lists every file its items import", () => {
-    const manifest = JSON.parse(
-      readFileSync(resolve(import.meta.dirname, "../registry.manual.json"), "utf8"),
-    ) as { items: Parameters<typeof findItemFileProblems>[0] };
-    const root = resolve(import.meta.dirname, "..");
-    const readDisk = (path: string) => {
-      try {
-        return readFileSync(resolve(root, path), "utf8");
-      } catch {
-        return undefined;
-      }
+  it("finds a dependency by its base id before a shared item of the same name", () => {
+    const shared = { name: "b", files: [{ path: "src/a/x.ts" }] };
+    const based = { name: "reka/b", files: [{ path: "src/b/B.ts" }] };
+    const a = {
+      name: "a",
+      registryDependencies: ["https://sulaf.dev/r/reka/b.json"],
+      files: [{ path: "src/a/A.vue" }],
     };
-    expect(findItemFileProblems(manifest.items, readDisk)).toEqual([]);
+    expect(findItemFileProblems([a, shared, based], read)).toMatchObject([
+      { specifier: "./x", reason: "other-item" },
+    ]);
   });
 });

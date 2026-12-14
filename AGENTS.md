@@ -1,0 +1,35 @@
+# Sulaf: agent instructions
+
+Sulaf is a shadcn-vue registry: a pnpm monorepo with the registry, a shared UI package and a Nuxt docs site.
+
+## Hard rules
+
+1. Never edit `packages/ui/src/components/ui/**` by hand. Run `pnpm ui:add <name>`; to change a primitive, wrap it in the item or app that needs it.
+2. Registry items import only `@sulaf/ui/components/ui/<name>`, `@sulaf/ui/lib/utils`, files of their own folder or a sibling item of their own base or `shared` by relative path, and npm packages listed in `packages/registry/package.json`. Never `@/...`.
+3. Hooks and scripts never generate or rewrite files under `src/`. Registry output goes to `packages/registry/dist` (gitignored).
+4. Icons: import from `@lucide/vue`, use them only as template tags, and only those in `packages/registry/scripts/icon-map.json`.
+5. Colors: semantic tokens only (`bg-primary`, `text-muted-foreground`). RTL: logical utilities (`ms-2`, `text-start`), never `ml-2` or `text-left`.
+6. Headless files (`use*.ts`, `context.ts`) contain no class strings.
+
+## Commands
+
+- `pnpm dev`: docs site and registry watcher; refreshes the icon map and generated files first.
+- `pnpm check`: format, lint, workspace guards, registry rules, docs pages, agent files.
+- `pnpm typecheck`, `pnpm test`.
+- `pnpm new:component <name> [ui|blocks|components|hooks|lib|themes|styles] [base]`: scaffold an item.
+- `pnpm build`: build the registry and the docs.
+- `pnpm ui:add <name>` and `pnpm ui:sync`: take primitives from upstream.
+- `pnpm agents:sync`: regenerate the rule files from this file.
+- `pnpm skill:sync`: copy the item list into the skill, after `pnpm build`.
+
+## Where things live
+
+- Items: `packages/registry/src/<base>/{ui,blocks,components,hooks,lib,themes,styles}/<name>/`. A base is a primitive library (`reka`); items that need none go in `shared`.
+- Demos: `examples/` inside the item's folder
+- Docs pages: `apps/docs/content/docs/`
+- Decisions: `docs/adr/`. Full rules: `CONTRIBUTING.md`.
+
+## Before you finish
+
+Run `pnpm check && pnpm test`.
+Commit format: `type(scope): description`, where the scope is the item or package name, `docs` or `shared`.

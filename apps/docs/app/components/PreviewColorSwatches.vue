@@ -3,7 +3,7 @@ import {
   ColorPicker,
   ColorPickerContent,
   ColorPickerTrigger,
-} from "@sulaf/registry/components/color-picker";
+} from "@sulaf/registry/reka/components/color-picker";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@sulaf/ui/components/ui/tooltip";
 
 import type { ControlValue, PreviewControl } from "~/lib/preview-controls";

@@ -22,13 +22,22 @@ const root: NavigationItem = {
   ],
 };
 
-const config = { ...NAVIGATION, pinned: { label: "Pinned", paths: ["/b", "/a", "/missing"] } };
+const config = {
+  ...NAVIGATION,
+  pinned: { label: "Pinned", paths: ["/b", "/a", "/missing"], files: [] },
+};
 
 describe("buildNavGroups", () => {
-  it("puts pinned pages first, in config order, and drops their empty folder", () => {
+  it("puts pinned pages first, in content order, and drops their empty folder", () => {
     const groups = buildNavGroups(root, config);
     expect(groups.map((group) => group.title)).toEqual(["Pinned", "Components"]);
-    expect(groups[0]!.items).toEqual([page("/b", { soon: true }), page("/a")]);
+    expect(groups[0]!.items).toEqual([page("/a"), page("/b", { soon: true })]);
+  });
+
+  it("lists pinned files after the pages, marked external", () => {
+    const files = [{ title: "llms.txt", path: "/llms.txt" }];
+    const groups = buildNavGroups(root, { ...config, pinned: { ...config.pinned, files } });
+    expect(groups[0]!.items.at(-1)).toEqual({ ...files[0], external: true });
   });
 
   it("leaves out hidden pages and hidden groups", () => {

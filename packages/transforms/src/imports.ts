@@ -13,6 +13,9 @@ import { updateImportAliases } from "./shadcn-import-aliases";
 export type RegistryItemType = RegistryItem["type"];
 export type ItemKind = "ui" | "blocks" | "components" | "hooks" | "lib";
 
+/** The base for items that use no primitive library. Any base may import it; it imports no other base. */
+export const SHARED_BASE = "shared";
+
 /** Maps Sulaf item kinds to canonical shadcn-vue registry item types. */
 export const ITEM_KIND_TO_REGISTRY_TYPE: Record<ItemKind, RegistryItemType> = {
   ui: "registry:ui",
@@ -41,12 +44,19 @@ export const KIND_ALIAS: Record<ItemKind, string> = {
   lib: DEFAULT_ALIASES.lib,
 };
 
+/** Another Sulaf item. `base` is its folder under `src/`, such as `reka` or `shared`. */
+export interface Sibling {
+  base: string;
+  kind: ItemKind;
+  name: string;
+}
+
 export interface RewriteResult {
   code: string;
   /** upstream primitives used, e.g. ["badge", "button"] -> become registryDependencies */
   primitives: NonNullable<RegistryItem["registryDependencies"]>;
   /** other Sulaf items imported -> become registryDependencies (URLs) */
-  siblings: { kind: ItemKind; name: string }[];
+  siblings: Sibling[];
   /** bare npm packages imported (never includes `vue`) -> become dependencies */
   packages: NonNullable<RegistryItem["dependencies"]>;
 }
@@ -93,13 +103,13 @@ const packageName = (s: string) =>
 
 export function rewriteImports(
   code: string,
-  // `file` is repo-relative to packages/registry, e.g. src/ui/foo/Foo.vue
+  // `file` is repo-relative to packages/registry, e.g. src/reka/ui/foo/Foo.vue
   opts: { file: string; mode?: "item" | "demo" },
 ): RewriteResult {
   const { file, mode = "item" } = opts;
   const own = file.match(ITEM_PATH);
   const primitives = new Set<string>();
-  const siblings = new Map<string, { kind: ItemKind; name: string }>();
+  const siblings = new Map<string, Sibling>();
   const packages = new Set<string>();
 
   const fail = (spec: string, why: string): never => {
@@ -188,9 +198,10 @@ export function rewriteImports(
         return fail(spec, "is only allowed in demos; items use relative imports");
       const m = spec.match(REGISTRY_PREFIX);
       if (!m) return fail(spec, "has an unknown shape");
-      const kind = m[1] as ItemKind;
-      const name = m[2]!;
-      siblings.set(`${kind}/${name}`, { kind, name });
+      const base = m[1]!;
+      const kind = m[2] as ItemKind;
+      const name = m[3]!;
+      siblings.set(`${base}/${kind}/${name}`, { base, kind, name });
       return stageSiblingImport(kind, name, "", spec);
     }
 
@@ -199,16 +210,22 @@ export function rewriteImports(
       if (!own) return spec; // demos may use relative imports freely
       const hit = join(dirname(file), spec).match(ITEM_PATH);
       if (!hit) return fail(spec, "leaves the registry source tree");
-      const kind = hit[1] as ItemKind;
-      const name = hit[2];
+      const base = hit[1]!;
+      const kind = hit[2] as ItemKind;
+      const name = hit[3];
       if (!name) return fail(spec, "leaves the registry source tree");
-      if (kind === own[1] && name === own[2]) return spec; // inside the same item: unchanged
-      siblings.set(`${kind}/${name}`, { kind, name }); // another Sulaf item
+      if (base === own[1] && kind === own[2] && name === own[3]) return spec; // same item: unchanged
+      if (base !== own[1] && base !== SHARED_BASE) {
+        return fail(
+          spec,
+          `imports the "${base}" base; an item imports only its own base or "${SHARED_BASE}"`,
+        );
+      }
+      siblings.set(`${base}/${kind}/${name}`, { base, kind, name }); // another Sulaf item
       // Preserve any subpath that comes after the item-name segment (e.g. /Bar.vue).
       const resolved = join(dirname(file), spec);
-      const subpath = resolved.slice(
-        resolved.indexOf(`/${kind}/${name}`) + `/${kind}/${name}`.length,
-      );
+      const itemDir = `/${base}/${kind}/${name}`;
+      const subpath = resolved.slice(resolved.indexOf(itemDir) + itemDir.length);
       if (INSTALLER_NESTED_KIND_DIR.test(subpath)) {
         fail(
           spec,

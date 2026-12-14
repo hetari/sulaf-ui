@@ -1,10 +1,11 @@
 import { parse as parseSfc } from "@vue/compiler-sfc";
 import {
-  RELATIVE_TYPE_IMPORT_FROM_RE,
+  TYPE_IMPORT_FROM_RE,
   VARIANT_IMPORT_RE,
   VUE_FILE_TO_INDEX_RE,
   importModuleSpecifier,
 } from "~~/shared/regexp/preview/imports";
+import { REGISTRY_SRC } from "~~/shared/repo-paths";
 import { resolveRelativeImportPath } from "~~/shared/utils/resolve-relative";
 
 import type { FlatControls } from "~/lib/preview-controls";
@@ -35,7 +36,20 @@ async function loadCvaSource(vuePath: string, source: string, rawTs: RawLoaders)
   return rawTs[sibling] ? ((await rawTs[sibling]!()) as string) : "";
 }
 
-/** Type sources the demo imports with relative `import type`, for prop inference. */
+const REGISTRY_SPECIFIER = "@sulaf/registry/";
+const REGISTRY_SOURCE_DIR = `${REGISTRY_SRC}/`;
+
+/** Glob key of a type source a demo imports: relative, or from the registry package. */
+function typeSourcePath(vuePath: string, specifier: string): string | null {
+  if (specifier.startsWith(".")) return resolveRelativeImportPath(vuePath, specifier);
+  const at = vuePath.indexOf(REGISTRY_SOURCE_DIR);
+  if (at === -1 || !specifier.startsWith(REGISTRY_SPECIFIER)) return null;
+  return (
+    vuePath.slice(0, at + REGISTRY_SOURCE_DIR.length) + specifier.slice(REGISTRY_SPECIFIER.length)
+  );
+}
+
+/** Type sources the demo imports with `import type`, for prop inference. */
 async function loadImportedTypeSources(
   vuePath: string,
   source: string,
@@ -47,13 +61,10 @@ async function loadImportedTypeSources(
   };
 
   const chunks = await Promise.all(
-    [...setupScript(source).matchAll(RELATIVE_TYPE_IMPORT_FROM_RE)].map(async (match) => {
+    [...setupScript(source).matchAll(TYPE_IMPORT_FROM_RE)].map(async (match) => {
       const specifier = importModuleSpecifier(match, 1);
-      if (!specifier) return "";
-      return await bundlePreviewTypeSources(
-        resolveRelativeImportPath(vuePath, specifier),
-        loadResolved,
-      );
+      const path = specifier ? typeSourcePath(vuePath, specifier) : null;
+      return path ? await bundlePreviewTypeSources(path, loadResolved) : "";
     }),
   );
   return chunks.filter(Boolean).join("\n");

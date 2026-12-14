@@ -74,7 +74,8 @@ export function resolveSourcesConfig(input?: SourcesConfig): ResolvedSourcesConf
     input?.specifiers === undefined ? { ...DEFAULT_SPECIFIERS } : { ...input.specifiers };
 
   const readableRoots = uniqueRoots([
-    ...demoRoots,
+    // The file system has no `*`: what can be read is the folder above it.
+    ...demoRoots.map((root) => root.split("/*")[0]!),
     ...uiRoots,
     ...componentRoots,
     ...installRoots,

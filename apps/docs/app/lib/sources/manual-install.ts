@@ -34,7 +34,8 @@ async function walkInstallFiles(
   for (const entry of entries) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
-      childDirs.push(full);
+      // Demos sit inside their item but are not part of what gets installed.
+      if (entry.name !== "examples") childDirs.push(full);
       continue;
     }
     if (!entry.isFile()) continue;

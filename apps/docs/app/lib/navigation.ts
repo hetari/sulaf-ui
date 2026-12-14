@@ -19,6 +19,8 @@ export type NavigationItem = {
   beta?: boolean;
   soon?: boolean;
   hide?: boolean;
+  /** A file outside the docs pages. Menus load it in full instead of routing to it. */
+  external?: boolean;
   navigation?: {
     title?: string;
     icon?: string;
@@ -44,18 +46,27 @@ export const NAVIGATION = {
   main: {
     docs: { name: "Docs", href: "/docs/getting-started/introduction" },
     components: { name: "Components", href: "/docs/components" },
-    animation: { name: "Animation", href: "/docs/animation" },
     composables: { name: "Composables", href: "/docs/composables" },
+    animation: { name: "Animation", href: "/docs/animation" },
   },
-  /** The first sidebar group. A page listed here leaves its content folder group. */
+  /**
+   * The first sidebar group. A page listed here leaves its content folder group.
+   * Pages show in content file order.
+   */
   pinned: {
     label: "Sections",
     paths: [
       "/docs/getting-started/introduction",
       "/docs/getting-started/installation",
+      "/docs/getting-started/registries",
       "/docs/components",
-      "/docs/animation",
       "/docs/composables",
+      "/docs/animation",
+    ],
+    /** Files listed after the pages in the same group. */
+    files: [
+      { title: "llms.txt", path: "/llms.txt" },
+      { title: "llms-full.txt", path: "/llms-full.txt" },
     ],
   },
   /** Page paths to leave out of every menu. Front matter `hide: true` does the same. */
@@ -87,9 +98,11 @@ export function buildNavGroups(
 
   const pinned: NavGroup = {
     title: config.pinned.label,
-    items: config.pinned.paths.flatMap(
-      (path) => pages.find((page) => page.path === path && isVisible(page)) ?? [],
-    ),
+    items: [
+      // In content file order, not the order of `pinned.paths`.
+      ...pages.filter((page) => config.pinned.paths.includes(page.path) && isVisible(page)),
+      ...config.pinned.files.map((file) => ({ ...file, external: true })),
+    ],
   };
 
   const groups: NavGroup[] = folders

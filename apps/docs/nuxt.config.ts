@@ -1,17 +1,21 @@
 import { createHash } from "node:crypto";
-import { readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
+import { MagicRegExpTransformPlugin } from "magic-regexp/transform";
 
 import { NAVIGATION } from "./app/lib/navigation";
 import { payloadExtractionForNuxtCommand } from "./app/lib/nuxt-payload-extraction";
 import { siteConfig } from "./app/lib/siteConfig";
+import { fromRoot } from "./shared/from-root";
 import { REKA_UI_CHUNK_RE, VUE_VENDOR_CHUNK_RE } from "./shared/regexp/path";
+import { INSTALL_TABS_RE } from "./shared/regexp/surface";
+import { REGISTRY_DIST, REGISTRY_SRC, UI_SRC } from "./shared/repo-paths";
 
-// apps/docs/nuxt.config.ts -> repo root is two levels up
-const fromRoot = (p: string) => fileURLToPath(new URL(`../../${p}`, import.meta.url));
+/** The `sources` options take paths from this app, not absolute ones. */
+const fromApp = (path: string) => `../../${path}`;
 const CONTENT_DIR = fileURLToPath(new URL("./content", import.meta.url));
 
 const compilerSfcEsmBrowser = fileURLToPath(
@@ -39,6 +43,25 @@ function computeDocsVersion(): string {
 }
 
 const DOCS_VERSION = computeDocsVersion();
+
+// Registry bases (`<REGISTRY_SRC>/<base>/`) whose demos and components the docs load.
+// A new primitive library adds its folder name here.
+const REGISTRY_BASES = ["reka", "shared"];
+/** `<REGISTRY_SRC>/<base>/<folder>` for each base that has that folder, from the repo root. */
+const registryFolders = (folder: string) =>
+  REGISTRY_BASES.map((base) => `${REGISTRY_SRC}/${base}/${folder}`).filter((path) =>
+    existsSync(fromRoot(path)),
+  );
+/** Item kinds whose items can hold an `examples/` folder of demos. */
+const DEMO_KINDS = ["ui", "blocks", "components", "hooks", "lib"];
+
+// The docs pages write a placeholder. Each build fills in the URL it serves the registry from.
+const REGISTRY_URL_PLACEHOLDER = "<NUXT_PUBLIC_REGISTRY_URL>";
+const registryUrl =
+  process.env.NUXT_PUBLIC_REGISTRY_URL || process.env.SULAF_REGISTRY_URL || "https://sulaf.dev/r";
+
+const LLMS_DESCRIPTION =
+  "Vue and Nuxt components, blocks, hooks and themes you install with the shadcn-vue CLI.";
 
 const tooltipBarrelTypeShim = fileURLToPath(
   new URL("./app/types/tooltip-barrel-shim.ts", import.meta.url),
@@ -79,22 +102,22 @@ export default defineNuxtConfig({
 
   modules: [
     "./modules/sources",
-    "magic-regexp/nuxt",
     "@vueuse/nuxt",
     "@nuxtjs/color-mode",
     "@nuxt/a11y",
     "@nuxt/hints",
     "nuxt-og-image",
     "@nuxt/content",
+    "nuxt-llms",
     "nuxt-shiki",
     "@nuxt/fonts",
     "@nuxt/image",
   ],
 
   alias: {
-    "@sulaf/ui": fromRoot("packages/ui/src"),
-    "@sulaf/registry": fromRoot("packages/registry/src"),
-    "@sulaf/registry-dist": fromRoot("packages/registry/dist"),
+    "@sulaf/ui": fromRoot(UI_SRC),
+    "@sulaf/registry": fromRoot(REGISTRY_SRC),
+    "@sulaf/registry-dist": fromRoot(REGISTRY_DIST),
     "@vue/compiler-sfc": compilerSfcEsmBrowser,
   },
 
@@ -103,17 +126,14 @@ export default defineNuxtConfig({
   },
 
   sources: {
-    demoRoots: ["../../packages/registry/src/examples"],
-    uiRoots: ["../../packages/ui/src/components/ui"],
-    componentRoots: ["../../packages/registry/src/components"],
-    installRoots: ["../../packages/ui/src", "../../packages/registry/src"],
-    display: {
-      ui: "@sulaf/ui/",
-      components: "@sulaf/registry/",
-    },
+    // `*` is the item: the demo `foo/basic` is `foo/examples/basic.vue`.
+    demoRoots: DEMO_KINDS.flatMap(registryFolders).map((path) => fromApp(`${path}/*/examples`)),
+    uiRoots: [fromApp(`${UI_SRC}/components/ui`)],
+    componentRoots: registryFolders("components").map(fromApp),
+    installRoots: [fromApp(UI_SRC), fromApp(REGISTRY_SRC)],
     specifiers: {
-      "@sulaf/ui/": "../../packages/ui/src",
-      "@sulaf/registry/": "../../packages/registry/src",
+      "@sulaf/ui/": fromApp(UI_SRC),
+      "@sulaf/registry/": fromApp(REGISTRY_SRC),
       "@/": "app",
       "~/": "app",
     },
@@ -122,7 +142,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     docsVersion: DOCS_VERSION,
     public: {
-      githubRepo: process.env.NUXT_PUBLIC_GITHUB_REPO ?? "",
+      registryUrl,
     },
   },
 
@@ -163,10 +183,11 @@ export default defineNuxtConfig({
         clientFiles: [
           "./components/**/*.vue",
           "./pages/**/*.vue",
-          fromRoot("packages/registry/src/components/**/*.{vue,ts}"),
-          fromRoot("packages/registry/src/examples/**/*.vue"),
-          fromRoot("packages/ui/src/components/ui/**/*.{vue,ts}"),
+          fromRoot(`${REGISTRY_SRC}/*/components/**/*.{vue,ts}`),
+          fromRoot(`${REGISTRY_SRC}/*/*/*/examples/**/*.vue`),
+          fromRoot(`${UI_SRC}/components/ui/**/*.{vue,ts}`),
           `!**/*.{test,spec}.ts`,
+          `!**/item.ts`,
         ],
       },
     },
@@ -219,6 +240,9 @@ export default defineNuxtConfig({
     },
     plugins: [
       tailwindcss(),
+      // Not `magic-regexp/nuxt`: it auto-imports every export, and its `sticky` flag ("y") clashes
+      // with Reka's `sticky` prop, which makes `vue-tsc` type those props as `never`.
+      MagicRegExpTransformPlugin.vite(),
       // @nuxtjs/mdc adds nested optimizeDeps entries (including `extend`, which it does not depend on).
       // They cannot resolve from this app, so Vite warns NUXT_B7002 on every dev start.
       {
@@ -237,17 +261,17 @@ export default defineNuxtConfig({
 
   components: [
     {
-      path: fromRoot("packages/ui/src/components/ui"),
+      path: fromRoot(`${UI_SRC}/components/ui`),
       pathPrefix: false,
       extensions: ["vue"],
     },
-    {
-      path: fromRoot("packages/registry/src/components"),
+    ...registryFolders("components").map((path) => ({
+      path: fromRoot(path),
       pathPrefix: false,
       extensions: ["vue"],
       global: true,
-      ignore: ["**/*.spec.vue"],
-    },
+      ignore: ["**/*.spec.vue", "**/examples/**"],
+    })),
     {
       path: "~/components",
       ignore: ["_internal/*", "_internal/**/*", "examples/*", "examples/**/*"],
@@ -321,11 +345,55 @@ export default defineNuxtConfig({
     experimental: { sqliteConnector: "better-sqlite3" },
   },
 
+  // /llms.txt and /llms-full.txt, built from the docs pages.
+  llms: {
+    domain: process.env.NUXT_SITE_URL || new URL(registryUrl).origin,
+    title: "Sulaf",
+    description: LLMS_DESCRIPTION,
+    full: { title: "Sulaf – Full Documentation", description: LLMS_DESCRIPTION },
+    sections: [
+      {
+        title: "Contact",
+        description: "Social networks",
+        links: [
+          { title: "GitHub", description: "GitHub repository", href: siteConfig.links.github },
+          { title: "X", description: "X account", href: siteConfig.links.x },
+        ],
+      },
+    ],
+  },
+
   nitro: {
     alias: {
       "@vue/compiler-sfc": compilerSfcEsmBrowser,
     },
-    publicAssets: [{ dir: fromRoot("packages/registry/dist/r"), baseURL: "/r", maxAge: 300 }],
+    // The registry and the agent files ship inside the docs deployment, so they cannot disagree.
+    publicAssets: [
+      {
+        dir: fromRoot(`${REGISTRY_DIST}/r`),
+        baseURL: "/r",
+        maxAge: 300,
+        // The dev server matches "/r" as a bare prefix, so without this it answers
+        // every path starting with "r" (such as /raw/**) with an empty 404.
+        fallthrough: process.env.NODE_ENV === "development",
+      },
+      { dir: fromRoot(`${REGISTRY_DIST}/md`), baseURL: "/md", maxAge: 300 },
+    ],
+    routeRules: {
+      // CLIs ignore CORS; browser tools need it.
+      "/r/**": {
+        headers: {
+          "access-control-allow-origin": "*",
+          "cache-control": "public, max-age=300",
+        },
+      },
+      "/md/**": {
+        headers: {
+          "content-type": "text/markdown; charset=utf-8",
+          "access-control-allow-origin": "*",
+        },
+      },
+    },
     externals: { inline: ["vue"] },
     devStorage: {
       cache: { driver: "memory" },
@@ -387,6 +455,17 @@ export default defineNuxtConfig({
   },
 
   hooks: {
+    "content:file:beforeParse"({ file }) {
+      if (!file.path?.endsWith(".md")) return;
+      // The install command is real Markdown, so Copy Page, llms.txt and search have it too.
+      file.body = file.body
+        .replace(
+          INSTALL_TABS_RE,
+          (_match, line: string, item: string) =>
+            `${line}\n\`\`\`bash\nnpx shadcn-vue@latest add ${registryUrl}/${item}.json\n\`\`\``,
+        )
+        .replaceAll(REGISTRY_URL_PLACEHOLDER, registryUrl);
+    },
     "content:file:afterParse"({ file, content }) {
       if (file.path?.endsWith(".md")) {
         try {

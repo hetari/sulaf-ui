@@ -15,10 +15,10 @@ const { data: files, error } = await useAsyncData(
 </script>
 
 <template>
-  <div v-if="error" id="manual-install" class="text-sm text-muted-foreground">
+  <div v-if="error" :id="`manual-install-${folder}`" class="text-sm text-muted-foreground">
     Could not load manual install steps.
   </div>
-  <div v-else id="manual-install">
+  <div v-else :id="`manual-install-${folder}`">
     <template v-for="file in files ?? []" :key="file.sourcePath">
       <Step>
         Create <code>{{ file.title }}</code> and paste the following code:

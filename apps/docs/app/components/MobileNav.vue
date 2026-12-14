@@ -87,6 +87,8 @@ const groups = await useNavGroups();
                 :key="item.path"
                 class="flex items-center gap-2 text-2xl font-medium"
                 :to="item.path"
+                :external="item.external"
+                :target="item.external ? '_blank' : undefined"
                 @click="open = false"
               >
                 <LucideIcon

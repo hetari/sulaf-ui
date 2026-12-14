@@ -28,7 +28,11 @@ const groups = await useNavGroups();
                 :is-active="item.path === path"
                 class="relative h-7.5 w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48"
               >
-                <NuxtLink :to="item.path">
+                <NuxtLink
+                  :to="item.path"
+                  :external="item.external"
+                  :target="item.external ? '_blank' : undefined"
+                >
                   <span class="absolute inset-0 flex w-(--sidebar-width) bg-transparent" />
                   <LucideIcon
                     v-if="item.navigation?.icon"

@@ -12,6 +12,8 @@ export default defineContentConfig({
         rawbody: z.string().optional(),
         // Library → name → URL, grouped by library under the page title.
         links: z.record(z.string(), z.record(z.string(), z.string())).optional(),
+        /** Registry item this page documents. `scripts/check-pages.ts` needs one per item. */
+        item: z.string().optional(),
         new: z.boolean().optional(),
         soon: z.boolean().optional(),
         hide: z.boolean().optional(),
