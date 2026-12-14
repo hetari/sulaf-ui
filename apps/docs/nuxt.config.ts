@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
+import { MagicRegExpTransformPlugin } from "magic-regexp/transform";
 
 import { NAVIGATION } from "./app/lib/navigation";
 import { payloadExtractionForNuxtCommand } from "./app/lib/nuxt-payload-extraction";
@@ -101,7 +102,6 @@ export default defineNuxtConfig({
 
   modules: [
     "./modules/sources",
-    "magic-regexp/nuxt",
     "@vueuse/nuxt",
     "@nuxtjs/color-mode",
     "@nuxt/a11y",
@@ -240,6 +240,9 @@ export default defineNuxtConfig({
     },
     plugins: [
       tailwindcss(),
+      // Not `magic-regexp/nuxt`: it auto-imports every export, and its `sticky` flag ("y") clashes
+      // with Reka's `sticky` prop, which makes `vue-tsc` type those props as `never`.
+      MagicRegExpTransformPlugin.vite(),
       // @nuxtjs/mdc adds nested optimizeDeps entries (including `extend`, which it does not depend on).
       // They cannot resolve from this app, so Vite warns NUXT_B7002 on every dev start.
       {
