@@ -29,8 +29,8 @@ const { registries } = await stageRegistry({
 });
 
 const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
-const built = registries.flatMap(({ base, manifest }) =>
-  manifest.items.map((entry, i) => ({ entry, loaded: items.filter((l) => l.base === base)[i]! })),
+const built = registries.flatMap(({ manifest, loaded }) =>
+  manifest.items.map((entry, i) => ({ entry, loaded: loaded[i]! })),
 );
 
 // Every item of every base. `id` is the path under /r/ without `.json`.

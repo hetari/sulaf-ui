@@ -44,6 +44,7 @@ for (const file of await glob("{apps,packages}/*/package.json")) {
     name: string;
     dependencies?: Record<string, string>;
     devDependencies?: Record<string, string>;
+    optionalDependencies?: Record<string, string>;
     peerDependencies?: Record<string, string>;
   };
   const allowed = ALLOWED[pkg.name];
@@ -51,7 +52,12 @@ for (const file of await glob("{apps,packages}/*/package.json")) {
     errors.push(`${file}: unknown workspace package "${pkg.name}" (add it to ALLOWED)`);
     continue;
   }
-  const deps = { ...pkg.dependencies, ...pkg.devDependencies, ...pkg.peerDependencies };
+  const deps = {
+    ...pkg.dependencies,
+    ...pkg.devDependencies,
+    ...pkg.optionalDependencies,
+    ...pkg.peerDependencies,
+  };
   for (const dep of Object.keys(deps)) {
     if (dep.startsWith("@sulaf/") && !allowed.includes(dep)) {
       errors.push(`${pkg.name} must not depend on ${dep}`);

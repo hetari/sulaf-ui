@@ -38,5 +38,7 @@ function onSearchTermChange(value: string) {
       )
     "
     @update:model-value="onSearchTermChange"
-  />
+  >
+    <slot />
+  </ComboboxInput>
 </template>

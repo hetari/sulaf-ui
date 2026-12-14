@@ -27,6 +27,8 @@ export type StagedRegistry = {
   /** `dist/r` for the shared base, `dist/r/<base>` for the others. */
   outDir: string;
   manifest: Manifest;
+  /** The source of each entry of `manifest.items`, in the same order. */
+  loaded: LoadedItem[];
 };
 
 export type StageOptions = {
@@ -155,7 +157,7 @@ export async function stageRegistry({ root, items, baseUrl, homepage, build }: S
       items: inBase.map((i) => manifestItems[i]!),
     };
     await writeFile(resolve(stageDir, "registry.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-    registries.push({ base, stageDir, outDir, manifest });
+    registries.push({ base, stageDir, outDir, manifest, loaded: inBase.map((i) => items[i]!) });
   }
 
   // Shared first: it builds into `dist/r`, the parent of every other base's folder.

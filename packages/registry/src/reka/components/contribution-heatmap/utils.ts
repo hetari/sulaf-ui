@@ -16,7 +16,10 @@ function toKey(date: Date): string {
   return `${date.getFullYear()}-${month}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
-/** One cell for each day, from the Sunday of the first week up to `endDate`. */
+/**
+ * One cell for each day, from the Sunday of the first week up to `endDate`. The days before
+ * `startDate` only fill that week, so they have no contributions.
+ */
 export function createHeatmapCells(options: {
   startDate: Date;
   endDate: Date;
@@ -31,10 +34,11 @@ export function createHeatmapCells(options: {
     startDate.getDate() - startDate.getDay(),
   );
   const end = new Date(endDate).setHours(23, 59, 59, 999);
+  const startKey = toKey(startDate);
 
   for (let i = 0; day.getTime() <= end; i++, day.setDate(day.getDate() + 1)) {
     const key = toKey(day);
-    const contributions = data[key] || 0;
+    const contributions = key < startKey ? 0 : data[key] || 0;
 
     cells.push({
       key,

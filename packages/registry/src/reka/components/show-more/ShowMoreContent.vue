@@ -32,7 +32,8 @@ const collapsedHeight = computed(() => measuredLine.value * root.threshold);
 
 watchEffect(() => {
   // The line, not the collapsed height, so that `threshold` 0 still gets a button.
-  if (contentHeight.value > 0 && measuredLine.value > 0) {
+  // Empty content counts too, so that its button goes away.
+  if (measuredLine.value > 0) {
     // Whole pixels, so that sub-pixel rounding does not count as overflow.
     item.isTruncated = Math.trunc(contentHeight.value) > Math.trunc(collapsedHeight.value);
   }

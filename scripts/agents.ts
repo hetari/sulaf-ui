@@ -44,7 +44,10 @@ const results = await Promise.all(
       process.stdout.write(`wrote ${file}\n`);
       return true;
     }
-    const current = await readFile(path, "utf8").catch(() => null);
+    const current = await readFile(path, "utf8").catch((error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return null;
+      throw error;
+    });
     // `skills/` is not committed yet, so a fresh clone has no copy to compare.
     if (current === content || (current === null && file.startsWith("skills/"))) return true;
     console.error(`${file} is out of date; run pnpm agents:sync`);

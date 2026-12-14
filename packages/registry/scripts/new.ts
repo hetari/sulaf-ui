@@ -26,7 +26,11 @@ const words = name.split("-").map((word) => word[0]!.toUpperCase() + word.slice(
 const Pascal = words.join("");
 const camel = Pascal[0]!.toLowerCase() + Pascal.slice(1);
 const dir = `src/${base}/${kind}/${name}`;
-if (existsSync(resolve(root, dir))) fail(`${dir} already exists`);
+// The kind is not part of an item's id, so a name is taken by any kind of the same base.
+const taken = Object.keys(KIND_TYPE)
+  .map((other) => `src/${base}/${other}/${name}`)
+  .find((path) => existsSync(resolve(root, path)));
+if (taken) fail(`${taken} already exists`);
 
 const put = async (path: string, content: string) => {
   const dest = resolve(root, path);

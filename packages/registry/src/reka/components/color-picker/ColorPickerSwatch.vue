@@ -11,6 +11,7 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
 
 <template>
   <ColorSwatch
+    v-slot="swatch"
     v-bind="forwarded"
     data-slot="color-picker-swatch"
     :class="
@@ -20,5 +21,7 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
         props.class,
       )
     "
-  />
+  >
+    <slot v-bind="swatch" />
+  </ColorSwatch>
 </template>
