@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import { ColorSwatch } from "reka-ui";
+import { reactiveOmit } from "@vueuse/core";
+import { ColorSwatch, useForwardProps } from "reka-ui";
 
 import type { ColorPickerSwatchProps } from "./types";
 
 const props = defineProps<ColorPickerSwatchProps>();
+const forwarded = useForwardProps(reactiveOmit(props, "class"));
 </script>
 
 <template>
   <ColorSwatch
+    v-bind="forwarded"
     data-slot="color-picker-swatch"
-    :color="props.color"
     :class="
       cn(
         'size-5 shrink-0 rounded-sm border border-border/60',

@@ -2,7 +2,6 @@
 title: Use Is Mac
 description: Shared Mac detection for keyboard hints, so shortcuts show ⌘ on macOS and Ctrl everywhere else.
 new: true
-beta: true
 links:
   shadcn-vue:
     Kbd: https://www.shadcn-vue.com/docs/components/kbd

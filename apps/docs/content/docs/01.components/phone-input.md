@@ -1,0 +1,278 @@
+---
+title: Phone Input
+description: Enter a phone number with a country list, formatting and validation.
+new: true
+component: true
+links:
+  Reka UI:
+    Popover: https://reka-ui.com/docs/components/popover
+    Listbox: https://reka-ui.com/docs/components/listbox
+    createContext: https://reka-ui.com/docs/utilities/create-context
+    useForwardProps: https://reka-ui.com/docs/utilities/use-forward-props
+    useForwardPropsEmits: https://reka-ui.com/docs/utilities/use-forward-props-emits
+  shadcn-vue:
+    Command: https://www.shadcn-vue.com/docs/components/command
+    Popover: https://www.shadcn-vue.com/docs/components/popover
+    Input Group: https://www.shadcn-vue.com/docs/components/input-group
+    Button: https://www.shadcn-vue.com/docs/components/button
+  VueUse:
+    reactiveOmit: https://vueuse.org/shared/reactiveomit/
+    reactivePick: https://vueuse.org/shared/reactivepick/
+    useMounted: https://vueuse.org/core/usemounted/
+    useCurrentElement: https://vueuse.org/core/usecurrentelement/
+    useNavigatorLanguage: https://vueuse.org/core/usenavigatorlanguage/
+    useCloned: https://vueuse.org/core/usecloned/
+  libphonenumber-js:
+    README: https://gitlab.com/catamphetamine/libphonenumber-js
+item: phone-input
+---
+
+::component-preview
+---
+
+name: phone-input/basic
+customize: true
+align: center
+---
+
+::
+
+`PhoneInput` collects phone numbers from many countries. It formats the number while you type. A number that starts with `+` or `00` also selects its country.
+
+## Installation
+
+::install-tabs{item="phone-input"}
+::
+
+::callout
+The CLI adds the `success` and `warning` colors to your CSS.
+::
+
+## API Reference
+
+::item-docs{name="phone-input"}
+::
+
+### PhoneInput
+
+| Prop                | Type                                              | Default          | Description                                                         |
+| :------------------ | :------------------------------------------------ | :--------------- | :------------------------------------------------------------------ |
+| `modelValue`        | `string`                                          | —                | The text in the field. `v-model`.                                   |
+| `country`           | `CountryCode`                                     | `defaultCountry` | The selected country. `v-model:country`.                            |
+| `defaultCountry`    | `CountryCode`                                     | `"YE"`           | The country to start with when `country` is empty.                  |
+| `countries`         | `CountryOption[]`                                 | All countries    | Countries in the list. See [Allowed countries](#allowed-countries). |
+| `format`            | `"international" \| "national" \| "e164"`         | `"national"`     | How the field writes the number. See [Formats](#formats).           |
+| `variant`           | `"default" \| "success" \| "warning" \| "danger"` | `"default"`      | Colors of the field.                                                |
+| `autoDetectCountry` | `boolean`                                         | `true`           | Selects the country of a number with a calling code.                |
+| `locale`            | `string`                                          | Browser language | Language of the country names.                                      |
+| `placeholder`       | `string`                                          | `"Phone number"` | Placeholder of the field.                                           |
+| `name`              | `string`                                          | `"phone"`        | Name of the input, for forms.                                       |
+| `autocomplete`      | `string`                                          | `"tel"`          | Autocomplete hint of the input.                                     |
+| `required`          | `boolean`                                         | `false`          | Marks the input as required.                                        |
+| `disabled`          | `boolean`                                         | `false`          | Turns off every part.                                               |
+| `class`             | `string`                                          | —                | Classes on the wrapper.                                             |
+
+| Emit                | Payload               | Description                                  |
+| :------------------ | :-------------------- | :------------------------------------------- |
+| `update:modelValue` | `string \| undefined` | The number changed.                          |
+| `update:country`    | `CountryCode`         | The country changed.                         |
+| `countryChange`     | `CountryCode`         | The user or a typed number picked a country. |
+| `clear`             | —                     | The user cleared the field.                  |
+
+`v-model` holds the text in the field, such as `(415) 555-2671`. To get the E.164 number, call `parsePhone(phone, country)?.number`. A native form submit also sends the text in the field.
+
+The default slot takes the parts.
+
+### PhoneInputField
+
+A `tel` input. It takes all input attributes and events.
+
+| Prop       | Type      | Default | Description              |
+| :--------- | :-------- | :------ | :----------------------- |
+| `disabled` | `boolean` | `false` | Disables the field only. |
+| `class`    | `string`  | —       | Classes on the input.    |
+
+The field sets `aria-invalid` when `variant` is `danger`. Set `aria-invalid` yourself to change that.
+
+### PhoneInputCountrySelect
+
+It takes all [Reka UI Popover root](https://reka-ui.com/docs/components/popover#root) and [content](https://reka-ui.com/docs/components/popover#content) props and events, except `sticky`. Other attributes go to the button.
+
+| Prop              | Type      | Default   | Description                                |
+| :---------------- | :-------- | :-------- | :----------------------------------------- |
+| `showCountryName` | `boolean` | `false`   | Shows names on the button and in the list. |
+| `align`           | `string`  | `"start"` | Alignment of the list.                     |
+| `class`           | `string`  | —         | Classes on the button.                     |
+
+### PhoneInputClear
+
+Shows when the field has a value. It takes the [InputGroupButton](https://www.shadcn-vue.com/docs/components/input-group) props `variant`, `size`, `as` and `asChild`, and `class`. `size` is `"icon-sm"` by default. The slot replaces the icon.
+
+### PhoneFieldCountryFlag
+
+An emoji flag. Some systems, such as Windows, show two letters in place of it.
+
+| Prop          | Type          | Default | Description                                     |
+| :------------ | :------------ | :------ | :---------------------------------------------- |
+| `countryCode` | `CountryCode` | —       | Country of the flag.                            |
+| `alt`         | `string`      | —       | Name of the flag. Without it, it is decoration. |
+| `class`       | `string`      | —       | Classes on the flag.                            |
+
+### Functions
+
+| Function                      | Signature                                         | Description                                     |
+| :---------------------------- | :------------------------------------------------ | :---------------------------------------------- |
+| `validatePhoneNumber`         | `(phone, country?) => PhoneValidationResult`      | Success, or why it failed. Empty text passes.   |
+| `getPhoneValidationState`     | `(phone, country?) => PhoneValidationState`       | `"empty"`, `"valid"`, or the error.             |
+| `parsePhone`                  | `(value, countryCode) => PhoneNumber \| null`     | Parses a number.                                |
+| `formatPhoneNumber`           | `(phone, countryCode, format) => string \| null`  | Formats a parsed number.                        |
+| `formatPhoneInputAsYouType`   | `(raw, countryCode) => string`                    | Formats a half-typed number.                    |
+| `detectCountryFromPhoneInput` | `(value, countryOptions?) => CountryCode \| null` | Reads the country from `+` or `00` numbers.     |
+| `buildCountryOptions`         | `(locale?) => CountryOption[]`                    | All countries with name, flag and calling code. |
+| `getFlagUnicode`              | `(countryCode) => string`                         | Flag emoji.                                     |
+
+#### Exported types
+
+| Name                           | Shape                                             | Description                      |
+| :----------------------------- | :------------------------------------------------ | :------------------------------- |
+| `PhoneInputProps`              | Props of the root                                 | See **PhoneInput**.              |
+| `PhoneInputClearProps`         | `{ variant, size, class, as, asChild }`           | See **PhoneInputClear**.         |
+| `PhoneInputEmits`              | Events of the root                                | See **PhoneInput**.              |
+| `PhoneInputCountrySelectProps` | Popover props and `showCountryName`               | See **PhoneInputCountrySelect**. |
+| `PhoneInputFieldProps`         | `{ class, disabled }`                             | See **PhoneInputField**.         |
+| `PhoneFieldCountryFlagProps`   | `{ countryCode, alt, class }`                     | See **PhoneFieldCountryFlag**.   |
+| `PhoneInputVariant`            | `"default" \| "success" \| "warning" \| "danger"` | Variant names.                   |
+| `PhoneFormat`                  | `"international" \| "national" \| "e164"`         | Format names.                    |
+| `CountryOption`                | `{ code, label, callingCode }`                    | One country in the list.         |
+| `CountryCode`                  | From `libphonenumber-js`                          | Two-letter country code.         |
+| `PhoneValidationError`         | `"TOO_SHORT" \| "TOO_LONG" \| ...`                | Why a number is not valid.       |
+| `PhoneValidationResult`        | `{ success: true } \| { success: false, error }`  | Result of `validatePhoneNumber`. |
+| `PhoneValidationState`         | `"empty" \| "valid" \| PhoneValidationError`      | State of a number.               |
+
+### Package exports
+
+The `phoneInput…Variants` names are the class variants of the parts.
+
+```typescript
+import {
+  PhoneFieldCountryFlag,
+  PhoneInput,
+  PhoneInputClear,
+  PhoneInputCountrySelect,
+  PhoneInputField,
+  buildCountryOptions,
+  detectCountryFromPhoneInput,
+  formatPhoneInputAsYouType,
+  formatPhoneNumber,
+  getFlagUnicode,
+  getPhoneValidationState,
+  parsePhone,
+  phoneInputClearVariants,
+  phoneInputCountrySelectVariants,
+  phoneInputFieldVariants,
+  phoneInputVariants,
+  validatePhoneNumber,
+} from "@/components/phone-input";
+
+export type {
+  CountryCode,
+  CountryOption,
+  PhoneFieldCountryFlagProps,
+  PhoneFormat,
+  PhoneInputClearProps,
+  PhoneInputCountrySelectProps,
+  PhoneInputEmits,
+  PhoneInputFieldProps,
+  PhoneInputProps,
+  PhoneInputVariant,
+  PhoneValidationError,
+  PhoneValidationResult,
+  PhoneValidationState,
+} from "@/components/phone-input";
+```
+
+## Examples
+
+### Allowed countries
+
+Filter `buildCountryOptions` and pass the result to `countries`. Pass your locale to the function, because `locale` does not rename a list that you supply.
+
+::component-preview
+---
+
+name: phone-input/countries
+customize: true
+align: center
+---
+
+::
+
+### Variants
+
+Show a success, warning or danger state.
+
+::component-preview
+---
+
+name: phone-input/variants
+customize: true
+align: center
+---
+
+::
+
+### Validation
+
+Pick the variant from `getPhoneValidationState`.
+
+::component-preview
+---
+
+name: phone-input/validation
+customize: true
+align: center
+---
+
+::
+
+### Formats
+
+The field applies `format` when it loses focus, and when the country or the format changes.
+
+::component-preview
+---
+
+name: phone-input/format
+customize: true
+align: center
+---
+
+::
+
+### Disabled
+
+Turn off the whole field.
+
+::component-preview
+---
+
+name: phone-input/disabled
+customize: true
+align: center
+---
+
+::
+
+## Accessibility
+
+Give the field a name with a `<label>` or `aria-label`. A placeholder is not a name.
+
+## RTL
+
+Pass the direction to Reka with `ConfigProvider`, so the list lines up with the field. The number stays left to right.
+
+```vue
+<ConfigProvider dir="rtl">
+  <PhoneInput />
+</ConfigProvider>
+```

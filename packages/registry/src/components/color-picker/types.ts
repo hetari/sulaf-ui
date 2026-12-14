@@ -1,4 +1,4 @@
-import type { Color, PopoverContentProps, PopoverRootProps } from "reka-ui";
+import type { Color, ColorSwatchProps, PopoverContentProps, PopoverRootProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
 export type ColorPickerRootProps = PopoverRootProps & {
@@ -24,7 +24,7 @@ export type ColorPickerTriggerProps = {
   ariaLabel?: string;
 };
 
-export type ColorPickerSwatchProps = {
+export type ColorPickerSwatchProps = ColorSwatchProps & {
   /** CSS color string or a Reka UI `Color`. */
   color: string | Color;
   class?: HTMLAttributes["class"];

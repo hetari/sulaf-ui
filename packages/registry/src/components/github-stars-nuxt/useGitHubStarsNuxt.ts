@@ -1,8 +1,8 @@
 import { StorageSerializers, useLocalStorage, useMounted } from "@vueuse/core";
-import { useAsyncData, useRuntimeConfig } from "nuxt/app";
+import { useRuntimeConfig } from "nuxt/app";
 import { computed, watch } from "vue";
 
-import { fetchGitHubStarsFromUrl } from "../github-stars/useGitHubStars";
+import { useGithub } from "../../hooks/use-github";
 
 const CACHE_TTL_MS = 1000 * 60 * 30;
 const GITHUB_REPOS_API_PREFIX = "https://api.github.com/repos/";
@@ -39,41 +39,20 @@ export function useGitHubStars(options: UseGitHubStarsOptions) {
     serializer: StorageSerializers.object,
   });
 
-  const { data } = useAsyncData(
-    `github-stars:${apiUrl}`,
-    // A failed request, such as a rate limit, keeps the old count.
-    async () => ({
-      stars: (await fetchGitHubStarsFromUrl(apiUrl)) ?? cached.value?.count ?? null,
-    }),
-    {
-      server: false,
-      lazy: true,
-      default: () => ({ stars: null as number | null }),
-      getCachedData(key, nuxtApp) {
-        const mem = nuxtApp.payload.data[key] ?? nuxtApp.static.data[key];
-        if (mem && typeof mem.stars === "number") return mem;
-        if (import.meta.client && isFreshCache(cached.value)) {
-          return { stars: cached.value.count };
-        }
-      },
-      enabled: computed(() => import.meta.client && Boolean(apiUrl) && !isFreshCache(cached.value)),
-    },
-  );
+  // A fresh count needs no request. A failed request, such as a rate limit, keeps the old count.
+  const { stars: fetched } = useGithub({
+    repoEndpoint: isFreshCache(cached.value) ? undefined : apiUrl,
+  });
 
-  watch(
-    () => data.value?.stars,
-    (stars) => {
-      if (typeof stars === "number") {
-        cached.value = { count: stars, timestamp: Date.now() };
-      }
-    },
-  );
+  watch(fetched, (count) => {
+    if (count !== null) cached.value = { count, timestamp: Date.now() };
+  });
 
   // The server has no localStorage, so the first client render must not use it either.
   const mounted = useMounted();
 
   const stars = computed(() =>
-    mounted.value ? (data.value?.stars ?? cached.value?.count ?? null) : null,
+    mounted.value ? (fetched.value ?? cached.value?.count ?? null) : null,
   );
 
   return { stars };

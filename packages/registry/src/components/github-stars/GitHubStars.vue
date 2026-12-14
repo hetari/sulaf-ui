@@ -1,13 +1,18 @@
 <script setup lang="ts">
-import { Primitive } from "reka-ui";
+import { cn } from "@sulaf/ui/lib/utils";
+import { reactiveOmit } from "@vueuse/core";
+import { Primitive, useForwardProps } from "reka-ui";
 
 import type { GitHubStarsProps } from "./types";
 import { useGitHubStarsProvider } from "./useGitHubStars";
 
 const props = withDefaults(defineProps<GitHubStarsProps>(), {
   delay: 0,
-  asChild: false,
+  as: "div",
 });
+const forwarded = useForwardProps(
+  reactiveOmit(props, "class", "username", "repo", "value", "delay"),
+);
 
 const { isLoading } = useGitHubStarsProvider(() => ({
   username: props.username,
@@ -19,9 +24,9 @@ const { isLoading } = useGitHubStarsProvider(() => ({
 
 <template>
   <Primitive
-    as="div"
+    v-bind="forwarded"
     data-slot="github-stars"
-    :as-child="props.asChild"
+    :class="cn(props.class)"
     :aria-busy="isLoading || undefined"
   >
     <slot />

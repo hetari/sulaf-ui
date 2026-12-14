@@ -4,8 +4,6 @@ export { default as GitHubStarsIcon } from "./GitHubStarsIcon.vue";
 export { default as GitHubStarsParticles } from "./GitHubStarsParticles.vue";
 export { default as GitHubStarsLogo } from "./GitHubStarsLogo.vue";
 export {
-  fetchGitHubRepoStars,
-  fetchGitHubStarsFromUrl,
   useAnimatedStarCount,
   useGitHubStarsContext,
   useGitHubStarsProvider,

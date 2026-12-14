@@ -1,21 +1,25 @@
 <script setup lang="ts">
+import { cn } from "@sulaf/ui/lib/utils";
 import { motion, useReducedMotion } from "motion-v";
-import { computed } from "vue";
+import { type HTMLAttributes, computed } from "vue";
 
 import type { GitHubStarsParticlesProps } from "./types";
 import { toCssColor, useGitHubStarsContext } from "./useGitHubStars";
 
-const props = withDefaults(defineProps<GitHubStarsParticlesProps>(), {
-  particlesSize: 4,
-  particlesCount: 6,
-  particlesRadius: 30,
-  particlesSpread: 360,
-  particlesDuration: 0.8,
-  particlesHoldDelay: 0.05,
-  particlesDelay: 0,
-  particlesOrder: "random",
-  particlesInherit: false,
-});
+const props = withDefaults(
+  defineProps<GitHubStarsParticlesProps & { class?: HTMLAttributes["class"] }>(),
+  {
+    particlesSize: 4,
+    particlesCount: 6,
+    particlesRadius: 30,
+    particlesSpread: 360,
+    particlesDuration: 0.8,
+    particlesHoldDelay: 0.05,
+    particlesDelay: 0,
+    particlesOrder: "random",
+    particlesInherit: false,
+  },
+);
 
 const { isComplete, star } = useGitHubStarsContext();
 const reduce = useReducedMotion();
@@ -66,7 +70,7 @@ const particles = computed(() => {
 </script>
 
 <template>
-  <div data-slot="github-stars-particles" class="relative">
+  <div data-slot="github-stars-particles" :class="cn('relative', props.class)">
     <slot />
     <motion.div
       v-for="(particle, index) in show ? particles : []"

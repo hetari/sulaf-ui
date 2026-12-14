@@ -17,8 +17,10 @@ import {
   ref,
   shallowRef,
   toValue,
+  watch,
 } from "vue";
 
+import { useGithub } from "../../hooks/use-github";
 import {
   type GitHubStarsContext,
   type GitHubStarsStarState,
@@ -31,39 +33,19 @@ const COUNT_DURATION = 900;
 /** Milliseconds. Waits for typing to stop, so a bound input does not use up the API rate limit. */
 const FETCH_DEBOUNCE = 500;
 
-export async function fetchGitHubStarsFromUrl(
-  url: string,
-  init?: RequestInit,
-): Promise<number | null> {
-  try {
-    const response = await fetch(url, {
-      headers: { Accept: "application/vnd.github+json" },
-      ...init,
-      // A caller's signal adds to the 3 s timeout; it does not replace it.
-      signal: init?.signal
-        ? AbortSignal.any([init.signal, AbortSignal.timeout(3000)])
-        : AbortSignal.timeout(3000),
-    });
-    if (!response.ok) return null;
-    const data: { stargazers_count?: unknown } = await response.json();
-    return typeof data.stargazers_count === "number" ? data.stargazers_count : null;
-  } catch {
-    return null;
-  }
-}
-
-export async function fetchGitHubRepoStars(
-  username: string,
-  repo: string,
-  init?: RequestInit,
-): Promise<number | null> {
-  return fetchGitHubStarsFromUrl(`https://api.github.com/repos/${username}/${repo}`, init);
-}
-
 export function useGitHubStarsProvider(options: MaybeRefOrGetter<UseGitHubStarsProviderOptions>) {
   const stars = ref(0);
   const isLoading = ref(true);
   const star = shallowRef<GitHubStarsStarState>();
+  // Set after the wait below, which is what starts a request.
+  const query = ref("");
+  const github = useGithub({ repo: query });
+
+  // A failed request keeps the old count.
+  watch([github.stars, github.isRepoError], ([count, isError]) => {
+    if (count !== null) stars.value = count;
+    if (count !== null || isError) isLoading.value = false;
+  });
 
   // One getter per field: a change to one option must not fetch again.
   watchImmediate(
@@ -74,6 +56,7 @@ export function useGitHubStarsProvider(options: MaybeRefOrGetter<UseGitHubStarsP
       () => toValue(options).delay ?? 0,
     ],
     ([value, username, repo, delay], _, onCleanup) => {
+      query.value = "";
       const fixed = value !== undefined;
       // A fixed value with no delay is set at once, so the server renders it too.
       if (fixed && delay <= 0) {
@@ -86,22 +69,19 @@ export function useGitHubStarsProvider(options: MaybeRefOrGetter<UseGitHubStarsP
       // The server has no timers; it renders the same loading state as the client.
       if (!isLoading.value || !isClient) return;
 
-      const controller = new AbortController();
       const { stop } = useTimeoutFn(
-        async () => {
-          const count =
-            value ?? (await fetchGitHubRepoStars(username!, repo!, { signal: controller.signal }));
-          if (controller.signal.aborted) return;
-          if (count != null) stars.value = count;
+        () => {
+          if (!fixed) {
+            query.value = `${username}/${repo}`;
+            return;
+          }
+          stars.value = value;
           isLoading.value = false;
         },
         fixed ? delay * 1000 : Math.max(delay * 1000, FETCH_DEBOUNCE),
       );
 
-      onCleanup(() => {
-        stop();
-        controller.abort();
-      });
+      onCleanup(stop);
     },
   );
 

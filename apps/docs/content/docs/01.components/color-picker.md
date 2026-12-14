@@ -2,7 +2,6 @@
 title: Color Picker
 description: Pick a color as a hex string, in a popover, with Reka UI color parts.
 new: true
-beta: true
 component: true
 links:
   Reka UI:
@@ -161,6 +160,8 @@ It takes all [Reka UI Popover content props and events](https://reka-ui.com/docs
 | `color` | `string \| Color` | Color to show.   |
 | `class` | `string`          | Size and radius. |
 
+It also takes the [Reka UI Color Swatch](https://reka-ui.com/docs/components/color-swatch) props, such as `label`.
+
 #### Exported types
 
 | Name                      | Shape                                                         | Description                 |
@@ -168,7 +169,7 @@ It takes all [Reka UI Popover content props and events](https://reka-ui.com/docs
 | `ColorPickerRootProps`    | `PopoverRootProps` and color props                            | See **ColorPicker**.        |
 | `ColorPickerTriggerProps` | `{ variant, ariaLabel, class }`                               | See **ColorPickerTrigger**. |
 | `ColorPickerContentProps` | `PopoverContentProps` and panel props                         | See **ColorPickerContent**. |
-| `ColorPickerSwatchProps`  | `{ color, class }`                                            | See **ColorPickerSwatch**.  |
+| `ColorPickerSwatchProps`  | `ColorSwatchProps` and `class`                                | See **ColorPickerSwatch**.  |
 | `ColorPickerContext`      | `{ color, hex, withAlpha, disabled, commitColor, commitHex }` | State shared by the parts.  |
 
 ### Package exports

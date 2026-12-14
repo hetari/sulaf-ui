@@ -2,7 +2,6 @@
 title: Border Beam
 description: An animated conic gradient clipped to the border of any element. Set colors, duration, and reveal modes.
 new: true
-beta: true
 component: true
 links:
   Reka UI:

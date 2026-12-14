@@ -18,6 +18,8 @@
     "@number-flow/vue": "catalog:",
     "@sulaf/ui": "workspace:*",
     "@vueuse/core": "catalog:",
+    "class-variance-authority": "catalog:",
+    "libphonenumber-js": "catalog:",
     "magic-regexp": "catalog:",
     "motion-v": "catalog:",
     "reka-ui": "catalog:",

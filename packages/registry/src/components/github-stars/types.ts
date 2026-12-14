@@ -1,15 +1,15 @@
 import type NumberFlow from "@number-flow/vue";
 import type { Format } from "@number-flow/vue";
-import type { Color } from "reka-ui";
+import type { Color, PrimitiveProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
-export interface GitHubStarsProps {
+export interface GitHubStarsProps extends PrimitiveProps {
   username?: string;
   repo?: string;
   value?: number;
   /** Seconds to wait before the count starts. @preview min=0 max=10 step=0.5 */
   delay?: number;
-  asChild?: boolean;
+  class?: HTMLAttributes["class"];
 }
 
 export type UseGitHubStarsProviderOptions = Pick<

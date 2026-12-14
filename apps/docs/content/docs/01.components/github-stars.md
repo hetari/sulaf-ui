@@ -2,7 +2,6 @@
 title: GitHub Stars
 description: Animated GitHub star count with NumberFlow digits, fill icon sync, burst particles, and optional live fetch from the GitHub REST API.
 new: true
-beta: true
 component: true
 links:
   Reka UI:
@@ -20,8 +19,8 @@ links:
     watchImmediate: https://vueuse.org/shared/watchImmediate/
     tryOnScopeDispose: https://vueuse.org/shared/tryOnScopeDispose/
     useLocalStorage: https://vueuse.org/core/useLocalStorage/
+    useFetch: https://vueuse.org/core/useFetch/
   Nuxt:
-    useAsyncData: https://nuxt.com/docs/4.x/api/composables/use-async-data
     useRuntimeConfig: https://nuxt.com/docs/4.x/api/composables/use-runtime-config
   GitHub:
     REST repositories: https://docs.github.com/en/rest/repos/repos
@@ -43,6 +42,7 @@ replay: true
 ## Installation
 
 ::install-tabs{item="github-stars"}
+The CLI also installs [`useGithub`](/docs/composables/use-github), which gets the count.
 In Nuxt, you can also add the [`useGitHubStars`](#nuxt) composable.
 ::
 
@@ -165,7 +165,9 @@ The root. It shares the count with the parts inside it. It renders a `div` and s
 | `repo`     | `string`  | —       | Repository name for REST fetch.                                                                   |
 | `value`    | `number`  | —       | Fixed star count; when set, fetch is skipped.                                                     |
 | `delay`    | `number`  | `0`     | Seconds to wait before the count starts. A fetch always waits at least 0.5 s for input to settle. |
+| `as`       | `string`  | `"div"` | Element or component to render.                                                                   |
 | `asChild`  | `boolean` | `false` | Merge onto a single child via Reka UI `Primitive` `as-child`.                                     |
+| `class`    | `string`  | —       | Classes on the root.                                                                              |
 
 #### Slots
 
@@ -260,13 +262,11 @@ Injected by `GitHubStars` (`useGitHubStarsContext`).
 
 #### Composables and functions
 
-| Name                      | Parameters                                                      | Returns                   | Description                                                         |
-| :------------------------ | :-------------------------------------------------------------- | :------------------------ | :------------------------------------------------------------------ |
-| `fetchGitHubStarsFromUrl` | `url`: `string`, `init?`: `RequestInit`                         | `Promise<number \| null>` | GitHub REST URL; 3s timeout; `Accept: application/vnd.github+json`. |
-| `fetchGitHubRepoStars`    | `username`: `string`, `repo`: `string`, `init?`: `RequestInit`  | `Promise<number \| null>` | Standard `repos/{owner}/{repo}` URL.                                |
-| `useGitHubStarsProvider`  | `options`: `MaybeRefOrGetter<object>`                           | `GitHubStarsContext`      | Used by `GitHubStars`. Takes `username`, `repo`, `value`, `delay`.  |
-| `useGitHubStarsContext`   | —                                                               | `GitHubStarsContext`      | Inject context; throws outside `GitHubStars`.                       |
-| `useAnimatedStarCount`    | `starsSource`: `Ref<number>`, `options?`: `{ delay, duration }` | `Ref<number>`             | Counts from 0, then from old to new. In seconds. Default 0.9 s.     |
+| Name                     | Parameters                                                      | Returns              | Description                                                        |
+| :----------------------- | :-------------------------------------------------------------- | :------------------- | :----------------------------------------------------------------- |
+| `useGitHubStarsProvider` | `options`: `MaybeRefOrGetter<object>`                           | `GitHubStarsContext` | Used by `GitHubStars`. Takes `username`, `repo`, `value`, `delay`. |
+| `useGitHubStarsContext`  | —                                                               | `GitHubStarsContext` | Inject context; throws outside `GitHubStars`.                      |
+| `useAnimatedStarCount`   | `starsSource`: `Ref<number>`, `options?`: `{ delay, duration }` | `Ref<number>`        | Counts from 0, then from old to new. In seconds. Default 0.9 s.    |
 
 ### Package exports
 
@@ -277,8 +277,6 @@ import {
   GitHubStarsIcon,
   GitHubStarsParticles,
   GitHubStarsLogo,
-  fetchGitHubRepoStars,
-  fetchGitHubStarsFromUrl,
   useAnimatedStarCount,
   useGitHubStarsContext,
   useGitHubStarsProvider,
