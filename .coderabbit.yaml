@@ -23,7 +23,6 @@ reviews:
     - "!pnpm-lock.yaml"
     - "!packages/ui/src/components/ui/**"
     - "!packages/ui/src/styles/**"
-    - "!e2e/fixtures/**"
 
   auto_review:
     enabled: true

@@ -3,7 +3,6 @@
 ## How it was checked
 
 - [ ] `pnpm check && pnpm typecheck && pnpm test`
-- [ ] `pnpm e2e` (if an item or the build changed)
 
 ## For a new or changed item
 

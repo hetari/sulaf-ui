@@ -1,7 +1,6 @@
 packages:
   - apps/*
   - packages/*
-# e2e/fixtures are deliberately NOT here: they install like a real user project
 
 allowBuilds:
   better-sqlite3: true
@@ -70,7 +69,6 @@ catalog:
   "@nuxt/kit": ^4.7.0
   "@vue/test-utils": ^2.4.6
   jsdom: ^26.1.0
-  sirv: ^3.0.2
   vitest: ^5.1.0
   yaml: ^2.9.1
 catalogMode: prefer # try the catalog first; check-catalog (Phase 12) is the hard gate

@@ -99,6 +99,5 @@ export default defineConfig({
     "**/.output",
     "packages/ui/src/components/ui/**",
     "packages/ui/src/styles/**",
-    "e2e/fixtures/**",
   ],
 });

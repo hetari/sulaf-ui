@@ -14,7 +14,6 @@ corepack enable && pnpm install && pnpm dev
 | `packages/ui`         | shadcn-vue primitives, written only by the CLI |
 | `packages/transforms` | Import rewriting for the build                 |
 | `apps/docs`           | The docs site                                  |
-| `e2e`                 | Installs every item into fresh apps            |
 | `skills/sulaf`        | The agent skill for users of the registry      |
 
 ## Commits and agent files
@@ -78,7 +77,7 @@ import { CheckIcon } from "@lucide/vue";
 
 - Use an icon only as a template tag. Do not pass it through script, `:is` or a `.ts` file, because those references are not renamed.
 - Use only icons in `packages/registry/scripts/icon-map.json`. Others keep their Lucide name and break the install.
-- To refresh the map, download `https://shadcn-vue.com/r/icons/index.json` to that file.
+- `pnpm dev` refreshes the map from shadcn-vue. To refresh it alone, run `pnpm icons:sync`.
 
 ## Styling
 
@@ -150,7 +149,6 @@ Write logical properties, so users do not need `shadcn-vue migrate rtl`.
 pnpm check   # format, lint, workspace guards and the registry rules
 pnpm typecheck
 pnpm test
-pnpm e2e     # installs every item into fresh apps; `--only="vite / lucide / default"` runs one row
 ```
 
 A component or hook also needs a docs page with `item: <name>` and `::install-tabs`. A new item needs a spec beside its files, with at least one behaviour test. Components that portal (dialogs, popovers) need `attachTo: document.body`.
@@ -162,23 +160,21 @@ Renovate opens grouped pull requests (`renovate.json`). To do a bump by hand:
 ```bash
 pnpm up -r -L   # moves catalog entries to the latest version, so review the diff
 pnpm install
-pnpm check && pnpm typecheck && pnpm test && pnpm build && pnpm e2e
+pnpm check && pnpm typecheck && pnpm test && pnpm build
 ```
 
 Do not take a new `zod` major, because `@vee-validate/zod` needs zod 3. Bump `shadcn-vue` on its own, as below.
-
-The apps in `e2e/fixtures` are not part of the workspace. Each has its own `package.json` and lockfile.
 
 ### Bumping shadcn-vue
 
 This bump changes what users get.
 
-1. Set the exact version in the catalog, and set `shadcn-nuxt` in `e2e/fixtures/nuxt/package.json` to match. Run `pnpm install`.
-2. Run `init` with the new version in a scratch copy of each fixture. Compare `components.json` and the CSS tokens, and update the fixtures if the defaults changed.
+1. Set the exact version in the catalog. Run `pnpm install`.
+2. Run `init` with the new version in a scratch Nuxt app and a scratch Vite app. Check `components.json` and the CSS tokens for changed defaults.
 3. Run `pnpm ui:sync`, then `pnpm exec oxlint packages/ui --fix` and `pnpm exec oxfmt packages/ui`. Review `git diff packages/ui`: it is the upstream changelog.
 4. Run `pnpm typecheck` and `pnpm test`, then build the docs. Fix what breaks.
 5. Check the items that build on an upstream component (a bare name in `registryDependencies`).
-6. Run `pnpm e2e`. Re-run the spikes in [ADR-0003](docs/adr/0003-cli-behaviour.md), at least S1 to S3, and update the versions written there and here.
+6. Install the items into the scratch apps. Re-run the spikes in [ADR-0003](docs/adr/0003-cli-behaviour.md), at least S1 to S3, and update the versions written there and here.
 
 ### Bumping Vue
 

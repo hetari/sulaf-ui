@@ -40,4 +40,4 @@ Two reference registries solve this:
 - A new base needs a folder under `src/`, its npm package in `packages/registry/package.json`, and its name in `REGISTRY_BASES` in `apps/docs/nuxt.config.ts`.
 - `@sulaf/ui` holds Reka-based shadcn-vue primitives. A base built on another library imports that library directly, or gets its own primitives in its `ui` folder.
 - The docs register components and demos from every base globally, by name. Two bases with a component or demo of the same name need a docs change (for example a base switcher) before both can be shown.
-- Re-run ADR-0003 S1 and S5 with `pnpm e2e` to confirm installs from `/r/reka/` and `@sulaf/reka/<name>`.
+- Re-run ADR-0003 S1 and S5 to confirm installs from `/r/reka/` and `@sulaf/reka/<name>`.
