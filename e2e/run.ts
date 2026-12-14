@@ -169,7 +169,8 @@ async function check(row: Row, preset: string | undefined, dir: string, registry
   }
 
   if (row.extra === "apply") {
-    await shadcn(["apply", "maia", "--yes"], dir);
+    // A preset that keeps Lucide: the CLI cannot write hugeicons imports (ADR-0004).
+    await shadcn(["apply", "nova", "--yes"], dir);
     const after = await Promise.all(itemFiles.map((file) => readFile(file, "utf8")));
     const changed = itemFiles.filter((_, i) => before[i] !== after[i]);
     if (changed.length) throw new Error(`\`apply\` rewrote:\n${changed.join("\n")}`);
