@@ -8,7 +8,6 @@ const props = withDefaults(defineProps<BorderBeamProps>(), {
     dark: ["#22d3ee", "#c084fc", "#fb7185", "#22d3ee"],
   }),
   length: 10,
-  lengthEnd: undefined,
   thickness: 2,
   duration: 12.5,
   delay: 0,

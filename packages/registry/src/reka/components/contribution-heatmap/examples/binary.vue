@@ -1,21 +1,19 @@
 <script setup lang="ts">
+import type { HeatmapWeekdaysProps } from "@sulaf/registry/reka/components/contribution-heatmap";
 import { formatDate } from "@vueuse/core";
 
-interface DemoProps {
+type DemoProps = HeatmapWeekdaysProps & {
   /** Theme color of the cells. */
   color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
-  /** Show every weekday label. */
-  showAll?: boolean;
   title?: string;
   /** Word for a day with activity. */
   activeLabel?: string;
   /** Word for a day without activity. */
   inactiveLabel?: string;
-}
+};
 
 const props = withDefaults(defineProps<DemoProps>(), {
   color: "primary",
-  showAll: false,
   title: "Daily check-ins",
   activeLabel: "Active",
   inactiveLabel: "Inactive",

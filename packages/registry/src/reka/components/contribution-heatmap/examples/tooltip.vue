@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import type { HeatmapCellProp } from "@sulaf/registry/reka/components/contribution-heatmap";
+import type {
+  HeatmapCellProp,
+  HeatmapWeekdaysProps,
+} from "@sulaf/registry/reka/components/contribution-heatmap";
 import { formatDate } from "@vueuse/core";
 import { shallowRef } from "vue";
 
-interface DemoProps {
+type DemoProps = HeatmapWeekdaysProps & {
   /** Theme color of the cells. */
   color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
-  /** Show every weekday label. */
-  showAll?: boolean;
   title?: string;
   /** What one count is, in plural. */
   unit?: string;
-}
+};
 
 const props = withDefaults(defineProps<DemoProps>(), {
   color: "primary",
-  showAll: false,
   title: "Tasks",
   unit: "tasks",
 });

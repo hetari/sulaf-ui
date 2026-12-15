@@ -1,23 +1,26 @@
 <script setup lang="ts">
 import { ChevronDownIcon } from "@lucide/vue";
 import type { ShowMoreButtonProps, ShowMoreProps } from "@sulaf/registry/reka/components/show-more";
+import { reactiveOmit } from "@vueuse/core";
 
-type DemoProps = Pick<ShowMoreProps, "threshold" | "fade" | "disabled"> &
-  Pick<ShowMoreButtonProps, "variant" | "size"> & {
+type DemoProps = ShowMoreProps &
+  ShowMoreButtonProps & {
     /** Seconds the height change takes. @preview min=0 max=2 step=0.05 */
     duration?: number;
     ease?: "linear" | "easeIn" | "easeOut" | "easeInOut" | "backOut";
   };
 
 const props = withDefaults(defineProps<DemoProps>(), {
+  type: "multiple",
   threshold: 2,
   fade: true,
-  disabled: false,
   variant: "link",
   size: "sm",
   duration: 0.35,
   ease: "easeInOut",
 });
+
+const rootProps = reactiveOmit(props, "variant", "size", "duration", "ease");
 
 const text =
   "Your order ships in two working days. You get an email with a tracking link when the parcel leaves the warehouse. You can change the address until then.";
@@ -30,10 +33,7 @@ const items = [
 
 <template>
   <ShowMore
-    type="multiple"
-    :threshold="props.threshold"
-    :fade="props.fade"
-    :disabled="props.disabled"
+    v-bind="rootProps"
     :animation="{ duration: props.duration, ease: props.ease }"
     class="flex w-full max-w-md flex-col gap-6"
   >

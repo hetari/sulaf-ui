@@ -6,9 +6,6 @@ component: true
 links:
   Reka UI:
     Primitive: https://reka-ui.com/docs/utilities/primitive
-  shadcn-vue:
-    Card: https://www.shadcn-vue.com/docs/components/card
-    Button: https://www.shadcn-vue.com/docs/components/button
 item: reka/border-beam
 ---
 

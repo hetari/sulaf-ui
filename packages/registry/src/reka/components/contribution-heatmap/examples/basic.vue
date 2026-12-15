@@ -1,23 +1,23 @@
 <script setup lang="ts">
+import type {
+  HeatmapLegendProps,
+  HeatmapWeekdaysProps,
+} from "@sulaf/registry/reka/components/contribution-heatmap";
 import { formatDate } from "@vueuse/core";
 import { computed } from "vue";
 
-interface DemoProps {
-  /** Theme color of the cells. */
-  color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
-  /** Days to show, in weeks. @preview min=4 max=53 step=1 */
-  weeks?: number;
-  /** Show every weekday label. */
-  showAll?: boolean;
-  /** Text in the legend. */
-  label?: string;
-  title?: string;
-}
+type DemoProps = HeatmapWeekdaysProps &
+  HeatmapLegendProps & {
+    /** Theme color of the cells. */
+    color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
+    /** Days to show, in weeks. @preview min=4 max=53 step=1 */
+    weeks?: number;
+    title?: string;
+  };
 
 const props = withDefaults(defineProps<DemoProps>(), {
   color: "primary",
   weeks: 52,
-  showAll: false,
   label: "Learn how we count contributions",
   title: "Contribution activity",
 });

@@ -1,21 +1,19 @@
 <script setup lang="ts">
+import type { HeatmapWeekdaysProps } from "@sulaf/registry/reka/components/contribution-heatmap";
 import { refDebounced } from "@vueuse/core";
 import { toRef } from "vue";
 
-interface DemoProps {
+type DemoProps = HeatmapWeekdaysProps & {
   /** Theme color of the cells. */
   color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
   username?: string;
-  /** Show every weekday label. */
-  showAll?: boolean;
   /** Text in the legend. */
   label?: string;
-}
+};
 
 const props = withDefaults(defineProps<DemoProps>(), {
   color: "primary",
   username: "hetari",
-  showAll: false,
   label: "Data from the GitHub API",
 });
 

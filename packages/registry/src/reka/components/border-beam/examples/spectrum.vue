@@ -5,7 +5,6 @@ import { Card, CardTitle } from "@sulaf/ui/components/ui/card";
 const props = withDefaults(defineProps<BorderBeamProps>(), {
   color: () => ["#f87171", "#fbbf24", "#4ade80", "#22d3ee", "#60a5fa", "#a78bfa"],
   length: 10,
-  lengthEnd: undefined,
   thickness: 2,
   duration: 10,
   delay: 0,

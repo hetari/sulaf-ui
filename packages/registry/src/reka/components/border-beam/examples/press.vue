@@ -5,13 +5,11 @@ import { Button } from "@sulaf/ui/components/ui/button";
 const props = withDefaults(defineProps<BorderBeamProps>(), {
   color: "#f87171",
   length: 10,
-  lengthEnd: undefined,
   thickness: 1,
   duration: 17,
   delay: 0,
   revealOn: "press",
   showOnTouch: false,
-  colorMode: undefined,
 });
 </script>
 

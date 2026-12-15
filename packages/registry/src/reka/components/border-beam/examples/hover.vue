@@ -5,13 +5,11 @@ import { Card, CardTitle } from "@sulaf/ui/components/ui/card";
 const props = withDefaults(defineProps<BorderBeamProps>(), {
   color: "#34d399",
   length: 10,
-  lengthEnd: undefined,
   thickness: 2,
   duration: 5,
   delay: 0,
   revealOn: "hover",
   showOnTouch: true,
-  colorMode: undefined,
 });
 </script>
 

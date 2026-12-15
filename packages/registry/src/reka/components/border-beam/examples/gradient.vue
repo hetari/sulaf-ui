@@ -10,13 +10,11 @@ import { computed } from "vue";
 const props = withDefaults(defineProps<BorderBeamProps>(), {
   color: () => ["#f87171", "#fbbf24", "#4ade80", "#60a5fa", "#a78bfa"],
   length: 10,
-  lengthEnd: undefined,
   thickness: 2,
   duration: 5,
   delay: 0,
   revealOn: "always",
   showOnTouch: false,
-  colorMode: undefined,
 });
 
 const glow = computed(() => ({
