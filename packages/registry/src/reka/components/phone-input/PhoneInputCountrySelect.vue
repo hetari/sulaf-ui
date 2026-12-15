@@ -4,6 +4,7 @@ import { Button } from "@sulaf/ui/components/ui/button";
 import {
   Command,
   CommandEmpty,
+  CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
@@ -96,22 +97,26 @@ function selectCountry(code: CountryCode, close: () => void) {
         >
           <CommandList class="max-h-none overflow-visible">
             <CommandEmpty>No countries found.</CommandEmpty>
-            <CommandItem
-              v-for="option in countries"
-              :key="option.code"
-              :value="option.code"
-              data-slot="phone-input-country-item"
-              class="gap-3 data-[state=checked]:bg-accent"
-              @select="selectCountry(option.code, close)"
-            >
-              <PhoneFieldCountryFlag :country-code="option.code" class="shrink-0" />
-              <!-- The search reads the item's text, so hidden text is searchable too. -->
-              <span :class="props.showCountryName ? 'min-w-0 flex-1 truncate' : 'sr-only'">
-                {{ option.label }}
-              </span>
-              <span dir="ltr" class="text-xs text-muted-foreground">+{{ option.callingCode }}</span>
-              <span class="hidden">{{ option.code }}</span>
-            </CommandItem>
+            <CommandGroup>
+              <CommandItem
+                v-for="option in countries"
+                :key="option.code"
+                :value="option.code"
+                data-slot="phone-input-country-item"
+                class="gap-3 data-[state=checked]:bg-accent"
+                @select="selectCountry(option.code, close)"
+              >
+                <PhoneFieldCountryFlag :country-code="option.code" class="shrink-0" />
+                <!-- The search reads the item's text, so hidden text is searchable too. -->
+                <span :class="props.showCountryName ? 'min-w-0 flex-1 truncate' : 'sr-only'">
+                  {{ option.label }}
+                </span>
+                <span dir="ltr" class="text-xs text-muted-foreground"
+                  >+{{ option.callingCode }}</span
+                >
+                <span class="hidden">{{ option.code }}</span>
+              </CommandItem>
+            </CommandGroup>
           </CommandList>
         </ScrollArea>
       </Command>

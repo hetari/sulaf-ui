@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import { cn } from "@sulaf/ui/lib/utils";
+import { Primitive } from "reka-ui";
+
+import { injectCompareSliderContext, injectCompareSliderSide } from "./context";
+import type { CompareSliderLabelProps } from "./types";
+
+const props = withDefaults(defineProps<CompareSliderLabelProps>(), { as: "span" });
+const { vertical } = injectCompareSliderContext();
+const side = injectCompareSliderSide();
+</script>
+
+<template>
+  <Primitive
+    :as="as"
+    :as-child="asChild"
+    data-slot="compare-slider-label"
+    :class="
+      cn(
+        'absolute rounded-md bg-background/80 px-2 py-1 text-xs font-medium text-foreground backdrop-blur-sm',
+        side === 'before' ? 'start-3 top-3' : vertical ? 'start-3 bottom-3' : 'end-3 top-3',
+        props.class,
+      )
+    "
+  >
+    <slot>{{ side === "before" ? "Before" : "After" }}</slot>
+  </Primitive>
+</template>

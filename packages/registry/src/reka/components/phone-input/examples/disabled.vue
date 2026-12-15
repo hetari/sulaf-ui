@@ -1,20 +1,16 @@
 <script setup lang="ts">
-type DemoProps = {
-  disabled?: boolean;
-};
+import type { PhoneInputProps } from "@sulaf/registry/reka/components/phone-input";
 
-const props = withDefaults(defineProps<DemoProps>(), {
+const props = withDefaults(defineProps<PhoneInputProps>(), {
+  autoDetectCountry: true,
+  modelValue: "(415) 555-2671",
+  defaultCountry: "US",
   disabled: true,
 });
 </script>
 
 <template>
-  <PhoneInput
-    model-value="(415) 555-2671"
-    default-country="US"
-    :disabled="props.disabled"
-    class="w-full max-w-sm"
-  >
+  <PhoneInput v-bind="props" class="w-full max-w-sm">
     <PhoneInputCountrySelect />
     <PhoneInputField aria-label="Phone number" />
     <PhoneInputClear />

@@ -1,0 +1,59 @@
+<script setup lang="ts">
+import type { Flip } from "@sulaf/registry/reka/components/cropper";
+import { Button } from "@sulaf/ui/components/ui/button";
+import { ref, useTemplateRef } from "vue";
+
+type Props = {
+  /** Image to crop. */
+  src?: string;
+};
+
+const props = withDefaults(defineProps<Props>(), {
+  src: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1200&q=80",
+});
+
+const flip = ref<Flip>({ horizontal: false, vertical: false });
+
+const root = useTemplateRef("root");
+</script>
+
+<template>
+  <div class="flex w-full max-w-lg flex-col items-center gap-3">
+    <div class="flex w-full max-w-lg flex-col items-center gap-3">
+      <Cropper ref="root" v-model:flip="flip">
+        <CropperFile :src="props.src" alt="Mountain lake at sunset" crossorigin="anonymous" />
+        <CropperSelection>
+          <CropperGrid axis="horizontal" />
+          <CropperGrid axis="vertical" />
+          <CropperHandle
+            v-for="position in [
+              'top',
+              'bottom',
+              'right',
+              'left',
+              'top-right',
+              'top-left',
+              'bottom-right',
+              'bottom-left',
+            ] as const"
+            :key="position"
+            :position="position"
+          />
+        </CropperSelection>
+      </Cropper>
+      <div class="flex gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          @click="flip = { ...flip, horizontal: !flip.horizontal }"
+        >
+          Flip horizontally
+        </Button>
+        <Button variant="outline" size="sm" @click="flip = { ...flip, vertical: !flip.vertical }">
+          Flip vertically
+        </Button>
+      </div>
+    </div>
+    <Button size="sm" @click="root?.cropper.save()">Save</Button>
+  </div>
+</template>

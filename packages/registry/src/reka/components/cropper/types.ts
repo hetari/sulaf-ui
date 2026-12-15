@@ -1,0 +1,116 @@
+import type { PrimitiveProps, SliderAreaThumbProps } from "reka-ui";
+import type { HTMLAttributes } from "vue";
+
+export type Point = { x: number; y: number };
+
+export type Size = { width: number; height: number };
+
+/** A box in pixels. */
+export type Rect = Point & Size;
+
+export type Flip = { horizontal: boolean; vertical: boolean };
+
+export type CornerPosition = "top-left" | "top-right" | "bottom-left" | "bottom-right";
+
+export type HandlePosition = "top" | "bottom" | "left" | "right" | CornerPosition;
+
+/** The crop in pixels of the source image, after rotation and flip. */
+export type CropData = Rect & { rotation: number; flip: Flip };
+
+export type CroppedImageOptions = {
+  /** Image format. Default `image/png`. */
+  type?: string;
+  /** From 0 to 1, for `image/jpeg` and `image/webp`. */
+  quality?: number;
+};
+
+export type CroppedVideoOptions = {
+  /** Video format, such as `video/webm`. The browser picks one by default. */
+  type?: string;
+  /** Frames per second. Default 30. */
+  fps?: number;
+};
+
+export type CropperOptions = {
+  /** Width divided by height. Free when not set. */
+  aspectRatio?: number;
+  /** A circle always has a ratio of 1. */
+  cropShape?: "rectangle" | "circle";
+  /** The image moves and the crop area stays still. */
+  fixedCropArea?: boolean;
+  /** Lets the crop area show the empty space around the image, such as after a rotation. */
+  allowEmptyArea?: boolean;
+  /** How the image fills the cropper at a zoom of 1. */
+  fit?: "contain" | "cover";
+  disabled?: boolean;
+  /** Controlled crop area, in pixels of the cropper. Use with `v-model:crop`. */
+  crop?: Rect;
+  /** Crop area at start and after a reset. */
+  initialCrop?: Rect;
+  minWidth?: number;
+  minHeight?: number;
+  maxWidth?: number;
+  maxHeight?: number;
+  /** Controlled zoom. Use with `v-model:zoom`. */
+  zoom?: number;
+  defaultZoom?: number;
+  minZoom?: number;
+  maxZoom?: number;
+  /** Zoom change for one step of the mouse wheel. */
+  zoomStep?: number;
+  /** Controlled rotation in degrees. Use with `v-model:rotation`. */
+  rotation?: number;
+  defaultRotation?: number;
+  /** Controlled flip. Use with `v-model:flip`. */
+  flip?: Flip;
+  defaultFlip?: Flip;
+  /** Pixels that an arrow key moves the crop area. Shift moves ten times as far. */
+  nudgeStep?: number;
+};
+
+export type CropperListeners = {
+  onUpdateCrop?: (crop: Rect) => void;
+  onUpdateZoom?: (zoom: number) => void;
+  onUpdateRotation?: (rotation: number) => void;
+  onUpdateFlip?: (flip: Flip) => void;
+  onCropComplete?: (data: CropData) => void;
+};
+
+export type CropperEmits = {
+  /** The user or a method changed the crop area. */
+  "update:crop": [crop: Rect];
+  "update:zoom": [zoom: number];
+  "update:rotation": [rotation: number];
+  "update:flip": [flip: Flip];
+  /** The result changed. Fires once the changes stop. */
+  cropComplete: [data: CropData];
+};
+
+export type CropperRootProviderProps = PrimitiveProps & { class?: HTMLAttributes["class"] };
+
+export type CropperProps = CropperOptions & CropperRootProviderProps;
+
+export type CropperFileProps = PrimitiveProps & {
+  /** URL of the image or video to crop. */
+  src: string;
+  class?: HTMLAttributes["class"];
+};
+
+export type CropperSelectionProps = PrimitiveProps & { class?: HTMLAttributes["class"] };
+
+export type CropperHandleProps = SliderAreaThumbProps & {
+  position: HandlePosition;
+  /** A drag just outside a corner handle rotates the image. */
+  rotatable?: boolean;
+  class?: HTMLAttributes["class"];
+};
+
+export type CropperRotateHandleProps = PrimitiveProps & {
+  position: CornerPosition;
+  class?: HTMLAttributes["class"];
+};
+
+export type CropperGridProps = PrimitiveProps & {
+  axis?: "horizontal" | "vertical";
+  class?: HTMLAttributes["class"];
+};

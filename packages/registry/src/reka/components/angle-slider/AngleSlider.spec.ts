@@ -1,0 +1,84 @@
+import { mount } from "@vue/test-utils";
+import { describe, expect, it } from "vitest";
+import { defineComponent, ref } from "vue";
+
+import { AngleSlider, AngleSliderThumb } from ".";
+import { getValueAtPoint, snapValue } from "./geometry";
+
+function render(template: string, start: number[]) {
+  const model = ref(start);
+  const wrapper = mount(
+    defineComponent({
+      components: { AngleSlider, AngleSliderThumb },
+      setup: () => ({ model }),
+      template,
+    }),
+  );
+  return { model, wrapper, thumbs: wrapper.findAll('[role="slider"]') };
+}
+
+const one = `<AngleSlider v-model="model" :max="360"><AngleSliderThumb /></AngleSlider>`;
+
+describe("geometry", () => {
+  const options = {
+    min: 0,
+    max: 360,
+    startAngle: -90,
+    endAngle: 270,
+    inverted: false,
+    rtl: false,
+  };
+
+  it("reads the value under the pointer, mirrored in rtl", () => {
+    expect(getValueAtPoint(10, 0, options)).toBe(90);
+    expect(getValueAtPoint(10, 0, { ...options, rtl: true })).toBe(270);
+  });
+
+  it("takes the nearer end in the gap of a partial arc", () => {
+    const half = { ...options, startAngle: 180, endAngle: 360 };
+    expect(getValueAtPoint(10, 1, half)).toBe(360);
+    expect(getValueAtPoint(-10, 1, half)).toBe(0);
+  });
+
+  it("snaps to steps counted from min", () => {
+    expect(snapValue(0.3, 0, 1, 0.1)).toBe(0.3);
+    expect(snapValue(8, 5, 100, 10)).toBe(5);
+  });
+});
+
+describe("AngleSlider", () => {
+  it("moves with the keyboard", async () => {
+    const { model, thumbs } = render(one, [20]);
+    await thumbs[0]!.trigger("keydown", { key: "ArrowUp" });
+    expect(model.value).toEqual([21]);
+    await thumbs[0]!.trigger("keydown", { key: "PageDown" });
+    expect(model.value).toEqual([11]);
+    await thumbs[0]!.trigger("keydown", { key: "End" });
+    expect(model.value).toEqual([360]);
+  });
+
+  it("swaps left and right in rtl", async () => {
+    const { model, thumbs } = render(
+      `<AngleSlider v-model="model" dir="rtl"><AngleSliderThumb /></AngleSlider>`,
+      [20],
+    );
+    await thumbs[0]!.trigger("keydown", { key: "ArrowLeft" });
+    expect(model.value).toEqual([21]);
+  });
+
+  it("keeps the minimum gap between thumbs", async () => {
+    const { model, thumbs } = render(
+      `<AngleSlider v-model="model" :min-steps-between-thumbs="5">
+        <AngleSliderThumb :index="0" /><AngleSliderThumb :index="1" />
+      </AngleSlider>`,
+      [10, 15],
+    );
+    await thumbs[0]!.trigger("keydown", { key: "ArrowUp" });
+    expect(model.value).toEqual([10, 15]);
+  });
+
+  it("submits each value in a form", () => {
+    const { wrapper } = render(`<AngleSlider v-model="model" name="angle" />`, [10, 20]);
+    expect(wrapper.findAll('input[name="angle[]"]')).toHaveLength(2);
+  });
+});

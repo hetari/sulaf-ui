@@ -5,25 +5,21 @@ import type {
 } from "@sulaf/registry/reka/components/github-stars";
 import type { Color } from "reka-ui";
 
-interface StarProps {
-  /** CSS color of the filled star. */
-  starColor?: string | Color;
-  /** @preview min=12 max=48 step=1 */
-  starSize?: number;
-  /** Seconds to wait before the star fills. @preview min=0 max=10 step=0.5 */
-  starDelay?: number;
-  /** Seconds the star takes to fill. @preview min=0.1 max=3 step=0.1 */
-  starDuration?: number;
-}
-
-type DemoProps = GitHubStarsProps & GitHubStarsParticlesProps & StarProps;
+type DemoProps = GitHubStarsProps &
+  GitHubStarsParticlesProps & {
+    /** CSS color of the filled star. */
+    starColor?: string | Color;
+    /** @preview min=12 max=48 step=1 */
+    starSize?: number;
+    /** Seconds to wait before the star fills. @preview min=0 max=10 step=0.5 */
+    starDelay?: number;
+    /** Seconds the star takes to fill. @preview min=0.1 max=3 step=0.1 */
+    starDuration?: number;
+  };
 
 const props = withDefaults(defineProps<DemoProps>(), {
-  username: undefined,
-  repo: undefined,
   value: 3200,
   delay: 0,
-  asChild: false,
   starColor: "#eab308",
   starSize: 18,
   starDelay: 0,
@@ -37,7 +33,6 @@ const props = withDefaults(defineProps<DemoProps>(), {
   particlesDelay: 0,
   particlesOrder: "random",
   particlesInherit: false,
-  particlesColor: undefined,
 });
 </script>
 

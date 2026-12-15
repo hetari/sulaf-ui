@@ -27,11 +27,8 @@ type DemoProps = GitHubStarsProps &
   };
 
 const props = withDefaults(defineProps<DemoProps>(), {
-  username: undefined,
-  repo: undefined,
   value: 3200,
   delay: 0,
-  asChild: false,
   starColor: () => ({ match: "#eab308", pink: "#eab308", violet: "#0ea5e9", orange: "#10b981" }),
   particlesColor: () => ({ pink: "#ec4899", violet: "#8b5cf6", orange: "#f97316" }),
   starSize: 32,

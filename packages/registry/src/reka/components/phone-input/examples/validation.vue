@@ -6,12 +6,14 @@ import {
 import { computed, ref } from "vue";
 
 type DemoProps = {
+  autoDetectCountry?: boolean;
   placeholder?: string;
   /** Variant of a number that is not valid yet. */
   invalidVariant?: "warning" | "danger";
 };
 
 const props = withDefaults(defineProps<DemoProps>(), {
+  autoDetectCountry: true,
   placeholder: "Enter a phone number",
   invalidVariant: "danger",
 });
@@ -32,6 +34,7 @@ const variant = computed(() => {
       v-model="phone"
       v-model:country="country"
       :variant="variant"
+      :auto-detect-country="props.autoDetectCountry"
       :placeholder="props.placeholder"
     >
       <PhoneInputCountrySelect />

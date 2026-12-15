@@ -1,0 +1,29 @@
+import type {
+  PrimitiveProps,
+  ProgressIndicatorProps,
+  ProgressRootEmits,
+  ProgressRootProps,
+} from "reka-ui";
+import type { HTMLAttributes } from "vue";
+
+export type CircularProgressProps = ProgressRootProps & {
+  /** Width and height in pixels. */
+  size?: number;
+  /** Width of the ring in pixels. */
+  thickness?: number;
+  class?: HTMLAttributes["class"];
+};
+
+export type CircularProgressEmits = ProgressRootEmits;
+
+export type CircularProgressIndicatorProps = ProgressIndicatorProps & {
+  class?: HTMLAttributes["class"];
+};
+
+export type CircularProgressTrackProps = { class?: HTMLAttributes["class"] };
+
+export type CircularProgressRangeProps = { class?: HTMLAttributes["class"] };
+
+export type CircularProgressValueTextProps = PrimitiveProps & {
+  class?: HTMLAttributes["class"];
+};

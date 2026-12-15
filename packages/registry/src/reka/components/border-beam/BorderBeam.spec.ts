@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { normalizeColor } from "reka-ui";
 import { describe, expect, it } from "vitest";
-import { defineComponent } from "vue";
+import { defineComponent, h } from "vue";
 
 import BorderBeam from "./BorderBeam.vue";
 import { buildBorderBeamGradient, isBorderBeamThemeColors } from "./useBorderBeam";
@@ -120,7 +120,12 @@ describe("BorderBeam", () => {
     const tag = mount(BorderBeam, { props: { as: "section" } });
     expect(tag.element.tagName).toBe("SECTION");
 
-    const Card = defineComponent({ template: '<article data-slot="card"><slot /></article>' });
+    const Card = defineComponent({
+      setup:
+        (_, { slots }) =>
+        () =>
+          h("article", { "data-slot": "card" }, slots.default?.()),
+    });
     const component = mount(BorderBeam, { props: { as: Card }, slots: { default: "child" } });
     expect(component.element.tagName).toBe("ARTICLE");
     // The CSS selects the root by this attribute, so it must win over the component's own.
