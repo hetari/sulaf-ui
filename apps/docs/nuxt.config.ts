@@ -174,7 +174,7 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ["~/assets/css/main.css"],
+  css: ["vue-sonner/style.css", "~/assets/css/main.css"],
 
   vite: {
     // Compile these when `nuxt dev` starts, not on the first click.
