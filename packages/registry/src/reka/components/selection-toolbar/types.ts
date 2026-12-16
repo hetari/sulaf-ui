@@ -1,0 +1,56 @@
+import type { ButtonVariants } from "@sulaf/ui/components/ui/button";
+import type { MaybeElement } from "@vueuse/core";
+import type {
+  PopoverContentProps,
+  ToolbarButtonProps,
+  ToolbarRootProps,
+  ToolbarSeparatorProps,
+} from "reka-ui";
+import type { HTMLAttributes } from "vue";
+
+import type { SelectionCommand } from "./useSelectionCommand";
+
+type WithClass = { class?: HTMLAttributes["class"] };
+
+export type SelectionToolbarProps = Omit<PopoverContentProps, "reference"> &
+  Pick<ToolbarRootProps, "dir" | "loop"> &
+  WithClass & {
+    /** Controls the toolbar. Use `v-model:open`. */
+    open?: boolean;
+    /**
+     * Limits selection detection to this element or component.
+     * Leave it out to watch the whole document. `null` waits for the element.
+     */
+    container?: MaybeElement | null;
+    /** A key combination that moves focus to the toolbar, such as `Control+Shift+F8`. `false` turns it off. */
+    focusShortcut?: string | false;
+  };
+
+export type SelectionToolbarEmits = {
+  "update:open": [open: boolean];
+  /** The trimmed selected text, or an empty string when the selection is cleared. */
+  selectionChange: [text: string];
+};
+
+export type SelectionToolbarItemProps = ToolbarButtonProps &
+  WithClass & {
+    variant?: ButtonVariants["variant"];
+    size?: ButtonVariants["size"];
+    /**
+     * Runs a built-in action on the selection. Outside an editable area, it wraps the text in a tag.
+     * `link` asks for a URL and wraps the selection in an `<a>`.
+     */
+    command?: SelectionCommand;
+  };
+
+export type SelectionToolbarItemEmits = {
+  select: [text: string, event: MouseEvent];
+};
+
+export type SelectionToolbarSeparatorProps = ToolbarSeparatorProps & WithClass;
+
+/** A rectangle source that follows the selected range. */
+export interface SelectionReference {
+  getBoundingClientRect: () => DOMRect;
+  contextElement?: Element;
+}

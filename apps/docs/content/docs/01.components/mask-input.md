@@ -95,7 +95,7 @@ The event does not mark the input. Pass the result to `invalid`.
 | `ssn`                | `###-##-####`                      | `123-45-6789`         | 9 digits                                    |
 | `date`               | `##/##/####`                       | `12/25/2023`          | Real date, MM/DD/YYYY                       |
 | `time`               | `##:##`                            | `14:30`               | Hours below 24, minutes below 60            |
-| `creditCard`         | `#### #### #### ####`              | `1234 5678 9012 3456` | 13 to 19 digits, Luhn check                 |
+| `creditCard`         | `#### #### #### #### ###`          | `1234 5678 9012 3456` | 13 to 19 digits, Luhn check                 |
 | `creditCardExpiry`   | `##/##`                            | `12/25`               | Month 01 to 12, not in the past (MM/YY)     |
 | `creditCardCvc`      | `####`                             | `123`                 | 3 or 4 digits                               |
 | `zipCode`            | `#####`                            | `12345`               | 5 digits                                    |

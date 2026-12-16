@@ -70,11 +70,9 @@ import { Masonry, MasonryItem } from "@/components/masonry";
 | `linear`         | `boolean`                                   | `false` | Keeps the items close to reading order, from left to right.   |
 | `itemHeight`     | `number`                                    | `300`   | Height to guess for items that are not measured yet.          |
 | `defaultWidth`   | `number`                                    | —       | Width to use on the server.                                   |
-| `defaultHeight`  | `number`                                    | —       | Window height to use on the server.                           |
 | `overscan`       | `number`                                    | `2`     | Screens of items to render above and below the window.        |
 | `scrollFps`      | `number`                                    | `12`    | Most scroll updates per second.                               |
 | `as`             | `string \| Component`                       | `"div"` | Element to render.                                            |
-| `asChild`        | `boolean`                                   | `false` | Renders the child instead of an element.                      |
 | `class`          | `string`                                    | —       | Classes on the root.                                          |
 
 | Slot       | Description                                                        |
@@ -113,7 +111,7 @@ customize: true
 
 ### Server fallback
 
-Use `defaultWidth`, `defaultHeight` and the `fallback` slot to render something on the server. This avoids a layout jump.
+Use `defaultWidth` and the `fallback` slot to render something on the server. This avoids a layout jump.
 
 ::component-preview
 ---

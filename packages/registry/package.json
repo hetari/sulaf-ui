@@ -14,16 +14,25 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@dnd-kit/abstract": "catalog:",
+    "@dnd-kit/dom": "catalog:",
+    "@dnd-kit/vue": "catalog:",
+    "@internationalized/date": "catalog:",
     "@lucide/vue": "catalog:",
     "@number-flow/vue": "catalog:",
     "@sulaf/ui": "workspace:*",
+    "@videojs/hlsjs-video": "catalog:",
+    "@videojs/html": "catalog:",
+    "@videojs/vimeo-video": "catalog:",
+    "@videojs/youtube-video": "catalog:",
     "@vueuse/core": "catalog:",
     "class-variance-authority": "catalog:",
     "libphonenumber-js": "catalog:",
     "magic-regexp": "catalog:",
     "motion-v": "catalog:",
     "reka-ui": "catalog:",
-    "vue": "catalog:"
+    "vue": "catalog:",
+    "vue-sonner": "catalog:"
   },
   "devDependencies": {
     "@sulaf/transforms": "workspace:*",

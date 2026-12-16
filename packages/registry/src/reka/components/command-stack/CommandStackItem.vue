@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { Check, ChevronRight } from "@lucide/vue";
-import { CommandItem } from "@sulaf/ui/components/ui/command";
+import {
+  CommandItem,
+  provideCommandGroupContext,
+  useCommandGroup,
+} from "@sulaf/ui/components/ui/command";
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import type { ListboxItemEmits } from "reka-ui";
@@ -17,6 +21,9 @@ const forwarded = useForwardPropsEmits(reactiveOmit(props, "class", "page"), emi
 
 const { value, pushPage, selectItem } = injectCommandStackContext();
 const pageContext = injectCommandStackPageContext(null);
+
+// `CommandItem` throws without a group, so an item outside one gets an empty group.
+if (!useCommandGroup(null)) provideCommandGroupContext({});
 
 // An item is checkable when its page has a `selectionMode` and the item has a string value.
 const mode = computed(() => (props.page ? undefined : pageContext?.selectionMode.value));
