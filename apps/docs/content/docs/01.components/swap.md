@@ -78,7 +78,7 @@ It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primit
 
 `SwapOn` shows when the state is on. `SwapOff` shows when it is off. The hidden part gets `aria-hidden`.
 
-In `click` mode the root is a `button` with `aria-pressed`, so give it an `aria-label` when it holds only an icon. In `hover` mode the root has no role and is not in the tab order, so people who use a keyboard see only `SwapOff`. Keep the hover swap decorative. On a touch screen, a tap swaps in both modes. Hover works for a mouse only.
+The root is a `button` with `aria-pressed`, so give it an `aria-label` when it holds only an icon. `Enter`, `Space` and a tap swap it in both modes. Hover works for a mouse only. The hidden part is inert, so its links and buttons cannot take focus.
 
 If the user turns off motion, the parts change with no animation.
 
@@ -137,7 +137,7 @@ align: center
 
 ### Hover
 
-Set `activation-mode="hover"` to swap while the pointer is over the element. Use it for decoration only. The parts fill the size of the root, so they can hold large content.
+Set `activation-mode="hover"` to swap while the pointer is over the element. The parts fill the size of the root, so they can hold large content.
 
 ::component-preview
 ---

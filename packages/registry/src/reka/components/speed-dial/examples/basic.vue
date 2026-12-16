@@ -1,0 +1,54 @@
+<script setup lang="ts">
+import { CopyIcon, HeartIcon, PlusIcon, Share2Icon } from "@lucide/vue";
+import { reactivePick } from "@vueuse/core";
+import { toast } from "vue-sonner";
+
+import type { SpeedDialContentProps, SpeedDialProps, SpeedDialTriggerProps } from "..";
+
+type DemoProps = SpeedDialProps & SpeedDialContentProps & Pick<SpeedDialTriggerProps, "variant">;
+
+const props = withDefaults(defineProps<DemoProps>(), {
+  side: "top",
+  activationMode: "click",
+  delay: 150,
+  offset: 8,
+  gap: 8,
+  stagger: 50,
+  variant: "default",
+});
+
+const contentProps = reactivePick(props, "offset", "gap", "stagger");
+</script>
+
+<template>
+  <div class="flex h-72 w-full items-center justify-center">
+    <SpeedDial
+      :default-open="props.defaultOpen"
+      :side="props.side"
+      :activation-mode="props.activationMode"
+      :delay="props.delay"
+      :disabled="props.disabled"
+    >
+      <SpeedDialContent v-bind="contentProps">
+        <SpeedDialItem>
+          <SpeedDialAction aria-label="Share" @select="toast('Shared')"
+            ><Share2Icon
+          /></SpeedDialAction>
+        </SpeedDialItem>
+        <SpeedDialItem>
+          <SpeedDialAction aria-label="Copy link" @select="toast('Link copied')"
+            ><CopyIcon
+          /></SpeedDialAction>
+        </SpeedDialItem>
+        <SpeedDialItem>
+          <SpeedDialAction aria-label="Like" @select="toast('Liked')"
+            ><HeartIcon
+          /></SpeedDialAction>
+        </SpeedDialItem>
+      </SpeedDialContent>
+      <SpeedDialTrigger v-slot="{ open }" :variant="props.variant" aria-label="Actions">
+        <PlusIcon class="transition-transform duration-200" :class="open && 'rotate-45'" />
+      </SpeedDialTrigger>
+    </SpeedDial>
+  </div>
+</template>
