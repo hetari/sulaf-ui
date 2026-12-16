@@ -1,0 +1,23 @@
+import { defineItem } from "../../../../scripts/define";
+
+export default defineItem({
+  name: "marquee",
+  title: "Marquee",
+  description:
+    "Content that scrolls in a loop, sideways or up and down. Set speed, gap, direction, and edge fade.",
+
+  meta: {
+    docs: {
+      anatomy: `<Marquee>
+  Items
+</Marquee>`,
+      dataAttributes: [
+        { part: "Marquee", name: "data-slot", values: "marquee" },
+        { part: "Marquee", name: "data-orientation", values: "horizontal | vertical" },
+        { part: "Marquee", name: "data-reverse", values: "present when reversed" },
+        { part: "Marquee", name: "data-paused", values: "present when paused" },
+        { part: "Marquee", name: "data-fade", values: "present when the ends fade" },
+      ],
+    },
+  },
+});

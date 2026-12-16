@@ -192,6 +192,9 @@ export default defineNuxtConfig({
       },
     },
     resolve: {
+      // The registry and the docs app resolve two copies of vue-sonner. Each copy has its own
+      // toast store, so a toast from a demo never reached the Toaster. Use one copy.
+      dedupe: ["vue-sonner"],
       alias: {
         "@vue/compiler-sfc": compilerSfcEsmBrowser,
       },
@@ -218,6 +221,7 @@ export default defineNuxtConfig({
         "@lucide/vue",
         "cn",
         "reka-ui",
+        "vue-sonner",
         "shiki/langs/astro.mjs",
         "shiki/langs/bash.mjs",
         "shiki/langs/html.mjs",

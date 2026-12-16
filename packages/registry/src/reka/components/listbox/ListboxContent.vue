@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import { ScrollArea } from "@sulaf/ui/components/ui/scroll-area";
+import { cn } from "@sulaf/ui/lib/utils";
+import { reactiveOmit } from "@vueuse/core";
+import { ListboxContent, useForwardProps } from "reka-ui";
+
+import type { ListboxContentProps } from "./types";
+
+// Attributes such as `aria-label` belong on the listbox, not on the scroll area.
+defineOptions({ inheritAttrs: false });
+
+const props = defineProps<ListboxContentProps>();
+const forwarded = useForwardProps(reactiveOmit(props, "class"));
+</script>
+
+<template>
+  <ScrollArea
+    class="flex max-h-72 flex-col *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1"
+  >
+    <ListboxContent
+      v-bind="{ ...forwarded, ...$attrs }"
+      data-slot="listbox-content"
+      :class="cn('p-1', props.class)"
+    >
+      <slot />
+    </ListboxContent>
+  </ScrollArea>
+</template>

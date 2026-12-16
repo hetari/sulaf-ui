@@ -59,6 +59,7 @@ export const NAVIGATION = {
       "/docs/getting-started/introduction",
       "/docs/getting-started/installation",
       "/docs/getting-started/registries",
+      "/docs/getting-started/changelog",
       "/docs/components",
       "/docs/composables",
       "/docs/animation",

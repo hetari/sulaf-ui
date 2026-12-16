@@ -230,6 +230,20 @@ align: center
 
 ::
 
+### Input only
+
+Leave out `PhoneInputCountrySelect` to show only the field. Set the country with `defaultCountry` or `v-model:country`. While `autoDetectCountry` is on, a number that starts with `+` or `00` still changes the country. Set it to `false` to lock the country.
+
+::component-preview
+---
+
+name: phone-input/input-only
+customize: true
+align: center
+---
+
+::
+
 ### Variants
 
 Show a success, warning or danger state.

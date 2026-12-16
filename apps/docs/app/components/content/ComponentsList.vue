@@ -26,7 +26,7 @@ const list = computed(
     >
       {{ component.title }}
 
-      <NavBadge :item="component" class="text-[0.6rem] font-semibold tracking-wider uppercase" />
+      <NavBadge :item="component" dot />
     </NuxtLink>
   </div>
 </template>

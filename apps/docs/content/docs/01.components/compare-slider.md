@@ -1,0 +1,187 @@
+---
+title: Compare Slider
+description: A draggable divider that compares two images or blocks.
+new: true
+component: true
+links:
+  Reka UI:
+    Slider: https://reka-ui.com/docs/components/slider
+    Primitive: https://reka-ui.com/docs/utilities/primitive
+  VueUse:
+    reactiveOmit: https://vueuse.org/shared/reactiveOmit/
+item: reka/compare-slider
+---
+
+::component-preview
+---
+
+name: compare-slider/basic
+align: center
+customize: true
+---
+
+::
+
+`CompareSlider` shows two layers on top of each other, with a divider between them. Use it for before and after photos, two designs or two plans. Press or drag anywhere on it, or focus the handle and use the keyboard.
+
+## Installation
+
+::install-tabs{item="reka/compare-slider"}
+::
+
+## Layout
+
+Import the parts and compose them together.
+
+```vue
+<script setup lang="ts">
+import {
+  CompareSlider,
+  CompareSliderAfter,
+  CompareSliderBefore,
+  CompareSliderHandle,
+  CompareSliderLabel,
+} from "@/components/compare-slider";
+</script>
+
+<template>
+  <CompareSlider>
+    <CompareSliderBefore>
+      <CompareSliderLabel />
+    </CompareSliderBefore>
+    <CompareSliderAfter>
+      <CompareSliderLabel />
+    </CompareSliderAfter>
+    <CompareSliderHandle />
+  </CompareSlider>
+</template>
+```
+
+## API Reference
+
+### CompareSlider
+
+The root has a 16:9 ratio and the full width. Set another size with `class`.
+
+| Prop           | Type                         | Default        | Description                                                        |
+| :------------- | :--------------------------- | :------------- | :----------------------------------------------------------------- |
+| `modelValue`   | `number`                     | —              | Position of the divider, from 0 to 100. Use with `v-model`.        |
+| `defaultValue` | `number`                     | `50`           | Initial position when uncontrolled.                                |
+| `orientation`  | `'horizontal' \| 'vertical'` | `"horizontal"` | Side by side, or one above the other.                              |
+| `step`         | `number`                     | `1`            | Size of one step. Use a small value such as `0.1` for smooth drag. |
+| `disabled`     | `boolean`                    | `false`        | Turns off pointer and keyboard input.                              |
+| `dir`          | `'ltr' \| 'rtl'`             | —              | Reading direction. Defaults to the `ConfigProvider` direction.     |
+| `name`         | `string`                     | —              | Name of the form field.                                            |
+| `required`     | `boolean`                    | `false`        | Marks the form field as required.                                  |
+| `as`           | `AsTag \| Component`         | `"div"`        | Element or component to render.                                    |
+| `asChild`      | `boolean`                    | `false`        | Merges the root into its child.                                    |
+
+| Event               | Payload  | Description                                |
+| :------------------ | :------- | :----------------------------------------- |
+| `update:modelValue` | `number` | The position changed.                      |
+| `valueCommit`       | `number` | A drag ended, or a key changed a position. |
+
+The default slot gives `modelValue`.
+
+### CompareSliderBefore and CompareSliderAfter
+
+The two layers. An `img` directly inside fills the layer. In a horizontal slider, "before" is on the start side. In a vertical slider, it is on top.
+
+| Prop      | Type                 | Default | Description                      |
+| :-------- | :------------------- | :------ | :------------------------------- |
+| `as`      | `AsTag \| Component` | `"div"` | Element or component to render.  |
+| `asChild` | `boolean`            | `false` | Merges the layer into its child. |
+
+### CompareSliderHandle
+
+The divider line and its grip. Use the default slot to draw your own grip, and `class` to style the line. It accepts `as` and `asChild`.
+
+### CompareSliderLabel
+
+A tag in the corner of its layer. Put it inside `CompareSliderBefore` or `CompareSliderAfter`. The default text is "Before" or "After", and the default slot replaces it. It accepts `as` and `asChild`.
+
+### Keyboard
+
+| Key                 | Action                          |
+| :------------------ | :------------------------------ |
+| Arrow keys          | Moves the divider by one step.  |
+| Shift + Arrow keys  | Moves the divider by ten steps. |
+| Page Up / Page Down | Moves the divider by ten steps. |
+| Home                | Moves the divider to the start. |
+| End                 | Moves the divider to the end.   |
+
+#### Exported types
+
+| Name                       | Shape | Description                     |
+| :------------------------- | :---- | :------------------------------ |
+| `CompareSliderProps`       | —     | Props of `CompareSlider`.       |
+| `CompareSliderEmits`       | —     | Events of `CompareSlider`.      |
+| `CompareSliderBeforeProps` | —     | Props of `CompareSliderBefore`. |
+| `CompareSliderAfterProps`  | —     | Props of `CompareSliderAfter`.  |
+| `CompareSliderHandleProps` | —     | Props of `CompareSliderHandle`. |
+| `CompareSliderLabelProps`  | —     | Props of `CompareSliderLabel`.  |
+
+### Package exports
+
+```typescript
+import {
+  CompareSlider,
+  CompareSliderAfter,
+  CompareSliderBefore,
+  CompareSliderHandle,
+  CompareSliderLabel,
+} from "@/components/compare-slider";
+
+export type {
+  CompareSliderAfterProps,
+  CompareSliderBeforeProps,
+  CompareSliderEmits,
+  CompareSliderHandleProps,
+  CompareSliderLabelProps,
+  CompareSliderProps,
+} from "@/components/compare-slider";
+```
+
+## Examples
+
+### Vertical
+
+Stack the two layers. This suits tall images and screenshots.
+
+::component-preview
+---
+
+name: compare-slider/vertical
+align: center
+customize: true
+---
+
+::
+
+### Controlled
+
+Bind the position with `v-model` and set it from your own buttons.
+
+::component-preview
+---
+
+name: compare-slider/controlled
+align: center
+customize: true
+---
+
+::
+
+### Custom content
+
+Compare any content, not only images, and draw your own grip.
+
+::component-preview
+---
+
+name: compare-slider/custom
+align: center
+customize: true
+---
+
+::
