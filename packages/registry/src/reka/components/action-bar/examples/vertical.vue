@@ -1,0 +1,64 @@
+<script setup lang="ts">
+import { ArchiveIcon, Copy, ShareIcon, Trash2Icon, X } from "@lucide/vue";
+import { useCached } from "@vueuse/core";
+import { computed, ref } from "vue";
+import { toast } from "vue-sonner";
+
+import type { ActionBarProps } from "../types";
+
+const props = withDefaults(defineProps<ActionBarProps>(), { open: undefined, loop: true });
+
+const files = ["Intro.mp4", "Teaser.mp4", "Outtakes.mp4"];
+const selected = ref<string[]>([]);
+// Keeps the last count while the bar fades out.
+const count = useCached(
+  computed(() => selected.value.length),
+  (next) => next === 0,
+);
+
+function toggle(file: string) {
+  selected.value = selected.value.includes(file)
+    ? selected.value.filter((name) => name !== file)
+    : [...selected.value, file];
+}
+
+function notify(action: string) {
+  toast(`${action} ${selected.value.length} videos`);
+}
+</script>
+
+<template>
+  <div class="flex w-full max-w-sm flex-col gap-2">
+    <label
+      v-for="file in files"
+      :key="file"
+      class="flex cursor-pointer items-center gap-3 rounded-lg border bg-card p-3 text-sm has-data-[state=checked]:bg-accent"
+    >
+      <Checkbox :model-value="selected.includes(file)" @update:model-value="toggle(file)" />
+      {{ file }}
+    </label>
+    <ActionBar
+      v-bind="props"
+      :open="selected.length > 0"
+      orientation="vertical"
+      align="end"
+      :align-offset="16"
+      @update:open="selected = []"
+    >
+      <ActionBarSelection>
+        <span>{{ count }} selected</span>
+        <ActionBarSeparator class="h-4" />
+        <ActionBarClose><X /></ActionBarClose>
+      </ActionBarSelection>
+      <ActionBarSeparator />
+      <ActionBarGroup>
+        <ActionBarItem @select="notify('Shared')"><ShareIcon /> Share</ActionBarItem>
+        <ActionBarItem @select="notify('Duplicated')"><Copy /> Duplicate</ActionBarItem>
+        <ActionBarItem @select="notify('Archived')"><ArchiveIcon /> Archive</ActionBarItem>
+        <ActionBarItem variant="destructive" @select="notify('Deleted')"
+          ><Trash2Icon /> Delete</ActionBarItem
+        >
+      </ActionBarGroup>
+    </ActionBar>
+  </div>
+</template>

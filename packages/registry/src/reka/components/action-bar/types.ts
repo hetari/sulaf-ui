@@ -1,0 +1,66 @@
+import type { ButtonVariants } from "@sulaf/ui/components/ui/button";
+import type {
+  PrimitiveProps,
+  ToolbarButtonProps,
+  ToolbarRootProps,
+  ToolbarSeparatorProps,
+} from "reka-ui";
+import type { HTMLAttributes } from "vue";
+
+export type ActionBarSide = "top" | "bottom";
+export type ActionBarAlign = "start" | "center" | "end";
+
+export interface ActionBarProps extends ToolbarRootProps {
+  /** Shows the bar. Use with `v-model:open`. */
+  open?: boolean;
+  /** Open state at start, when you do not use `v-model:open`. */
+  defaultOpen?: boolean;
+  /** Edge of the viewport the bar sits on. */
+  side?: ActionBarSide;
+  /** Position along that edge. */
+  align?: ActionBarAlign;
+  /** Space between the bar and the edge, in px. @preview min=0 max=64 step=1 */
+  sideOffset?: number;
+  /** Space from the start or end of the edge, in px. Not used with `center`. @preview min=0 max=64 step=1 */
+  alignOffset?: number;
+  /** Element or selector the bar moves to. */
+  to?: string | HTMLElement;
+  /** Renders the bar where you write it. */
+  disablePortal?: boolean;
+  class?: HTMLAttributes["class"];
+}
+
+export type ActionBarEmits = {
+  "update:open": [open: boolean];
+  /** Call `event.preventDefault()` to keep the bar open. */
+  escapeKeyDown: [event: KeyboardEvent];
+};
+
+export interface ActionBarSelectionProps extends PrimitiveProps {
+  class?: HTMLAttributes["class"];
+}
+
+export interface ActionBarGroupProps extends PrimitiveProps {
+  class?: HTMLAttributes["class"];
+}
+
+export interface ActionBarItemProps extends ToolbarButtonProps {
+  variant?: ButtonVariants["variant"];
+  size?: ButtonVariants["size"];
+  class?: HTMLAttributes["class"];
+}
+
+export type ActionBarItemEmits = {
+  /** Fires on click. Call `event.preventDefault()` to keep the bar open. */
+  select: [event: MouseEvent];
+};
+
+export interface ActionBarCloseProps extends PrimitiveProps {
+  variant?: ButtonVariants["variant"];
+  size?: ButtonVariants["size"];
+  class?: HTMLAttributes["class"];
+}
+
+export interface ActionBarSeparatorProps extends ToolbarSeparatorProps {
+  class?: HTMLAttributes["class"];
+}
