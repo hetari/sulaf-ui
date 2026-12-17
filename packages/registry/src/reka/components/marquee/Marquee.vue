@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
+import { unrefElement, useElementSize } from "@vueuse/core";
 import { Primitive } from "reka-ui";
 import { computed, useTemplateRef } from "vue";
 
 import type { MarqueeProps } from "./types";
-import { useMarquee } from "./useMarquee";
 
 const props = withDefaults(defineProps<MarqueeProps>(), {
   as: "div",
@@ -14,17 +14,27 @@ const props = withDefaults(defineProps<MarqueeProps>(), {
 });
 
 const root = useTemplateRef("root");
+const rootEl = computed(() => unrefElement(root));
+const trackEl = computed(() => rootEl.value?.firstElementChild as HTMLElement | null | undefined);
 
-const { repeat } = useMarquee(root, {
-  orientation: () => props.orientation,
-  speed: () => props.speed,
-  gap: () => props.gap,
-  reverse: () => props.reverse,
-  paused: () => props.paused,
-  pauseOnHover: () => props.pauseOnHover,
-});
+const rootBox = useElementSize(rootEl);
+const trackBox = useElementSize(trackEl);
 
-const style = computed(() => ({ "--marquee-gap": `${props.gap}px` }));
+const vertical = computed(() => props.orientation === "vertical");
+const rootSize = computed(() => (vertical.value ? rootBox.height.value : rootBox.width.value));
+const trackSize = computed(() => (vertical.value ? trackBox.height.value : trackBox.width.value));
+
+// One lap is a copy plus one gap. Add copies until the root is full, plus one to move into.
+const lap = computed(() => trackSize.value + props.gap);
+const repeat = computed(() =>
+  trackSize.value > 0 ? Math.max(2, Math.ceil(rootSize.value / lap.value) + 1) : 2,
+);
+
+const style = computed(() => ({
+  "--marquee-gap": `${props.gap}px`,
+  "--marquee-duration":
+    trackSize.value > 0 && props.speed > 0 ? `${lap.value / props.speed}s` : undefined,
+}));
 </script>
 
 <template>

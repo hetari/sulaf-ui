@@ -14,10 +14,13 @@ const props = withDefaults(defineProps<MediaPlayerProps>(), {
   as: "media-container",
   label: "Media player",
   variant: "default",
+  hotkeys: true,
 });
 const emit = defineEmits<MediaPlayerEmits>();
 
-const forwarded = useForwardProps(reactiveOmit(props, "class", "dir", "label", "variant"));
+const forwarded = useForwardProps(
+  reactiveOmit(props, "class", "dir", "label", "variant", "hotkeys"),
+);
 const direction = useDirection(toRef(props, "dir"));
 
 const playerRef = useTemplateRef("playerEl");
@@ -26,7 +29,11 @@ const container = computed(() => unrefElement(containerRef) as HTMLElement | und
 
 const player = useMediaPlayer(() => unrefElement(playerRef) as HTMLElement | undefined, container);
 provideMediaPlayerContext(player);
-useMediaHotkeys(player, () => direction.value === "rtl");
+useMediaHotkeys(
+  player,
+  () => direction.value === "rtl",
+  () => props.hotkeys,
+);
 
 watch(player.paused, (paused, before) => {
   if (before === undefined) return;

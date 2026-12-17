@@ -4,7 +4,7 @@ import type { ComputedRef, Ref } from "vue";
 import type { KeyValueErrors, KeyValuePair } from "./types";
 
 export type KeyValueContext = {
-  pairs: ComputedRef<KeyValuePair[]>;
+  pairs: Ref<KeyValuePair[]>;
   errors: ComputedRef<Map<string, KeyValueErrors>>;
   disabled: Ref<boolean>;
   readonly: Ref<boolean>;

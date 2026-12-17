@@ -19,6 +19,7 @@ label
 navigation-menu
 pagination
 popover
+progress
 scroll-area
 select
 separator

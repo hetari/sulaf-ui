@@ -5,16 +5,10 @@ new: true
 component: true
 links:
   dnd-kit:
-    Vue quickstart: https://dndkit.com/vue/quickstart
-    useSortable: https://dndkit.com/vue/composables/use-sortable
     DragDropProvider: https://dndkit.com/vue/components/drag-drop-provider
     DragOverlay: https://dndkit.com/vue/components/drag-overlay
   Reka UI:
     Primitive: https://reka-ui.com/docs/utilities/primitive
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveOmit/
-    watchImmediate: https://vueuse.org/shared/watchImmediate/
-    tryOnScopeDispose: https://vueuse.org/shared/tryOnScopeDispose/
 item: reka/sortable
 ---
 
@@ -90,6 +84,10 @@ Wraps the items. The dragged item stays inside it.
 | `as`      | `AsTag \| Component` | `"div"` | Element or component to render. |
 | `asChild` | `boolean`            | `false` | Merges the part into its child. |
 
+| Data Attribute       | Value                                   |
+| :------------------- | :-------------------------------------- |
+| `[data-orientation]` | `"vertical" \| "horizontal" \| "mixed"` |
+
 ### SortableItem
 
 One item. Give it a `value` that matches the id of the item, and use the same id as `key`.
@@ -103,6 +101,11 @@ One item. Give it a `value` that matches the id of the item, and use the same id
 
 Without a `SortableItemHandle`, people drag the whole item. The default slot gives `isDragging`.
 
+| Data Attribute    | Value                             |
+| :---------------- | :-------------------------------- |
+| `[data-dragging]` | Present when the item is dragged. |
+| `[data-disabled]` | Present when `disabled`.          |
+
 ### SortableItemHandle
 
 A button that starts the drag. Put it inside `SortableItem`. It has the label `Drag to reorder`. Pass `aria-label` to change it.
@@ -112,6 +115,11 @@ A button that starts the drag. Put it inside `SortableItem`. It has the label `D
 | `disabled` | `boolean`            | `disabled` of the item | Blocks dragging from the handle. |
 | `as`       | `AsTag \| Component` | `"button"`             | Element or component to render.  |
 | `asChild`  | `boolean`            | `false`                | Merges the part into its child.  |
+
+| Data Attribute    | Value                                |
+| :---------------- | :----------------------------------- |
+| `[data-dragging]` | Present when its item is dragged.    |
+| `[data-disabled]` | Present when the handle is disabled. |
 
 ### SortableOverlay
 
@@ -156,6 +164,19 @@ export type {
   UniqueIdentifier,
 } from "@/components/sortable";
 ```
+
+## Accessibility
+
+### Keyboard Interactions
+
+The WAI-ARIA Authoring Practices have no drag and drop pattern. `Sortable` uses the dnd-kit keyboard sensor, and it tells screen readers how to move an item and where it lands. With a `SortableItemHandle`, focus goes to the handle. Without one, focus goes to the item.
+
+| Key                        | Description                                         |
+| :------------------------- | :-------------------------------------------------- |
+| `Space` / `Enter`          | Picks up the focused item. Press again to drop it.  |
+| `ArrowUp` / `ArrowDown`    | Moves the picked up item in a vertical list.        |
+| `ArrowLeft` / `ArrowRight` | Moves the picked up item in a horizontal list.      |
+| `Escape`                   | Cancels the move and returns the item to its place. |
 
 ## Examples
 

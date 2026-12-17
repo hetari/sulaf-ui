@@ -76,12 +76,7 @@ const inputClass =
     <div class="flex flex-col gap-3">
       <div v-if="!props.hidePreview" class="flex items-center gap-2">
         <ColorPickerSwatch :color="hex" class="size-8 rounded-md" />
-        <div class="flex min-w-0 flex-col gap-0.5">
-          <span class="text-xs font-medium text-foreground">Color</span>
-          <code dir="ltr" class="truncate text-start text-[0.65rem] text-muted-foreground">{{
-            hex
-          }}</code>
-        </div>
+        <code dir="ltr" class="truncate text-start text-xs text-muted-foreground">{{ hex }}</code>
       </div>
 
       <ColorAreaRoot

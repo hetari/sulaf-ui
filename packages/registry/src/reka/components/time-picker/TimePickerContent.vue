@@ -18,11 +18,7 @@ const context = useTimePickerContext();
 const dir = useDirection();
 
 // When the list opened by focus, focus stays in the field, so the user can keep typing.
-function onOpenAutoFocus(event: Event) {
-  if (context.openedViaFocus) event.preventDefault();
-}
-
-function onCloseAutoFocus(event: Event) {
+function keepFocus(event: Event) {
   if (context.openedViaFocus) event.preventDefault();
 }
 
@@ -58,8 +54,8 @@ function onKeydown(event: KeyboardEvent) {
     data-slot="time-picker-content"
     aria-label="Select time"
     :class="cn('flex w-auto divide-x p-0', props.class)"
-    @open-auto-focus="onOpenAutoFocus"
-    @close-auto-focus="onCloseAutoFocus"
+    @open-auto-focus="keepFocus"
+    @close-auto-focus="keepFocus"
     @interact-outside="onInteractOutside"
     @keydown="onKeydown"
   >

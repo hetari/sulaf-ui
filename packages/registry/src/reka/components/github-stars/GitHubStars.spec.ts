@@ -175,46 +175,16 @@ describe("GitHubStars delay and particle color", () => {
   });
 });
 
-describe("GitHubStarsParticles order", () => {
-  it.each([
-    ["first", [0, 0.1, 0.2]],
-    ["last", [0.2, 0.1, 0]],
-  ] as const)("order %s sets the queue", async (order, delays) => {
+describe("GitHubStarsParticles queue", () => {
+  it("spaces the sparks by `particlesHoldDelay`", async () => {
     const wrapper = mount(GitHubStars, {
       props: { value: 5 },
       slots: {
-        default: () =>
-          h(GitHubStarsParticles, {
-            particlesOrder: order,
-            particlesCount: 3,
-            particlesHoldDelay: 0.1,
-          }),
+        default: () => h(GitHubStarsParticles, { particlesCount: 3, particlesHoldDelay: 0.1 }),
       },
     });
     const queue = () =>
       wrapper.findAllComponents({ name: "MotionStub" }).map((dot) => dot.props("transition").delay);
-    await vi.waitFor(() => expect(queue()).toEqual(delays), { timeout: 3000 });
-  });
-});
-
-describe("GitHubStarsParticles particlesInherit", () => {
-  it("takes color, size, delay and duration from the star", async () => {
-    const wrapper = mount(GitHubStars, {
-      props: { value: 5 },
-      slots: {
-        default: () =>
-          h(
-            GitHubStarsParticles,
-            { particlesInherit: true, particlesColor: "blue", particlesSize: 1 },
-            () => h(GitHubStarsIcon, { color: "red", size: 36, delay: 0.1, duration: 0.2 }),
-          ),
-      },
-    });
-
-    const dot = () => wrapper.findComponent({ name: "MotionStub" });
-    await vi.waitFor(() => expect(dot().exists()).toBe(true), { timeout: 3000 });
-    expect(wrapper.find(".rounded-full").attributes("style")).toContain("background-color: red");
-    expect(wrapper.find(".rounded-full").attributes("style")).toContain("width: 8px");
-    expect(dot().props("transition")).toMatchObject({ duration: 0.2 });
+    await vi.waitFor(() => expect(queue()).toEqual([0, 0.1, 0.2]), { timeout: 3000 });
   });
 });

@@ -9,6 +9,7 @@ export type CommandStackContext = {
   pages: Ref<string[]>;
   activePage: ComputedRef<string>;
   isNested: ComputedRef<boolean>;
+  showBreadcrumb: ComputedRef<boolean>;
   search: Ref<string>;
   value: Ref<CommandStackValue>;
   pageData: Map<string, CommandStackPageData>;

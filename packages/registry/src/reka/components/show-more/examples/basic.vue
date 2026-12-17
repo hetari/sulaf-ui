@@ -3,12 +3,7 @@ import { ChevronDownIcon } from "@lucide/vue";
 import type { ShowMoreButtonProps, ShowMoreProps } from "@sulaf/registry/reka/components/show-more";
 import { reactiveOmit } from "@vueuse/core";
 
-type DemoProps = ShowMoreProps &
-  ShowMoreButtonProps & {
-    /** Seconds the height change takes. @preview min=0 max=2 step=0.05 */
-    duration?: number;
-    ease?: "linear" | "easeIn" | "easeOut" | "easeInOut" | "backOut";
-  };
+type DemoProps = ShowMoreProps & ShowMoreButtonProps & {};
 
 const props = withDefaults(defineProps<DemoProps>(), {
   threshold: 3,
@@ -16,22 +11,16 @@ const props = withDefaults(defineProps<DemoProps>(), {
   collapsible: true,
   variant: "outline",
   size: "sm",
-  duration: 0.35,
-  ease: "easeInOut",
 });
 
-const rootProps = reactiveOmit(props, "variant", "size", "duration", "ease");
+const rootProps = reactiveOmit(props, "variant", "size");
 </script>
 
 <template>
   <!-- Drag the corner of the box: the button hides when all the text fits. -->
   <div class="w-full max-w-md resize-x overflow-hidden rounded-lg border p-4">
     <!-- `collapsible` is read only at start, so a change restarts the preview. -->
-    <ShowMore
-      :key="String(props.collapsible)"
-      v-bind="rootProps"
-      :animation="{ duration: props.duration, ease: props.ease }"
-    >
+    <ShowMore :key="String(props.collapsible)" v-bind="rootProps">
       <ShowMoreItem v-slot="{ open }" value="about">
         <ShowMoreContent class="text-sm leading-6 text-muted-foreground">
           <p>

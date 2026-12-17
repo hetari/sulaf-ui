@@ -8,7 +8,7 @@ import { injectHeatmapContext } from "./context";
 import type { HeatmapPartProps } from "./types";
 import { getMonthMarkers } from "./utils";
 
-const props = withDefaults(defineProps<HeatmapPartProps>(), { as: "div" });
+const props = defineProps<HeatmapPartProps>();
 const forwarded = reactiveOmit(props, "class");
 
 const { cells } = injectHeatmapContext();

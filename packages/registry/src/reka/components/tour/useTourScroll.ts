@@ -2,34 +2,19 @@ import { usePreferredReducedMotion } from "@vueuse/core";
 import { toValue, watch } from "vue";
 import type { MaybeRefOrGetter } from "vue";
 
-/** True when the window and every scroll container show the whole element. */
-function isFullyVisible(element: HTMLElement) {
-  const box = element.getBoundingClientRect();
-  let top = 0;
-  let left = 0;
-  let bottom = window.innerHeight;
-  let right = window.innerWidth;
+import type { TourScrollOffset } from "./types";
 
-  let parent = element.parentElement;
-  while (parent && parent !== document.body && parent !== document.documentElement) {
-    const { overflowX, overflowY } = window.getComputedStyle(parent);
-    if ([overflowX, overflowY].some((overflow) => overflow && overflow !== "visible")) {
-      const clip = parent.getBoundingClientRect();
-      top = Math.max(top, clip.top);
-      left = Math.max(left, clip.left);
-      bottom = Math.min(bottom, clip.bottom);
-      right = Math.min(right, clip.right);
-    }
-    parent = parent.parentElement;
-  }
-
-  return box.top >= top && box.left >= left && box.bottom <= bottom && box.right <= right;
-}
-
-/** Scrolls an element into view when it is not fully visible. */
+/**
+ * Scrolls the page when an element is not fully in view, and leaves room around it.
+ * The scroll is smooth, unless the user asks for less motion.
+ */
 export function useTourScroll(
   element: MaybeRefOrGetter<HTMLElement | null>,
   enabled: MaybeRefOrGetter<boolean>,
+  options: {
+    behavior?: MaybeRefOrGetter<ScrollBehavior | undefined>;
+    offset?: MaybeRefOrGetter<TourScrollOffset | undefined>;
+  } = {},
 ) {
   const motion = usePreferredReducedMotion();
 
@@ -37,11 +22,19 @@ export function useTourScroll(
     [() => toValue(element), () => toValue(enabled)],
     ([target, on]) => {
       if (!target || !on) return;
-      if (isFullyVisible(target)) return;
-      target.scrollIntoView({
-        block: "center",
-        inline: "nearest",
-        behavior: motion.value === "reduce" ? "auto" : "smooth",
+
+      const space = { top: 100, bottom: 100, left: 0, right: 0, ...toValue(options.offset) };
+      const rect = target.getBoundingClientRect();
+      const visible =
+        rect.top >= space.top &&
+        rect.bottom <= window.innerHeight - space.bottom &&
+        rect.left >= space.left &&
+        rect.right <= window.innerWidth - space.right;
+      if (visible) return;
+
+      window.scrollTo({
+        top: Math.max(0, rect.top + window.scrollY - space.top),
+        behavior: toValue(options.behavior) ?? (motion.value === "reduce" ? "auto" : "smooth"),
       });
     },
     { flush: "post" },

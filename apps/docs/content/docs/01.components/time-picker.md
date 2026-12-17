@@ -8,29 +8,11 @@ links:
     Time Field: https://reka-ui.com/docs/components/time-field
     Listbox: https://reka-ui.com/docs/components/listbox
     Popover: https://reka-ui.com/docs/components/popover
-    Primitive: https://reka-ui.com/docs/utilities/primitive
-    ConfigProvider: https://reka-ui.com/docs/utilities/config-provider
-    useDirection: https://reka-ui.com/docs/utilities/use-direction
-    useForwardExpose: https://reka-ui.com/docs/utilities/use-forward-expose
-    useForwardProps: https://reka-ui.com/docs/utilities/use-forward-props
-    useId: https://reka-ui.com/docs/utilities/use-id
-    useLocale: https://reka-ui.com/docs/utilities/use-locale
   shadcn-vue:
     Button: https://www.shadcn-vue.com/docs/components/button
     Label: https://www.shadcn-vue.com/docs/components/label
     Popover: https://www.shadcn-vue.com/docs/components/popover
     Scroll Area: https://www.shadcn-vue.com/docs/components/scroll-area
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveomit/
-    tryOnMounted: https://vueuse.org/shared/tryOnMounted/
-    useDateFormat: https://vueuse.org/core/useDateFormat/
-    useMounted: https://vueuse.org/core/useMounted/
-    useNavigatorLanguage: https://vueuse.org/core/useNavigatorLanguage/
-    useNow: https://vueuse.org/core/useNow/
-    usePreferredReducedMotion: https://vueuse.org/core/usePreferredReducedMotion/
-    useVModel: https://vueuse.org/core/useVModel/
-  Internationalized Date:
-    Time: https://react-spectrum.adobe.com/internationalized/date/Time.html
 item: reka/time-picker
 ---
 
@@ -92,12 +74,11 @@ import {
 
 ## API Reference
 
-::item-docs{name="reka/time-picker"}
-::
-
 ### TimePicker
 
-It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primitive) `as` and `asChild`.
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
+
+It takes `as`, `asChild`, and `class`.
 
 | Prop                    | Type                | Default   | Description                                                                     |
 | :---------------------- | :------------------ | :-------- | :------------------------------------------------------------------------------ |
@@ -120,7 +101,6 @@ It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primit
 | `readonly`              | `boolean`           | `false`   | Shows the time, and stops edits.                                                |
 | `required`              | `boolean`           | `false`   | The hidden input is required.                                                   |
 | `invalid`               | `boolean`           | `false`   | Marks the field as invalid. A time outside `min` and `max` is invalid too.      |
-| `class`                 | `string`            | —         | Classes on the root.                                                            |
 
 | Emit                | Payload   | Description                |
 | :------------------ | :-------- | :------------------------- |
@@ -133,21 +113,49 @@ It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primit
 
 The value stays `""` until every part has a number. If you pick from a list while the field is empty, the other parts start at `0`.
 
-The locale picks the cycle. Without `locale`, the cycle follows the Reka [ConfigProvider](https://reka-ui.com/docs/utilities/config-provider) locale, and the default is `en`, which is 12-hour. The browser language is not read by default, because the server does not know it. See the **Browser language** example.
+The locale picks the cycle. The default locale is `en`, which is 12-hour. The browser language is not read, because the server does not know it. See **Browser language**.
+
+| Data Attribute    | Value                    |
+| :---------------- | :----------------------- |
+| `[data-disabled]` | Present when `disabled`. |
+| `[data-readonly]` | Present when `readonly`. |
+| `[data-invalid]`  | Present when `invalid`.  |
 
 ### TimePickerLabel
 
-A shadcn-vue [Label](https://www.shadcn-vue.com/docs/components/label). It names the field. A click on it focuses the first part. It takes `as`, `asChild`, and `class`.
+Built on top of [Label](https://www.shadcn-vue.com/docs/components/label).
+
+It names the field. A click on it focuses the first part. It takes `as`, `asChild`, and `class`.
 
 ### TimePickerInputGroup
+
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
 
 The field. It draws the editable parts, and puts its slot after them, at the end. Use the slot for `TimePickerClear` and `TimePickerTrigger`. It takes `as`, `asChild`, and `class`. Other attributes go to the Reka Time Field.
 
 The list opens next to this element, not next to the button.
 
+| Data Attribute    | Value                                             |
+| :---------------- | :------------------------------------------------ |
+| `[data-disabled]` | Present when `disabled`.                          |
+| `[data-readonly]` | Present when `readonly`.                          |
+| `[data-invalid]`  | Present when the time is outside `min` and `max`. |
+
+### Field part
+
+One editable part of `TimePickerInputGroup`, such as the hour.
+
+| Data Attribute       | Value                                             |
+| :------------------- | :------------------------------------------------ |
+| `[data-placeholder]` | Present when the part is empty.                   |
+| `[data-disabled]`    | Present when `disabled`.                          |
+| `[data-invalid]`     | Present when the time is outside `min` and `max`. |
+
 ### TimePickerTrigger
 
-A shadcn-vue [Button](https://www.shadcn-vue.com/docs/components/button) that opens the list. Its default slot holds a clock icon. It has an `aria-label`. Change it for another language.
+Built on top of [Button](https://www.shadcn-vue.com/docs/components/button) and [Popover](https://www.shadcn-vue.com/docs/components/popover).
+
+Opens the list. Its default slot holds a clock icon. It has an `aria-label`. Change it for another language.
 
 | Prop      | Type             | Default     | Description            |
 | :-------- | :--------------- | :---------- | :--------------------- |
@@ -155,20 +163,33 @@ A shadcn-vue [Button](https://www.shadcn-vue.com/docs/components/button) that op
 | `size`    | Button `size`    | `"icon-xs"` | Button size.           |
 | `class`   | `string`         | —           | Classes on the button. |
 
+| Data Attribute   | Value                   |
+| :--------------- | :---------------------- |
+| `[data-state]`   | `"open" \| "closed"`    |
+| `[data-invalid]` | Present when `invalid`. |
+
 ### TimePickerClear
 
-A button that clears the time. It shows only when the field has a time. It takes the same props as `TimePickerTrigger`.
+A [Button](https://www.shadcn-vue.com/docs/components/button) that clears the time. It shows only when the field has a time. It takes the same props as `TimePickerTrigger`.
 
 ### TimePickerContent
 
-The list. It is a shadcn-vue [Popover](https://www.shadcn-vue.com/docs/components/popover) content. It takes all the [Reka UI Popover content props](https://reka-ui.com/docs/components/popover#content), such as `side`, `align`, and `sideOffset`. Put the columns inside, in the order that you want them.
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
+
+The list. It takes all the [Reka UI content props](https://reka-ui.com/docs/components/popover#content), such as `side`, `align`, and `sideOffset`. Put the columns inside, in the order that you want them.
 
 | Prop    | Type     | Default   | Description             |
 | :------ | :------- | :-------- | :---------------------- |
 | `align` | `string` | `"start"` | Alignment to the field. |
 | `class` | `string` | —         | Classes on the list.    |
 
-In a list, use Arrow Up and Arrow Down to move, and Enter to pick. Arrow Left and Arrow Right move between the columns. The list stays open after a pick, so you can pick the hour and then the minute.
+The list stays open after a pick, so you can pick the hour and then the minute.
+
+| Data Attribute | Value                                    |
+| :------------- | :--------------------------------------- |
+| `[data-state]` | `"open" \| "closed"`                     |
+| `[data-side]`  | `"top" \| "right" \| "bottom" \| "left"` |
+| `[data-align]` | `"start" \| "center" \| "end"`           |
 
 ### TimePickerHour, TimePickerMinute, TimePickerSecond, TimePickerPeriod
 
@@ -177,6 +198,8 @@ One column each. They take `as`, `asChild`, and `class`. Items out of range are 
 `TimePickerHour` shows `1` to `12` in a 12-hour cycle, and `00` to `23` in a 24-hour cycle. `TimePickerPeriod` renders only in a 12-hour cycle.
 
 ### TimePickerColumn
+
+Built on top of [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
 
 The list that the four columns use. Use it to make your own column.
 
@@ -190,6 +213,16 @@ The list that the four columns use. Use it to make your own column.
 | Emit                | Payload            | Description         |
 | :------------------ | :----------------- | :------------------ |
 | `update:modelValue` | `number \| string` | An item was picked. |
+
+### List item
+
+One value in a column.
+
+| Data Attribute       | Value                      |
+| :------------------- | :------------------------- |
+| `[data-state]`       | `"checked" \| "unchecked"` |
+| `[data-highlighted]` | Present when highlighted.  |
+| `[data-disabled]`    | Present when out of range. |
 
 #### Functions
 
@@ -374,19 +407,6 @@ align: center
 
 ::
 
-### Controlled
-
-Use `v-model` to read and set the time. The value is an `HH:mm` string, so you can compare it as text.
-
-::component-preview
----
-
-name: time-picker/controlled
-align: center
----
-
-::
-
 ### Open state
 
 Use `v-model:open` to open and close the list from outside.
@@ -430,25 +450,12 @@ customize: true
 
 ### Inline field
 
-Leave out the trigger and the content to get a time field without a list.
+Leave out the trigger and the content to get a time field without a list. To keep only some lists, put just those in `TimePickerContent`.
 
 ::component-preview
 ---
 
 name: time-picker/inline
-align: center
----
-
-::
-
-### Hours and minutes
-
-Put only the lists that you need in `TimePickerContent`.
-
-::component-preview
----
-
-name: time-picker/hour-minute
 align: center
 ---
 
@@ -492,3 +499,20 @@ align: center
 ---
 
 ::
+
+## Accessibility
+
+### Keyboard Interactions
+
+Follows the [WAI-ARIA Spinbutton pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/).
+
+| Key                       | Description                                                                                               |
+| :------------------------ | :-------------------------------------------------------------------------------------------------------- |
+| `0` to `9`                | In a field part, types the digits. A part moves on after two digits.                                      |
+| `A`, `P`                  | In the AM/PM part, sets AM or PM.                                                                         |
+| `ArrowUp`, `ArrowDown`    | In a field part, adds or takes one step. In a list, moves to the previous or next item.                   |
+| `ArrowLeft`, `ArrowRight` | In the field, moves to the previous or next part. In the open list, moves to the previous or next column. |
+| `Tab`, `Shift + Tab`      | Moves between the field parts, the buttons, and the list.                                                 |
+| `Enter`, `Space`          | On the clock button, opens the list. In a list, picks the highlighted item.                               |
+| `Backspace`, `Delete`     | In a field part, clears it.                                                                               |
+| `Escape`                  | Closes the list and returns focus to the button.                                                          |

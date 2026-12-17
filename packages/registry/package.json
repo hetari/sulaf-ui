@@ -17,6 +17,7 @@
     "@dnd-kit/abstract": "catalog:",
     "@dnd-kit/dom": "catalog:",
     "@dnd-kit/vue": "catalog:",
+    "@floating-ui/vue": "catalog:",
     "@internationalized/date": "catalog:",
     "@lucide/vue": "catalog:",
     "@number-flow/vue": "catalog:",

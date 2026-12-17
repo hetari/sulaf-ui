@@ -11,11 +11,22 @@ const BUTTON = 'button, [role="button"], a[href]';
  * Keyboard shortcuts while focus is inside the player:
  * Space or K, arrows, J and L, M, F, C, and 0 to 9.
  */
-export function useMediaHotkeys(player: MediaPlayerContext, rtl: MaybeRefOrGetter<boolean>) {
+export function useMediaHotkeys(
+  player: MediaPlayerContext,
+  rtl: MaybeRefOrGetter<boolean>,
+  enabled: MaybeRefOrGetter<boolean> = true,
+) {
   const reverse = computed(() => (toValue(rtl) ? -1 : 1));
 
   useEventListener(player.container, "keydown", (event: KeyboardEvent) => {
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (
+      !toValue(enabled) ||
+      event.defaultPrevented ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey
+    )
+      return;
     const target = event.target as HTMLElement | null;
     if (target?.closest(OWN_KEYS)) return;
     const onButton = Boolean(target?.closest(BUTTON));

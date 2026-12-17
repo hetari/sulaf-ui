@@ -77,8 +77,7 @@ describe("BorderBeam", () => {
       },
       slots: { default: "<span>child</span>" },
     });
-    const ring = wrapper.find('[data-slot="border-beam-ring"]');
-    expect(ring.attributes("data-reveal-on")).toBeUndefined();
+    expect(wrapper.attributes("data-reveal-on")).toBeUndefined();
   });
 
   it("sets theme gradient variables when color is a theme object", () => {
@@ -140,12 +139,12 @@ describe("BorderBeam", () => {
       props: { revealOn: "hover" },
       slots: { default: "<span>child</span>" },
     });
-    expect(hover.find('[data-slot="border-beam-ring"]').attributes("data-reveal-on")).toBe("hover");
+    expect(hover.attributes("data-reveal-on")).toBe("hover");
 
     const press = mount(BorderBeam, {
       props: { revealOn: "press" },
       slots: { default: "<span>child</span>" },
     });
-    expect(press.find('[data-slot="border-beam-ring"]').attributes("data-reveal-on")).toBe("press");
+    expect(press.attributes("data-reveal-on")).toBe("press");
   });
 });

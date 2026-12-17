@@ -8,7 +8,6 @@ import {
   normalizeCurrencyPaste,
   unmaskCurrencyValue,
 } from "./currency";
-import { applyMask, getUnmaskedValue } from "./mask";
 import { MASK_PATTERNS } from "./patterns";
 import { TRAILING_SYMBOL } from "./regexp";
 import { isSlashDateMask, normalizeSlashDateInput } from "./slash-date";
@@ -17,24 +16,7 @@ import { isSlashDateMask, normalizeSlashDateInput } from "./slash-date";
 export function useMaskKeyboard(ctx: MaskContext) {
   const { maskPattern, transformOpts, trailingSlash } = ctx;
 
-  const unmask = (value: string) => {
-    const pattern = maskPattern.value;
-    return pattern
-      ? getUnmaskedValue({ value, transform: pattern.transform, ...transformOpts.value })
-      : value;
-  };
-
-  const mask = (unmasked: string) => {
-    const pattern = maskPattern.value;
-    return pattern
-      ? applyMask({
-          value: unmasked,
-          pattern: pattern.pattern,
-          ...transformOpts.value,
-          mask: ctx.mask.value,
-        })
-      : unmasked;
-  };
+  const { unmask, format: mask } = ctx;
 
   /** A key or paste that changes text is blocked while composing or locked. */
   function isBlocked(event?: KeyboardEvent) {

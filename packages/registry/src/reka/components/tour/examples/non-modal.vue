@@ -22,7 +22,7 @@ const steps = [
     title: "Projects",
     text: "Scroll and click while the tour is open.",
   },
-  { target: "#non-modal-team", title: "Team", text: "Use Done to close the tour." },
+  { target: "#non-modal-team", title: "Team", text: "Use Finish to close the tour." },
 ];
 </script>
 
@@ -53,7 +53,7 @@ const steps = [
           <TourDescription>{{ step.text }}</TourDescription>
         </TourHeader>
         <TourFooter>
-          <TourStepCounter />
+          <TourStepCounter class="sm:me-auto sm:self-center" />
           <div class="flex gap-2">
             <TourPrev />
             <TourNext />

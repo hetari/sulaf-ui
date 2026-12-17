@@ -8,6 +8,7 @@ export function useCommandStackState(
   pages: Ref<string[]>,
   value: Ref<CommandStackValue>,
   search: Ref<string>,
+  showBreadcrumb: Ref<boolean | undefined>,
 ): CommandStackContext {
   const pageData = reactive(new Map<string, CommandStackPageData>());
   const loadingCount = ref(0);
@@ -66,6 +67,7 @@ export function useCommandStackState(
     pages,
     activePage,
     isNested,
+    showBreadcrumb: computed(() => Boolean(showBreadcrumb.value)),
     search,
     value,
     pageData,

@@ -11,7 +11,7 @@ import type { SortableItemProps } from "./types";
 const props = withDefaults(defineProps<SortableItemProps>(), { as: "div", disabled: false });
 const forwarded = useForwardProps(reactiveOmit(props, "class", "value", "disabled"));
 
-const { ids, orientation } = injectSortableContext();
+const { ids } = injectSortableContext();
 const { forwardRef, currentElement } = useForwardExpose();
 
 const handleElement = shallowRef<HTMLElement | null>(null);
@@ -25,16 +25,7 @@ const { isDragging } = useSortable({
   disabled: () => props.disabled,
 });
 
-const hasHandle = computed(() => handleElement.value !== null);
-
-provideSortableItemContext({
-  isDragging,
-  disabled: toRef(props, "disabled"),
-  hasHandle,
-  setHandleElement: (element) => {
-    handleElement.value = element;
-  },
-});
+provideSortableItemContext({ isDragging, disabled: toRef(props, "disabled"), handleElement });
 </script>
 
 <template>
@@ -42,13 +33,13 @@ provideSortableItemContext({
     :ref="forwardRef"
     v-bind="forwarded"
     data-slot="sortable-item"
-    :data-orientation="orientation"
     :data-dragging="isDragging ? '' : undefined"
     :data-disabled="disabled ? '' : undefined"
     :class="
       cn(
-        'focus-visible:ring-ring/50 outline-none focus-visible:ring-[3px] data-dragging:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50',
-        !hasHandle && 'cursor-grab data-dragging:cursor-grabbing',
+        'data-dragging:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50',
+        !handleElement &&
+          'focus-visible:ring-ring/50 cursor-grab outline-none focus-visible:ring-[3px] data-dragging:cursor-grabbing',
         props.class,
       )
     "

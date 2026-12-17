@@ -6,17 +6,8 @@ component: true
 links:
   Reka UI:
     Accordion: https://reka-ui.com/docs/components/accordion
-    useForwardProps: https://reka-ui.com/docs/utilities/use-forward-props
-    useForwardPropsEmits: https://reka-ui.com/docs/utilities/use-forward-props-emits
   shadcn-vue:
     Button: https://www.shadcn-vue.com/docs/components/button
-  Motion:
-    component: https://motion.dev/docs/vue-motion-component
-  VueUse:
-    useElementSize: https://vueuse.org/core/useElementSize/
-    usePreferredReducedMotion: https://vueuse.org/core/usePreferredReducedMotion/
-    reactiveOmit: https://vueuse.org/shared/reactiveomit/
-    useCloned: https://vueuse.org/core/useCloned/
 item: reka/show-more
 ---
 
@@ -57,26 +48,22 @@ import { ShowMore, ShowMoreItem, ShowMoreContent, ShowMoreButton } from "@/compo
 
 ## API Reference
 
-::item-docs{name="reka/show-more"}
-::
-
 ### ShowMore
 
 It takes all [Reka UI Accordion root props](https://reka-ui.com/docs/components/accordion#root), such as `type`, `modelValue`, `defaultValue`, and `disabled`. `unmountOnHide` has no effect, because the content is always rendered.
 
-| Prop          | Type                | Default | Description                                                       |
-| :------------ | :------------------ | :------ | :---------------------------------------------------------------- |
-| `collapsible` | `boolean`           | `true`  | Lets people close the open item when `type` is `"single"`.        |
-| `threshold`   | `number`            | `3`     | Lines to show while collapsed.                                    |
-| `fade`        | `boolean`           | `false` | Fades out the bottom of collapsed content.                        |
-| `animation`   | `ShowMoreAnimation` | —       | `duration` in seconds (`0.35`) and Motion `ease` (`"easeInOut"`). |
-| `class`       | `string`            | —       | Classes on the root.                                              |
+| Prop          | Type      | Default | Description                                                |
+| :------------ | :-------- | :------ | :--------------------------------------------------------- |
+| `collapsible` | `boolean` | `true`  | Lets people close the open item when `type` is `"single"`. |
+| `threshold`   | `number`  | `3`     | Lines to show while collapsed.                             |
+| `fade`        | `boolean` | `false` | Fades out the bottom of collapsed content.                 |
+| `class`       | `string`  | —       | Classes on the root.                                       |
 
 | Emit                | Payload                           | Description             |
 | :------------------ | :-------------------------------- | :---------------------- |
 | `update:modelValue` | `string \| string[] \| undefined` | The open items changed. |
 
-The height animation stops if the user turns off motion. If focus moves to a link in the hidden part, the item opens.
+The height change stops animating if the user turns off motion. If focus moves to a link in the hidden part, the item opens.
 
 ### ShowMoreItem
 
@@ -86,21 +73,41 @@ It takes all [Reka UI Accordion item props](https://reka-ui.com/docs/components/
 | :-------- | :-------------------------------------- |
 | `default` | `open: boolean`, `isTruncated: boolean` |
 
+| Data Attribute       | Value                              |
+| :------------------- | :--------------------------------- |
+| `[data-state]`       | `"open" \| "closed"`               |
+| `[data-disabled]`    | Present when the item is disabled. |
+| `[data-orientation]` | `"horizontal" \| "vertical"`       |
+
 ### ShowMoreContent
 
 It takes the [Reka UI Accordion content props](https://reka-ui.com/docs/components/accordion#content) `as` and `asChild`, and `class`.
 
 The collapsed height is `threshold` lines of this element, so set the text size and line height here. Space between paragraphs and images also use this height. Screen readers read all of the content, also while it is collapsed.
 
+| Data Attribute       | Value                              |
+| :------------------- | :--------------------------------- |
+| `[data-state]`       | `"open" \| "closed"`               |
+| `[data-disabled]`    | Present when the item is disabled. |
+| `[data-orientation]` | `"horizontal" \| "vertical"`       |
+
 ### ShowMoreButton
 
-A [shadcn-vue Button](https://www.shadcn-vue.com/docs/components/button). It renders only if the content is too long. It shows after the browser measures the content, so it is not in the server HTML.
+Built on top of [Button](https://www.shadcn-vue.com/docs/components/button).
+
+It renders only if the content is too long. It shows after the browser measures the content, so it is not in the server HTML.
 
 | Prop      | Type             | Default     | Description            |
 | :-------- | :--------------- | :---------- | :--------------------- |
 | `variant` | Button `variant` | `"default"` | Button style.          |
 | `size`    | Button `size`    | `"default"` | Button size.           |
 | `class`   | `string`         | —           | Classes on the button. |
+
+| Data Attribute       | Value                              |
+| :------------------- | :--------------------------------- |
+| `[data-state]`       | `"open" \| "closed"`               |
+| `[data-disabled]`    | Present when the item is disabled. |
+| `[data-orientation]` | `"horizontal" \| "vertical"`       |
 
 #### Functions
 
@@ -118,9 +125,8 @@ A [shadcn-vue Button](https://www.shadcn-vue.com/docs/components/button). It ren
 | `ShowMoreItemProps`    | `AccordionItemProps` and `class`         | See **ShowMoreItem**.          |
 | `ShowMoreContentProps` | `{ as, asChild, class }`                 | See **ShowMoreContent**.       |
 | `ShowMoreButtonProps`  | `{ variant, size, as, asChild, class }`  | See **ShowMoreButton**.        |
-| `ShowMoreAnimation`    | `{ duration?, ease? }`                   | Height animation.              |
-| `ShowMoreRootContext`  | `{ threshold, fade, animation }`         | State shared by all the parts. |
-| `ShowMoreItemContext`  | `{ value, isTruncated }`                 | State of one item.             |
+| `ShowMoreRootContext`  | `{ threshold, fade }`                    | State shared by all the parts. |
+| `ShowMoreItemContext`  | `{ isTruncated }`                        | State of one item.             |
 
 ### Package exports
 
@@ -135,7 +141,6 @@ import {
 } from "@/components/show-more";
 
 export type {
-  ShowMoreAnimation,
   ShowMoreButtonProps,
   ShowMoreContentProps,
   ShowMoreEmits,
@@ -175,3 +180,16 @@ align: center
 ---
 
 ::
+
+## Accessibility
+
+### Keyboard Interactions
+
+Follows the [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/).
+
+| Key                    | Description                                  |
+| :--------------------- | :------------------------------------------- |
+| `Enter`, `Space`       | On the button, shows more or less.           |
+| `Tab`, `Shift + Tab`   | Moves to the next or previous control.       |
+| `ArrowUp`, `ArrowDown` | Moves between the buttons of one `ShowMore`. |
+| `Home`, `End`          | Moves to the first or last button.           |

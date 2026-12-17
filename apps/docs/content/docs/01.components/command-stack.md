@@ -10,10 +10,6 @@ links:
     Command: https://www.shadcn-vue.com/docs/components/command
     Input Group: https://www.shadcn-vue.com/docs/components/input-group
     Scroll Area: https://www.shadcn-vue.com/docs/components/scroll-area
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveOmit/
-    syncRef: https://vueuse.org/shared/syncRef/
-    tryOnScopeDispose: https://vueuse.org/shared/tryOnScopeDispose/
 item: reka/command-stack
 ---
 
@@ -78,7 +74,14 @@ import {
 
 ### CommandStack
 
-The root. It wraps the shadcn-vue `Command`, so it takes the same props and events, except `modelValue`, `defaultValue` and `multiple`.
+Built on top of [Command](https://www.shadcn-vue.com/docs/components/command).
+
+The root. It takes the same props and events, except `modelValue`, `defaultValue` and `multiple`.
+
+| Prop               | Type      | Default | Description                                              |
+| :----------------- | :-------- | :------ | :------------------------------------------------------- |
+| `showBreadcrumb`   | `boolean` | `false` | Shows `CommandStackBreadcrumb`. It is hidden by default. |
+| `highlightOnHover` | `boolean` | `true`  | Highlights an item when the pointer is over it.          |
 
 | Model     | Type                | Default    | Description                                                     |
 | :-------- | :------------------ | :--------- | :-------------------------------------------------------------- |
@@ -86,13 +89,17 @@ The root. It wraps the shadcn-vue `Command`, so it takes the same props and even
 | `pages`   | `string[]`          | `["root"]` | The open pages. The last one is on screen. Use `v-model:pages`. |
 | `search`  | `string`            | `""`       | The search text. Use `v-model:search`. A new page clears it.    |
 
-Press `Backspace` in an empty input to go back one page.
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
 
 ### CommandStackBreadcrumb
 
-Shows the open pages as a trail. Each page shows its `label`, or its `value` if it has none.
+Shows the open pages as a trail. It renders only when `CommandStack` has `show-breadcrumb`. Each page shows its `label`, or its `value` if it has none.
 
 ### CommandStackInput
+
+Built on top of [Input Group](https://www.shadcn-vue.com/docs/components/input-group).
 
 The search input. It shows a back button on a nested page, and a search icon on the first page.
 
@@ -101,11 +108,23 @@ The search input. It shows a back button on a nested page, and a search icon on 
 | `variant`     | `"default" \| "line"` | `"default"` | `default` is a boxed input. `line` has a bottom border. |
 | `placeholder` | `string`              | —           | Used when the open page has no `placeholder`.           |
 
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
 ### CommandStackList
 
-Holds the pages. It scrolls inside a shadcn-vue `ScrollArea`, and goes back to the top when the page changes.
+Built on top of [Command](https://www.shadcn-vue.com/docs/components/command) and [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
+
+Holds the pages. It scrolls, and goes back to the top when the page changes.
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
 
 ### CommandStackEmpty
+
+Built on top of [Command](https://www.shadcn-vue.com/docs/components/command).
 
 Shows when a search finds no item. It hides while a `CommandStackLoading` is on screen.
 
@@ -126,18 +145,33 @@ One page of items. Its content renders only while the page is open.
 
 ### CommandStackGroup, CommandStackShortcut, CommandStackSeparator
 
-Thin wrappers of the shadcn-vue parts of the same name. `CommandStackGroup` takes a `heading`.
+Thin wrappers of the [Command](https://www.shadcn-vue.com/docs/components/command) parts of the same name. `CommandStackGroup` takes a `heading`.
+
+`CommandStackSeparator` has these data attributes:
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
 
 ### CommandStackItem
 
+Built on top of [Command](https://www.shadcn-vue.com/docs/components/command).
+
 A row of a page. It takes the props and events of a Reka `ListboxItem`.
 
-| Prop    | Type     | Description                                                                   |
-| :------ | :------- | :---------------------------------------------------------------------------- |
-| `page`  | `string` | Page to open on select. The item shows an arrow.                              |
-| `value` | `string` | Identifies the item. On a page with `selectionMode`, it is the checked value. |
+| Prop       | Type       | Description                                                                   |
+| :--------- | :--------- | :---------------------------------------------------------------------------- |
+| `page`     | `string`   | Page to open on select. The item shows an arrow.                              |
+| `keywords` | `string[]` | Extra words the search matches. They are not shown.                           |
+| `value`    | `string`   | Identifies the item. On a page with `selectionMode`, it is the checked value. |
 
-On a page with `selectionMode`, selecting an item checks it. `single` keeps one checked item. `multiple` toggles each item. Checked items get `data-checked="true"`.
+On a page with `selectionMode`, selecting an item checks it. `single` keeps one checked item. `multiple` toggles each item.
+
+| Data Attribute       | Value                    |
+| :------------------- | :----------------------- |
+| `[data-checked]`     | `"true" \| "false"`      |
+| `[data-highlighted]` | Present when highlighted |
+| `[data-disabled]`    | Present when disabled    |
 
 ### useCommandStack
 
@@ -205,6 +239,19 @@ export type {
   CommandStackValue,
 } from "@/components/command-stack";
 ```
+
+## Accessibility
+
+### Keyboard Interactions
+
+Follows the [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) pattern.
+
+| Key                   | Description                                                 |
+| :-------------------- | :---------------------------------------------------------- |
+| `ArrowDown / ArrowUp` | Moves the highlight to the next or previous item.           |
+| `Home / End`          | Moves the highlight to the first or last item.              |
+| `Enter`               | Selects the highlighted item. An item with a page opens it. |
+| `Backspace`           | In an empty input, goes back one page.                      |
 
 ## Examples
 

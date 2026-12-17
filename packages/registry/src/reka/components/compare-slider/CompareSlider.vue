@@ -7,14 +7,7 @@ import { computed, toRef } from "vue";
 import { provideCompareSliderContext } from "./context";
 import type { CompareSliderEmits, CompareSliderProps } from "./types";
 
-const props = withDefaults(defineProps<CompareSliderProps>(), {
-  as: "div",
-  defaultValue: 50,
-  orientation: "horizontal",
-  step: 1,
-  dir: undefined,
-  name: undefined,
-});
+const props = withDefaults(defineProps<CompareSliderProps>(), { defaultValue: 50 });
 const emit = defineEmits<Pick<CompareSliderEmits, "valueCommit">>();
 
 const model = defineModel<number>();

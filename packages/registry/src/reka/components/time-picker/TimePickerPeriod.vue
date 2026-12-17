@@ -4,12 +4,10 @@ import { computed } from "vue";
 import { useTimePickerContext } from "./context";
 import TimePickerColumn from "./TimePickerColumn.vue";
 import type { TimePickerColumnItem, TimePickerPeriodProps, TimePickerPeriodValue } from "./types";
-import { getPeriodLabels, overlapsRange, parseTime, to12Hour } from "./utils";
+import { getPeriodLabels, overlapsRange, to12Hour } from "./utils";
 
 const props = defineProps<TimePickerPeriodProps>();
 const context = useTimePickerContext();
-
-const time = computed(() => parseTime(context.value));
 
 const items = computed<TimePickerColumnItem[]>(() => {
   const labels = getPeriodLabels(context.locale);
@@ -30,7 +28,7 @@ const items = computed<TimePickerColumnItem[]>(() => {
     v-if="context.hourCycle === 12"
     v-bind="props"
     :items="items"
-    :model-value="time ? to12Hour(time.hour).period : undefined"
+    :model-value="context.time ? to12Hour(context.time.hour).period : undefined"
     label="AM or PM"
     class="w-14"
     data-slot="time-picker-period"

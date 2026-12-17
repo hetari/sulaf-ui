@@ -3,7 +3,10 @@ import type { CommandStackProps } from "@sulaf/registry/reka/components/command-
 import { useEventListener } from "@vueuse/core";
 import { ref } from "vue";
 
-const props = defineProps<CommandStackProps>();
+const props = withDefaults(defineProps<CommandStackProps>(), {
+  highlightOnHover: true,
+  showBreadcrumb: false,
+});
 
 const open = ref(false);
 const pages = ref(["root"]);

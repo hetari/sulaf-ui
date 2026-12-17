@@ -6,11 +6,12 @@ import type { CommandStackBreadcrumbProps } from "./types";
 
 const props = defineProps<CommandStackBreadcrumbProps>();
 
-const { pages, pageData } = injectCommandStackContext();
+const { pages, pageData, showBreadcrumb } = injectCommandStackContext();
 </script>
 
 <template>
   <nav
+    v-if="showBreadcrumb"
     aria-label="Breadcrumb"
     data-slot="command-stack-breadcrumb"
     :class="cn('px-1 pt-1', props.class)"

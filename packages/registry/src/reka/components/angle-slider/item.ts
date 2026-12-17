@@ -26,11 +26,17 @@ export default defineItem({
       a11y: {
         pattern: "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
         keys: [
-          { key: "Arrow keys", description: "Changes the focused value by one step." },
-          { key: "Shift + Arrow keys", description: "Changes the focused value by ten steps." },
-          { key: "Page Up / Page Down", description: "Changes the focused value by ten steps." },
-          { key: "Home", description: "Sets the first value to the minimum." },
-          { key: "End", description: "Sets the last value to the maximum." },
+          { key: "Arrow keys", description: "Change the focused value by one step." },
+          { key: "Shift + Arrow keys", description: "Change the focused value by ten steps." },
+          { key: "Page Up / Page Down", description: "Change the focused value by ten steps." },
+          {
+            key: "Home",
+            description: "Moves the focused thumb to the minimum, or to the thumb before it.",
+          },
+          {
+            key: "End",
+            description: "Moves the focused thumb to the maximum, or to the thumb after it.",
+          },
           { key: "Tab / Shift + Tab", description: "Moves between the thumbs." },
         ],
       },

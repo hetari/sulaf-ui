@@ -4,6 +4,8 @@ import { type ComputedRef, type Ref, computed } from "vue";
 export type CircularProgressContext = {
   size: Ref<number>;
   thickness: Ref<number>;
+  /** Radius of the ring's centerline, shared by the track and the range. */
+  radius: ComputedRef<number>;
 };
 
 export const [injectCircularProgressContext, provideCircularProgressContext] =

@@ -6,10 +6,7 @@ import { computed } from "vue";
 
 import type { HeatmapPartProps, HeatmapWeekdaysProps } from "./types";
 
-const props = withDefaults(defineProps<HeatmapPartProps & HeatmapWeekdaysProps>(), {
-  as: "div",
-  showAll: false,
-});
+const props = defineProps<HeatmapPartProps & HeatmapWeekdaysProps>();
 const forwarded = reactiveOmit(props, "class", "showAll");
 
 const days = computed(() =>

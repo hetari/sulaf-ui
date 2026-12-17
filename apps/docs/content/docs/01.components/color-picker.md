@@ -10,13 +10,9 @@ links:
     Color Field: https://reka-ui.com/docs/components/color-field
     Color Swatch: https://reka-ui.com/docs/components/color-swatch
     Popover: https://reka-ui.com/docs/components/popover
-    useForwardPropsEmits: https://reka-ui.com/docs/utilities/use-forward-props-emits
   shadcn-vue:
     Popover: https://www.shadcn-vue.com/docs/components/popover
     Button: https://www.shadcn-vue.com/docs/components/button
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveomit/
-    useCloned: https://vueuse.org/core/usecloned/
 item: reka/color-picker
 ---
 
@@ -29,7 +25,7 @@ customize: true
 
 ::
 
-Use `ColorPicker` to let people choose a color. `v-model` is a hex string. Put `ColorPickerTrigger` and `ColorPickerContent` side by side inside it.
+Use `ColorPicker` to let people choose a color. `v-model` is a hex string.
 
 ## Installation
 
@@ -113,7 +109,9 @@ customize: true
 
 ### ColorPicker
 
-It takes all [Reka UI Popover root props](https://reka-ui.com/docs/components/popover#root), such as `open`, `defaultOpen`, and `modal`.
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
+
+It takes all [Reka UI root props](https://reka-ui.com/docs/components/popover#root), such as `open`, `defaultOpen`, and `modal`.
 
 | Prop           | Type      | Default     | Description                                                               |
 | :------------- | :-------- | :---------- | :------------------------------------------------------------------------ |
@@ -134,23 +132,37 @@ It takes all [Reka UI Popover root props](https://reka-ui.com/docs/components/po
 
 ### ColorPickerTrigger
 
+Built on top of [Button](https://www.shadcn-vue.com/docs/components/button) and [Popover](https://www.shadcn-vue.com/docs/components/popover).
+
 | Prop        | Type                    | Default     | Description                                                                       |
 | :---------- | :---------------------- | :---------- | :-------------------------------------------------------------------------------- |
 | `variant`   | `"default" \| "swatch"` | `"default"` | `swatch` is a square button without the hex text.                                 |
 | `ariaLabel` | `string`                | —           | Accessible name. The hex is added. `swatch` uses `"Pick color"` if you give none. |
 | `class`     | `string`                | —           | Classes on the button.                                                            |
 
+| Data Attribute | Value                |
+| :------------- | :------------------- |
+| `[data-state]` | `"open" \| "closed"` |
+
 ### ColorPickerContent
 
-It takes all [Reka UI Popover content props and events](https://reka-ui.com/docs/components/popover#content), such as `side` and `collisionPadding`. The one exception is `sticky`.
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
 
-| Prop          | Type                           | Default   | Description                  |
-| :------------ | :----------------------------- | :-------- | :--------------------------- |
-| `align`       | `"start" \| "center" \| "end"` | `"start"` | Alignment to the trigger.    |
-| `sideOffset`  | `number`                       | `8`       | Distance from the trigger.   |
-| `hidePreview` | `boolean`                      | `false`   | Hides the header swatch.     |
-| `hideFields`  | `boolean`                      | `false`   | Hides the hex and HSL boxes. |
-| `class`       | `string`                       | —         | Classes on the panel.        |
+It takes all [Reka UI content props and events](https://reka-ui.com/docs/components/popover#content), such as `side` and `collisionPadding`. The one exception is `sticky`.
+
+| Prop          | Type                           | Default   | Description                   |
+| :------------ | :----------------------------- | :-------- | :---------------------------- |
+| `align`       | `"start" \| "center" \| "end"` | `"start"` | Alignment to the trigger.     |
+| `sideOffset`  | `number`                       | `8`       | Distance from the trigger.    |
+| `hidePreview` | `boolean`                      | `false`   | Hides the swatch and hex row. |
+| `hideFields`  | `boolean`                      | `false`   | Hides the hex and HSL boxes.  |
+| `class`       | `string`                       | —         | Classes on the panel.         |
+
+| Data Attribute | Value                                    |
+| :------------- | :--------------------------------------- |
+| `[data-state]` | `"open" \| "closed"`                     |
+| `[data-side]`  | `"top" \| "right" \| "bottom" \| "left"` |
+| `[data-align]` | `"start" \| "center" \| "end"`           |
 
 ### ColorPickerSwatch
 
@@ -160,6 +172,11 @@ It takes all [Reka UI Popover content props and events](https://reka-ui.com/docs
 | `class` | `string`          | Size and radius. |
 
 It also takes the [Reka UI Color Swatch](https://reka-ui.com/docs/components/color-swatch) props, such as `label`.
+
+| Data Attribute          | Value                          |
+| :---------------------- | :----------------------------- |
+| `[data-color-contrast]` | `"light" \| "dark"`            |
+| `[data-no-color]`       | Present when there is no color |
 
 #### Exported types
 
@@ -197,21 +214,21 @@ export type {
 - Hex: `#rgb`, `#rrggbb`, or `#rrggbbaa`.
 - Functions with commas: `rgb()`, `rgba()`, `hsl()`, and `hsb()`.
 
-The picker ignores other strings, such as `red`, `var(--primary)`, or `ff0000` without `#`. It writes hex back after you change the color.
+Other strings, such as `red`, `var(--primary)`, or `ff0000`, are ignored. After you change the color, the picker writes hex back.
 
 ## Accessibility
 
-Every control works with the keyboard.
+### Keyboard Interactions
 
-::item-docs{name="reka/color-picker"}
-::
+It follows the [WAI-ARIA slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
 
-## RTL
-
-Pass the direction to Reka with `ConfigProvider`, so the popover lines up with its trigger. Hex values stay left to right.
-
-```vue
-<ConfigProvider dir="rtl">
-  <ColorPicker />
-</ConfigProvider>
-```
+| Key                     | Description                                                  |
+| :---------------------- | :----------------------------------------------------------- |
+| `Enter` / `Space`       | On the trigger, opens or closes the panel.                   |
+| `Escape`                | Closes the panel and returns focus to the trigger.           |
+| `Tab` / `Shift` + `Tab` | Moves between the controls.                                  |
+| `Arrow keys`            | Changes the area or a slider by one step.                    |
+| `Shift` + `Arrow keys`  | Changes the area or a slider by ten steps.                   |
+| `Page Up` / `Page Down` | Takes a larger step.                                         |
+| `Home` / `End`          | In a slider or number box, sets the lowest or highest value. |
+| `Enter`                 | In a number or hex box, applies the typed value.             |

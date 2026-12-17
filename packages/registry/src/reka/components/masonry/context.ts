@@ -10,7 +10,6 @@ export type MasonryContext = {
   layoutVersion: Ref<number>;
   scrollTop: ComputedRef<number>;
   windowHeight: Ref<number>;
-  isScrolling: Ref<boolean>;
   itemHeight: Ref<number>;
   overscan: Ref<number>;
   /** Takes the keys of the items in order, and moves the measured heights with them. */

@@ -8,8 +8,6 @@ links:
     Listbox: https://reka-ui.com/docs/components/listbox
   shadcn-vue:
     Scroll Area: https://www.shadcn-vue.com/docs/components/scroll-area
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveOmit/
 item: reka/listbox
 ---
 
@@ -23,7 +21,7 @@ customize: true
 
 ::
 
-`Listbox` is a list of options that people move through with the keyboard. It is built on Reka UI `Listbox`. Use it when the options should always be visible, such as a list of channels or a filter list. For a popup, use `Select` or `Autocomplete`.
+`Listbox` is a list of options that you move through with the keyboard. Use it when the options are always visible, such as a list of channels. For a popup, use `Select` or `Autocomplete`.
 
 ## Installation
 
@@ -71,6 +69,7 @@ import {
 | `selectionBehavior` | `"toggle" \| "replace"`       | `"toggle"`   | `replace` selects only the item you pick.                     |
 | `orientation`       | `"vertical" \| "horizontal"`  | `"vertical"` | Sets which arrow keys move the highlight.                     |
 | `highlightOnHover`  | `boolean`                     | `false`      | Highlights the item under the pointer.                        |
+| `loop`              | `boolean`                     | `false`      | Moves from the last item back to the first, and the reverse.  |
 | `by`                | `string \| (a, b) => boolean` | —            | Compares object values.                                       |
 | `disabled`          | `boolean`                     | `false`      | Blocks all selection.                                         |
 | `name`              | `string`                      | —            | Name sent with the form.                                      |
@@ -86,13 +85,27 @@ import {
 | `entryFocus`        | `Event`                       | Focus moved into the list.    |
 | `leave`             | `Event`                       | The pointer left the list.    |
 
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
 ### ListboxFilter
 
-An input that sits above the items. It does not filter for you. Bind it with `v-model`, then filter your own list. It takes every prop of Reka `ListboxFilter`, such as `autoFocus`.
+An input above the items. It does not filter for you: bind it with `v-model` and filter your own list.
+
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
 
 ### ListboxContent
 
-Holds the items and scrolls with a shadcn-vue `ScrollArea`. The list is at most 18rem tall.
+Built on top of [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
+
+Holds the items. It scrolls when the list is taller than 18rem.
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"vertical" \| "horizontal"` |
 
 ### ListboxGroup, ListboxGroupLabel
 
@@ -109,7 +122,13 @@ Group related items under a label.
 | :------- | :------ | :------------------------ |
 | `select` | `Event` | The user picked the item. |
 
-The item shows a check mark when it is selected. Pass your own content in the slot.
+The item shows a check mark when it is selected.
+
+| Data Attribute       | Value                      |
+| :------------------- | :------------------------- |
+| `[data-state]`       | `"checked" \| "unchecked"` |
+| `[data-highlighted]` | Present when highlighted   |
+| `[data-disabled]`    | Present when disabled      |
 
 #### Exported types
 
@@ -149,6 +168,20 @@ export type {
   ListboxProps,
 } from "@/components/listbox";
 ```
+
+## Accessibility
+
+### Keyboard Interactions
+
+`Listbox` follows the [WAI-ARIA Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/).
+
+| Key                             | Description                                       |
+| :------------------------------ | :------------------------------------------------ |
+| `ArrowDown` / `ArrowUp`         | Moves the highlight to the next or previous item. |
+| `Home` / `End`                  | Moves the highlight to the first or last item.    |
+| `Space` / `Enter`               | Selects the highlighted item.                     |
+| `Shift + ArrowDown` / `ArrowUp` | Extends the selection with `multiple`.            |
+| `Ctrl + A`                      | Selects all items with `multiple`.                |
 
 ## Examples
 

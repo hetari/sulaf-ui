@@ -14,10 +14,7 @@ const props = withDefaults(defineProps<ShowMoreProps>(), {
 });
 const emits = defineEmits<ShowMoreEmits>();
 
-const forwarded = useForwardPropsEmits(
-  reactiveOmit(props, "animation", "class", "fade", "threshold"),
-  emits,
-);
+const forwarded = useForwardPropsEmits(reactiveOmit(props, "class", "fade", "threshold"), emits);
 
 provideShowMoreRootContext(props);
 </script>

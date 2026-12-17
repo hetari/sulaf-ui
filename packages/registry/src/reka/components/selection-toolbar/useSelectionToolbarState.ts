@@ -4,6 +4,7 @@ import { ref, shallowRef, toValue, watch } from "vue";
 import type { MaybeRefOrGetter, Ref } from "vue";
 
 import type { SelectionReference } from "./types";
+import { elementOf } from "./useSelectionCommand";
 
 export interface UseSelectionToolbarStateOptions {
   open: Ref<boolean>;
@@ -48,6 +49,10 @@ export function useSelectionToolbarState(options: UseSelectionToolbarStateOption
     const container = toValue(options.container);
     return container === undefined || container === null ? null : unrefElement(container);
   };
+
+  /** A field inside the toolbar, such as a link input, has its own selection. */
+  const focusInToolbar = () =>
+    Boolean(unrefElement(options.content)?.contains(document.activeElement));
 
   function setText(text: string) {
     if (text === selectedText.value) return;
@@ -94,16 +99,14 @@ export function useSelectionToolbarState(options: UseSelectionToolbarStateOption
   }
 
   function updateSelection() {
-    // A field inside the toolbar, such as a link input, has its own selection.
-    if (unrefElement(options.content)?.contains(document.activeElement)) return;
+    if (focusInToolbar()) return;
     const selection = window.getSelection();
     if (!selection || selection.rangeCount === 0) return close();
     const text = selection.toString().trim();
     if (!text) return close();
 
     const range = selection.getRangeAt(0);
-    const node = range.commonAncestorContainer;
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    const element = elementOf(range.commonAncestorContainer);
 
     if (toValue(options.container) !== undefined) {
       const container = containerElement();
@@ -133,14 +136,6 @@ export function useSelectionToolbarState(options: UseSelectionToolbarStateOption
     () => scheduleUpdate(),
   );
 
-  useEventListener(globalThis.document, "keydown", (event: KeyboardEvent) => {
-    if (event.defaultPrevented || event.isComposing) return;
-    const extending =
-      event.shiftKey && (event.key.startsWith("Arrow") || SELECTING_KEYS.has(event.key));
-    const selectAll = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a";
-    if (extending || selectAll) scheduleUpdate();
-  });
-
   // A long press and the selection handles send no `mouseup`, so touch follows the selection.
   let touching = false;
   const updateAfterPause = useDebounceFn(scheduleUpdate, 300);
@@ -149,17 +144,24 @@ export function useSelectionToolbarState(options: UseSelectionToolbarStateOption
   });
 
   useEventListener(globalThis.document, "selectionchange", () => {
-    // A field inside the toolbar, such as a link input, has its own selection.
-    if (unrefElement(options.content)?.contains(document.activeElement)) return;
+    if (focusInToolbar()) return;
     if (!window.getSelection()?.toString().trim()) close();
     else if (touching) void updateAfterPause();
   });
 
-  // Alt+F10 moves focus into the toolbar.
   useEventListener(globalThis.document, "keydown", (event: KeyboardEvent) => {
+    if (event.defaultPrevented || event.isComposing) return;
+
+    // Selecting with the keyboard.
+    const extending =
+      event.shiftKey && (event.key.startsWith("Arrow") || SELECTING_KEYS.has(event.key));
+    const selectAll = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a";
+    if (extending || selectAll) scheduleUpdate();
+
+    // The shortcut moves focus into the toolbar.
     const shortcut = toValue(options.focusShortcut);
     const content = unrefElement(options.content);
-    if (!open.value || !shortcut || !content || event.defaultPrevented || event.isComposing) return;
+    if (!open.value || !shortcut || !content) return;
     if (!matchesShortcut(event, shortcut) || content.contains(event.target as Node)) return;
 
     const items = content.querySelectorAll<HTMLElement>(

@@ -7,23 +7,12 @@ links:
   Reka UI:
     Popover: https://reka-ui.com/docs/components/popover
     Listbox: https://reka-ui.com/docs/components/listbox
-    createContext: https://reka-ui.com/docs/utilities/create-context
-    useForwardProps: https://reka-ui.com/docs/utilities/use-forward-props
-    useForwardPropsEmits: https://reka-ui.com/docs/utilities/use-forward-props-emits
   shadcn-vue:
     Command: https://www.shadcn-vue.com/docs/components/command
     Popover: https://www.shadcn-vue.com/docs/components/popover
     Input Group: https://www.shadcn-vue.com/docs/components/input-group
     Button: https://www.shadcn-vue.com/docs/components/button
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveomit/
-    reactivePick: https://vueuse.org/shared/reactivepick/
-    useMounted: https://vueuse.org/core/usemounted/
-    useCurrentElement: https://vueuse.org/core/usecurrentelement/
-    useNavigatorLanguage: https://vueuse.org/core/usenavigatorlanguage/
-    useCloned: https://vueuse.org/core/usecloned/
-  libphonenumber-js:
-    README: https://gitlab.com/catamphetamine/libphonenumber-js
+    Scroll Area: https://www.shadcn-vue.com/docs/components/scroll-area
 item: reka/phone-input
 ---
 
@@ -73,10 +62,9 @@ import {
 
 ## API Reference
 
-::item-docs{name="reka/phone-input"}
-::
-
 ### PhoneInput
+
+Built on top of [Input Group](https://www.shadcn-vue.com/docs/components/input-group).
 
 | Prop                | Type                                              | Default          | Description                                                         |
 | :------------------ | :------------------------------------------------ | :--------------- | :------------------------------------------------------------------ |
@@ -106,6 +94,14 @@ import {
 
 The default slot takes the parts.
 
+| Data Attribute            | Value                                            |
+| :------------------------ | :----------------------------------------------- |
+| `[data-country]`          | ISO country code, such as `"US"`                 |
+| `[data-validation-state]` | `"empty" \| "valid"` or a `PhoneValidationError` |
+| `[data-valid]`            | `"true" \| "false"`                              |
+| `[data-invalid]`          | `"true" \| "false"`                              |
+| `[data-disabled]`         | `"true" \| "false"`                              |
+
 ### PhoneInputField
 
 A `tel` input. It takes all input attributes and events.
@@ -117,19 +113,30 @@ A `tel` input. It takes all input attributes and events.
 
 The field sets `aria-invalid` when `variant` is `danger`. Set `aria-invalid` yourself to change that.
 
+It has the same `data-country`, `data-validation-state`, `data-valid` and `data-invalid` attributes as `PhoneInput`.
+
 ### PhoneInputCountrySelect
 
-It takes all [Reka UI Popover root](https://reka-ui.com/docs/components/popover#root) and [content](https://reka-ui.com/docs/components/popover#content) props and events, except `sticky`. Other attributes go to the button.
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover), [Command](https://www.shadcn-vue.com/docs/components/command), [Button](https://www.shadcn-vue.com/docs/components/button) and [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
+
+It takes all [Reka UI root](https://reka-ui.com/docs/components/popover#root) and [content](https://reka-ui.com/docs/components/popover#content) props and events, except `sticky`. Other attributes go to the button.
 
 | Prop              | Type      | Default   | Description                                |
 | :---------------- | :-------- | :-------- | :----------------------------------------- |
 | `showCountryName` | `boolean` | `false`   | Shows names on the button and in the list. |
+| `showFlag`        | `boolean` | `true`    | Shows flags on the button and in the list. |
 | `align`           | `string`  | `"start"` | Alignment of the list.                     |
 | `class`           | `string`  | —         | Classes on the button.                     |
 
+| Data Attribute | Value                |
+| :------------- | :------------------- |
+| `[data-state]` | `"open" \| "closed"` |
+
 ### PhoneInputClear
 
-Shows when the field has a value. It takes the [InputGroupButton](https://www.shadcn-vue.com/docs/components/input-group) props `variant`, `size`, `as` and `asChild`, and `class`. `size` is `"icon-sm"` by default. The slot replaces the icon.
+Built on top of [Input Group](https://www.shadcn-vue.com/docs/components/input-group).
+
+Shows when the field has a value. It takes the `InputGroupButton` props `variant`, `size`, `as` and `asChild`, and `class`. `size` is `"icon-sm"` by default. The slot replaces the icon.
 
 ### PhoneFieldCountryFlag
 
@@ -143,16 +150,12 @@ An emoji flag. Some systems, such as Windows, show two letters in place of it.
 
 ### Functions
 
-| Function                      | Signature                                         | Description                                     |
-| :---------------------------- | :------------------------------------------------ | :---------------------------------------------- |
-| `validatePhoneNumber`         | `(phone, country?) => PhoneValidationResult`      | Success, or why it failed. Empty text passes.   |
-| `getPhoneValidationState`     | `(phone, country?) => PhoneValidationState`       | `"empty"`, `"valid"`, or the error.             |
-| `parsePhone`                  | `(value, countryCode) => PhoneNumber \| null`     | Parses a number.                                |
-| `formatPhoneNumber`           | `(phone, countryCode, format) => string \| null`  | Formats a parsed number.                        |
-| `formatPhoneInputAsYouType`   | `(raw, countryCode) => string`                    | Formats a half-typed number.                    |
-| `detectCountryFromPhoneInput` | `(value, countryOptions?) => CountryCode \| null` | Reads the country from `+` or `00` numbers.     |
-| `buildCountryOptions`         | `(locale?) => CountryOption[]`                    | All countries with name, flag and calling code. |
-| `getFlagUnicode`              | `(countryCode) => string`                         | Flag emoji.                                     |
+| Function                  | Signature                                    | Description                                   |
+| :------------------------ | :------------------------------------------- | :-------------------------------------------- |
+| `validatePhoneNumber`     | `(phone, country?) => PhoneValidationResult` | Success, or why it failed. Empty text passes. |
+| `getPhoneValidationState` | `(phone, country?) => PhoneValidationState`  | `"empty"`, `"valid"`, or the error.           |
+| `parsePhone`              | `(value, country) => PhoneNumber \| null`    | Parses a number. `.number` is the E.164 form. |
+| `buildCountryOptions`     | `(locale?) => CountryOption[]`               | All countries with name and calling code.     |
 
 #### Exported types
 
@@ -184,10 +187,6 @@ import {
   PhoneInputCountrySelect,
   PhoneInputField,
   buildCountryOptions,
-  detectCountryFromPhoneInput,
-  formatPhoneInputAsYouType,
-  formatPhoneNumber,
-  getFlagUnicode,
   getPhoneValidationState,
   parsePhone,
   phoneInputClearVariants,
@@ -246,7 +245,7 @@ align: center
 
 ### Variants
 
-Show a success, warning or danger state.
+Show a success, warning or danger state. Set `disabled` to turn off every part.
 
 ::component-preview
 ---
@@ -286,30 +285,18 @@ align: center
 
 ::
 
-### Disabled
-
-Turn off the whole field.
-
-::component-preview
----
-
-name: phone-input/disabled
-customize: true
-align: center
----
-
-::
-
 ## Accessibility
 
 Give the field a name with a `<label>` or `aria-label`. A placeholder is not a name.
 
-## RTL
+### Keyboard Interactions
 
-Pass the direction to Reka with `ConfigProvider`, so the list lines up with the field. The number stays left to right.
+It follows the [WAI-ARIA pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/).
 
-```vue
-<ConfigProvider dir="rtl">
-  <PhoneInput />
-</ConfigProvider>
-```
+| Key                       | Description                                      |
+| :------------------------ | :----------------------------------------------- |
+| `Enter` / `Space`         | On the country button, opens or closes the list. |
+| `Arrow Down` / `Arrow Up` | Moves through the countries.                     |
+| `Enter`                   | In the list, selects the highlighted country.    |
+| `Escape`                  | Closes the list and returns focus to the button. |
+| `Tab` / `Shift` + `Tab`   | Moves between the button, field and clear.       |

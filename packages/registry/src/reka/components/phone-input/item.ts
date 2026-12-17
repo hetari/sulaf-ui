@@ -27,18 +27,13 @@ export default defineItem({
         },
         {
           part: "PhoneInput, PhoneInputField",
-          name: "data-format",
-          values: "international | national | e164",
-        },
-        {
-          part: "PhoneInput, PhoneInputField",
           name: "data-validation-state",
           values:
             "empty | valid | TOO_SHORT | TOO_LONG | INVALID_COUNTRY | INVALID_NUMBER | INVALID_FORMAT",
         },
         {
           part: "PhoneInput, PhoneInputField",
-          name: "data-empty, data-valid, data-invalid",
+          name: "data-valid, data-invalid",
           values: "true | false",
         },
         { part: "PhoneInput", name: "data-disabled", values: "true | false" },

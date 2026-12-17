@@ -14,8 +14,8 @@ export type SortableContext = {
 export type SortableItemContext = {
   isDragging: Ref<boolean>;
   disabled: Ref<boolean>;
-  hasHandle: ComputedRef<boolean>;
-  setHandleElement: (element: HTMLElement | null) => void;
+  /** The element of `SortableItemHandle`, if the item has one. */
+  handleElement: ShallowRef<HTMLElement | null>;
 };
 
 export const [injectSortableContext, provideSortableContext] =

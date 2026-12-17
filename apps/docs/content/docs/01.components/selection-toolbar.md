@@ -7,15 +7,9 @@ links:
   Reka UI:
     Popover: https://reka-ui.com/docs/components/popover
     Toolbar: https://reka-ui.com/docs/components/toolbar
-    useForwardProps: https://reka-ui.com/docs/utilities/use-forward-props
   shadcn-vue:
     Popover: https://www.shadcn-vue.com/docs/components/popover
     Button: https://www.shadcn-vue.com/docs/components/button
-  VueUse:
-    useEventListener: https://vueuse.org/core/useEventListener/
-    useTimeoutFn: https://vueuse.org/shared/useTimeoutFn/
-    useVModel: https://vueuse.org/core/useVModel/
-    reactiveOmit: https://vueuse.org/shared/reactiveomit/
 item: reka/selection-toolbar
 ---
 
@@ -29,7 +23,7 @@ customize: true
 
 ::
 
-`SelectionToolbar` shows a floating toolbar next to the text the user selects. Use it for formatting, copy, comment and other actions on a selection. It is built on shadcn-vue `Popover` and Reka UI `Toolbar`.
+`SelectionToolbar` shows a floating toolbar next to the text the user selects. Use it for formatting, copy and other actions on a selection.
 
 ## Installation
 
@@ -61,6 +55,8 @@ import {
 
 ### SelectionToolbar
 
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
+
 It takes every prop of Reka `PopoverContent`, except `reference`. Common ones are listed here.
 
 | Prop               | Type                                     | Default     | Description                                                                |
@@ -85,24 +81,39 @@ The default slot gives `selectedText`.
 
 The toolbar sets the CSS variables `--reka-popover-content-available-width`, `--reka-popover-content-available-height`, `--reka-popover-trigger-width` and `--reka-popover-trigger-height`. The last two give the size of the selection.
 
+| Data Attribute | Value                                    |
+| :------------- | :--------------------------------------- |
+| `[data-state]` | `"open" \| "closed"`                     |
+| `[data-side]`  | `"top" \| "right" \| "bottom" \| "left"` |
+| `[data-align]` | `"start" \| "center" \| "end"`           |
+
 ### SelectionToolbarItem
 
-A `Button` that is one stop of the toolbar. Name every icon-only item with `aria-label`.
+A [Button](https://www.shadcn-vue.com/docs/components/button) that is one stop of the toolbar. Name every icon-only item with `aria-label`.
 
-| Prop       | Type                                                                       | Default     | Description                                                                                                                                                                                                                                                                             |
-| :--------- | :------------------------------------------------------------------------- | :---------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `variant`  | `Button` `variant`                                                         | `"ghost"`   | Style of the button.                                                                                                                                                                                                                                                                    |
-| `size`     | `Button` `size`                                                            | `"icon-sm"` | Size of the button.                                                                                                                                                                                                                                                                     |
-| `command`  | `"bold" \| "italic" \| "underline" \| "strikethrough" \| "link" \| "copy"` | —           | Runs a built-in action on the selection. In an editable area it uses the browser editing commands. In plain text it wraps the selection in `<strong>`, `<em>`, `<u>`, `<s>` or `<a>`, and a second click removes it. `link` asks for a URL. Cancel keeps the selection and the toolbar. |
-| `disabled` | `boolean`                                                                  | `false`     | Skips the item in keyboard movement.                                                                                                                                                                                                                                                    |
+| Prop       | Type               | Default     | Description                                                                                                                                                                                                                                 |
+| :--------- | :----------------- | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `variant`  | `Button` `variant` | `"ghost"`   | Style of the button.                                                                                                                                                                                                                        |
+| `size`     | `Button` `size`    | `"icon-sm"` | Size of the button.                                                                                                                                                                                                                         |
+| `command`  | `SelectionCommand` | —           | Runs a built-in action on the selection. In an editable area it uses the browser editing commands. In plain text it wraps the selection in `<strong>`, `<em>`, `<u>`, `<s>` or `<a>`, and a second click removes it. `link` asks for a URL. |
+| `disabled` | `boolean`          | `false`     | Skips the item in keyboard movement.                                                                                                                                                                                                        |
 
 | Event    | Payload                | Description                                                  |
 | :------- | :--------------------- | :----------------------------------------------------------- |
 | `select` | `string`, `MouseEvent` | The user ran the item. The first value is the selected text. |
 
+| Data Attribute       | Value                    |
+| :------------------- | :----------------------- |
+| `[data-orientation]` | `"horizontal"`           |
+| `[data-disabled]`    | Present when `disabled`. |
+
 ### SelectionToolbarSeparator
 
 A vertical line between groups of items.
+
+| Data Attribute       | Value          |
+| :------------------- | :------------- |
+| `[data-orientation]` | `"horizontal"` |
 
 ### useSelectionToolbar
 
@@ -110,13 +121,14 @@ Call it in a part inside `SelectionToolbar`. It returns `selectedText` and `open
 
 #### Exported types
 
-| Name                             | Shape | Description                           |
-| :------------------------------- | :---- | :------------------------------------ |
-| `SelectionToolbarProps`          | —     | Props of `SelectionToolbar`.          |
-| `SelectionToolbarEmits`          | —     | Events of `SelectionToolbar`.         |
-| `SelectionToolbarItemProps`      | —     | Props of `SelectionToolbarItem`.      |
-| `SelectionToolbarItemEmits`      | —     | Events of `SelectionToolbarItem`.     |
-| `SelectionToolbarSeparatorProps` | —     | Props of `SelectionToolbarSeparator`. |
+| Name                             | Shape                                                                      | Description                           |
+| :------------------------------- | :------------------------------------------------------------------------- | :------------------------------------ |
+| `SelectionCommand`               | `"bold" \| "italic" \| "underline" \| "strikethrough" \| "link" \| "copy"` | Values of `command`.                  |
+| `SelectionToolbarProps`          | —                                                                          | Props of `SelectionToolbar`.          |
+| `SelectionToolbarEmits`          | —                                                                          | Events of `SelectionToolbar`.         |
+| `SelectionToolbarItemProps`      | —                                                                          | Props of `SelectionToolbarItem`.      |
+| `SelectionToolbarItemEmits`      | —                                                                          | Events of `SelectionToolbarItem`.     |
+| `SelectionToolbarSeparatorProps` | —                                                                          | Props of `SelectionToolbarSeparator`. |
 
 ### Package exports
 
@@ -129,6 +141,7 @@ import {
 } from "@/components/selection-toolbar";
 
 export type {
+  SelectionCommand,
   SelectionToolbarEmits,
   SelectionToolbarItemEmits,
   SelectionToolbarItemProps,
@@ -141,9 +154,7 @@ export type {
 
 ### Container
 
-Pass an element to `container`. Text outside it does not open the toolbar.
-
-Items with a `command` format the selected text. This works in editable and plain text.
+Pass an element to `container`. Text outside it does not open the toolbar. Items with a `command` also format plain text.
 
 ::component-preview
 ---

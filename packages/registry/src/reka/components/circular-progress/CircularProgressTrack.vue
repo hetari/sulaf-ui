@@ -5,7 +5,7 @@ import { injectCircularProgressContext } from "./context";
 import type { CircularProgressTrackProps } from "./types";
 
 const props = defineProps<CircularProgressTrackProps>();
-const { size, thickness } = injectCircularProgressContext();
+const { size, thickness, radius } = injectCircularProgressContext();
 </script>
 
 <template>
@@ -13,8 +13,8 @@ const { size, thickness } = injectCircularProgressContext();
     data-slot="circular-progress-track"
     :cx="size / 2"
     :cy="size / 2"
-    :r="Math.max(0, (size - thickness) / 2)"
+    :r="radius"
     :stroke-width="thickness"
-    :class="cn('stroke-muted', props.class)"
+    :class="cn('stroke-current/20', props.class)"
   />
 </template>

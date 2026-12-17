@@ -1,5 +1,3 @@
-import { NAV_SEGMENT_ORDER_PREFIX_RE } from "../../shared/regexp/surface";
-
 export type NavigationItemType = "page" | "component" | "block" | "group";
 
 /**
@@ -118,46 +116,4 @@ export function buildNavGroups(
     }));
 
   return [pinned, ...groups].filter((group) => group.items.length > 0 || group.soon);
-}
-
-export type NavigationCrumb = {
-  title: string;
-  path: string;
-};
-
-/** Resolves a path to titled crumbs using the content navigation tree. */
-export function findNavigationTrail(
-  items: NavigationItem[],
-  path: string,
-  trail: NavigationCrumb[] = [],
-): NavigationCrumb[] | null {
-  for (const item of items) {
-    const nextTrail: NavigationCrumb[] = [...trail, { title: item.title, path: item.path }];
-    if (item.path === path) {
-      return nextTrail;
-    }
-    if (item.children?.length) {
-      const found = findNavigationTrail(item.children, path, nextTrail);
-      if (found) {
-        return found;
-      }
-    }
-  }
-  return null;
-}
-
-/** Fallback when a page is not present in the navigation API (e.g. hidden routes). */
-export function navigationTrailFromPath(path: string): NavigationCrumb[] {
-  const segments = path.split("/").filter(Boolean);
-  let acc = "";
-  return segments.map((segment) => {
-    acc += `/${segment}`;
-    const slug = segment.replace(NAV_SEGMENT_ORDER_PREFIX_RE, "");
-    const title = slug
-      .split("-")
-      .filter(Boolean)
-      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join(" ");
-    return { title: title || segment, path: acc };
-  });
 }

@@ -5,9 +5,6 @@ import { toDocNeighbour, toDocPageView } from "~/lib/docs";
 
 const route = useRoute();
 
-const { data: navigation } = await useNavigation();
-const breadcrumbTree = computed(() => navigation.value?.[0]?.children ?? []);
-
 const {
   data: page,
   status: pageStatus,
@@ -69,7 +66,6 @@ defineOgImage("Custom", {
           class="mx-auto flex w-full max-w-2xl min-w-0 flex-1 flex-col gap-8 px-4 py-6 text-foreground md:px-0 lg:py-8"
         >
           <div class="flex flex-col gap-2">
-            <DocsBreadcrumb :tree="breadcrumbTree" class="mb-1" />
             <div class="flex flex-col gap-2">
               <div class="flex items-start justify-between">
                 <h1

@@ -6,8 +6,6 @@ component: true
 links:
   Reka UI:
     Editable: https://reka-ui.com/docs/components/editable
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveOmit/
   shadcn-vue:
     Button: https://www.shadcn-vue.com/docs/components/button
 item: reka/editable
@@ -23,7 +21,7 @@ customize: true
 
 ::
 
-`Editable` shows a value as text. When the user focuses or clicks it, it turns into an input. It is built on Reka UI `Editable`. Use it for titles, names and other short text that people fix in place.
+`Editable` shows a value as text. When the user focuses it, it turns into an input. Use it for titles, names and other short text that people fix in place.
 
 ## Installation
 
@@ -96,24 +94,45 @@ The default slot gives `isEditing`, `isEmpty`, `modelValue`, `edit`, `submit` an
 
 Holds `EditablePreview` and `EditableInput`. It shows one of them at a time.
 
+| Data Attribute             | Value                           |
+| :------------------------- | :------------------------------ |
+| `[data-placeholder-shown]` | Present while not editing       |
+| `[data-focused]`           | Present while editing           |
+| `[data-empty]`             | Present when the value is empty |
+| `[data-readonly]`          | Present when read only          |
+| `[data-disabled]`          | Present when disabled           |
+
 ### EditablePreview
 
 The text shown while the user is not editing. Use `class` to style it.
+
+| Data Attribute             | Value                     |
+| :------------------------- | :------------------------ |
+| `[data-placeholder-shown]` | Present while not editing |
 
 ### EditableInput
 
 The input shown while editing. It has the default name `editable input`. Pass `aria-label` or use a `<label>` to name it. Use `as="textarea"` for more than one line.
 
+| Data Attribute    | Value                  |
+| :---------------- | :--------------------- |
+| `[data-disabled]` | Present when disabled  |
+| `[data-readonly]` | Present when read only |
+
 ### EditableEditTrigger, EditableSubmitTrigger, EditableCancelTrigger
 
-Buttons that start editing, save, and cancel. Each one renders a shadcn-vue `Button`.
+[Buttons](https://www.shadcn-vue.com/docs/components/button) that start editing, save, and cancel.
 
 | Prop      | Type               | Default                                                | Description          |
 | :-------- | :----------------- | :----------------------------------------------------- | :------------------- |
 | `variant` | `Button` `variant` | `ghost` (edit), `default` (submit), `outline` (cancel) | Style of the button. |
 | `size`    | `Button` `size`    | `"sm"`                                                 | Size of the button.  |
 
-#### Exported types
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
+### Exported types
 
 | Name                         | Shape | Description                       |
 | :--------------------------- | :---- | :-------------------------------- |
@@ -208,3 +227,15 @@ customize: true
 ---
 
 ::
+
+## Accessibility
+
+### Keyboard Interactions
+
+`EditableInput` is a native input, so it keeps the usual text keys. The triggers are buttons.
+
+| Key      | Description                                                                           |
+| :------- | :------------------------------------------------------------------------------------ |
+| `Tab`    | Moves focus to the preview. With `activation-mode="focus"`, this starts editing.      |
+| `Enter`  | Saves the change when `submit-mode` is `enter` or `both`. On a button, it presses it. |
+| `Escape` | Cancels the change and restores the old value.                                        |

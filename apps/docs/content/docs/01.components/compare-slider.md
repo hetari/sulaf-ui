@@ -7,8 +7,6 @@ links:
   Reka UI:
     Slider: https://reka-ui.com/docs/components/slider
     Primitive: https://reka-ui.com/docs/utilities/primitive
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveOmit/
 item: reka/compare-slider
 ---
 
@@ -22,7 +20,7 @@ customize: true
 
 ::
 
-`CompareSlider` shows two layers on top of each other, with a divider between them. Use it for before and after photos, two designs or two plans. Press or drag anywhere on it, or focus the handle and use the keyboard.
+`CompareSlider` puts two layers on top of each other with a draggable divider between them. Use it for before and after photos or two designs.
 
 ## Installation
 
@@ -83,9 +81,14 @@ The root has a 16:9 ratio and the full width. Set another size with `class`.
 
 The default slot gives `modelValue`.
 
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
+| `[data-disabled]`    | Present when disabled        |
+
 ### CompareSliderBefore and CompareSliderAfter
 
-The two layers. An `img` directly inside fills the layer. In a horizontal slider, "before" is on the start side. In a vertical slider, it is on top.
+The two layers. An `img` directly inside fills the layer. "Before" is on the start side, or on top in a vertical slider.
 
 | Prop      | Type                 | Default | Description                      |
 | :-------- | :------------------- | :------ | :------------------------------- |
@@ -94,21 +97,16 @@ The two layers. An `img` directly inside fills the layer. In a horizontal slider
 
 ### CompareSliderHandle
 
-The divider line and its grip. Use the default slot to draw your own grip, and `class` to style the line. It accepts `as` and `asChild`.
+The divider line and its grip. Use the default slot to draw your own grip, and `class` to style the line. It takes the props of the Reka [SliderThumb](https://reka-ui.com/docs/components/slider#thumb).
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
+| `[data-disabled]`    | Present when disabled        |
 
 ### CompareSliderLabel
 
-A tag in the corner of its layer. Put it inside `CompareSliderBefore` or `CompareSliderAfter`. The default text is "Before" or "After", and the default slot replaces it. It accepts `as` and `asChild`.
-
-### Keyboard
-
-| Key                 | Action                          |
-| :------------------ | :------------------------------ |
-| Arrow keys          | Moves the divider by one step.  |
-| Shift + Arrow keys  | Moves the divider by ten steps. |
-| Page Up / Page Down | Moves the divider by ten steps. |
-| Home                | Moves the divider to the start. |
-| End                 | Moves the divider to the end.   |
+A tag in the corner of its layer. Put it inside `CompareSliderBefore` or `CompareSliderAfter`. The default slot replaces the text "Before" or "After". It takes `as` and `asChild`.
 
 #### Exported types
 
@@ -185,3 +183,17 @@ customize: true
 ---
 
 ::
+
+## Accessibility
+
+### Keyboard Interactions
+
+Follows the [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) pattern.
+
+| Key                 | Description                     |
+| :------------------ | :------------------------------ |
+| Arrow keys          | Moves the divider by one step.  |
+| Shift + Arrow keys  | Moves the divider by ten steps. |
+| Page Up / Page Down | Moves the divider by ten steps. |
+| Home                | Moves the divider to the start. |
+| End                 | Moves the divider to the end.   |

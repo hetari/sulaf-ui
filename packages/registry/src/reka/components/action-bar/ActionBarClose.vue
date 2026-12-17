@@ -3,15 +3,17 @@ import { X } from "@lucide/vue";
 import { Button } from "@sulaf/ui/components/ui/button";
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
+import { ToolbarButton, useForwardProps } from "reka-ui";
 
+import { useActionBar } from "./context";
 import type { ActionBarCloseProps } from "./types";
-import { useActionBar } from "./useActionBar";
 
 const props = withDefaults(defineProps<ActionBarCloseProps>(), {
   variant: "ghost",
   size: "icon-xs",
 });
-const forwarded = reactiveOmit(props, "class");
+
+const forwarded = useForwardProps(reactiveOmit(props, "class", "variant", "size", "as", "asChild"));
 const { close } = useActionBar();
 
 function onClick(event: MouseEvent) {
@@ -20,14 +22,19 @@ function onClick(event: MouseEvent) {
 </script>
 
 <template>
-  <Button
-    v-bind="forwarded"
-    type="button"
-    data-slot="action-bar-close"
-    aria-label="Close"
-    :class="cn(props.class)"
-    @click="onClick"
-  >
-    <slot><X /></slot>
-  </Button>
+  <!-- In the toolbar's arrow key group, or Tab skips it. The label sits here so yours can replace it. -->
+  <ToolbarButton aria-label="Close" v-bind="forwarded" as-child>
+    <Button
+      :as="props.as"
+      :as-child="props.asChild"
+      type="button"
+      data-slot="action-bar-close"
+      :variant="props.variant"
+      :size="props.size"
+      :class="cn('pointer-coarse:size-11', props.class)"
+      @click="onClick"
+    >
+      <slot><X /></slot>
+    </Button>
+  </ToolbarButton>
 </template>

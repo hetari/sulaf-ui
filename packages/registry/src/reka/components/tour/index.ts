@@ -21,7 +21,6 @@ export type {
   TourProps,
   TourSpotlightProps,
   TourSpotlightRingProps,
-  TourStepCounterProps,
   TourStepEmits,
   TourStepProps,
   TourTarget,

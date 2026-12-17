@@ -60,7 +60,7 @@ const steps = [
           <TourDescription>{{ step.text }}</TourDescription>
         </TourHeader>
         <TourFooter>
-          <TourStepCounter />
+          <TourStepCounter class="sm:me-auto sm:self-center" />
           <div class="flex gap-2">
             <TourPrev />
             <TourNext />

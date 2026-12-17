@@ -43,9 +43,9 @@ const steps = [
         </TourHeader>
         <Progress :model-value="((value + 1) / total) * 100" class="h-1" />
         <TourFooter>
-          <TourStepCounter
-            :format="(current: number, count: number) => `Step ${current} of ${count}`"
-          />
+          <TourStepCounter v-slot="{ current, total: count }">
+            Step {{ current }} of {{ count }}
+          </TourStepCounter>
           <div class="flex gap-2">
             <TourPrev />
             <TourNext />

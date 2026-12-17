@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<MediaPlayerVideoProps>(), {
       <MediaPlayerError />
       <MediaPlayerControls>
         <MediaPlayerSeek />
-        <div class="flex items-center gap-1">
+        <div class="flex flex-wrap items-center gap-1">
           <MediaPlayerPlay />
           <MediaPlayerVolume />
           <MediaPlayerTime />
@@ -39,7 +39,7 @@ const props = withDefaults(defineProps<MediaPlayerVideoProps>(), {
       <MediaPlayerError />
       <MediaPlayerControls>
         <MediaPlayerSeek />
-        <div class="flex items-center gap-1">
+        <div class="flex flex-wrap items-center gap-1">
           <MediaPlayerPlay />
           <MediaPlayerSeekButton :seconds="-10" />
           <MediaPlayerSeekButton :seconds="10" />
@@ -63,7 +63,7 @@ const props = withDefaults(defineProps<MediaPlayerVideoProps>(), {
       <MediaPlayerError />
       <MediaPlayerControls>
         <MediaPlayerSeek />
-        <div class="flex items-center gap-1">
+        <div class="flex flex-wrap items-center gap-1">
           <MediaPlayerPlay />
           <MediaPlayerVolume />
           <div class="ms-auto">

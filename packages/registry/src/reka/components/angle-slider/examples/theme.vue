@@ -17,6 +17,7 @@ const props = withDefaults(defineProps<Props>(), {
   startAngle: -90,
   endAngle: 270,
   dir: "ltr",
+  defaultValue: () => [70],
 });
 const slider = reactiveOmit(props, "unit");
 
@@ -36,7 +37,7 @@ const themes = [
   <div class="flex flex-wrap items-center justify-center gap-4">
     <div v-for="theme in themes" :key="theme.label" class="flex flex-col items-center gap-2">
       <p class="text-sm font-medium">{{ theme.label }}</p>
-      <AngleSlider v-bind="slider" :default-value="[70]">
+      <AngleSlider v-bind="slider">
         <AngleSliderTrack>
           <AngleSliderRange :class="theme.range" />
         </AngleSliderTrack>

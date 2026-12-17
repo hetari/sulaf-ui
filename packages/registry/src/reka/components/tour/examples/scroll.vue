@@ -32,7 +32,7 @@ const open = ref(false);
           <TourDescription>The next target is far below. The page scrolls to it.</TourDescription>
         </TourHeader>
         <TourFooter>
-          <TourStepCounter />
+          <TourStepCounter class="sm:me-auto sm:self-center" />
           <div class="flex gap-2">
             <TourPrev />
             <TourNext />
@@ -49,7 +49,7 @@ const open = ref(false);
           >
         </TourHeader>
         <TourFooter>
-          <TourStepCounter />
+          <TourStepCounter class="sm:me-auto sm:self-center" />
           <div class="flex gap-2">
             <TourPrev />
             <TourNext />

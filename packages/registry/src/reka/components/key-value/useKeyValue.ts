@@ -9,8 +9,10 @@ export function useKeyValue(
   model: Ref<KeyValuePair[]>,
   root: Ref<HTMLElement | undefined>,
 ) {
-  const pairs = computed(() => model.value);
-  const locked = computed(() => Boolean(props.disabled || props.readonly));
+  const pairs = model;
+  const disabled = computed(() => Boolean(props.disabled));
+  const readonly = computed(() => Boolean(props.readonly));
+  const locked = computed(() => disabled.value || readonly.value);
 
   const errors = computed(() => {
     const result = new Map<string, KeyValueErrors>();
@@ -49,13 +51,18 @@ export function useKeyValue(
 
   function add(key = "", value = "") {
     if (!canAdd.value) return;
-    model.value = [...pairs.value, createKeyValuePair(key, value)];
-    focus(pairs.value.length - 1, "key");
+    const next = [...pairs.value, createKeyValuePair(key, value)];
+    model.value = next;
+    focus(next.length - 1, "key");
   }
 
   function remove(id: string) {
     if (!canRemove.value) return;
-    model.value = pairs.value.filter((pair) => pair.id !== id);
+    const next = pairs.value.filter((pair) => pair.id !== id);
+    const index = pairs.value.findIndex((pair) => pair.id === id);
+    model.value = next;
+    // The focused button is about to leave the page, so move focus to a neighbor row.
+    if (next.length) focus(Math.min(index, next.length - 1), "key");
   }
 
   function update(id: string, patch: Partial<Pick<KeyValuePair, "key" | "value">>) {
@@ -97,8 +104,8 @@ export function useKeyValue(
   const context: KeyValueContext = {
     pairs,
     errors,
-    disabled: computed(() => Boolean(props.disabled)),
-    readonly: computed(() => Boolean(props.readonly)),
+    disabled,
+    readonly,
     canAdd,
     canRemove,
     add,

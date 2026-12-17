@@ -6,11 +6,6 @@ component: true
 links:
   Reka UI:
     Primitive: https://reka-ui.com/docs/utilities/primitive
-    useForwardProps: https://reka-ui.com/docs/utilities/use-forward-props
-    createContext: https://reka-ui.com/docs/utilities/create-context
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveomit/
-    useClipboard: https://vueuse.org/core/useClipboard/
 item: reka/swap
 ---
 
@@ -24,9 +19,7 @@ customize: true
 
 ::
 
-`Swap` shows one of two parts and animates to the other. Use it for icon toggles, such as sun and moon, menu and close, or copy and check. The root takes the size of the part that shows.
-
-The root is a [Reka UI Primitive](https://reka-ui.com/docs/utilities/primitive), so `as` can make it a native `button`.
+`Swap` shows one of two parts and animates to the other. Use it for icon toggles, such as sun and moon, or copy and check.
 
 ## Installation
 
@@ -52,9 +45,6 @@ import { Swap, SwapOff, SwapOn } from "@/components/swap";
 
 ## API Reference
 
-::item-docs{name="reka/swap"}
-::
-
 ### Swap
 
 It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primitive) `as` and `asChild`.
@@ -66,7 +56,6 @@ It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primit
 | `activationMode` | `"click" \| "hover"`                      | `"click"` | Swap on click, or while the pointer is over the root. |
 | `animation`      | `"fade" \| "rotate" \| "flip" \| "scale"` | `"fade"`  | How the two parts change.                             |
 | `disabled`       | `boolean`                                 | `false`   | Stops the swap from changing.                         |
-| `class`          | `string`                                  | —         | Classes on the root.                                  |
 
 | Emit             | Payload   | Description                |
 | :--------------- | :-------- | :------------------------- |
@@ -76,15 +65,23 @@ It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primit
 | :-------- | :----------------- |
 | `default` | `swapped: boolean` |
 
-`SwapOn` shows when the state is on. `SwapOff` shows when it is off. The hidden part gets `aria-hidden`.
+The root is a `button` with `aria-pressed`. Give it an `aria-label` when it holds only an icon. Hover works for a mouse only. A tap, `Enter` and `Space` swap it in both modes.
 
-The root is a `button` with `aria-pressed`, so give it an `aria-label` when it holds only an icon. `Enter`, `Space` and a tap swap it in both modes. Hover works for a mouse only. The hidden part is inert, so its links and buttons cannot take focus.
-
-If the user turns off motion, the parts change with no animation.
+| Data Attribute     | Value                                     |
+| :----------------- | :---------------------------------------- |
+| `[data-state]`     | `"on" \| "off"`                           |
+| `[data-animation]` | `"fade" \| "rotate" \| "flip" \| "scale"` |
+| `[data-disabled]`  | Present when `disabled`.                  |
 
 ### SwapOn and SwapOff
 
-Each part takes `as`, `asChild`, and `class`. The part that is not active is taken out of the flow with `absolute`, so the two overlap. It is invisible and ignores the pointer. Add `flex` and `gap-*` on a part to put an icon next to a label.
+`SwapOn` shows when the state is on. `SwapOff` shows when it is off. Each part takes `as`, `asChild`, and `class`.
+
+The hidden part is `absolute`, invisible, and inert. Add `flex` and `gap-*` on a part to put an icon next to a label. The parts change with no animation if the user turns off motion.
+
+| Data Attribute | Value           |
+| :------------- | :-------------- |
+| `[data-state]` | `"on" \| "off"` |
 
 #### Functions
 
@@ -188,15 +185,13 @@ align: center
 
 ::
 
-### Disabled
+## Accessibility
 
-A disabled swap ignores click, hover, and keys, and it leaves the tab order.
+### Keyboard Interactions
 
-::component-preview
----
+Follows the [WAI-ARIA Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
 
-name: swap/disabled
-align: center
----
-
-::
+| Key              | Description              |
+| :--------------- | :----------------------- |
+| `Enter`, `Space` | Swaps the state.         |
+| `Tab`            | Moves focus to the swap. |

@@ -1,7 +1,8 @@
+/* Inherits, so a child of the root (such as a glow) turns with the ring. */
 @property --border-beam-angle {
   syntax: "<angle>";
   initial-value: 0deg;
-  inherits: false;
+  inherits: true;
 }
 
 @keyframes border-beam {
@@ -33,42 +34,54 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot="border-beam-ring"] {
+  [data-slot="border-beam"] {
     animation: border-beam var(--border-beam-duration, 5s) linear infinite;
     animation-delay: var(--border-beam-delay, 0s);
   }
 
-  [data-slot="border-beam"][data-paused] > [data-slot="border-beam-ring"] {
-    /* Beats the reveal and touch rules, which set `running`. */
-    animation-play-state: paused !important;
+  /* Hidden: the turn waits, then resumes from the same angle. */
+  [data-slot="border-beam"][data-reveal-on] {
+    animation-play-state: paused;
   }
 
-  /* Pause the timeline while hidden; `animation-play-state` resumes from the same --border-beam-angle. */
-  [data-slot="border-beam-ring"][data-reveal-on] {
+  [data-slot="border-beam"][data-reveal-on] > [data-slot="border-beam-ring"] {
     opacity: 0;
-    animation-play-state: paused;
     transition: opacity 500ms ease-out;
   }
 
   /* `:focus-visible` and not `:focus-within`: a mouse click must not leave the ring on. */
-  .group\/beam:hover > [data-slot="border-beam-ring"][data-reveal-on="hover"],
-  .group\/beam:active > [data-slot="border-beam-ring"][data-reveal-on="press"],
-  .group\/beam:focus-visible > [data-slot="border-beam-ring"][data-reveal-on],
-  .group\/beam:has(:focus-visible) > [data-slot="border-beam-ring"][data-reveal-on] {
-    opacity: 1;
+  [data-slot="border-beam"][data-reveal-on="hover"]:hover,
+  [data-slot="border-beam"][data-reveal-on="press"]:active,
+  [data-slot="border-beam"][data-reveal-on]:focus-visible,
+  [data-slot="border-beam"][data-reveal-on]:has(:focus-visible) {
     animation-play-state: running;
+  }
+
+  [data-slot="border-beam"][data-reveal-on="hover"]:hover > [data-slot="border-beam-ring"],
+  [data-slot="border-beam"][data-reveal-on="press"]:active > [data-slot="border-beam-ring"],
+  [data-slot="border-beam"][data-reveal-on]:focus-visible > [data-slot="border-beam-ring"],
+  [data-slot="border-beam"][data-reveal-on]:has(:focus-visible) > [data-slot="border-beam-ring"] {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    [data-slot="border-beam"][data-show-on-touch] {
+      animation-play-state: running;
+    }
+
+    [data-slot="border-beam"][data-show-on-touch] > [data-slot="border-beam-ring"] {
+      opacity: 1;
+    }
+  }
+
+  /* Last, so it beats the reveal rules above. */
+  [data-slot="border-beam"][data-paused] {
+    animation-play-state: paused !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-slot="border-beam-ring"] {
     display: none !important;
-  }
-}
-
-@media (hover: none) {
-  [data-slot="border-beam-ring"][data-show-on-touch] {
-    opacity: 1 !important;
-    animation-play-state: running !important;
   }
 }

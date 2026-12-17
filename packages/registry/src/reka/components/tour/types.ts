@@ -3,14 +3,23 @@ import type { MaybeElement } from "@vueuse/core";
 import type {
   FocusOutsideEvent,
   PointerDownOutsideEvent,
-  PopoverArrowProps,
   PopoverContentEmits,
-  PopoverContentProps,
   PrimitiveProps,
 } from "reka-ui";
 import type { ComputedRef, HTMLAttributes, Ref, ShallowRef } from "vue";
 
 type WithClass = { class?: HTMLAttributes["class"] };
+
+export type TourSide = "top" | "right" | "bottom" | "left";
+export type TourAlign = "start" | "center" | "end";
+
+/** Room to keep around the target when the page scrolls to it, in px. */
+export interface TourScrollOffset {
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+}
 
 /** A CSS selector, or an element or component. Leave it out to center the step. */
 export type TourTarget = string | MaybeElement | null;
@@ -33,13 +42,17 @@ export type TourProps = {
   /** Scrolls the target into view when the step changes. */
   autoScroll?: boolean;
   /** Default `side` of a step. */
-  side?: PopoverContentProps["side"];
+  side?: TourSide;
   /** Default `sideOffset` of a step, in px. */
   sideOffset?: number;
   /** Default `align` of a step. */
-  align?: PopoverContentProps["align"];
+  align?: TourAlign;
   /** Default `alignOffset` of a step, in px. */
   alignOffset?: number;
+  /** How the page scrolls to the target. Smooth, unless the user asks for less motion. */
+  scrollBehavior?: ScrollBehavior;
+  /** Room to keep around the target when the page scrolls to it. */
+  scrollOffset?: TourScrollOffset;
 };
 
 export type TourEmits = PopoverContentEmits & {
@@ -51,13 +64,34 @@ export type TourEmits = PopoverContentEmits & {
   skip: [];
 };
 
-export type TourStepProps = Omit<PopoverContentProps, "reference"> &
-  WithClass & {
-    /** The element to highlight. Leave it out, or use a selector with no match, to center the step. */
-    target?: TourTarget;
-    /** The step cannot be skipped or dismissed. The user must go on with `TourNext`. */
-    required?: boolean;
-  };
+export type TourStepProps = WithClass & {
+  /** The element to highlight. Leave it out, or use a selector with no match, to center the step. */
+  target?: TourTarget;
+  /** The step cannot be skipped or dismissed. The user must go on with `TourNext`. */
+  required?: boolean;
+  /** Side of the target. Defaults to the `side` of `Tour`. */
+  side?: TourSide;
+  /** Distance from the target, in px. Defaults to the `sideOffset` of `Tour`. */
+  sideOffset?: number;
+  /** Alignment on the target. Defaults to the `align` of `Tour`. */
+  align?: TourAlign;
+  /** Shift along the target, in px. Defaults to the `alignOffset` of `Tour`. */
+  alignOffset?: number;
+  /** Elements that the step stays inside. */
+  collisionBoundary?: Element | null | (Element | null)[];
+  /** Space to keep from the edge of the boundary, in px. */
+  collisionPadding?: number | Partial<Record<TourSide, number>>;
+  /** Space to keep between the arrow and the corner of the step, in px. */
+  arrowPadding?: number;
+  /** `partial` lets the step leave the target when it is shifted, `always` keeps it on the target. */
+  sticky?: "partial" | "always";
+  /** Hides the step when the target is out of view. */
+  hideWhenDetached?: boolean;
+  /** Moves and flips the step so it stays in view. */
+  avoidCollisions?: boolean;
+  /** Where to teleport the step. */
+  to?: string | HTMLElement;
+};
 
 export type TourStepEmits = {
   /** The step became the current step. */
@@ -74,7 +108,10 @@ export type TourSpotlightProps = PrimitiveProps &
 
 export type TourSpotlightRingProps = TourSpotlightProps;
 
-export type TourArrowProps = PopoverArrowProps & WithClass;
+export type TourArrowProps = WithClass & {
+  width?: number;
+  height?: number;
+};
 
 export type TourPartProps = PrimitiveProps & WithClass;
 
@@ -83,11 +120,6 @@ export type TourButtonProps = PrimitiveProps &
     variant?: ButtonVariants["variant"];
     size?: ButtonVariants["size"];
   };
-
-export type TourStepCounterProps = TourPartProps & {
-  /** Builds the text. The default is `1 / 3`. */
-  format?: (current: number, total: number) => string;
-};
 
 /** A step as the root keeps it. */
 export interface TourStepRecord {
@@ -100,23 +132,23 @@ export interface TourStepRecord {
 /** State that `Tour` shares with its parts. */
 export interface TourContext {
   open: Ref<boolean>;
+  /** `open`, but only after mount, so the server and the first client render match. */
+  visible: ComputedRef<boolean>;
   /** Index of the current step. Change it with `goTo`. */
   value: ComputedRef<number>;
   total: ComputedRef<number>;
   isFirst: ComputedRef<boolean>;
   isLast: ComputedRef<boolean>;
   modal: ComputedRef<boolean>;
-  side: ComputedRef<PopoverContentProps["side"]>;
+  side: ComputedRef<TourSide>;
   sideOffset: ComputedRef<number>;
-  align: ComputedRef<PopoverContentProps["align"]>;
+  align: ComputedRef<TourAlign>;
   alignOffset: ComputedRef<number>;
   /** The element of the current step. `null` when the step is centered. */
   targetElement: Readonly<ShallowRef<HTMLElement | null>>;
   /** The area to highlight, in viewport pixels. */
   spotlightRect: ComputedRef<{ x: number; y: number; width: number; height: number } | null>;
   clipPath: ComputedRef<string | undefined>;
-  /** `true` for a moment after the step changes. */
-  transitioning: Readonly<Ref<boolean>>;
   steps: Readonly<ShallowRef<TourStepRecord[]>>;
   registerStep: (step: TourStepRecord) => () => void;
   /** Puts the steps in the order of the page. */
@@ -147,4 +179,12 @@ export interface TourStepContext {
   centered: ComputedRef<boolean>;
   titleId: string;
   descriptionId: string;
+  /** The arrow element, for Floating UI. */
+  arrowEl: ShallowRef<HTMLElement | null>;
+  /** The side of the target that the step ended up on. */
+  side: ComputedRef<TourSide>;
+  arrowX: ComputedRef<number | undefined>;
+  arrowY: ComputedRef<number | undefined>;
+  /** The arrow cannot point at the middle of the target. */
+  hideArrow: ComputedRef<boolean>;
 }

@@ -25,22 +25,14 @@ const style = computed(() => {
 </script>
 
 <template>
-  <Teleport :to="props.to ?? 'body'">
+  <Teleport v-if="root.visible.value && style" :to="props.to ?? 'body'">
     <Primitive
-      v-if="root.open.value && style"
       v-bind="forwarded"
       data-slot="tour-spotlight-ring"
       data-state="open"
       aria-hidden="true"
       :style="style"
-      :class="
-        cn(
-          'pointer-events-none fixed z-50 rounded-md ring-2 ring-primary animate-in fade-in-0 motion-reduce:animate-none',
-          root.transitioning.value &&
-            'transition-[left,top,width,height] duration-300 motion-reduce:transition-none',
-          props.class,
-        )
-      "
+      :class="cn('pointer-events-none fixed z-50 border-ring ring-[3px] ring-ring/50', props.class)"
     />
   </Teleport>
 </template>

@@ -2,20 +2,18 @@
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import { Primitive, useForwardProps } from "reka-ui";
-import { computed, reactive, ref } from "vue";
+import { computed, reactive } from "vue";
 
 import { provideSwapContext } from "./context";
 import type { SwapEmits, SwapProps } from "./types";
 
 const props = withDefaults(defineProps<SwapProps>(), {
-  // Without this, an absent `swapped` becomes `false` and the swap is always controlled.
-  swapped: undefined,
   defaultSwapped: false,
   activationMode: "click",
   animation: "fade",
   as: "div",
 });
-const emits = defineEmits<SwapEmits>();
+defineEmits<SwapEmits>();
 
 const forwarded = useForwardProps(
   reactiveOmit(
@@ -29,46 +27,41 @@ const forwarded = useForwardProps(
   ),
 );
 
-// The `swapped` prop wins when it is set, so a controlled swap never drifts from its owner.
-const uncontrolled = ref(props.defaultSwapped);
-const swapped = computed(() => props.swapped ?? uncontrolled.value);
+// `default: undefined` stops Vue from turning an absent `swapped` into `false`.
+const model = defineModel<boolean | undefined>("swapped", { default: undefined });
+const swapped = computed({
+  get: () => model.value ?? props.defaultSwapped,
+  set: (value) => (model.value = value),
+});
 
-const isClick = computed(() => props.activationMode === "click");
-
-function setSwapped(value: boolean) {
-  if (props.disabled || swapped.value === value) return;
-  uncontrolled.value = value;
-  emits("update:swapped", value);
+function toggle() {
+  if (!props.disabled) swapped.value = !swapped.value;
 }
 
 function onClick(event: MouseEvent) {
-  if (props.disabled) return;
-  // A touch screen has no hover, so a tap toggles the swap there too.
+  // In hover mode a mouse click does nothing: the pointer already swapped it.
+  // A tap has no hover, and a keyboard click has no `detail`, so both toggle.
   const pointerType = (event as PointerEvent).pointerType;
   const isTap = pointerType === "touch" || pointerType === "pen";
-  // A native button turns Enter and Space into a click with no `detail`.
   const isKeyboard = event.detail === 0 && event.target === event.currentTarget;
-  if (isClick.value || isTap || isKeyboard) setSwapped(!swapped.value);
+  if (props.activationMode === "click" || isTap || isKeyboard) toggle();
 }
 
 function onKeydown(event: KeyboardEvent) {
   // A native button clicks itself, and a key from a child is not for the root.
-  const target = event.target as Element;
-  if (target !== event.currentTarget || target.tagName === "BUTTON") return;
+  const root = event.currentTarget as Element;
+  if (event.target !== root || root.tagName === "BUTTON") return;
   if (event.key !== "Enter" && event.key !== " ") return;
   event.preventDefault();
-  setSwapped(!swapped.value);
+  toggle();
 }
 
-function onPointerEnter(event: PointerEvent) {
-  if (props.activationMode === "hover" && event.pointerType === "mouse") setSwapped(true);
+function onHover(event: PointerEvent) {
+  if (props.activationMode !== "hover" || event.pointerType !== "mouse" || props.disabled) return;
+  swapped.value = event.type === "pointerenter";
 }
 
-function onPointerLeave(event: PointerEvent) {
-  if (props.activationMode === "hover" && event.pointerType === "mouse") setSwapped(false);
-}
-
-provideSwapContext(reactive({ swapped: computed(() => swapped.value) }));
+provideSwapContext(reactive({ swapped }));
 </script>
 
 <template>
@@ -78,7 +71,7 @@ provideSwapContext(reactive({ swapped: computed(() => swapped.value) }));
     role="button"
     :tabindex="disabled ? undefined : 0"
     :aria-pressed="swapped"
-    :disabled="as === 'button' || asChild ? disabled || undefined : undefined"
+    :disabled="disabled || undefined"
     :aria-disabled="disabled || undefined"
     :data-state="swapped ? 'on' : 'off'"
     :data-animation="animation"
@@ -92,8 +85,8 @@ provideSwapContext(reactive({ swapped: computed(() => swapped.value) }));
     "
     @click="onClick"
     @keydown="onKeydown"
-    @pointerenter="onPointerEnter"
-    @pointerleave="onPointerLeave"
+    @pointerenter="onHover"
+    @pointerleave="onHover"
   >
     <slot :swapped="swapped" />
   </Primitive>

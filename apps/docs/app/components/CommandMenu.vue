@@ -1,5 +1,15 @@
 <script setup lang="ts">
 import { ChevronRight, Copy, CornerDownLeft, Square } from "@lucide/vue";
+import {
+  CommandStack,
+  CommandStackEmpty,
+  CommandStackGroup,
+  CommandStackInput,
+  CommandStackItem,
+  CommandStackList,
+  CommandStackLoading,
+  CommandStackPage,
+} from "@sulaf/registry/reka/components/command-stack";
 
 import { NAVIGATION } from "~/lib/navigation";
 
@@ -7,7 +17,7 @@ type Props = {
   blocks?: { name: string; description: string; categories: string[] }[];
 };
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   blocks: undefined,
 });
 
@@ -75,25 +85,25 @@ const pmToDlxCommand: Record<string, string> = {
 
 const packageManager = config.config.value.packageManager || "pnpm";
 
-function handlePageHighlight(isComponent: boolean, item: { path: string; title?: string }) {
-  if (isComponent) {
-    const componentName = item.path.split("/").pop();
-    selectedType.value = "component";
-    copyPayload.value = `${pmToDlxCommand[packageManager]} shadcn-vue@latest add ${componentName}`;
-  } else {
-    selectedType.value = "page";
-    copyPayload.value = "";
+const itemClass =
+  "h-9 border border-transparent px-3 font-medium data-[highlighted]:border-input data-[highlighted]:bg-input/50";
+
+// Sets the footer hint from the highlighted item. Only "click to copy" and blocks show a command.
+function onHighlight(event?: { value?: unknown }) {
+  const value = String(event?.value ?? "");
+  if (value === "click to copy") {
+    selectedType.value = "copy";
+    copyPayload.value = "click to copy";
+    return;
   }
-}
-
-function handleBlockHighlight(block: { name: string; description: string; categories: string[] }) {
-  selectedType.value = "block";
-  copyPayload.value = `${pmToDlxCommand[packageManager]} shadcn-vue@latest add ${block.name}`;
-}
-
-function handleCopyHighlight() {
-  selectedType.value = "copy";
-  copyPayload.value = "click to copy";
+  const block = props.blocks?.find((item) => item.name === value);
+  if (block) {
+    selectedType.value = "block";
+    copyPayload.value = `${pmToDlxCommand[packageManager]} shadcn-vue@latest add ${block.name}`;
+    return;
+  }
+  selectedType.value = "page";
+  copyPayload.value = "";
 }
 
 function runCommand(command: () => unknown) {
@@ -105,13 +115,6 @@ function openItem(item: { path: string; external?: boolean }) {
   return item.external
     ? navigateTo(item.path, { external: true, open: { target: "_blank" } })
     : router.push(item.path);
-}
-
-// Same scorer the server uses to rank the "Search Results" group, so every
-// group in this palette is ranked by one algorithm rather than two.
-function filterCommandItem(value: string, search: string, keywords?: string[]) {
-  const extendValue = `${value} ${keywords?.join(" ") || ""}`;
-  return matchScore(extendValue, search);
 }
 
 const { copy } = useClipboard({ source: copyPayload });
@@ -167,147 +170,108 @@ onMounted(() => {
         <DialogTitle>Search documentation...</DialogTitle>
         <DialogDescription>Search for a command to run...</DialogDescription>
       </DialogHeader>
-      <Command highlight-on-hover class="rounded-none bg-transparent" :filter="filterCommandItem">
-        <CommandInput
-          v-model="searchQuery"
-          placeholder="Search documentation..."
-          class="h-9! py-0"
-          wrapper-class="mb-0 h-9! rounded-md border border-input bg-input/50"
-        />
-        <CommandList v-if="listReady" class="no-scrollbar min-h-80 scroll-pt-2 scroll-pb-1.5">
-          <CommandEmpty class="py-12 text-center text-sm text-muted-foreground">
-            <span v-if="isSearching">Searching...</span>
-            <span v-else>No results found.</span>
-          </CommandEmpty>
-
-          <!-- Search Results from Markdown Files -->
-          <CommandGroup
-            v-if="searchResults.length > 0"
-            heading="Search Results"
-            class="p-0!"
-            heading-class="scroll-mt-16 p-3! pb-1!"
-          >
-            <CommandItem
-              v-for="result in searchResults"
-              :key="result.path"
-              :value="`${result.title} ${result.description || ''} ${result.path} ${result.excerpt || ''}`"
-              @select="() => runCommand(() => router.push(result.path))"
-              @highlight="
-                () => {
-                  selectedType = 'page';
-                  copyPayload = '';
-                }
-              "
-            >
-              <ChevronRight />
-              <div class="flex flex-col">
-                <span class="font-medium">{{ result.title }}</span>
-                <span v-if="result.description" class="text-xs text-muted-foreground">{{
-                  result.description
-                }}</span>
-                <span
-                  v-if="result.excerpt"
-                  class="mt-1 line-clamp-1 text-xs text-muted-foreground"
-                  >{{ result.excerpt }}</span
-                >
-              </div>
-            </CommandItem>
-          </CommandGroup>
-
-          <!-- Navigation Items -->
-          <CommandGroup
-            v-if="!searchQuery || searchQuery.length < 2"
-            heading="Pages"
-            class="p-0!"
-            heading-class="scroll-mt-16 p-3! pb-1!"
-          >
-            <CommandItem
-              v-for="item in links"
-              :key="item.href"
-              :value="`Navigation ${item.name}`"
-              @select="() => runCommand(() => router.push(item.href))"
-              @highlight="
-                () => {
-                  selectedType = 'page';
-                  copyPayload = '';
-                }
-              "
-            >
-              <ChevronRight />
-              {{ item.name }}
-            </CommandItem>
-          </CommandGroup>
-
-          <!-- Documentation Tree -->
-          <CommandGroup
-            v-for="group in groups"
-            :key="group.title"
-            :heading="group.title"
-            class="p-0!"
-            heading-class="scroll-mt-16 p-3! pb-1!"
-          >
-            <CommandItem
-              v-for="item in group.items"
-              :key="item.title"
-              :value="item.title?.toString() ? `${group.title} ${item.title}` : ''"
-              :keywords="item.type === 'component' ? ['component'] : undefined"
-              @highlight="() => handlePageHighlight(item.type === 'component', item)"
-              @select="() => runCommand(() => openItem(item))"
-            >
-              <div
-                v-if="item.type === 'component'"
-                class="aspect-square size-4 rounded-full border border-dashed border-muted-foreground"
-              />
-              <ChevronRight v-else />
-              {{ item.title }}
-            </CommandItem>
-          </CommandGroup>
-
-          <!-- Click to Copy Item -->
-          <CommandGroup
-            v-if="!searchQuery || searchQuery.length < 2"
-            heading="Actions"
-            class="p-0!"
-            heading-class="p-3!"
-          >
-            <CommandMenuItem
-              value="click to copy"
-              :keywords="['copy', 'clipboard', 'click']"
-              @highlight="handleCopyHighlight"
-              @select="() => runCommand(() => copy('click to copy'))"
-            >
-              <Copy class="size-4" />
-              click to copy
-            </CommandMenuItem>
-          </CommandGroup>
-
-          <!-- Blocks -->
-          <CommandGroup
-            v-if="blocks?.length && (!searchQuery || searchQuery.length < 2)"
-            heading="Blocks"
-            class="p-0!"
-            heading-class="p-3!"
-          >
-            <CommandMenuItem
-              v-for="block in blocks"
-              :key="block.name"
-              :value="block.name"
-              :keywords="['block', block.name, block.description, ...block.categories]"
-              @highlight="() => handleBlockHighlight(block)"
-              @select="
-                () => runCommand(() => router.push(`/blocks/${block.categories[0]}#${block.name}`))
-              "
-            >
-              <Square />
-              {{ block.description }}
-              <span
-                class="ms-auto font-mono text-xs font-normal text-muted-foreground tabular-nums"
+      <CommandStack
+        v-model:search="searchQuery"
+        class="rounded-none bg-transparent"
+        @highlight="onHighlight"
+      >
+        <CommandStackInput placeholder="Search documentation..." />
+        <CommandStackList v-if="listReady" class="min-h-80 max-h-96">
+          <CommandStackLoading v-if="isSearching" class="py-12" />
+          <CommandStackEmpty class="py-12 text-center text-sm text-muted-foreground" />
+          <CommandStackPage value="root">
+            <CommandStackGroup v-if="searchResults.length > 0" heading="Search Results">
+              <CommandStackItem
+                v-for="result in searchResults"
+                :key="result.path"
+                :value="`${result.title} ${result.description || ''} ${result.path} ${result.excerpt || ''}`"
+                :class="itemClass"
+                @select="() => runCommand(() => router.push(result.path))"
               >
-                {{ block.name }}
-              </span>
-            </CommandMenuItem>
-          </CommandGroup>
-        </CommandList>
+                <ChevronRight />
+                <div class="flex flex-col">
+                  <span class="font-medium">{{ result.title }}</span>
+                  <span v-if="result.description" class="text-xs text-muted-foreground">{{
+                    result.description
+                  }}</span>
+                  <span
+                    v-if="result.excerpt"
+                    class="mt-1 line-clamp-1 text-xs text-muted-foreground"
+                    >{{ result.excerpt }}</span
+                  >
+                </div>
+              </CommandStackItem>
+            </CommandStackGroup>
+
+            <CommandStackGroup v-if="!searchQuery || searchQuery.length < 2" heading="Pages">
+              <CommandStackItem
+                v-for="item in links"
+                :key="item.href"
+                :value="`Navigation ${item.name}`"
+                :class="itemClass"
+                @select="() => runCommand(() => router.push(item.href))"
+              >
+                <ChevronRight />
+                {{ item.name }}
+              </CommandStackItem>
+            </CommandStackGroup>
+
+            <CommandStackGroup v-for="group in groups" :key="group.title" :heading="group.title">
+              <CommandStackItem
+                v-for="item in group.items"
+                :key="item.title"
+                :value="item.title?.toString() ? `${group.title} ${item.title}` : ''"
+                :keywords="item.type === 'component' ? ['component'] : undefined"
+                :class="itemClass"
+                @select="() => runCommand(() => openItem(item))"
+              >
+                <div
+                  v-if="item.type === 'component'"
+                  class="aspect-square size-4 rounded-full border border-dashed border-muted-foreground"
+                />
+                <ChevronRight v-else />
+                {{ item.title }}
+              </CommandStackItem>
+            </CommandStackGroup>
+
+            <CommandStackGroup v-if="!searchQuery || searchQuery.length < 2" heading="Actions">
+              <CommandStackItem
+                value="click to copy"
+                :keywords="['copy', 'clipboard', 'click']"
+                :class="itemClass"
+                @select="() => runCommand(() => copy('click to copy'))"
+              >
+                <Copy class="size-4" />
+                click to copy
+              </CommandStackItem>
+            </CommandStackGroup>
+
+            <CommandStackGroup
+              v-if="blocks?.length && (!searchQuery || searchQuery.length < 2)"
+              heading="Blocks"
+            >
+              <CommandStackItem
+                v-for="block in blocks"
+                :key="block.name"
+                :value="block.name"
+                :keywords="['block', block.description, ...block.categories]"
+                :class="itemClass"
+                @select="
+                  () =>
+                    runCommand(() => router.push(`/blocks/${block.categories[0]}#${block.name}`))
+                "
+              >
+                <Square />
+                {{ block.description }}
+                <span
+                  class="ms-auto font-mono text-xs font-normal text-muted-foreground tabular-nums"
+                >
+                  {{ block.name }}
+                </span>
+              </CommandStackItem>
+            </CommandStackGroup>
+          </CommandStackPage>
+        </CommandStackList>
         <div
           v-else
           class="flex min-h-80 items-center justify-center text-sm text-muted-foreground"
@@ -315,7 +279,7 @@ onMounted(() => {
         >
           Loading…
         </div>
-      </Command>
+      </CommandStack>
       <div
         class="absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 rounded-b-xl border-t border-border/80 bg-muted/50 px-4 text-xs font-medium text-muted-foreground"
       >

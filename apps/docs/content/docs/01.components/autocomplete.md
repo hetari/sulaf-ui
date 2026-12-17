@@ -6,17 +6,10 @@ component: true
 links:
   Reka UI:
     Combobox: https://reka-ui.com/docs/components/combobox
-    useForwardProps: https://reka-ui.com/docs/utilities/use-forward-props
-    useForwardPropsEmits: https://reka-ui.com/docs/utilities/use-forward-props-emits
   shadcn-vue:
     Combobox: https://www.shadcn-vue.com/docs/components/combobox
     Input Group: https://www.shadcn-vue.com/docs/components/input-group
     Spinner: https://www.shadcn-vue.com/docs/components/spinner
-    Badge: https://www.shadcn-vue.com/docs/components/badge
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveomit/
-    refDebounced: https://vueuse.org/shared/refdebounced/
-    useFetch: https://vueuse.org/core/usefetch/
 item: reka/autocomplete
 ---
 
@@ -142,7 +135,7 @@ It emits `select`. Call `event.preventDefault()` to stop the selection.
 | `AutocompleteContent` | [Content](https://reka-ui.com/docs/components/combobox#content)   | As wide as the control. `position="popper"`, `align="start"`, `sideOffset="8"`. |
 | `AutocompleteList`    | [Viewport](https://reka-ui.com/docs/components/combobox#viewport) | Scrolls the items.                                                              |
 | `AutocompleteEmpty`   | [Empty](https://reka-ui.com/docs/components/combobox#empty)       | Shows when no item matches.                                                     |
-| `AutocompleteLoading` | None                                                              | Status message. Show it with `v-if`. The slot replaces the spinner and text.    |
+| `AutocompleteLoading` | None                                                              | Status message. Show it with `v-if`. The slot replaces the text.                |
 | `AutocompleteGroup`   | [Group](https://reka-ui.com/docs/components/combobox#group)       | Hides when none of its items match.                                             |
 | `AutocompleteLabel`   | [Label](https://reka-ui.com/docs/components/combobox#label)       | Title of a group.                                                               |
 

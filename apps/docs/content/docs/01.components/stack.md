@@ -6,13 +6,6 @@ component: true
 links:
   Reka UI:
     Primitive: https://reka-ui.com/docs/utilities/primitive
-    useForwardExpose: https://reka-ui.com/docs/utilities/use-forward-expose
-    useForwardProps: https://reka-ui.com/docs/utilities/use-forward-props
-  VueUse:
-    useElementSize: https://vueuse.org/core/useElementSize/
-    useEventListener: https://vueuse.org/core/useEventListener/
-    useVModel: https://vueuse.org/core/useVModel/
-    reactiveOmit: https://vueuse.org/shared/reactiveomit/
 item: reka/stack
 ---
 
@@ -50,9 +43,6 @@ import { Stack, StackItem } from "@/components/stack";
 
 ## API Reference
 
-::item-docs{name="reka/stack"}
-::
-
 ### Stack
 
 It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primitive) `as` and `asChild`. Each child of `Stack` is one item in the pile. A child can be any element, so `StackItem` is optional.
@@ -74,11 +64,20 @@ It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primit
 | :---------------- | :-------- | :---------------------- |
 | `update:expanded` | `boolean` | The open state changed. |
 
-The stack stays open while a pointer is held down inside it. The motion stops if the user turns off motion. Items that are not shown are hidden from keyboard and screen reader users.
+The stack stays open while a mouse button is held down inside it. Items that are not shown are hidden from keyboard and screen reader users. Motion stops if the user turns it off.
+
+| Data Attribute | Value                       |
+| :------------- | :-------------------------- |
+| `[data-state]` | `"expanded" \| "collapsed"` |
+| `[data-side]`  | `"top" \| "bottom"`         |
 
 ### StackItem
 
-A card with a border and padding. It takes `as`, `asChild`, and `class`. Replace it with your own element if you want another look.
+A card with a border and padding. It takes `as`, `asChild`, and `class`. Use your own element for another look.
+
+| Data Attribute | Value                       |
+| :------------- | :-------------------------- |
+| `[data-state]` | `"expanded" \| "collapsed"` |
 
 #### Functions
 

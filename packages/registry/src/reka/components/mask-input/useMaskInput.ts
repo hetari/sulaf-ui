@@ -68,15 +68,22 @@ export function useMaskInput(options: UseMaskInputOptions) {
   const isPlain = () => Boolean(toValue(options.withoutMask)) || !maskPattern.value;
   const isLocked = () => Boolean(toValue(options.disabled) || toValue(options.readonly));
 
-  const unmaskedValue = computed(() =>
-    isPlain() || !value.value || !maskPattern.value
-      ? ""
-      : getUnmaskedValue({
-          value: value.value,
-          transform: maskPattern.value.transform,
-          ...transformOpts.value,
-        }),
-  );
+  const unmask = (text: string) =>
+    getUnmaskedValue({
+      value: text,
+      transform: maskPattern.value?.transform,
+      ...transformOpts.value,
+    });
+
+  const format = (unmasked: string) =>
+    applyMask({
+      value: unmasked,
+      pattern: maskPattern.value?.pattern ?? "",
+      ...transformOpts.value,
+      mask: mask.value,
+    });
+
+  const unmaskedValue = computed(() => (isPlain() || !value.value ? "" : unmask(value.value)));
 
   // Forget the trailing slash when the digits change, or the mask is not a date.
   watch(
@@ -97,12 +104,7 @@ export function useMaskInput(options: UseMaskInputOptions) {
     const pattern = maskPattern.value;
     if (isPlain() || !pattern || !value.value) return value.value;
 
-    const masked = applyMask({
-      value: unmaskedValue.value,
-      pattern: pattern.pattern,
-      ...transformOpts.value,
-      mask: mask.value,
-    });
+    const masked = format(unmaskedValue.value);
     const current = mask.value;
     if (
       isSlashDateMask(current) &&
@@ -184,6 +186,8 @@ export function useMaskInput(options: UseMaskInputOptions) {
     mask,
     maskPattern,
     transformOpts,
+    unmask,
+    format,
     value,
     tokenCount,
     trailingSlash,
@@ -250,26 +254,17 @@ export function useMaskInput(options: UseMaskInputOptions) {
 
       unmasked = unmaskCurrencyValue(caretSourceValue, opts, false);
     } else {
-      unmasked = getUnmaskedValue({ value: inputValue, transform: pattern.transform, ...opts });
+      unmasked = unmask(inputValue);
     }
 
-    const masked = applyMask({
-      value: unmasked,
-      pattern: pattern.pattern,
-      ...opts,
-      mask: current,
-    });
+    const masked = format(unmasked);
     const newValue = hasTrailingSlash ? `${masked}/` : masked;
 
     if (newValue !== inputValue) {
       const oldCursorPosition = input.selectionStart ?? 0;
       input.value = newValue;
 
-      const currentUnmasked = getUnmaskedValue({
-        value: newValue,
-        transform: pattern.transform,
-        ...opts,
-      });
+      const currentUnmasked = unmask(newValue);
 
       let caret: number;
       if (CURRENCY_PERCENTAGE_SYMBOLS.test(pattern.pattern)) {
@@ -319,12 +314,7 @@ export function useMaskInput(options: UseMaskInputOptions) {
 
     if (!validates) return;
     const text = (event.target as HTMLInputElement).value;
-    const pattern = maskPattern.value;
-    report(
-      pattern && !isPlain()
-        ? getUnmaskedValue({ value: text, transform: pattern.transform, ...transformOpts.value })
-        : text,
-    );
+    report(isPlain() ? text : unmask(text));
   }
 
   function onCompositionstart() {
@@ -359,19 +349,10 @@ export function useMaskInput(options: UseMaskInputOptions) {
       unmasked = normalized.unmasked;
       hasTrailingSlash = normalized.hasTrailingSlash;
     } else {
-      unmasked = getUnmaskedValue({
-        value: inputValue,
-        transform: pattern.transform,
-        ...transformOpts.value,
-      });
+      unmasked = unmask(inputValue);
     }
 
-    const masked = applyMask({
-      value: unmasked,
-      pattern: pattern.pattern,
-      ...transformOpts.value,
-      mask: current,
-    });
+    const masked = format(unmasked);
     const newValue = hasTrailingSlash ? `${masked}/` : masked;
 
     if (newValue !== inputValue) input.value = newValue;

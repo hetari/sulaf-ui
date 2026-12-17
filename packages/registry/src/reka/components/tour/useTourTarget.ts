@@ -31,7 +31,8 @@ export function useTourTarget(
   useMutationObserver(
     () => (isClient && toValue(enabled) ? document.body : undefined),
     () => {
-      if (!element.value?.isConnected) resolve();
+      // Nothing to look for when the step has no target, so a busy page costs nothing.
+      if (toValue(target) && !element.value?.isConnected) resolve();
     },
     { childList: true, subtree: true },
   );

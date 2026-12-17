@@ -1,12 +1,16 @@
-import { type ComputedRef, type Ref, computed } from "vue";
+import { useDirection } from "reka-ui";
+import { type Ref, computed, toRef } from "vue";
 
-import { getStep, snapValue } from "./geometry";
-import type { AngleSliderProps } from "./types";
-
-type Props = AngleSliderProps &
-  Required<Pick<AngleSliderProps, "min" | "max" | "step" | "minStepsBetweenThumbs">>;
-
-/** Keys that move a thumb, with the way they move it in left-to-right layouts. */
+import type { AngleSliderResolvedProps } from "./context";
+import {
+  getClosestIndex,
+  getPosition,
+  getStep,
+  getSweep,
+  getValueAtPoint,
+  snapValue,
+} from "./geometry";
+/** Arrow and page keys, with the way they move a thumb. */
 const STEP_KEYS: Record<string, 1 | -1> = {
   ArrowUp: 1,
   ArrowRight: 1,
@@ -17,14 +21,34 @@ const STEP_KEYS: Record<string, 1 | -1> = {
 };
 
 export function useAngleSlider(
-  props: Props,
+  props: AngleSliderResolvedProps,
   model: Ref<number[] | undefined>,
   commitValue: (values: number[]) => void,
-  rtl: ComputedRef<boolean>,
 ) {
+  const direction = useDirection(toRef(props, "dir"));
+  const rtl = computed(() => direction.value === "rtl");
   const values = computed(() => model.value ?? props.defaultValue ?? [props.min]);
-  const thumbs = new Map<number, HTMLElement>();
   const step = computed(() => getStep(props.step));
+  const gap = computed(() => props.minStepsBetweenThumbs * step.value);
+
+  function getAngle(value: number) {
+    const position = getPosition(value, props.min, props.max, props.inverted);
+    return props.startAngle + position * getSweep(props.startAngle, props.endAngle);
+  }
+
+  function getLimits(index: number): [number, number] {
+    const before = values.value[index - 1];
+    const after = values.value[index + 1];
+    const snap = (value: number) => snapValue(value, props.min, props.max, props.step);
+    return [
+      before === undefined ? props.min : snap(before + gap.value),
+      after === undefined ? props.max : snap(after - gap.value),
+    ];
+  }
+
+  function focusThumb(root: Element | null, index: number) {
+    root?.querySelector<HTMLElement>(`[data-thumb-index="${index}"]`)?.focus();
+  }
 
   /** Moves one thumb and returns its new index, because the values stay sorted. */
   function updateValue(value: number, index: number, commit = false) {
@@ -34,45 +58,103 @@ export function useAngleSlider(
     const next = [...values.value];
     next[index] = snapped;
     next.sort((a, b) => a - b);
-    const gap = props.minStepsBetweenThumbs * step.value;
     // Allow for float noise, such as 0.3 - 0.2.
-    if (gap > 0 && next.some((other, i) => i > 0 && other - next[i - 1]! < gap - 1e-9)) {
+    if (
+      gap.value > 0 &&
+      next.some((other, i) => i > 0 && other - next[i - 1]! < gap.value - 1e-9)
+    ) {
       return index;
     }
     if (String(next) === String(values.value)) return index;
 
-    const nextIndex = next.indexOf(snapped);
+    // Stay on the same thumb when two values meet.
+    const nextIndex = next[index] === snapped ? index : next.indexOf(snapped);
     model.value = next;
     if (commit) commitValue(next);
-    if (nextIndex !== index) thumbs.get(nextIndex)?.focus();
     return nextIndex;
   }
 
-  function onThumbKeydown(event: KeyboardEvent, index: number) {
-    if (props.disabled) return;
+  /** The value a key asks for, or `undefined` for a key the slider does not use. */
+  function getKeyValue(key: string, shift: boolean, index: number) {
+    // Home and End go as far as the neighbor thumb allows.
+    if (key === "Home") return getLimits(index)[0];
+    if (key === "End") return getLimits(index)[1];
 
-    if (event.key === "Home" || event.key === "End") {
-      // The focused thumb goes as far as its neighbor allows.
-      const gap = props.minStepsBetweenThumbs * step.value;
-      const before = values.value[index - 1];
-      const after = values.value[index + 1];
-      if (event.key === "Home")
-        updateValue(before === undefined ? props.min : before + gap, index, true);
-      else updateValue(after === undefined ? props.max : after - gap, index, true);
-    } else {
-      let direction: number | undefined = STEP_KEYS[event.key];
-      if (!direction) return;
-      if (rtl.value && (event.key === "ArrowLeft" || event.key === "ArrowRight")) direction *= -1;
-      if (props.inverted) direction *= -1;
-
-      const large = event.shiftKey || event.key.startsWith("Page");
-      const current = values.value[index];
-      if (current !== undefined) {
-        updateValue(current + direction * step.value * (large ? 10 : 1), index, true);
-      }
-    }
-    event.preventDefault();
+    const direction = STEP_KEYS[key];
+    if (!direction) return;
+    // Up always adds. Left and right follow the way the dial runs.
+    const flip = (key === "ArrowLeft" || key === "ArrowRight") && rtl.value !== props.inverted;
+    const size = shift || key.startsWith("Page") ? 10 : 1;
+    return values.value[index]! + (flip ? -direction : direction) * step.value * size;
   }
 
-  return { values, thumbs, updateValue, onThumbKeydown };
+  function onThumbKeydown(event: KeyboardEvent, index: number) {
+    // Leave browser shortcuts alone, such as Alt + Left arrow for "Back".
+    if (props.disabled || event.altKey || event.ctrlKey || event.metaKey) return;
+
+    const value = getKeyValue(event.key, event.shiftKey, index);
+    if (value === undefined) return;
+    event.preventDefault();
+    const nextIndex = updateValue(value, index, true);
+    if (nextIndex === index) return;
+    const thumb = event.currentTarget as Element;
+    focusThumb(thumb.closest('[data-slot="angle-slider"]'), nextIndex);
+  }
+
+  let drag: { pointerId: number; index: number; start: string } | undefined;
+
+  function getPointerValue(event: PointerEvent) {
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    return getValueAtPoint(
+      event.clientX - rect.left - rect.width / 2,
+      event.clientY - rect.top - rect.height / 2,
+      { ...props, rtl: rtl.value },
+    );
+  }
+
+  function onPointerdown(event: PointerEvent) {
+    // A second pointer cannot take over a drag.
+    if (props.disabled || event.button !== 0 || drag) return;
+    event.preventDefault();
+
+    const start = String(values.value);
+    const root = event.currentTarget as HTMLElement;
+    const thumb = (event.target as Element).closest<HTMLElement>("[data-thumb-index]");
+    let index = thumb ? Number(thumb.dataset.thumbIndex) : undefined;
+    // A press on a thumb only grabs it. A press elsewhere moves the closest thumb there.
+    if (index === undefined) {
+      const value = getPointerValue(event);
+      index = updateValue(value, getClosestIndex(values.value, value));
+    }
+
+    drag = { pointerId: event.pointerId, index, start };
+    root.setPointerCapture(event.pointerId);
+    focusThumb(root, index);
+  }
+
+  function onPointermove(event: PointerEvent) {
+    if (drag?.pointerId !== event.pointerId) return;
+    const index = updateValue(getPointerValue(event), drag.index);
+    if (index !== drag.index) focusThumb(event.currentTarget as Element, index);
+    drag.index = index;
+  }
+
+  // Fires after `pointerup` and `pointercancel`.
+  function onLostpointercapture(event: PointerEvent) {
+    if (drag?.pointerId !== event.pointerId) return;
+    if (drag.start !== String(values.value)) commitValue(values.value);
+    drag = undefined;
+  }
+
+  return {
+    values,
+    direction,
+    rtl,
+    getAngle,
+    getLimits,
+    onThumbKeydown,
+    onPointerdown,
+    onPointermove,
+    onLostpointercapture,
+  };
 }

@@ -19,11 +19,6 @@ const { search, isNested, activePage, pageData, popPage } = injectCommandStackCo
 const placeholder = computed(
   () => pageData.get(activePage.value)?.placeholder ?? props.placeholder,
 );
-
-// Keeps the focus in the input when you press the back button.
-function keepFocus(event: PointerEvent) {
-  event.preventDefault();
-}
 </script>
 
 <template>
@@ -39,7 +34,7 @@ function keepFocus(event: PointerEvent) {
       aria-label="Back"
       data-slot="command-stack-back"
       class="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 -m-1 flex size-6 shrink-0 items-center justify-center rounded-md outline-hidden focus-visible:ring-2"
-      @pointerdown="keepFocus"
+      @pointerdown.prevent
       @click="popPage"
     >
       <ChevronLeft class="size-4 rtl:rotate-180" />
@@ -62,7 +57,7 @@ function keepFocus(event: PointerEvent) {
 
   <div v-else data-slot="command-stack-input-wrapper" data-variant="default" class="p-1 pb-0">
     <InputGroup
-      class="bg-input/30 border-input/30 has-[[data-slot=command-stack-input]:focus-visible]:border-ring has-[[data-slot=command-stack-input]:focus-visible]:ring-ring/50 h-8 rounded-lg shadow-none has-[[data-slot=command-stack-input]:focus-visible]:ring-3"
+      class="bg-input/30 border-input/30 has-[[data-slot=command-stack-input]:focus-visible]:border-ring has-[[data-slot=command-stack-input]:focus-visible]:ring-ring/50 h-8 rounded-lg shadow-none has-[[data-slot=command-stack-input]:focus-visible]:ring-3 *:data-[slot=input-group-addon]:ps-2"
     >
       <ListboxFilter
         v-bind="{ ...forwarded, ...$attrs }"
@@ -83,7 +78,8 @@ function keepFocus(event: PointerEvent) {
           size="icon-xs"
           aria-label="Back"
           data-slot="command-stack-back"
-          @pointerdown="keepFocus"
+          class="-me-1"
+          @pointerdown.prevent
           @click="popPage"
         >
           <ChevronLeft class="rtl:rotate-180" />

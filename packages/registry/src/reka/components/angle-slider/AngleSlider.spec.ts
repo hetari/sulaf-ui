@@ -66,6 +66,17 @@ describe("AngleSlider", () => {
     expect(model.value).toEqual([21]);
   });
 
+  it("adds with up and follows the dial with left and right when inverted", async () => {
+    const { model, thumbs } = render(
+      `<AngleSlider v-model="model" inverted><AngleSliderThumb /></AngleSlider>`,
+      [20],
+    );
+    await thumbs[0]!.trigger("keydown", { key: "ArrowUp" });
+    expect(model.value).toEqual([21]);
+    await thumbs[0]!.trigger("keydown", { key: "ArrowRight" });
+    expect(model.value).toEqual([20]);
+  });
+
   it("keeps the minimum gap between thumbs", async () => {
     const { model, thumbs } = render(
       `<AngleSlider v-model="model" :min-steps-between-thumbs="5">

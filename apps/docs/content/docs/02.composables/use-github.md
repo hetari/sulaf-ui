@@ -2,18 +2,6 @@
 title: Use GitHub
 description: Get a GitHub user's profile, contribution counts and repositories as reactive state, with loading and error flags.
 new: true
-links:
-  VueUse:
-    useFetch: https://vueuse.org/core/useFetch/
-    refDebounced: https://vueuse.org/shared/refDebounced/
-  shadcn-vue:
-    Card: https://www.shadcn-vue.com/docs/components/card
-    Skeleton: https://www.shadcn-vue.com/docs/components/skeleton
-    Separator: https://www.shadcn-vue.com/docs/components/separator
-  GitHub:
-    REST users: https://docs.github.com/en/rest/users/users
-    REST repositories: https://docs.github.com/en/rest/repos/repos
-    Contributions API: https://github.com/grubersjoe/github-contributions-api
 item: use-github
 ---
 

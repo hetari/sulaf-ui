@@ -1,10 +1,9 @@
+import { clamp } from "@vueuse/core";
+
 /** Space around the track, so the thumbs stay inside the root. */
 export const PADDING = 20;
 
 const modulo = (value: number, by: number) => ((value % by) + by) % by;
-
-export const clamp = (value: number, min: number, max: number) =>
-  Math.min(Math.max(value, min), max);
 
 /** Degrees from `startAngle` to `endAngle`, going clockwise. Equal angles make a full circle. */
 export const getSweep = (startAngle: number, endAngle: number) =>

@@ -14,7 +14,10 @@ export type CommandStackPageData = {
 };
 
 export type CommandStackProps = Omit<ListboxRootProps, "modelValue" | "defaultValue" | "multiple"> &
-  WithClass;
+  WithClass & {
+    /** Shows `CommandStackBreadcrumb`. It is hidden by default. */
+    showBreadcrumb?: boolean;
+  };
 
 export type CommandStackBreadcrumbProps = WithClass;
 
@@ -40,4 +43,6 @@ export type CommandStackItemProps = ListboxItemProps &
   WithClass & {
     /** Page to open when the item is selected. */
     page?: string;
+    /** Extra words the search matches. They are not shown. */
+    keywords?: string[];
   };

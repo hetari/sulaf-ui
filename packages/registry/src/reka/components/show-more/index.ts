@@ -4,7 +4,6 @@ export { default as ShowMoreContent } from "./ShowMoreContent.vue";
 export { default as ShowMoreItem } from "./ShowMoreItem.vue";
 export { useShowMoreItemContext, useShowMoreRootContext } from "./context";
 export type {
-  ShowMoreAnimation,
   ShowMoreButtonProps,
   ShowMoreContentProps,
   ShowMoreEmits,

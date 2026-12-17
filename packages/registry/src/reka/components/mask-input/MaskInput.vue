@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Input } from "@sulaf/ui/components/ui/input";
-import { useVModel } from "@vueuse/core";
 import { computed } from "vue";
 
 import { DEFAULT_CURRENCY, DEFAULT_LOCALE } from "./currency";
@@ -14,12 +13,9 @@ const props = withDefaults(defineProps<MaskInputProps>(), {
 });
 const emit = defineEmits<MaskInputEmits>();
 
-const model = useVModel(props, "modelValue", emit, {
-  passive: true,
-  defaultValue: props.defaultValue ?? "",
-});
+const model = defineModel<string>("modelValue");
 const value = computed({
-  get: () => model.value ?? "",
+  get: () => model.value ?? props.defaultValue ?? "",
   set: (next) => (model.value = next),
 });
 

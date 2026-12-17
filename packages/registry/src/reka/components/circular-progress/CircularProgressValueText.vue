@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
-import { Primitive, injectProgressRootContext, useForwardProps } from "reka-ui";
+import { Primitive, useForwardProps } from "reka-ui";
 
 import { useCircularProgressPercentage } from "./context";
 import type { CircularProgressValueTextProps } from "./types";
 
 const props = withDefaults(defineProps<CircularProgressValueTextProps>(), { as: "span" });
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
-const { modelValue, max } = injectProgressRootContext();
 const percentage = useCircularProgressPercentage();
 </script>
 
@@ -17,9 +16,9 @@ const percentage = useCircularProgressPercentage();
     v-bind="forwarded"
     dir="ltr"
     data-slot="circular-progress-value-text"
-    :class="cn('relative text-xs font-medium tabular-nums', props.class)"
+    :class="cn('relative text-xs text-foreground font-medium tabular-nums', props.class)"
   >
-    <slot :model-value="modelValue" :max="max" :percentage="percentage">
+    <slot :percentage="percentage">
       {{ percentage === undefined ? "" : `${Math.round(percentage)}%` }}
     </slot>
   </Primitive>

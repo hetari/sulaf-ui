@@ -20,6 +20,7 @@ const props = withDefaults(defineProps<Props>(), {
   startAngle: -90,
   endAngle: 270,
   dir: "ltr",
+  defaultValue: () => [45, 180],
   minStepsBetweenThumbs: 6,
 });
 const slider = reactiveOmit(props, "label", "unit");
@@ -28,7 +29,7 @@ const slider = reactiveOmit(props, "label", "unit");
 <template>
   <div class="flex flex-col items-center gap-2">
     <p class="text-sm font-medium">{{ props.label }}</p>
-    <AngleSlider v-bind="slider" :default-value="[45, 180]">
+    <AngleSlider v-bind="slider">
       <AngleSliderTrack>
         <AngleSliderRange />
       </AngleSliderTrack>

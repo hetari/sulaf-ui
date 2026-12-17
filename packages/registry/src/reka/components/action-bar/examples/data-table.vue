@@ -1,12 +1,22 @@
 <script setup lang="ts">
-import { Copy, DownloadIcon, X } from "@lucide/vue";
+import { Copy, DownloadIcon } from "@lucide/vue";
 import { useCached, useClipboard } from "@vueuse/core";
-import { computed, ref } from "vue";
+import { computed, ref, useId } from "vue";
 import { toast } from "vue-sonner";
 
 import type { ActionBarProps } from "../types";
 
-const props = withDefaults(defineProps<ActionBarProps>(), { open: undefined, loop: true });
+const props = withDefaults(defineProps<ActionBarProps>(), {
+  open: undefined,
+  loop: true,
+  orientation: "horizontal",
+  side: "bottom",
+  align: "center",
+  sideOffset: 16,
+  alignOffset: 16,
+});
+
+const titleId = useId();
 
 const users = [
   { name: "Amina Saleh", role: "Designer" },
@@ -43,7 +53,8 @@ function exportUsers() {
 </script>
 
 <template>
-  <div class="flex w-full max-w-md flex-col gap-2">
+  <div role="group" :aria-labelledby="titleId" class="flex w-full max-w-md flex-col gap-2">
+    <p :id="titleId" class="text-sm font-medium">Users:</p>
     <Table>
       <TableHeader>
         <TableRow>
@@ -69,6 +80,7 @@ function exportUsers() {
               :aria-label="`Select ${user.name}`"
               :model-value="selected.includes(user.name)"
               @update:model-value="toggle(user.name)"
+              @keydown.enter="toggle(user.name)"
             />
           </TableCell>
           <TableCell>{{ user.name }}</TableCell>
@@ -80,7 +92,7 @@ function exportUsers() {
       <ActionBarSelection>
         <span>{{ count }} selected</span>
         <ActionBarSeparator class="h-4" />
-        <ActionBarClose><X /></ActionBarClose>
+        <ActionBarClose />
       </ActionBarSelection>
       <ActionBarSeparator />
       <ActionBarGroup>

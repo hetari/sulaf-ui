@@ -1,4 +1,7 @@
+import type { HlsSource } from "@videojs/hlsjs-video";
 import type { VideoPlayerStore } from "@videojs/html";
+import type { VimeoSource } from "@videojs/vimeo-video";
+import type { YouTubeSource } from "@videojs/youtube-video";
 import type { Direction, PrimitiveProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
@@ -29,6 +32,8 @@ export interface MediaPlayerProps extends PrimitiveProps, ClassProp {
   label?: string;
   /** The look of the player. */
   variant?: MediaPlayerVariant;
+  /** Turn the built-in keyboard shortcuts off, to set your own with `MediaPlayerHotkey`. */
+  hotkeys?: boolean;
 }
 
 export type MediaPlayerEmits = {
@@ -39,30 +44,40 @@ export type MediaPlayerEmits = {
   fullscreenChange: [fullscreen: boolean];
 };
 
-export interface MediaPlayerVideoProps extends ClassProp {
+/**
+ * The structured source of Video.js. Next to `src` it holds the engine options: hls.js settings,
+ * DRM, YouTube player parameters and Vimeo embed parameters. A plain file has no engine.
+ */
+export type MediaPlayerSource = HlsSource | YouTubeSource | VimeoSource;
+
+/**
+ * Props shared by the video and the audio. Any other attribute, property or event of the
+ * Video.js media element (`controlslist`, `disablepictureinpicture`, `@loadedmetadata`, ...)
+ * falls through to the element too.
+ */
+export interface MediaPlayerMediaProps extends ClassProp {
   /** A file, HLS, YouTube or Vimeo address. */
   src?: string;
-  /** The kind of source. It is read from `src` when you leave it out. */
-  kind?: MediaPlayerSourceKind;
-  poster?: string;
+  /** Engine options, such as hls.js settings, DRM or YouTube and Vimeo parameters. */
+  source?: MediaPlayerSource;
   autoplay?: boolean;
   loop?: boolean;
   muted?: boolean;
   preload?: "none" | "metadata" | "auto";
   crossorigin?: "anonymous" | "use-credentials";
+}
+
+export interface MediaPlayerVideoProps extends MediaPlayerMediaProps {
+  /** The kind of source. It is read from `src` when you leave it out. */
+  kind?: MediaPlayerSourceKind;
+  poster?: string;
+  /** An image shown behind the poster while it loads, such as a tiny blurred copy. */
+  placeholder?: string;
   /** Play inline on iOS instead of fullscreen. */
   playsinline?: boolean;
 }
 
-export interface MediaPlayerAudioProps extends ClassProp {
-  /** A file or HLS address. */
-  src?: string;
-  autoplay?: boolean;
-  loop?: boolean;
-  muted?: boolean;
-  preload?: "none" | "metadata" | "auto";
-  crossorigin?: "anonymous" | "use-credentials";
-}
+export type MediaPlayerAudioProps = MediaPlayerMediaProps;
 
 export interface MediaPlayerControlsProps extends PrimitiveProps, ClassProp {
   /** Hide the controls while playing, after a short time without activity. */

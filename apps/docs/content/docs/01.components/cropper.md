@@ -73,7 +73,6 @@ The root has a 16:9 ratio and the full width. Set another size with `class`. Cro
 | `aspectRatio`           | `number`                  | —                | Width divided by height. Free when not set.                  |
 | `cropShape`             | `'rectangle' \| 'circle'` | `"rectangle"`    | A circle always has a ratio of 1.                            |
 | `fixedCropArea`         | `boolean`                 | `false`          | The image moves and the crop area stays still.               |
-| `allowEmptyArea`        | `boolean`                 | `false`          | Lets the crop area show the empty space around the image.    |
 | `fit`                   | `'contain' \| 'cover'`    | `"contain"`      | How the image fills the cropper at a zoom of 1.              |
 | `crop`                  | `Rect`                    | —                | Controlled crop area. Use with `v-model:crop`.               |
 | `initialCrop`           | `Rect`                    | 80% of the image | Crop area at start and after a reset.                        |
@@ -486,3 +485,17 @@ replay: true
 ---
 
 ::
+
+## Accessibility
+
+### Keyboard Interactions
+
+The crop area and each handle take focus. Each follows the [WAI-ARIA Slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
+
+| Key                             | Description                                     |
+| :------------------------------ | :---------------------------------------------- |
+| `Arrow keys`                    | Move the crop area or the focused handle.       |
+| `Shift + Arrow keys`            | Move ten times as far.                          |
+| `Arrow keys` on a rotate handle | Rotate by 1 degree, or 15 degrees with `Shift`. |
+| `+` / `-`                       | Zoom in or out when the crop area has focus.    |
+| `Tab` / `Shift + Tab`           | Move between the crop area and the handles.     |

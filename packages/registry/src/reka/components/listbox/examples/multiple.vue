@@ -9,7 +9,7 @@ const channels = ["email", "sms", "push", "slack"];
 </script>
 
 <template>
-  <div class="flex max-w-xs flex-col gap-2">
+  <div class="flex w-full max-w-xs flex-col gap-2">
     <Listbox v-bind="props" v-model="selected">
       <ListboxContent>
         <ListboxItem v-for="channel in channels" :key="channel" :value="channel">

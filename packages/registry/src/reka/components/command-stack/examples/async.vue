@@ -3,7 +3,10 @@ import type { CommandStackProps } from "@sulaf/registry/reka/components/command-
 import { promiseTimeout } from "@vueuse/core";
 import { ref, watch } from "vue";
 
-const props = defineProps<CommandStackProps>();
+const props = withDefaults(defineProps<CommandStackProps>(), {
+  highlightOnHover: true,
+  showBreadcrumb: false,
+});
 
 const pages = ref(["root"]);
 const repos = ref<string[]>([]);

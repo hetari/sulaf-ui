@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import {
-  onClickOutside,
-  reactiveOmit,
-  useEventListener,
-  useTimeoutFn,
-  useVModel,
-} from "@vueuse/core";
+import { onClickOutside, reactiveOmit, useTimeoutFn } from "@vueuse/core";
 import { Primitive, useForwardExpose, useForwardProps, useId } from "reka-ui";
 import { computed, reactive, toRef } from "vue";
 
@@ -14,8 +8,6 @@ import { provideSpeedDialRootContext } from "./context";
 import type { SpeedDialEmits, SpeedDialProps } from "./types";
 
 const props = withDefaults(defineProps<SpeedDialProps>(), {
-  // Without this, an absent `open` becomes `false` and the dial is always controlled.
-  open: undefined,
   defaultOpen: false,
   side: "top",
   activationMode: "click",
@@ -38,17 +30,16 @@ const forwarded = useForwardProps(
 );
 const { forwardRef, currentElement } = useForwardExpose();
 
-const open = useVModel(props, "open", emits, {
-  passive: true,
-  defaultValue: props.defaultOpen,
+const openModel = defineModel<boolean | undefined>("open", { default: undefined });
+const open = computed({
+  get: () => openModel.value ?? props.defaultOpen,
+  set: (next) => (openModel.value = next),
 });
 
 const { start: startOpen, stop: stopOpen } = useTimeoutFn(
   () => setOpen(true),
   () => props.delay,
-  {
-    immediate: false,
-  },
+  { immediate: false },
 );
 const { start: startClose, stop: stopClose } = useTimeoutFn(() => setOpen(false), 100, {
   immediate: false,
@@ -75,15 +66,10 @@ function onPointerLeave(event: PointerEvent) {
 }
 
 // The dial closes on Escape, on a click outside, and when focus leaves it.
-useEventListener(
-  () => (open.value ? document : undefined),
-  "keydown",
-  (event: KeyboardEvent) => {
-    if (event.key !== "Escape") return;
-    setOpen(false);
-    currentElement.value?.querySelector<HTMLElement>("[data-slot='speed-dial-trigger']")?.focus();
-  },
-);
+function onEscape() {
+  setOpen(false);
+  currentElement.value?.querySelector<HTMLElement>("[data-slot='speed-dial-trigger']")?.focus();
+}
 onClickOutside(currentElement, () => setOpen(false));
 
 function onFocusout(event: FocusEvent) {
@@ -93,15 +79,13 @@ function onFocusout(event: FocusEvent) {
 
 provideSpeedDialRootContext(
   reactive({
-    open: computed(() => Boolean(open.value)),
+    open,
     side: toRef(props, "side"),
     disabled: toRef(() => Boolean(props.disabled)),
     contentId: useId(undefined, "speed-dial-content"),
     setOpen,
   }),
 );
-
-const state = computed(() => (open.value ? "open" : "closed"));
 </script>
 
 <template>
@@ -109,13 +93,14 @@ const state = computed(() => (open.value ? "open" : "closed"));
     :ref="forwardRef"
     v-bind="forwarded"
     data-slot="speed-dial"
-    :data-state="state"
+    :data-state="open ? 'open' : 'closed'"
     :data-side="side"
     :data-disabled="disabled ? '' : undefined"
     :class="cn('relative inline-flex', props.class)"
     @pointerenter="onPointerEnter"
     @pointerleave="onPointerLeave"
     @focusout="onFocusout"
+    @keydown.esc="onEscape"
   >
     <slot :open="open" />
   </Primitive>

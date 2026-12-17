@@ -19,19 +19,6 @@ const visible = computed(() =>
   root.expanded ? props.index < root.expandedItemCount : props.index < root.itemCount,
 );
 
-const classes = computed(() =>
-  cn(
-    "start-0 w-full transition-[translate,scale,opacity] duration-300 ease-out motion-reduce:transition-none",
-    "translate-y-(--stack-translate) scale-(--stack-scale) opacity-(--stack-opacity)",
-    front.value ? "relative" : "absolute",
-    root.side === "bottom" ? "bottom-0 origin-bottom" : "top-0 origin-top",
-    !visible.value && "pointer-events-none",
-    // Fills the gap between two items, so the pointer does not leave the stack.
-    "after:absolute after:start-0 after:h-(--stack-gap) after:w-full after:content-['']",
-    root.side === "bottom" ? "after:bottom-full" : "after:top-full",
-  ),
-);
-
 const translate = computed(() => {
   if (!root.expanded) return props.index * root.offset;
   // An item is anchored on the side it moves from, so its own height counts, not the front one.
@@ -54,7 +41,18 @@ const opacity = computed(() => {
     :data-front="front"
     :data-visible="visible"
     :inert="!visible"
-    :class="classes"
+    :class="
+      cn(
+        'start-0 w-full transition-[translate,scale,opacity] duration-300 ease-out motion-reduce:transition-none',
+        'translate-y-(--stack-translate) scale-(--stack-scale) opacity-(--stack-opacity)',
+        front ? 'relative' : 'absolute',
+        root.side === 'bottom' ? 'bottom-0 origin-bottom' : 'top-0 origin-top',
+        !visible && 'pointer-events-none',
+        // Fills the gap between two items, so the pointer does not leave the stack.
+        `after:absolute after:start-0 after:h-(--stack-gap) after:w-full after:content-['']`,
+        root.side === 'bottom' ? 'after:bottom-full' : 'after:top-full',
+      )
+    "
     :style="{
       '--stack-translate': `${root.side === 'top' ? -translate : translate}px`,
       '--stack-scale': itemScale,

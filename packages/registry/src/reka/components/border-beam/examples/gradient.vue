@@ -28,15 +28,19 @@ const glow = computed(() => ({
 </script>
 
 <template>
-  <div class="relative w-full max-w-sm">
-    <div aria-hidden="true" class="absolute inset-0 rounded-xl opacity-60 blur-xl" :style="glow" />
+  <div class="isolate w-full max-w-sm">
     <BorderBeam
       v-bind="props"
       :as="Card"
       class="flex min-h-40 w-full flex-col items-center justify-center gap-1 p-6 text-center"
     >
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 -z-10 rounded-xl opacity-60 blur-xl"
+        :style="glow"
+      />
       <CardTitle class="text-sm font-medium">Gradient glow</CardTitle>
-      <CardDescription class="text-xs">Made with buildBorderBeamGradient</CardDescription>
+      <CardDescription class="text-xs">Turns with the beam</CardDescription>
     </BorderBeam>
   </div>
 </template>

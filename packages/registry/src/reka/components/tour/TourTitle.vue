@@ -17,7 +17,7 @@ const step = useTourStepContext();
     v-bind="forwarded"
     data-slot="tour-title"
     :id="step.titleId"
-    :class="cn('text-sm leading-none font-semibold', props.class)"
+    :class="cn('text-base leading-none font-medium tracking-tight', props.class)"
   >
     <slot />
   </Primitive>

@@ -1,57 +1,45 @@
 <script setup lang="ts">
-import { X } from "@lucide/vue";
-import { ref } from "vue";
+import { shallowRef } from "vue";
 import { toast } from "vue-sonner";
 
-import type { ActionBarAlign, ActionBarProps, ActionBarSide } from "../types";
+import type { ActionBarProps } from "../types";
 
-const props = withDefaults(defineProps<ActionBarProps>(), { open: undefined, loop: true });
+const props = withDefaults(defineProps<ActionBarProps>(), {
+  open: undefined,
+  loop: true,
+  orientation: "horizontal",
+  side: "top",
+  align: "center",
+  sideOffset: 16,
+  alignOffset: 16,
+});
 
-const open = ref(false);
-const side = ref<ActionBarSide>("top");
-const align = ref<ActionBarAlign>("center");
-
-const sides: ActionBarSide[] = ["top", "bottom"];
-const aligns: ActionBarAlign[] = ["start", "center", "end"];
+const open = shallowRef(false);
 </script>
 
 <template>
   <div class="flex flex-col items-center gap-3">
-    <div class="flex gap-2">
-      <Button
-        v-for="value in sides"
-        :key="value"
-        size="sm"
-        :variant="side === value ? 'default' : 'outline'"
-        @click="side = value"
-      >
-        {{ value }}
-      </Button>
-    </div>
-    <div class="flex gap-2">
-      <Button
-        v-for="value in aligns"
-        :key="value"
-        size="sm"
-        :variant="align === value ? 'default' : 'outline'"
-        @click="align = value"
-      >
-        {{ value }}
-      </Button>
-    </div>
     <Button variant="secondary" @click="open = !open">{{ open ? "Hide" : "Show" }} bar</Button>
-    <ActionBar v-bind="props" v-model:open="open" :side="side" :align="align">
+    <ActionBar v-bind="props" v-model:open="open">
       <ActionBarGroup>
         <ActionBarItem
           @select="
             $event.preventDefault();
-            toast(`${side}, ${align}`);
+            toast(`${props.side}, ${props.align}`);
           "
         >
-          {{ side }}, {{ align }}</ActionBarItem
+          {{ props.side }}, {{ props.align }}
+        </ActionBarItem>
+        <ActionBarItem
+          @select="
+            $event.preventDefault();
+            toast('Reset');
+          "
         >
+          Reset
+        </ActionBarItem>
       </ActionBarGroup>
-      <ActionBarClose><X /></ActionBarClose>
+      <ActionBarClose />
     </ActionBar>
   </div>
 </template>

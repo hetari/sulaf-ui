@@ -20,7 +20,7 @@ replay: true
 
 ::
 
-`BorderBeam` draws a rotating conic gradient on the border of its content. Use it on a card, a button, or any rounded container. The ring takes the corner radius of the root, and it hides if the user turns off motion.
+`BorderBeam` draws a rotating conic gradient on the border of its content. Use it on a card, a button, or any rounded container. The ring takes the corner radius of the root. It hides if the user turns off motion.
 
 The root is a [Reka UI Primitive](https://reka-ui.com/docs/utilities/primitive), so `as` can make it a shadcn-vue [Card](https://www.shadcn-vue.com/docs/components/card) or [Button](https://www.shadcn-vue.com/docs/components/button). In right-to-left layouts, the ring is mirrored.
 
@@ -106,7 +106,7 @@ replay: true
 
 ### Gradient function
 
-Use [`buildBorderBeamGradient`](#functions) to paint the same gradient on your own element. This demo adds a glow behind the card.
+Use [`buildBorderBeamGradient`](#functions) to paint the same gradient on your own element. Put it inside `BorderBeam`, and it turns with the ring. This demo adds a glow behind the card.
 
 ::component-preview
 ---
@@ -150,6 +150,11 @@ replay: true
 | `class`       | `string`                         | —            | Classes on the root element, such as layout, radius, and background.                                                                                                        |
 | `as`          | `AsTag \| Component`             | `"div"`      | Element or component to render. [`as-child`](https://reka-ui.com/docs/guides/composition) is not supported.                                                                 |
 
+| Data Attribute     | Value                          |
+| :----------------- | :----------------------------- |
+| `[data-paused]`    | Present when `duration` is `0` |
+| `[data-reveal-on]` | `hover` or `press`, when set   |
+
 #### Slots
 
 | Slot      | Description                                                                   |
@@ -170,9 +175,9 @@ replay: true
 
 #### Functions
 
-| Function                  | Parameters                                                                                                   | Returns  | Description                                                                                |
-| :------------------------ | :----------------------------------------------------------------------------------------------------------- | :------- | :----------------------------------------------------------------------------------------- |
-| `buildBorderBeamGradient` | `colors`: `BorderBeamColorStops`, `length`: `number`, `mode?`: `BorderBeamColorMode`, `lengthEnd?`: `number` | `string` | `conic-gradient(...)` string for your own element. The gradient does not rotate by itself. |
+| Function                  | Parameters                                                                                                   | Returns  | Description                                                                                                                       |
+| :------------------------ | :----------------------------------------------------------------------------------------------------------- | :------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| `buildBorderBeamGradient` | `colors`: `BorderBeamColorStops`, `length`: `number`, `mode?`: `BorderBeamColorMode`, `lengthEnd?`: `number` | `string` | `conic-gradient(...)` string for an element inside `BorderBeam`. It follows the ring angle. Outside `BorderBeam`, it stays still. |
 
 ### Package exports
 

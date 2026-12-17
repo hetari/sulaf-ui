@@ -35,10 +35,6 @@ export interface GitHubStarsIconProps {
   color?: string | Color;
   /** Width and height in px. Omit for 18, or size it with `class`. @preview min=12 max=48 step=1 */
   size?: number;
-  /** Seconds to wait before the star fills. @preview min=0 max=10 step=0.5 */
-  delay?: number;
-  /** Seconds the star takes to fill. @preview min=0.1 max=3 step=0.1 */
-  duration?: number;
   class?: HTMLAttributes["class"];
 }
 
@@ -59,8 +55,5 @@ export interface GitHubStarsParticlesProps {
   particlesHoldDelay?: number;
   /** Seconds to wait before the burst. @preview min=0 max=10 step=0.5 */
   particlesDelay?: number;
-  /** Which spark leaves first: the first one, the last one, or any. */
-  particlesOrder?: "first" | "last" | "random";
-  /** Take color, size, radius, delay and duration from `GitHubStarsIcon`. */
-  particlesInherit?: boolean;
+  class?: HTMLAttributes["class"];
 }

@@ -2,7 +2,6 @@
 import { ClockIcon } from "@lucide/vue";
 import { Button } from "@sulaf/ui/components/ui/button";
 import { PopoverTrigger } from "@sulaf/ui/components/ui/popover";
-import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import { useForwardProps } from "reka-ui";
 
@@ -22,13 +21,12 @@ const context = useTimePickerContext();
   <PopoverTrigger as-child>
     <Button
       v-bind="forwarded"
-      :id="context.triggerId"
       type="button"
       aria-label="Select time"
       data-slot="time-picker-trigger"
       :data-invalid="context.invalid ? '' : undefined"
       :disabled="context.disabled || context.readonly"
-      :class="cn(props.class)"
+      :class="props.class"
     >
       <slot><ClockIcon /></slot>
     </Button>

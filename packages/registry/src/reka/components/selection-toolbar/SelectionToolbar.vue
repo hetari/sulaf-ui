@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { Popover, PopoverAnchor, PopoverContent } from "@sulaf/ui/components/ui/popover";
 import { cn } from "@sulaf/ui/lib/utils";
-import { reactiveOmit, useVModel } from "@vueuse/core";
+import { reactiveOmit } from "@vueuse/core";
 import { ToolbarRoot, useForwardProps } from "reka-ui";
 import { computed, provide, useTemplateRef } from "vue";
-import type { Ref } from "vue";
 
 import { SELECTION_TOOLBAR_KEY } from "./context";
 import type { SelectionToolbarEmits, SelectionToolbarProps } from "./types";
@@ -13,7 +12,6 @@ import { useSelectionToolbarState } from "./useSelectionToolbarState";
 defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(defineProps<SelectionToolbarProps>(), {
-  open: undefined,
   side: "top",
   sideOffset: 8,
   focusShortcut: "Alt+F10",
@@ -21,7 +19,7 @@ const props = withDefaults(defineProps<SelectionToolbarProps>(), {
 const emit = defineEmits<SelectionToolbarEmits>();
 
 // Uncontrolled until the parent passes `open`.
-const open = useVModel(props, "open", emit, { passive: true, defaultValue: false }) as Ref<boolean>;
+const open = defineModel<boolean>("open", { default: false });
 const toolbar = useTemplateRef("toolbar");
 
 const { selectedText, reference, close, dismiss, refresh } = useSelectionToolbarState({

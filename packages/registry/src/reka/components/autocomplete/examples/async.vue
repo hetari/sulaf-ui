@@ -62,10 +62,7 @@ const { data, error, isFetching } = useFetch(url, { refetch: true }).json<{ user
       </AutocompleteControl>
 
       <AutocompleteContent>
-        <AutocompleteLoading v-if="isFetching">
-          <Spinner aria-hidden="true" class="size-3.5" />
-          {{ props.loadingText }}
-        </AutocompleteLoading>
+        <AutocompleteLoading v-if="isFetching">{{ props.loadingText }}</AutocompleteLoading>
 
         <template v-else>
           <AutocompleteEmpty>{{ error ? props.errorText : props.emptyText }}</AutocompleteEmpty>

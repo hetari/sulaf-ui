@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import { reactiveOmit, useEventListener } from "@vueuse/core";
+import { reactiveOmit, useEventListener, useFocusWithin } from "@vueuse/core";
 import { Primitive, useForwardExpose, useForwardProps } from "reka-ui";
-import { computed, reactive, ref, toRef } from "vue";
+import { computed, reactive, ref, toRef, watch } from "vue";
 
 import { provideStackRootContext } from "./context";
 import StackItems from "./StackItems";
@@ -43,10 +43,11 @@ const { forwardRef, currentElement } = useForwardExpose();
 const uncontrolled = ref(props.defaultExpanded);
 const expanded = computed(() => props.expanded ?? uncontrolled.value);
 
-// The stack stays open while a pointer is held down inside it, such as in a drag.
+// With `expandOnHover`, the stack is open while the pointer or focus is inside,
+// or while a mouse button is held down in it, such as in a drag.
+const hovered = ref(false);
 const pressed = ref(false);
-let dragging = false;
-let hovered = false;
+const { focused } = useFocusWithin(currentElement);
 
 function setExpanded(value: boolean) {
   if (expanded.value === value) return;
@@ -54,48 +55,24 @@ function setExpanded(value: boolean) {
   emits("update:expanded", value);
 }
 
-/** Closes a hover stack when no pointer and no focus keeps it open. */
-function collapse(focused: Node | null = document.activeElement) {
-  if (!props.expandOnHover || hovered || pressed.value) return;
-  if (!currentElement.value?.contains(focused)) setExpanded(false);
-}
+watch(
+  () => hovered.value || pressed.value || focused.value,
+  (active) => {
+    if (props.expandOnHover) setExpanded(active);
+  },
+);
 
 function onPointerEnter(event: PointerEvent) {
-  if (event.pointerType !== "mouse") return;
-  hovered = true;
-  if (props.expandOnHover) setExpanded(true);
+  hovered.value = event.pointerType === "mouse";
 }
 
-function onPointerLeave(event: PointerEvent) {
-  if (event.pointerType !== "mouse") return;
-  hovered = false;
-  collapse();
+function onPointerDown(event: PointerEvent) {
+  pressed.value = event.pointerType === "mouse";
 }
 
-function onFocusin() {
-  if (props.expandOnHover) setExpanded(true);
-}
-
-function onFocusout(event: FocusEvent) {
-  collapse(event.relatedTarget as Node | null);
-}
-
-function release() {
-  if (!pressed.value) return;
-  pressed.value = false;
-  dragging = false;
-  collapse();
-}
-
-useEventListener("pointerup", release);
-// A native drag cancels the pointer when it starts, so `dragend` releases it instead.
-useEventListener("pointercancel", () => {
-  if (!dragging) release();
-});
-useEventListener("dragstart", (event: DragEvent) => {
-  dragging = pressed.value && !event.defaultPrevented;
-});
-useEventListener("dragend", release);
+// A native drag cancels the pointer when it starts, so `dragend` ends the press, not `pointercancel`.
+useEventListener("pointerup", () => (pressed.value = false));
+useEventListener("dragend", () => (pressed.value = false));
 
 const sizes = ref<number[]>([]);
 
@@ -127,10 +104,8 @@ const state = computed(() => (expanded.value ? "expanded" : "collapsed"));
     :data-side="side"
     :class="cn('relative isolate', props.class)"
     @pointerenter="onPointerEnter"
-    @pointerleave="onPointerLeave"
-    @pointerdown="pressed = true"
-    @focusin="onFocusin"
-    @focusout="onFocusout"
+    @pointerleave="hovered = false"
+    @pointerdown="onPointerDown"
   >
     <StackItems><slot /></StackItems>
   </Primitive>

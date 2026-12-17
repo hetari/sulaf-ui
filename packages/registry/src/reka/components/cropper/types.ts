@@ -38,8 +38,6 @@ export type CropperOptions = {
   cropShape?: "rectangle" | "circle";
   /** The image moves and the crop area stays still. */
   fixedCropArea?: boolean;
-  /** Lets the crop area show the empty space around the image, such as after a rotation. */
-  allowEmptyArea?: boolean;
   /** How the image fills the cropper at a zoom of 1. */
   fit?: "contain" | "cover";
   disabled?: boolean;

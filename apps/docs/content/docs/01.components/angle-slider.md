@@ -7,9 +7,6 @@ links:
   Reka UI:
     Primitive: https://reka-ui.com/docs/utilities/primitive
     ConfigProvider: https://reka-ui.com/docs/utilities/config-provider
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveOmit/
-    unrefElement: https://vueuse.org/core/unrefElement/
 item: reka/angle-slider
 ---
 
@@ -23,7 +20,7 @@ customize: true
 
 ::
 
-`AngleSlider` is a dial for rotations, directions and other values on a circle. Press or drag on the track, or use the keyboard. With `dir="rtl"`, the dial runs the other way and the left and right arrow keys swap.
+`AngleSlider` is a dial for values on a circle, such as a rotation or a direction. Use one thumb for a value, or two for a range. Press or drag anywhere on the dial, or use the keyboard.
 
 ## Installation
 
@@ -32,7 +29,7 @@ customize: true
 
 ## Layout
 
-Import the parts and compose them together.
+Import the parts and compose them together. Add one `AngleSliderThumb` for each value.
 
 ```vue
 <script setup lang="ts">
@@ -63,7 +60,7 @@ import {
 | Prop                    | Type                 | Default | Description                                                                 |
 | :---------------------- | :------------------- | :------ | :-------------------------------------------------------------------------- |
 | `modelValue`            | `number[]`           | —       | Controlled values, one for each thumb. Use with `v-model`.                  |
-| `defaultValue`          | `number[]`           | `[0]`   | Initial values when uncontrolled.                                           |
+| `defaultValue`          | `number[]`           | `[min]` | Initial values when uncontrolled.                                           |
 | `min`                   | `number`             | `0`     | Lowest value.                                                               |
 | `max`                   | `number`             | `100`   | Highest value.                                                              |
 | `step`                  | `number`             | `1`     | Size of one step.                                                           |
@@ -87,13 +84,25 @@ import {
 
 The default slot gives `modelValue`.
 
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
 ### AngleSliderTrack
 
 The ring. Put `AngleSliderRange` inside it. `class` styles the rail.
 
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
 ### AngleSliderRange
 
 The filled arc. With one thumb it starts at `min`. With more, it goes from the first value to the last.
+
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
 
 ### AngleSliderThumb
 
@@ -104,6 +113,10 @@ The filled arc. With one thumb it starts at `min`. With more, it goes from the f
 
 Pass `aria-label` to name the value, such as `Rotation`.
 
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
 ### AngleSliderValue
 
 | Prop   | Type                 | Default | Description                     |
@@ -112,17 +125,6 @@ Pass `aria-label` to name the value, such as `Rotation`.
 | `as`   | `AsTag \| Component` | `"div"` | Element or component to render. |
 
 The default slot gives `modelValue`, so you can format the text.
-
-### Keyboard
-
-| Key                 | Action                                  |
-| :------------------ | :-------------------------------------- |
-| Arrow keys          | Changes the focused value by one step.  |
-| Shift + Arrow keys  | Changes the focused value by ten steps. |
-| Page Up / Page Down | Changes the focused value by ten steps. |
-| Home                | Sets the first value to the minimum.    |
-| End                 | Sets the last value to the maximum.     |
-| Tab / Shift + Tab   | Moves between the thumbs.               |
 
 #### Exported types
 
@@ -227,3 +229,24 @@ customize: true
 ---
 
 ::
+
+## Accessibility
+
+Each thumb is a `slider` and a separate tab stop. It follows the [WAI-ARIA slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
+
+- Name each thumb with `aria-label`. Without one, the name is `Angle`, `Start angle` or `End angle`.
+- With several thumbs, `aria-valuemin` and `aria-valuemax` of each one stop at its neighbors.
+- A screen reader reads the plain number. To add a unit, pass `aria-valuetext`, such as `90 degrees`.
+
+### Keyboard
+
+| Key                 | Action                                                             |
+| :------------------ | :----------------------------------------------------------------- |
+| Arrow keys          | Change the focused value by one step.                              |
+| Shift + Arrow keys  | Change the focused value by ten steps.                             |
+| Page Up / Page Down | Change the focused value by ten steps.                             |
+| Home                | Moves the focused thumb to the minimum, or to the thumb before it. |
+| End                 | Moves the focused thumb to the maximum, or to the thumb after it.  |
+| Tab / Shift + Tab   | Moves between the thumbs.                                          |
+
+Up and Page Up always raise the value. With `dir="rtl"` or `inverted`, the left and right arrow keys swap.

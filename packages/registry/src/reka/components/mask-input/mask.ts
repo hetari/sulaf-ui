@@ -1,6 +1,6 @@
 import { DEFAULT_CURRENCY, DEFAULT_LOCALE, applyCurrencyMask } from "./currency";
 import { NON_DIGITS } from "./regexp";
-import type { MaskPattern, MaskPatternKey, TransformOptions } from "./types";
+import type { MaskPattern, MaskPatternKey } from "./types";
 
 export function applyPercentageMask(value: string): string {
   if (!value) return "";
@@ -60,12 +60,4 @@ export function getUnmaskedValue(opts: {
 }): string {
   const { value, transform, currency, locale } = opts;
   return transform ? transform(value, { currency, locale }) : value.replace(NON_DIGITS, "");
-}
-
-export function getUnmaskedFromMask(
-  value: string,
-  pattern: MaskPattern,
-  transformOpts: TransformOptions,
-): string {
-  return getUnmaskedValue({ value, transform: pattern.transform, ...transformOpts });
 }

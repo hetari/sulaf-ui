@@ -8,7 +8,7 @@ import { computed } from "vue";
 
 import { useTimePickerContext } from "./context";
 import type { TimePickerInputGroupProps } from "./types";
-import { fromTime, localizeSegment, toTime } from "./utils";
+import { focusFirstPart, fromTime, localizeSegment, toTime } from "./utils";
 
 defineOptions({ inheritAttrs: false });
 
@@ -46,13 +46,7 @@ function onClick(event: MouseEvent) {
   if (context.disabled || context.readonly) return;
   if (target.closest("[data-reka-time-field-segment], button")) return;
   if (context.inputGroupClickAction === "open") context.setOpen(true);
-  else {
-    (event.currentTarget as HTMLElement)
-      .querySelector<HTMLElement>(
-        "[data-reka-time-field-segment]:not([data-reka-time-field-segment=literal])",
-      )
-      ?.focus();
-  }
+  else focusFirstPart(event.currentTarget as HTMLElement);
 }
 </script>
 

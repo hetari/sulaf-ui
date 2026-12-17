@@ -1,19 +1,33 @@
 import { createContext } from "reka-ui";
-import type { ComputedRef, Ref } from "vue";
+import type { ComputedRef } from "vue";
+
+import type { AngleSliderProps } from "./types";
+
+/** Root props, with the defaults applied. */
+export type AngleSliderResolvedProps = AngleSliderProps &
+  Required<
+    Pick<
+      AngleSliderProps,
+      | "min"
+      | "max"
+      | "step"
+      | "minStepsBetweenThumbs"
+      | "size"
+      | "thickness"
+      | "startAngle"
+      | "endAngle"
+      | "inverted"
+    >
+  >;
 
 export type AngleSliderContext = {
+  props: AngleSliderResolvedProps;
   values: ComputedRef<number[]>;
-  min: Ref<number>;
-  max: Ref<number>;
-  size: Ref<number>;
-  thickness: Ref<number>;
-  startAngle: Ref<number>;
-  endAngle: Ref<number>;
-  disabled: Ref<boolean>;
-  inverted: Ref<boolean>;
   rtl: ComputedRef<boolean>;
-  /** Mounted thumbs by index, so focus can follow a value that changes place. */
-  thumbs: Map<number, HTMLElement>;
+  /** Degrees on the dial where `value` sits. */
+  getAngle: (value: number) => number;
+  /** Lowest and highest value of one thumb, as its neighbors allow. */
+  getLimits: (index: number) => [number, number];
   onThumbKeydown: (event: KeyboardEvent, index: number) => void;
 };
 

@@ -13,8 +13,6 @@ export type ActionBarAlign = "start" | "center" | "end";
 export interface ActionBarProps extends ToolbarRootProps {
   /** Shows the bar. Use with `v-model:open`. */
   open?: boolean;
-  /** Open state at start, when you do not use `v-model:open`. */
-  defaultOpen?: boolean;
   /** Edge of the viewport the bar sits on. */
   side?: ActionBarSide;
   /** Position along that edge. */
@@ -23,7 +21,7 @@ export interface ActionBarProps extends ToolbarRootProps {
   sideOffset?: number;
   /** Space from the start or end of the edge, in px. Not used with `center`. @preview min=0 max=64 step=1 */
   alignOffset?: number;
-  /** Element or selector the bar moves to. */
+  /** Element or selector the bar moves to. Default: `ConfigProvider` `teleportTo`, or `body`. */
   to?: string | HTMLElement;
   /** Renders the bar where you write it. */
   disablePortal?: boolean;
@@ -55,7 +53,7 @@ export type ActionBarItemEmits = {
   select: [event: MouseEvent];
 };
 
-export interface ActionBarCloseProps extends PrimitiveProps {
+export interface ActionBarCloseProps extends ToolbarButtonProps {
   variant?: ButtonVariants["variant"];
   size?: ButtonVariants["size"];
   class?: HTMLAttributes["class"];

@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { refAutoReset, useVModel } from "@vueuse/core";
+import { isClient, useMounted, useScrollLock } from "@vueuse/core";
 import { computed, shallowRef, watch } from "vue";
-import type { Ref } from "vue";
 
 import { provideTourContext } from "./context";
 import type { TourEmits, TourProps, TourStepRecord } from "./types";
@@ -13,9 +12,6 @@ import { useTourTarget } from "./useTourTarget";
 defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(defineProps<TourProps>(), {
-  // Without these, an absent `open` or `value` would count as controlled.
-  open: undefined,
-  value: undefined,
   defaultOpen: false,
   defaultValue: 0,
   modal: true,
@@ -29,14 +25,20 @@ const props = withDefaults(defineProps<TourProps>(), {
 });
 const emit = defineEmits<TourEmits>();
 
-const open = useVModel(props, "open", emit, {
-  passive: true,
-  defaultValue: props.defaultOpen,
-}) as Ref<boolean>;
-const value = useVModel(props, "value", emit, {
-  passive: true,
-  defaultValue: props.defaultValue,
-}) as Ref<number>;
+const openModel = defineModel<boolean | undefined>("open", { default: undefined });
+const open = computed({
+  get: () => openModel.value ?? props.defaultOpen,
+  set: (state) => (openModel.value = state),
+});
+const valueModel = defineModel<number | undefined>("value", { default: undefined });
+const value = computed({
+  get: () => valueModel.value ?? props.defaultValue,
+  set: (state) => (valueModel.value = state),
+});
+
+// Parts draw only after mount. A tour that starts open then hydrates without a mismatch.
+const mounted = useMounted();
+const visible = computed(() => open.value && mounted.value);
 
 // Steps are in the order of the page. One added later by `v-if` is moved to its place.
 const steps = shallowRef<TourStepRecord[]>([]);
@@ -47,12 +49,14 @@ function registerStep(step: TourStepRecord) {
   };
 }
 function sortSteps() {
-  steps.value = [...steps.value].sort((a, b) => {
+  const sorted = [...steps.value].sort((a, b) => {
     const first = a.node();
     const second = b.node();
     if (!first || !second) return 0;
     return first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
   });
+  // Steps usually mount in order, so most calls change nothing and cause no render.
+  if (sorted.some((step, i) => step !== steps.value[i])) steps.value = sorted;
 }
 
 const total = computed(() => steps.value.length);
@@ -61,15 +65,20 @@ const current = computed(() => steps.value[index.value]);
 const required = computed(() => Boolean(current.value?.required()));
 
 const targetElement = useTourTarget(() => current.value?.target(), open);
+// Nothing is measured or listened to while the tour is closed.
 const { rect: spotlightRect, clipPath } = useTourSpotlight(
-  targetElement,
+  () => (open.value ? targetElement.value : null),
   () => props.spotlightPadding,
 );
-useTourScroll(targetElement, () => open.value && props.autoScroll);
+useTourScroll(targetElement, () => open.value && props.autoScroll, {
+  behavior: () => props.scrollBehavior,
+  offset: () => props.scrollOffset,
+});
 
-// The spotlight glides between steps, but must not lag behind a scroll.
-const transitioning = refAutoReset(false, 350);
-watch(value, () => (transitioning.value = true));
+const locked = useScrollLock(isClient ? document.body : null);
+watch([open, () => props.modal], ([isOpen, modal]) => (locked.value = isOpen && modal), {
+  immediate: true,
+});
 
 function goTo(target: number) {
   if (target < 0 || target >= total.value) return;
@@ -109,6 +118,7 @@ function onCloseAutoFocus(event: Event) {
 
 provideTourContext({
   open,
+  visible,
   value: index,
   total,
   isFirst: computed(() => index.value === 0),
@@ -121,7 +131,6 @@ provideTourContext({
   targetElement,
   spotlightRect,
   clipPath,
-  transitioning,
   steps,
   registerStep,
   sortSteps,

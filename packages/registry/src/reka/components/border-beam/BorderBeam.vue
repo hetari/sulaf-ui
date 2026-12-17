@@ -48,7 +48,9 @@ const rootStyle = computed(() => ({
     :as="props.as"
     data-slot="border-beam"
     :data-paused="props.duration > 0 ? undefined : true"
-    :class="cn('relative group/beam', props.class)"
+    :data-reveal-on="props.revealOn === 'always' ? undefined : props.revealOn"
+    :data-show-on-touch="props.showOnTouch && props.revealOn === 'hover' ? true : undefined"
+    :class="cn('relative', props.class)"
     :style="rootStyle"
   >
     <slot />
@@ -56,8 +58,6 @@ const rootStyle = computed(() => ({
     <span
       aria-hidden="true"
       data-slot="border-beam-ring"
-      :data-reveal-on="props.revealOn === 'always' ? undefined : props.revealOn"
-      :data-show-on-touch="props.showOnTouch && props.revealOn === 'hover' ? true : undefined"
       :data-theme-colors="isBorderBeamThemeColors(props.color) || undefined"
       class="pointer-events-none absolute inset-0 z-1"
       :style="ringStyle"

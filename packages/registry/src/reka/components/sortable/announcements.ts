@@ -7,7 +7,7 @@ type Announcements = NonNullable<
   NonNullable<ConstructorParameters<typeof Accessibility>[1]>["announcements"]
 >;
 
-export const orientationKeys: Record<SortableOrientation, string> = {
+const orientationKeys: Record<SortableOrientation, string> = {
   vertical: "up and down arrow keys",
   horizontal: "left and right arrow keys",
   mixed: "arrow keys",
@@ -19,10 +19,11 @@ type Options = {
   orientation: () => SortableOrientation;
 };
 
+const controls = (orientation: SortableOrientation) =>
+  `Use the ${orientationKeys[orientation]} to move it, Space or Enter to drop it, or Escape to cancel.`;
+
 export function createScreenReaderInstructions(orientation: SortableOrientation) {
-  return {
-    draggable: `To pick up an item, press Space or Enter. Use the ${orientationKeys[orientation]} to move it, Space or Enter to drop it, or Escape to cancel.`,
-  };
+  return { draggable: `To pick up an item, press Space or Enter. ${controls(orientation)}` };
 }
 
 export function createAnnouncements({ total, label, orientation }: Options): Announcements {
@@ -33,7 +34,7 @@ export function createAnnouncements({ total, label, orientation }: Options): Ann
     dragstart({ operation: { source } }) {
       if (!isSortable(source)) return;
       lastIndex = source.index;
-      return `Grabbed ${label(source.id)}, ${position(source.index)}. Use the ${orientationKeys[orientation()]} to move it, Space or Enter to drop it, or Escape to cancel.`;
+      return `Grabbed ${label(source.id)}, ${position(source.index)}. ${controls(orientation())}`;
     },
     dragover({ operation: { source } }) {
       if (!isSortable(source) || source.index === lastIndex) return;

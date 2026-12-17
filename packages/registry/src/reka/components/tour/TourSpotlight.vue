@@ -13,9 +13,8 @@ const root = useTourContext();
 </script>
 
 <template>
-  <Teleport :to="props.to ?? 'body'">
+  <Teleport v-if="root.visible.value" :to="props.to ?? 'body'">
     <Primitive
-      v-if="root.open.value"
       v-bind="forwarded"
       data-slot="tour-spotlight"
       data-state="open"
@@ -23,9 +22,9 @@ const root = useTourContext();
       :style="{ clipPath: root.clipPath.value }"
       :class="
         cn(
-          'pointer-events-none fixed inset-0 z-50 bg-black/50 animate-in fade-in-0 motion-reduce:animate-none',
-          root.transitioning.value &&
-            'transition-[clip-path] duration-300 motion-reduce:transition-none',
+          'fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=open]:fade-in-0',
+          // A tour that is not modal leaves the page active.
+          !root.modal.value && 'pointer-events-none',
           props.class,
         )
       "

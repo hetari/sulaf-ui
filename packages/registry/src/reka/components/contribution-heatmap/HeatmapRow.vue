@@ -5,7 +5,7 @@ import { Primitive } from "reka-ui";
 
 import type { HeatmapPartProps } from "./types";
 
-const props = withDefaults(defineProps<HeatmapPartProps>(), { as: "div" });
+const props = defineProps<HeatmapPartProps>();
 const forwarded = reactiveOmit(props, "class");
 </script>
 

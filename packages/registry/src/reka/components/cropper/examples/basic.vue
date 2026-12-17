@@ -13,7 +13,6 @@ const props = withDefaults(defineProps<Props>(), {
   fit: "contain",
   nudgeStep: 1,
   disabled: false,
-  allowEmptyArea: false,
   src: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1200&q=80",
 });
 const options = reactiveOmit(props, "src");

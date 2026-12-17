@@ -7,11 +7,7 @@ const props = withDefaults(defineProps<MasonryProps>(), {
   linear: true,
 });
 
-const heights = [120, 180, 96, 150, 210, 110, 170, 130, 90, 190, 140, 100];
-const items = Array.from({ length: 6 }, (_, i) => ({
-  id: i + 1,
-  height: heights[i % heights.length]!,
-}));
+const items = [120, 180, 96, 150, 210, 110].map((height, i) => ({ id: i + 1, height }));
 </script>
 
 <template>

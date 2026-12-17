@@ -11,10 +11,6 @@ type DemoProps = GitHubStarsProps &
     starColor?: string | Color;
     /** @preview min=12 max=48 step=1 */
     starSize?: number;
-    /** Seconds to wait before the star fills. @preview min=0 max=10 step=0.5 */
-    starDelay?: number;
-    /** Seconds the star takes to fill. @preview min=0.1 max=3 step=0.1 */
-    starDuration?: number;
   };
 
 const props = withDefaults(defineProps<DemoProps>(), {
@@ -22,8 +18,6 @@ const props = withDefaults(defineProps<DemoProps>(), {
   delay: 0,
   starColor: "#eab308",
   starSize: 18,
-  starDelay: 0,
-  starDuration: 0.9,
   particlesSize: 3,
   particlesCount: 5,
   particlesRadius: 14,
@@ -31,15 +25,13 @@ const props = withDefaults(defineProps<DemoProps>(), {
   particlesDuration: 0.8,
   particlesHoldDelay: 0.05,
   particlesDelay: 0,
-  particlesOrder: "random",
-  particlesInherit: false,
 });
 </script>
 
 <template>
   <!-- A new delay only shows on a fresh start, so the preview restarts. -->
   <GitHubStars
-    :key="`${props.delay}-${props.starDelay}-${props.particlesDelay}-${props.particlesInherit}`"
+    :key="`${props.delay}-${props.particlesDelay}`"
     :username="props.username"
     :repo="props.repo"
     :value="props.username && props.repo ? undefined : props.value"
@@ -57,16 +49,9 @@ const props = withDefaults(defineProps<DemoProps>(), {
       :particles-duration="props.particlesDuration"
       :particles-hold-delay="props.particlesHoldDelay"
       :particles-delay="props.particlesDelay"
-      :particles-order="props.particlesOrder"
-      :particles-inherit="props.particlesInherit"
       class="overflow-visible"
     >
-      <GitHubStarsIcon
-        :color="props.starColor"
-        :size="props.starSize"
-        :delay="props.starDelay"
-        :duration="props.starDuration"
-      />
+      <GitHubStarsIcon :color="props.starColor" :size="props.starSize" />
     </GitHubStarsParticles>
   </GitHubStars>
 </template>

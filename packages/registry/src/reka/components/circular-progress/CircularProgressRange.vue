@@ -5,7 +5,7 @@ import { injectCircularProgressContext, useCircularProgressPercentage } from "./
 import type { CircularProgressRangeProps } from "./types";
 
 const props = defineProps<CircularProgressRangeProps>();
-const { size, thickness } = injectCircularProgressContext();
+const { size, thickness, radius } = injectCircularProgressContext();
 const percentage = useCircularProgressPercentage();
 </script>
 
@@ -15,7 +15,7 @@ const percentage = useCircularProgressPercentage();
     data-slot="circular-progress-range"
     :cx="size / 2"
     :cy="size / 2"
-    :r="Math.max(0, (size - thickness) / 2)"
+    :r="radius"
     :stroke-width="thickness"
     stroke-linecap="round"
     pathLength="100"
@@ -24,7 +24,7 @@ const percentage = useCircularProgressPercentage();
     :opacity="percentage === 0 ? 0 : undefined"
     :class="
       cn(
-        'stroke-primary transition-[stroke-dashoffset] duration-500 motion-reduce:transition-none',
+        'stroke-current transition-[stroke-dashoffset] duration-500 motion-reduce:transition-none',
         props.class,
       )
     "

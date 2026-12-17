@@ -12,9 +12,6 @@ const props = withDefaults(defineProps<KeyValueProps>(), {
   trim: true,
   stripQuotes: true,
   minItems: 0,
-  maxItems: undefined,
-  name: undefined,
-  form: undefined,
 });
 
 const model = defineModel<KeyValuePair[]>({ default: () => [] });
@@ -43,12 +40,7 @@ const json = computed(() =>
     :data-invalid="context.errors.value.size ? '' : undefined"
     :class="cn('flex w-full flex-col gap-2', props.class)"
   >
-    <slot
-      :pairs="context.pairs.value"
-      :can-add="context.canAdd.value"
-      :add="context.add"
-      :remove="context.remove"
-    />
+    <slot />
     <input v-if="name" type="hidden" :name="name" :form="form" :value="json" :disabled="disabled" />
   </Primitive>
 </template>

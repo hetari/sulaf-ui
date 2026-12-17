@@ -150,8 +150,6 @@ export default defineNuxtConfig({
     "/": { prerender: true },
     "/docs": { redirect: NAVIGATION.main.docs.href },
     "/docs/introduction": { redirect: NAVIGATION.main.docs.href },
-    // The breadcrumb links here, and this folder has no index page.
-    "/docs/getting-started": { redirect: NAVIGATION.main.docs.href },
     // Pages only change with a deploy, so build them once.
     "/docs/**": { prerender: true },
     "/raw/**": {

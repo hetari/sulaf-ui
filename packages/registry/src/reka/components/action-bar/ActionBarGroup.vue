@@ -3,8 +3,8 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import { Primitive } from "reka-ui";
 
+import { useActionBar } from "./context";
 import type { ActionBarGroupProps } from "./types";
-import { useActionBar } from "./useActionBar";
 
 const props = defineProps<ActionBarGroupProps>();
 const forwarded = reactiveOmit(props, "class");

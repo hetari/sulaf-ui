@@ -8,15 +8,9 @@ links:
     Toolbar: https://reka-ui.com/docs/components/toolbar
     Presence: https://reka-ui.com/docs/utilities/presence
     Primitive: https://reka-ui.com/docs/utilities/primitive
-    useForwardProps: https://reka-ui.com/docs/utilities/use-forward-props
+    ConfigProvider: https://reka-ui.com/docs/utilities/config-provider
   shadcn-vue:
     Button: https://www.shadcn-vue.com/docs/components/button
-  VueUse:
-    useVModel: https://vueuse.org/core/useVModel/
-    useEventListener: https://vueuse.org/core/useEventListener/
-    useMounted: https://vueuse.org/core/useMounted/
-    unrefElement: https://vueuse.org/core/unrefElement/
-    reactiveOmit: https://vueuse.org/shared/reactiveomit/
 item: reka/action-bar
 ---
 
@@ -71,59 +65,99 @@ import {
 
 ### ActionBar
 
-| Prop            | Type                           | Default        | Description                                                |
-| :-------------- | :----------------------------- | :------------- | :--------------------------------------------------------- |
-| `open`          | `boolean`                      | —              | Shows the bar. Use `v-model:open`.                         |
-| `defaultOpen`   | `boolean`                      | `false`        | Open state at start, without `v-model:open`.               |
-| `side`          | `"top" \| "bottom"`            | `"bottom"`     | Edge of the viewport.                                      |
-| `align`         | `"start" \| "center" \| "end"` | `"center"`     | Position along that edge.                                  |
-| `sideOffset`    | `number`                       | `16`           | Gap to the edge, in pixels.                                |
-| `alignOffset`   | `number`                       | `0`            | Gap from the start or end. Not used with `center`.         |
-| `orientation`   | `"horizontal" \| "vertical"`   | `"horizontal"` | Direction of the items and arrow keys.                     |
-| `loop`          | `boolean`                      | `true`         | Wraps arrow key focus from the last item to the first.     |
-| `dir`           | `"ltr" \| "rtl"`               | —              | Reading direction. Reka `ConfigProvider` sets the default. |
-| `to`            | `string \| HTMLElement`        | `"body"`       | Where the bar is moved in the page.                        |
-| `disablePortal` | `boolean`                      | `false`        | Renders the bar where you write it.                        |
-| `as`, `asChild` | `string`, `boolean`            | `"div"`        | Changes the element.                                       |
+The bar stays hidden until it is open. Bind `open` to your selection, and clear the selection on `update:open`:
 
-| Event           | Payload         | Description                                   |
-| :-------------- | :-------------- | :-------------------------------------------- |
-| `update:open`   | `boolean`       | The bar asks to open or close.                |
-| `escapeKeyDown` | `KeyboardEvent` | Call `preventDefault()` to keep the bar open. |
+```vue
+<ActionBar :open="selected.length > 0" @update:open="selected = []">
+```
+
+| Prop            | Type                             | Default        | Description                                                |
+| :-------------- | :------------------------------- | :------------- | :--------------------------------------------------------- |
+| `open`          | `boolean`                        | —              | Shows the bar. Use `v-model:open`.                         |
+| `side`          | `"top" \| "bottom"`              | `"bottom"`     | Edge of the viewport.                                      |
+| `align`         | `"start" \| "center" \| "end"`   | `"center"`     | Position along that edge.                                  |
+| `sideOffset`    | `number`                         | `16`           | Gap to the edge, in pixels.                                |
+| `alignOffset`   | `number`                         | `16`           | Gap from the start or end. Not used with `center`.         |
+| `orientation`   | `"horizontal" \| "vertical"`     | `"horizontal"` | Direction of the items and arrow keys.                     |
+| `loop`          | `boolean`                        | `true`         | Wraps arrow key focus from the last item to the first.     |
+| `dir`           | `"ltr" \| "rtl"`                 | —              | Reading direction. Reka `ConfigProvider` sets the default. |
+| `to`            | `string \| HTMLElement`          | `"body"`       | Portal target. Else `ConfigProvider` `teleportTo` sets it. |
+| `disablePortal` | `boolean`                        | `false`        | Renders the bar where you write it.                        |
+| `as`, `asChild` | `string \| Component`, `boolean` | `"div"`        | Changes the element.                                       |
+
+| Event           | Payload         | Description                                       |
+| :-------------- | :-------------- | :------------------------------------------------ |
+| `update:open`   | `boolean`       | An item, the close button, or `Escape` closed it. |
+| `escapeKeyDown` | `KeyboardEvent` | Call `preventDefault()` to keep the bar open.     |
+
+The toolbar is named "Actions". Set `aria-label` to change the name.
+
+| Data Attribute       | Value                          |
+| :------------------- | :----------------------------- |
+| `[data-state]`       | `"open" \| "closed"`           |
+| `[data-side]`        | `"top" \| "bottom"`            |
+| `[data-align]`       | `"start" \| "center" \| "end"` |
+| `[data-orientation]` | `"horizontal" \| "vertical"`   |
 
 ### ActionBarSelection
 
-Shows what is selected. Screen readers announce changes to its text.
+Shows what is selected. Screen readers announce its text when it shows and when it changes. It stays a row in a vertical bar. `as` and `asChild` change the element.
 
 ### ActionBarGroup
 
-Groups related items.
+Groups related items. `as` and `asChild` change the element.
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
 
 ### ActionBarItem
 
-A `Button` that you move to with the arrow keys. It closes the bar after it runs.
+A [Button](https://www.shadcn-vue.com/docs/components/button) that you move to with the arrow keys. It closes the bar after it runs.
 
-| Prop       | Type               | Default       | Description                          |
-| :--------- | :----------------- | :------------ | :----------------------------------- |
-| `variant`  | `Button` `variant` | `"secondary"` | Style of the button.                 |
-| `size`     | `Button` `size`    | `"sm"`        | Size of the button.                  |
-| `disabled` | `boolean`          | `false`       | Skips the item in keyboard movement. |
+| Prop            | Type                             | Default       | Description                          |
+| :-------------- | :------------------------------- | :------------ | :----------------------------------- |
+| `variant`       | `Button` `variant`               | `"secondary"` | Style of the button.                 |
+| `size`          | `Button` `size`                  | `"sm"`        | Size of the button.                  |
+| `disabled`      | `boolean`                        | `false`       | Skips the item in keyboard movement. |
+| `as`, `asChild` | `string \| Component`, `boolean` | `"button"`    | Changes the element.                 |
 
 | Event    | Payload      | Description                                                  |
 | :------- | :----------- | :----------------------------------------------------------- |
 | `select` | `MouseEvent` | The user ran the item. Call `preventDefault()` to stay open. |
 
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
+| `[data-disabled]`    | Present when `disabled`.     |
+
 ### ActionBarClose
 
-A `Button` that closes the bar. It shows an X icon and is named "Close". It takes `variant` and `size`.
+A [Button](https://www.shadcn-vue.com/docs/components/button) that closes the bar. It shows an X icon and is named "Close". Use the slot to change the icon.
+
+| Prop            | Type                             | Default     | Description           |
+| :-------------- | :------------------------------- | :---------- | :-------------------- |
+| `variant`       | `Button` `variant`               | `"ghost"`   | Style of the button.  |
+| `size`          | `Button` `size`                  | `"icon-xs"` | Size of the button.   |
+| `disabled`      | `boolean`                        | `false`     | Turns the button off. |
+| `as`, `asChild` | `string \| Component`, `boolean` | `"button"`  | Changes the element.  |
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
+| `[data-disabled]`    | Present when `disabled`.     |
 
 ### ActionBarSeparator
 
-A line between parts. It turns with `orientation`.
+A line between parts. It turns with `orientation`. Inside `ActionBarSelection`, it stays upright.
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
 
 ### useActionBar
 
-Call it in a part inside `ActionBar`. It returns `orientation` as a ref, and `close()`.
+Call it in a component inside `ActionBar`. It returns `orientation` as a ref, and `close()`.
 
 #### Exported types
 
@@ -187,7 +221,7 @@ customize: true
 
 ### Position
 
-Use `side` and `align` to choose where the bar sits.
+Change `side` and `align` in **Customize** to move the bar.
 
 ::component-preview
 ---
@@ -213,37 +247,9 @@ customize: true
 
 ::
 
-### Menus
-
-Use an item as a `DropdownMenuTrigger`. Prevent `select`, so the bar stays open.
-
-::component-preview
----
-
-name: action-bar/menu
-align: center
-customize: true
----
-
-::
-
-### Keyboard shortcuts
-
-A `keydown` handler on the list and the bar adds select all and delete keys.
-
-::component-preview
----
-
-name: action-bar/shortcuts
-align: center
-customize: true
----
-
-::
-
 ### Loading
 
-Prevent `select` to keep the bar open while the work runs.
+Prevent `select` to keep the bar open while the work runs. Use `aria-disabled`, not `disabled`, so the button keeps focus.
 
 ::component-preview
 ---
@@ -255,71 +261,26 @@ customize: true
 
 ::
 
-### Confirm
-
-Ask with an `AlertDialog` before you delete.
-
-::component-preview
----
-
-name: action-bar/confirm
-align: center
-customize: true
----
-
-::
-
-### Unsaved changes
-
-The bar does not need a selection. Here it shows when a form changes.
-
-::component-preview
----
-
-name: action-bar/unsaved
-align: center
-customize: true
----
-
-::
-
-### Icons only
-
-Give each icon-only item an `aria-label` and a tooltip.
-
-::component-preview
----
-
-name: action-bar/tooltips
-align: center
-customize: true
----
-
-::
-
-### Inside a container
-
-Use `disable-portal` and `class="absolute"` to keep the bar inside an element.
-
-::component-preview
----
-
-name: action-bar/container
-align: center
-customize: true
----
-
-::
-
 ## Accessibility
 
-The bar has `role="toolbar"`. The items are one tab stop, and the close button is another.
+### Keyboard Interactions
 
-| Key                       | Action                                                                   |
-| :------------------------ | :----------------------------------------------------------------------- |
-| `Tab`                     | Moves to the items, then to the close button.                            |
-| `ArrowRight`, `ArrowLeft` | Moves to the next or previous item. The keys swap in right-to-left text. |
-| `ArrowDown`, `ArrowUp`    | The same, in a vertical bar.                                             |
-| `Home`, `End`             | Moves to the first or last item.                                         |
-| `Enter`, `Space`          | Runs the item.                                                           |
-| `Escape`                  | Closes the bar. An open menu or dialog closes first.                     |
+The action bar follows the [WAI-ARIA Toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) for keyboard navigation. The bar is one tab stop, and it sits at the end of the page. Arrow keys work only while focus is in the bar. In right-to-left text, the left and right keys swap.
+
+| Key           | Description                                                            |
+| :------------ | :--------------------------------------------------------------------- |
+| `Tab`         | Moves focus into the bar, then to the next focusable element after it. |
+| `Shift + Tab` | Moves focus to the previous focusable element.                         |
+| `Escape`      | Closes the bar and emits `update:open` with `false`.                   |
+| `ArrowLeft`   | Moves focus to the previous button (horizontal orientation).           |
+| `ArrowUp`     | Moves focus to the previous button (vertical orientation).             |
+| `ArrowRight`  | Moves focus to the next button (horizontal orientation).               |
+| `ArrowDown`   | Moves focus to the next button (vertical orientation).                 |
+| `Home`        | Moves focus to the first button.                                       |
+| `End`         | Moves focus to the last button.                                        |
+| `Enter`       | Runs the focused button.                                               |
+| `Space`       | Runs the focused button.                                               |
+
+If the bar closes while it has focus, focus goes back to where it was before. If the action removed that element, or a menu or dialog has focus, the bar does not move focus.
+
+The bar is fixed to the viewport and can cover content at that edge. Add padding to the page or the list.

@@ -12,9 +12,7 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
     data-slot="autocomplete-loading"
     :class="cn('flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground', props.class)"
   >
-    <slot>
-      <Spinner aria-hidden="true" class="size-3.5" />
-      <span>Loading...</span>
-    </slot>
+    <Spinner aria-hidden="true" class="size-3.5" />
+    <slot>Loading...</slot>
   </div>
 </template>

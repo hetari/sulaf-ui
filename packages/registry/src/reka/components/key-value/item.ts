@@ -19,14 +19,6 @@ export default defineItem({
   <KeyValueAdd />
 </KeyValue>`,
       dataAttributes: [
-        { part: "KeyValue", name: "data-slot", values: "key-value" },
-        { part: "KeyValueList", name: "data-slot", values: "key-value-list" },
-        { part: "KeyValueItem", name: "data-slot", values: "key-value-item" },
-        { part: "KeyValueKeyInput", name: "data-slot", values: "key-value-key-input" },
-        { part: "KeyValueValueInput", name: "data-slot", values: "key-value-value-input" },
-        { part: "KeyValueRemove", name: "data-slot", values: "key-value-remove" },
-        { part: "KeyValueAdd", name: "data-slot", values: "key-value-add" },
-        { part: "KeyValueError", name: "data-slot", values: "key-value-error" },
         { part: "KeyValue", name: "data-disabled", values: "present when disabled" },
         { part: "KeyValue", name: "data-readonly", values: "present when read only" },
         { part: "KeyValue", name: "data-invalid", values: "present when a pair has an error" },

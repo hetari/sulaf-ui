@@ -8,6 +8,7 @@ allowBuilds:
 catalog:
   "@commitlint/cli": ^21.2.4
   "@commitlint/config-conventional": ^21.2.4
+  "@floating-ui/vue": ^2.0.1
   "@internationalized/date": ^3.12.4
   "@types/node": ^26.6.6
   "@lucide/vue": ^1.72.0

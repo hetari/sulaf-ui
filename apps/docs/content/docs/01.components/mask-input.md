@@ -6,8 +6,6 @@ component: true
 links:
   shadcn-vue:
     Input: https://www.shadcn-vue.com/docs/components/input
-  VueUse:
-    useVModel: https://vueuse.org/core/usevmodel/
 item: reka/mask-input
 ---
 
@@ -21,7 +19,7 @@ customize: true
 
 ::
 
-`MaskInput` formats text while the user types. Pick a preset such as `phone`, or write your own pattern. It is a shadcn-vue `Input` with the mask logic written for it. The idea comes from the [Dice UI Mask Input](https://diceui.com/docs/components/base/mask-input). Reka UI has no mask primitive.
+`MaskInput` formats text while the user types. Pick a preset such as `phone`, or write your own pattern. It is a shadcn-vue `Input` with its own mask logic and no extra package. It is a port of the [Dice UI Mask Input](https://diceui.com/docs/components/base/mask-input).
 
 ## Installation
 
@@ -46,7 +44,9 @@ import { MaskInput } from "@/components/mask-input";
 
 ### MaskInput
 
-It takes every attribute of an `<input>`, such as `name` and `autocomplete`.
+Built on top of [Input](https://www.shadcn-vue.com/docs/components/input).
+
+It also takes every attribute of an `<input>`, such as `name`.
 
 | Prop              | Type                            | Default      | Description                                                          |
 | :---------------- | :------------------------------ | :----------- | :------------------------------------------------------------------- |
@@ -73,7 +73,14 @@ It takes every attribute of an `<input>`, such as `name` and `autocomplete`.
 | `valueChange`       | `masked: string, unmasked: string`   | The text changed. `unmasked` has no mask characters. |
 | `validate`          | `isValid: boolean, unmasked: string` | The value was checked. `validationMode` picks when.  |
 
-A form sends the masked text. Use `valueChange` to get the unmasked text.
+A form sends the masked text. Use `valueChange` for the unmasked text.
+
+| Data Attribute    | Value                  |
+| :---------------- | :--------------------- |
+| `[data-invalid]`  | Present when `invalid` |
+| `[data-disabled]` | Present when disabled  |
+| `[data-readonly]` | Present when read only |
+| `[data-required]` | Present when required  |
 
 #### Validation modes
 

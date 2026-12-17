@@ -3,8 +3,8 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import { ToolbarSeparator, useForwardProps } from "reka-ui";
 
+import { useActionBar } from "./context";
 import type { ActionBarSeparatorProps } from "./types";
-import { useActionBar } from "./useActionBar";
 
 const props = defineProps<ActionBarSeparatorProps>();
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
@@ -17,7 +17,13 @@ const { orientation } = useActionBar();
     data-slot="action-bar-separator"
     aria-hidden="true"
     :class="
-      cn('shrink-0 bg-border', orientation === 'vertical' ? 'h-px w-full' : 'h-6 w-px', props.class)
+      cn(
+        'shrink-0 bg-border',
+        orientation === 'vertical' ? 'h-px w-full' : 'h-6 w-px',
+        // The selection is a row in both orientations, so its separator stays upright.
+        'in-data-[slot=action-bar-selection]:h-6 in-data-[slot=action-bar-selection]:w-px',
+        props.class,
+      )
     "
   />
 </template>

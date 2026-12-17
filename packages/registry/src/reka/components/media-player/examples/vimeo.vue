@@ -30,7 +30,7 @@ const video = reactiveOmit(props, "autoHide", "variant");
     <MediaPlayerError />
     <MediaPlayerControls :auto-hide="props.autoHide">
       <MediaPlayerSeek />
-      <div class="flex items-center gap-1">
+      <div class="flex flex-wrap items-center gap-1">
         <MediaPlayerPlay />
         <MediaPlayerSeekButton :seconds="-10" />
         <MediaPlayerSeekButton :seconds="10" />

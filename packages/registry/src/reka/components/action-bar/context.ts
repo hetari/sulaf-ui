@@ -1,5 +1,6 @@
+import { createContext } from "reka-ui";
 import type { DataOrientation } from "reka-ui";
-import type { InjectionKey, Ref } from "vue";
+import type { Ref } from "vue";
 
 /** State that `ActionBar` shares with its parts. */
 export interface ActionBarContext {
@@ -7,4 +8,4 @@ export interface ActionBarContext {
   close: () => void;
 }
 
-export const ACTION_BAR_KEY: InjectionKey<ActionBarContext> = Symbol("ActionBar");
+export const [useActionBar, provideActionBar] = createContext<ActionBarContext>("ActionBar");

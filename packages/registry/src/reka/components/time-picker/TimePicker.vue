@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Popover } from "@sulaf/ui/components/ui/popover";
 import { cn } from "@sulaf/ui/lib/utils";
-import { reactiveOmit, useVModel } from "@vueuse/core";
+import { reactiveOmit } from "@vueuse/core";
 import { Primitive, useForwardProps, useId, useLocale } from "reka-ui";
 import { computed, reactive, ref } from "vue";
 
@@ -11,13 +11,11 @@ import type {
   TimePickerPart,
   TimePickerPeriodValue,
   TimePickerProps,
+  TimePickerValue,
 } from "./types";
 import { parseTime, resolveHourCycle, withPart } from "./utils";
 
 const props = withDefaults(defineProps<TimePickerProps>(), {
-  // Without these, an absent prop becomes `""` or `false`, and the picker is always controlled.
-  modelValue: undefined,
-  open: undefined,
   defaultValue: "",
   defaultOpen: false,
   openOnFocus: false,
@@ -55,11 +53,16 @@ const forwarded = useForwardProps(
   ),
 );
 
-const value = useVModel(props, "modelValue", emits, {
-  passive: true,
-  defaultValue: props.defaultValue,
+const valueModel = defineModel<TimePickerValue | undefined>("modelValue", { default: undefined });
+const value = computed({
+  get: () => valueModel.value ?? props.defaultValue,
+  set: (next) => (valueModel.value = next),
 });
-const open = useVModel(props, "open", emits, { passive: true, defaultValue: props.defaultOpen });
+const openModel = defineModel<boolean | undefined>("open", { default: undefined });
+const open = computed({
+  get: () => openModel.value ?? props.defaultOpen,
+  set: (next) => (openModel.value = next),
+});
 
 const appLocale = useLocale();
 const locale = computed(() => props.locale ?? appLocale.value);
@@ -74,7 +77,7 @@ function setOpen(next: boolean, byFocus = false) {
 }
 
 function setValue(next: string) {
-  if (props.disabled || props.readonly || (value.value ?? "") === next) return;
+  if (props.disabled || props.readonly || value.value === next) return;
   value.value = next;
 }
 
@@ -84,7 +87,7 @@ function setPart(part: TimePickerPart, next: number | TimePickerPeriodValue) {
   setValue(
     withPart(parseTime(value.value), part, next, {
       hourCycle: hourCycle.value,
-      showSeconds: Boolean(props.showSeconds),
+      showSeconds: props.showSeconds,
       min: props.min,
       max: props.max,
     }),
@@ -95,13 +98,14 @@ const contentId = useId(undefined, "time-picker-content");
 
 provideTimePickerContext(
   reactive({
-    value: computed(() => value.value ?? ""),
-    open: computed(() => Boolean(open.value)),
-    disabled: computed(() => Boolean(props.disabled)),
-    readonly: computed(() => Boolean(props.readonly)),
-    invalid: computed(() => Boolean(props.invalid)),
-    required: computed(() => Boolean(props.required)),
-    showSeconds: computed(() => Boolean(props.showSeconds)),
+    value,
+    time: computed(() => parseTime(value.value)),
+    open,
+    disabled: computed(() => props.disabled),
+    readonly: computed(() => props.readonly),
+    invalid: computed(() => props.invalid),
+    required: computed(() => props.required),
+    showSeconds: computed(() => props.showSeconds),
     hourCycle,
     hourStep: computed(() => props.hourStep),
     minuteStep: computed(() => props.minuteStep),
@@ -112,9 +116,8 @@ provideTimePickerContext(
     name: computed(() => props.name),
     openOnFocus: computed(() => props.openOnFocus),
     inputGroupClickAction: computed(() => props.inputGroupClickAction),
-    openedViaFocus: computed(() => viaFocus.value && Boolean(open.value)),
+    openedViaFocus: computed(() => viaFocus.value && open.value),
     labelId: useId(undefined, "time-picker-label"),
-    triggerId: useId(undefined, "time-picker-trigger"),
     contentId,
     setPart,
     setValue,
@@ -124,7 +127,7 @@ provideTimePickerContext(
 </script>
 
 <template>
-  <Popover :open="Boolean(open)" @update:open="setOpen">
+  <Popover :open="open" @update:open="setOpen">
     <Primitive
       v-bind="forwarded"
       data-slot="time-picker"
@@ -134,7 +137,7 @@ provideTimePickerContext(
       :data-invalid="invalid ? '' : undefined"
       :class="cn('relative flex flex-col gap-2', props.class)"
     >
-      <slot :value="value ?? ''" :open="Boolean(open)" />
+      <slot :value="value" :open="open" />
     </Primitive>
   </Popover>
 </template>

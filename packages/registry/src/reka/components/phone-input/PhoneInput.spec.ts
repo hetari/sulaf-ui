@@ -2,16 +2,8 @@ import { flushPromises, mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import { defineComponent, ref } from "vue";
 
-import {
-  type CountryCode,
-  PhoneInput,
-  PhoneInputClear,
-  PhoneInputField,
-  detectCountryFromPhoneInput,
-  formatPhoneNumber,
-  parsePhone,
-} from ".";
-import { normalizePhoneWithCountry } from "./utils";
+import { type CountryCode, PhoneInput, PhoneInputClear, PhoneInputField, parsePhone } from ".";
+import { detectCountryFromPhoneInput, formatPhoneNumber, normalizePhoneWithCountry } from "./utils";
 
 function render() {
   const value = ref("");

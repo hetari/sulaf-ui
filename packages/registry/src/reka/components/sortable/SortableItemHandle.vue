@@ -19,9 +19,11 @@ const { forwardRef, currentElement } = useForwardExpose();
 const disabled = computed(() => props.disabled ?? item.disabled.value);
 
 watchImmediate(currentElement, (element) => {
-  item.setHandleElement(element ?? null);
+  item.handleElement.value = element ?? null;
 });
-tryOnScopeDispose(() => item.setHandleElement(null));
+tryOnScopeDispose(() => {
+  item.handleElement.value = null;
+});
 </script>
 
 <template>

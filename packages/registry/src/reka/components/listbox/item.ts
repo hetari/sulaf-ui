@@ -27,7 +27,7 @@ export default defineItem({
         { part: "ListboxItem", name: "data-disabled", values: "present when disabled" },
       ],
       a11y: {
-        pattern: "https://reka-ui.com/docs/components/listbox",
+        pattern: "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/",
         keys: [
           {
             key: "ArrowDown / ArrowUp",

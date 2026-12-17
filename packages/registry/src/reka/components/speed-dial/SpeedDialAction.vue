@@ -10,15 +10,15 @@ import type { SpeedDialActionEmits, SpeedDialActionProps } from "./types";
 const props = withDefaults(defineProps<SpeedDialActionProps>(), {
   variant: "outline",
   size: "icon-lg",
+  disabled: undefined,
 });
 const emits = defineEmits<SpeedDialActionEmits>();
-const forwarded = useForwardProps(reactiveOmit(props, "class"));
+const forwarded = useForwardProps(reactiveOmit(props, "class", "disabled"));
 
 const root = useSpeedDialRootContext();
 const item = useSpeedDialItemContext();
 
 function onClick(event: MouseEvent) {
-  if (props.disabled || root.disabled) return;
   emits("select", event);
   if (!event.defaultPrevented) root.setOpen(false);
 }
@@ -29,7 +29,7 @@ function onClick(event: MouseEvent) {
     v-bind="forwarded"
     type="button"
     data-slot="speed-dial-action"
-    :disabled="props.disabled || root.disabled"
+    :disabled="props.disabled ?? root.disabled"
     :aria-labelledby="item.hasLabel ? item.labelId : undefined"
     :class="cn('shrink-0 rounded-full bg-accent shadow-md', props.class)"
     @click="onClick"

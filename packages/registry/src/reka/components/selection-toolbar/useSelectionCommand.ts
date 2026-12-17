@@ -1,25 +1,26 @@
 export type SelectionCommand = "bold" | "italic" | "underline" | "strikethrough" | "link" | "copy";
 
-const EXEC: Record<string, string> = {
-  bold: "bold",
-  italic: "italic",
-  underline: "underline",
-  strikethrough: "strikeThrough",
-};
+/** The editing command for an editable area, and the tag for plain text. */
+const FORMATS = {
+  bold: { exec: "bold", tag: "strong" },
+  italic: { exec: "italic", tag: "em" },
+  underline: { exec: "underline", tag: "u" },
+  strikethrough: { exec: "strikeThrough", tag: "s" },
+  link: { exec: "createLink", tag: "a" },
+} as const;
 
-function editableHost(range: Range) {
-  const node = range.commonAncestorContainer;
-  const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-  return element?.closest<HTMLElement>("[contenteditable]:not([contenteditable=false])") ?? null;
+/** The element that holds a node. */
+export function elementOf(node: Node) {
+  return node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
 }
 
-const TAGS: Record<string, string> = {
-  bold: "strong",
-  italic: "em",
-  underline: "u",
-  strikethrough: "s",
-  link: "a",
-};
+function editableHost(range: Range) {
+  return (
+    elementOf(range.commonAncestorContainer)?.closest<HTMLElement>(
+      "[contenteditable]:not([contenteditable=false])",
+    ) ?? null
+  );
+}
 
 /** The non-empty text nodes of a range, cut at the range edges. */
 function splitTextNodes(range: Range) {
@@ -69,8 +70,8 @@ function unwrapBetween(element: Element, first: Text, last: Text) {
  * Formats the selection in text that is not editable, by wrapping it in a tag.
  * Runs again on the same text to remove the format.
  */
-function wrapSelection(command: SelectionCommand, range: Range, url?: string) {
-  const tag = TAGS[command]!;
+function wrapSelection(command: keyof typeof FORMATS, range: Range, url?: string) {
+  const { tag } = FORMATS[command];
   const nodes = splitTextNodes(range);
   if (!nodes.length) return;
 
@@ -124,7 +125,7 @@ export async function runSelectionCommand(command: SelectionCommand, text: strin
     selection.addRange(range);
     // Cancel or an empty value keeps the selection and the toolbar as they were.
     if (!url) return;
-    if (host) document.execCommand("createLink", false, url);
+    if (host) document.execCommand(FORMATS.link.exec, false, url);
     else wrapSelection(command, range, url);
     return;
   }
@@ -139,6 +140,6 @@ export async function runSelectionCommand(command: SelectionCommand, text: strin
     selection.removeAllRanges();
     selection.addRange(range);
   }
-  document.execCommand(EXEC[command]!);
+  document.execCommand(FORMATS[command].exec);
   if (onToolbar) focused.focus({ preventScroll: true });
 }

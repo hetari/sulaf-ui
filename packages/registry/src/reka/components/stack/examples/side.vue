@@ -19,16 +19,13 @@ const items = [
 
 <template>
   <div class="grid h-80 w-full grid-cols-2 gap-8">
-    <div class="flex items-end pb-4">
-      <Stack v-bind="props" side="top" class="w-full">
-        <StackItem v-for="item in items" :key="item.title">
-          <h4 class="text-sm font-semibold">{{ item.title }}</h4>
-          <p class="mt-2 text-sm text-muted-foreground">{{ item.body }}</p>
-        </StackItem>
-      </Stack>
-    </div>
-    <div class="flex items-start pt-4">
-      <Stack v-bind="props" side="bottom" class="w-full">
+    <div
+      v-for="side in ['top', 'bottom'] as const"
+      :key="side"
+      class="flex"
+      :class="side === 'top' ? 'items-end pb-4' : 'items-start pt-4'"
+    >
+      <Stack v-bind="props" :side="side" class="w-full">
         <StackItem v-for="item in items" :key="item.title">
           <h4 class="text-sm font-semibold">{{ item.title }}</h4>
           <p class="mt-2 text-sm text-muted-foreground">{{ item.body }}</p>

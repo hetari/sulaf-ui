@@ -1,5 +1,4 @@
 import {
-  refAutoReset,
   refDebounced,
   tryOnMounted,
   tryOnScopeDispose,
@@ -28,10 +27,10 @@ export type MasonryOptions = {
   itemHeight: number;
   defaultWidth?: number;
   overscan: number;
-  scrollFps: number;
 };
 
 const RESIZE_DELAY = 300;
+const SCROLL_DELAY = 80;
 
 /** Measures the container, the window and the scroll, and keeps the positioner up to date. */
 export function useMasonry(
@@ -55,12 +54,7 @@ export function useMasonry(
     const element = root.value;
     if (!element) return;
 
-    let offset = 0;
-    let node: HTMLElement | null = element;
-    while (node) {
-      offset += node.offsetTop;
-      node = node.offsetParent as HTMLElement | null;
-    }
+    const offset = element.getBoundingClientRect().top + window.scrollY;
 
     if (offset !== container.value.offset || element.offsetWidth !== container.value.width) {
       container.value = { offset, width: element.offsetWidth };
@@ -168,13 +162,8 @@ export function useMasonry(
       measure();
       scrollY.value = value;
     },
-    { throttle: () => 1000 / props.scrollFps, leading: true, trailing: true },
+    { throttle: SCROLL_DELAY, leading: true, trailing: true },
   );
-  const isScrolling = refAutoReset(
-    false,
-    computed(() => 40 + 1000 / props.scrollFps),
-  );
-  watch(scrollY, () => (isScrolling.value = true));
 
   return {
     positioner,
@@ -182,7 +171,6 @@ export function useMasonry(
     layoutVersion,
     scrollTop: computed(() => Math.max(0, scrollY.value - container.value.offset)),
     windowHeight,
-    isScrolling,
     itemHeight: computed(() => props.itemHeight) as Ref<number>,
     overscan: computed(() => props.overscan) as Ref<number>,
 

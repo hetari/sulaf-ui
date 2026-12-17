@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import {
+  MASK_PATTERNS,
+  applyMask,
+  getUnmaskedValue,
+} from "@sulaf/registry/reka/components/mask-input";
 import type { MaskInputProps, MaskPatternKey } from "@sulaf/registry/reka/components/mask-input";
 import { ref } from "vue";
 
@@ -28,6 +33,14 @@ const keys: MaskPatternKey[] = [
 const mask = ref<MaskPatternKey>(typeof props.mask === "string" ? props.mask : "date");
 const masked = ref("");
 const unmasked = ref("");
+
+/** Keeps the typed characters and masks them again with the new preset. */
+function select(key: MaskPatternKey) {
+  const { pattern, transform } = MASK_PATTERNS[key];
+  unmasked.value = getUnmaskedValue({ value: unmasked.value, transform });
+  masked.value = applyMask({ value: unmasked.value, pattern, mask: key });
+  mask.value = key;
+}
 </script>
 
 <template>
@@ -39,7 +52,7 @@ const unmasked = ref("");
         size="sm"
         :variant="mask === key ? 'default' : 'outline'"
         :aria-pressed="mask === key"
-        @click="mask = key"
+        @click="select(key)"
       >
         {{ key }}
       </Button>

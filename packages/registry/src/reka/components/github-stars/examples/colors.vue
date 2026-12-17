@@ -20,10 +20,6 @@ type DemoProps = GitHubStarsProps &
     particlesColor?: Omit<StarColors, "match">;
     /** @preview min=12 max=48 step=1 */
     starSize?: number;
-    /** Seconds to wait before the star fills. @preview min=0 max=10 step=0.5 */
-    starDelay?: number;
-    /** Seconds the star takes to fill. @preview min=0.1 max=3 step=0.1 */
-    starDuration?: number;
   };
 
 const props = withDefaults(defineProps<DemoProps>(), {
@@ -32,8 +28,6 @@ const props = withDefaults(defineProps<DemoProps>(), {
   starColor: () => ({ match: "#eab308", pink: "#eab308", violet: "#0ea5e9", orange: "#10b981" }),
   particlesColor: () => ({ pink: "#ec4899", violet: "#8b5cf6", orange: "#f97316" }),
   starSize: 32,
-  starDelay: 0,
-  starDuration: 0.9,
   particlesSize: 4,
   particlesCount: 8,
   particlesRadius: 24,
@@ -41,8 +35,6 @@ const props = withDefaults(defineProps<DemoProps>(), {
   particlesDuration: 1.2,
   particlesHoldDelay: 0.08,
   particlesDelay: 0,
-  particlesOrder: "random",
-  particlesInherit: false,
 });
 
 const stars = [
@@ -58,7 +50,7 @@ const stars = [
     <!-- A new delay only shows on a fresh start, so the preview restarts. -->
     <GitHubStars
       v-for="star in stars"
-      :key="`${star.id}-${props.delay}-${props.starDelay}-${props.particlesDelay}-${props.particlesInherit}`"
+      :key="`${star.id}-${props.delay}-${props.particlesDelay}`"
       :username="props.username"
       :repo="props.repo"
       :value="props.username && props.repo ? undefined : props.value"
@@ -75,15 +67,8 @@ const stars = [
         :particles-duration="props.particlesDuration"
         :particles-hold-delay="props.particlesHoldDelay"
         :particles-delay="props.particlesDelay"
-        :particles-order="props.particlesOrder"
-        :particles-inherit="props.particlesInherit"
       >
-        <GitHubStarsIcon
-          :color="props.starColor?.[star.id]"
-          :size="props.starSize"
-          :delay="props.starDelay"
-          :duration="props.starDuration"
-        />
+        <GitHubStarsIcon :color="props.starColor?.[star.id]" :size="props.starSize" />
       </GitHubStarsParticles>
       <span class="text-sm text-muted-foreground">{{ star.label }}</span>
     </GitHubStars>

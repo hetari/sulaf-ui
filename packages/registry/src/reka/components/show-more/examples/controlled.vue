@@ -6,9 +6,6 @@ type DemoProps = ShowMoreProps &
   ShowMoreButtonProps & {
     /** Start open. The button above changes it. */
     open?: boolean;
-    /** Seconds the height change takes. @preview min=0 max=2 step=0.05 */
-    duration?: number;
-    ease?: "linear" | "easeIn" | "easeOut" | "easeInOut" | "backOut";
   };
 
 const props = withDefaults(defineProps<DemoProps>(), {
@@ -18,11 +15,9 @@ const props = withDefaults(defineProps<DemoProps>(), {
   collapsible: true,
   variant: "ghost",
   size: "sm",
-  duration: 0.35,
-  ease: "easeInOut",
 });
 
-const rootProps = reactiveOmit(props, "variant", "size", "duration", "ease", "open");
+const rootProps = reactiveOmit(props, "variant", "size", "open");
 
 const { cloned: value } = useCloned(() => (props.open ? "notes" : undefined), {
   // The default clone goes through JSON, which cannot read `undefined`.
@@ -37,12 +32,7 @@ const { cloned: value } = useCloned(() => (props.open ? "notes" : undefined), {
     </Button>
 
     <!-- `collapsible` is read only at start, so a change restarts the preview. -->
-    <ShowMore
-      :key="String(props.collapsible)"
-      v-bind="rootProps"
-      v-model="value"
-      :animation="{ duration: props.duration, ease: props.ease }"
-    >
+    <ShowMore :key="String(props.collapsible)" v-bind="rootProps" v-model="value">
       <ShowMoreItem v-slot="{ open: expanded }" value="notes">
         <ShowMoreContent class="text-sm leading-6 text-muted-foreground">
           <p>

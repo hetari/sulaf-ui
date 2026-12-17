@@ -14,6 +14,10 @@ export interface MaskContext {
   /** The unmasked value that a typed `/` at the end belongs to. */
   trailingSlash: ShallowRef<string | null>;
   composing: ShallowRef<boolean>;
+  /** Turns the text of the input into the unmasked value. */
+  unmask: (text: string) => string;
+  /** Puts the unmasked value into the pattern. */
+  format: (unmasked: string) => string;
   /** The mask is off, or there is no mask. */
   isPlain: () => boolean;
   /** The input is disabled or read only. */

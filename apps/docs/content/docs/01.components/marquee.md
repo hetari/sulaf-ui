@@ -6,12 +6,6 @@ component: true
 links:
   Reka UI:
     Primitive: https://reka-ui.com/docs/utilities/primitive
-  shadcn-vue:
-    Badge: https://www.shadcn-vue.com/docs/components/badge
-    Card: https://www.shadcn-vue.com/docs/components/card
-  VueUse:
-    useElementSize: https://vueuse.org/core/useElementSize/
-    unrefElement: https://vueuse.org/core/unrefelement/
 item: reka/marquee
 ---
 
@@ -25,7 +19,7 @@ customize: true
 
 ::
 
-`Marquee` repeats its content in a loop. Use it for logos, tags, or reviews. It adds copies of the content until the loop has no gap, and moves them at `speed`. Pausing slows the loop down smoothly. The copies are hidden from screen readers and are inert: links and buttons work only in the first one. If the user turns off motion, the content stops.
+`Marquee` repeats its content in a loop. Use it for logos, tags, or reviews. It adds copies of the content until the loop has no gap, and moves them at `speed`. The copies are hidden from screen readers and are inert: links and buttons work only in the first one. If the user turns off motion, the content stops.
 
 The root is a [Reka UI Primitive](https://reka-ui.com/docs/utilities/primitive), so `as` can change the element. In right-to-left layouts, the direction is mirrored.
 
@@ -61,26 +55,25 @@ import { Marquee } from "@/components/marquee";
 | `reverse`      | `boolean`                    | `false`        | Moves the other way: right or down.                                                                         |
 | `speed`        | `number`                     | `40`           | Speed in pixels per second.                                                                                 |
 | `gap`          | `number`                     | `16`           | Space between items, in pixels.                                                                             |
-| `pauseOnHover` | `boolean`                    | `false`        | Slows to a stop while the pointer is over the root.                                                         |
+| `pauseOnHover` | `boolean`                    | `false`        | Pauses while the pointer is over the root.                                                                  |
 | `paused`       | `boolean`                    | `false`        | Pauses the loop.                                                                                            |
 | `fade`         | `boolean`                    | `false`        | Fades both ends.                                                                                            |
 | `class`        | `string`                     | —              | Classes on the root element, such as width, height, and radius.                                             |
 | `as`           | `AsTag \| Component`         | `"div"`        | Element or component to render. [`as-child`](https://reka-ui.com/docs/guides/composition) is not supported. |
+
+| Data Attribute          | Value                        |
+| :---------------------- | :--------------------------- |
+| `[data-orientation]`    | `"horizontal" \| "vertical"` |
+| `[data-reverse]`        | Present when reversed        |
+| `[data-paused]`         | Present when `paused`        |
+| `[data-pause-on-hover]` | Present when `pauseOnHover`  |
+| `[data-fade]`           | Present when the ends fade   |
 
 #### Slots
 
 | Slot      | Description                                                     |
 | :-------- | :-------------------------------------------------------------- |
 | `default` | The items. Marquee repeats this slot, so keep it free of state. |
-
-#### Data attributes
-
-| Attribute          | Values                     |
-| :----------------- | :------------------------- |
-| `data-orientation` | `horizontal \| vertical`   |
-| `data-reverse`     | Present when reversed      |
-| `data-paused`      | Present when paused        |
-| `data-fade`        | Present when the ends fade |
 
 #### Exported types
 

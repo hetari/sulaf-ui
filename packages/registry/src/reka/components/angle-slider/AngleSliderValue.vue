@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
-import { Primitive, useForwardProps } from "reka-ui";
+import { Primitive } from "reka-ui";
 
 import { injectAngleSliderContext } from "./context";
 import type { AngleSliderValueProps } from "./types";
 
 const props = withDefaults(defineProps<AngleSliderValueProps>(), { unit: "°" });
-const forwarded = useForwardProps(reactiveOmit(props, "class", "unit"));
+const forwarded = reactiveOmit(props, "class", "unit");
 const { values } = injectAngleSliderContext();
 </script>
 

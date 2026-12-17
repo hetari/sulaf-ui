@@ -2,13 +2,13 @@ import type { Color, ColorSwatchProps, PopoverContentProps, PopoverRootProps } f
 import type { HTMLAttributes } from "vue";
 
 export type ColorPickerRootProps = PopoverRootProps & {
-  /** Controlled hex color (`#rgb`, `#rrggbb`, or `#rrggbbaa`). */
+  /** The hex color. Use with `v-model`. */
   modelValue?: string;
-  /** Initial color when uncontrolled, and the fallback for an invalid `modelValue`. */
+  /** The first color, and the fallback if `modelValue` is not valid. */
   defaultValue?: string;
-  /** Show the alpha channel slider and include alpha in the hex output. */
+  /** Add the alpha slider. The hex gets 8 digits when the color is not opaque. */
   withAlpha?: boolean;
-  /** Turn off the trigger and every control in the panel. */
+  /** Turn off the trigger and every control. */
   disabled?: boolean;
   class?: HTMLAttributes["class"];
 };
@@ -33,10 +33,6 @@ export type ColorPickerSwatchProps = ColorSwatchProps & {
 // `sticky` is left out: with it, `vue-tsc` in a Nuxt app types the component's props as `never`.
 export type ColorPickerContentProps = Omit<PopoverContentProps, "sticky"> & {
   class?: HTMLAttributes["class"];
-  /** Popover content alignment. */
-  align?: "start" | "center" | "end";
-  /** Distance in pixels from the trigger. */
-  sideOffset?: number;
   /** Hide the header row (large swatch and hex summary). */
   hidePreview?: boolean;
   /** Hide the hex and H/S/L fields. */

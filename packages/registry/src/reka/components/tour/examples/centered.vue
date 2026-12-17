@@ -32,7 +32,7 @@ const open = ref(false);
           >
         </TourHeader>
         <TourFooter>
-          <TourStepCounter />
+          <TourStepCounter class="sm:me-auto sm:self-center" />
           <div class="flex gap-2">
             <TourPrev />
             <TourNext />
@@ -47,7 +47,7 @@ const open = ref(false);
           <TourDescription>This step points at an element.</TourDescription>
         </TourHeader>
         <TourFooter>
-          <TourStepCounter />
+          <TourStepCounter class="sm:me-auto sm:self-center" />
           <div class="flex gap-2">
             <TourPrev />
             <TourNext />
@@ -58,10 +58,10 @@ const open = ref(false);
         <TourClose />
         <TourHeader>
           <TourTitle>You are ready</TourTitle>
-          <TourDescription>Press Done to close the tour.</TourDescription>
+          <TourDescription>Press Finish to close the tour.</TourDescription>
         </TourHeader>
         <TourFooter>
-          <TourStepCounter />
+          <TourStepCounter class="sm:me-auto sm:self-center" />
           <div class="flex gap-2">
             <TourPrev />
             <TourNext />

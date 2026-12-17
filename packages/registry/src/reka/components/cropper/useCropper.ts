@@ -160,7 +160,7 @@ export function useCropper(
 
   // The image zooms in past `zoom` when the crop area would show empty space.
   const scale = computed(() => {
-    if (!ready.value || settings.value.allowEmptyArea) return zoomedScale.value;
+    if (!ready.value) return zoomedScale.value;
     return Math.max(
       zoomedScale.value,
       needed.value.width / natural.value.width,
@@ -172,13 +172,11 @@ export function useCropper(
 
   const offset = computed<Point>(() => {
     const point = withinView(scale.value);
-    const { allowEmptyArea, fixedCropArea } = settings.value;
-    if (!ready.value || (allowEmptyArea && !fixedCropArea)) return point;
+    if (!ready.value) return point;
     // Clamp in the frame of the image, so that no corner of the crop area leaves it.
     const centerX = crop.value.x + crop.value.width / 2 - width.value / 2;
     const centerY = crop.value.y + crop.value.height / 2 - height.value / 2;
-    const slack = (image: number, size: number) =>
-      (allowEmptyArea ? Math.abs(image - size) : Math.max(0, image - size)) / 2;
+    const slack = (image: number, size: number) => Math.max(0, image - size) / 2;
     const x = slack(imageSize.value.width, needed.value.width);
     const y = slack(imageSize.value.height, needed.value.height);
     const local = rotatePoint({ x: point.x - centerX, y: point.y - centerY }, -rotation.value);

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import { reactiveOmit, useElementSize, usePreferredReducedMotion } from "@vueuse/core";
-import { motion } from "motion-v";
+import { reactiveOmit, useElementSize } from "@vueuse/core";
 import {
   AccordionContent,
   type CollapsibleContentEmits,
@@ -26,7 +25,6 @@ const accordionItem = injectAccordionItemContext();
 const content = useTemplateRef<HTMLElement>("content");
 const { height: contentHeight } = useElementSize(content);
 const { height: measuredLine } = useElementSize(useTemplateRef<HTMLElement>("line"));
-const reducedMotion = usePreferredReducedMotion();
 
 const collapsedHeight = computed(() => measuredLine.value * root.threshold);
 
@@ -45,17 +43,12 @@ const maxHeight = computed(() => {
   return measuredLine.value ? `${collapsedHeight.value}px` : `calc(${root.threshold} * 1lh)`;
 });
 
-const transition = computed(() => ({
-  duration: reducedMotion.value === "reduce" ? 0 : (root.animation?.duration ?? 0.35),
-  ease: root.animation?.ease ?? "easeInOut",
-}));
-
 // Opens the item when focus moves to a link or a control in the hidden part.
 function onFocusin(event: FocusEvent) {
   if (accordionItem.open.value || accordionItem.disabled.value || !item.isTruncated) return;
   const { bottom } = (event.target as HTMLElement).getBoundingClientRect();
   if (bottom - content.value!.getBoundingClientRect().top > collapsedHeight.value) {
-    accordion.changeModelValue(item.value);
+    accordion.changeModelValue(accordionItem.value.value);
   }
 }
 </script>
@@ -67,21 +60,19 @@ function onFocusin(event: FocusEvent) {
     data-slot="show-more-content"
     :class="cn(props.class)"
   >
-    <motion.div
+    <div
       data-slot="show-more-viewport"
       :class="
         cn(
           // `clip`, not `hidden`: focus cannot scroll the hidden part into view.
-          'relative overflow-clip',
+          'relative overflow-clip transition-[max-height] duration-300 ease-in-out motion-reduce:transition-none',
           root.fade &&
             item.isTruncated &&
             !accordionItem.open.value &&
             '[mask-image:linear-gradient(to_bottom,black_calc(100%-3.5rem),transparent)]',
         )
       "
-      :initial="false"
-      :animate="{ maxHeight }"
-      :transition="transition"
+      :style="{ maxHeight }"
     >
       <!-- One line of text, to measure the line height. -->
       <div ref="line" aria-hidden="true" class="pointer-events-none invisible absolute select-none">
@@ -91,6 +82,6 @@ function onFocusin(event: FocusEvent) {
       <div ref="content" class="flow-root" @focusin="onFocusin">
         <slot />
       </div>
-    </motion.div>
+    </div>
   </AccordionContent>
 </template>

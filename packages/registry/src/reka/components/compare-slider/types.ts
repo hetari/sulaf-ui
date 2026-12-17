@@ -23,8 +23,8 @@ export type CompareSliderEmits = {
 
 export type CompareSliderBeforeProps = PrimitiveProps & { class?: HTMLAttributes["class"] };
 
-export type CompareSliderAfterProps = PrimitiveProps & { class?: HTMLAttributes["class"] };
+export type CompareSliderAfterProps = CompareSliderBeforeProps;
 
 export type CompareSliderHandleProps = SliderThumbProps & { class?: HTMLAttributes["class"] };
 
-export type CompareSliderLabelProps = PrimitiveProps & { class?: HTMLAttributes["class"] };
+export type CompareSliderLabelProps = CompareSliderBeforeProps;

@@ -31,8 +31,7 @@ export function parsePairs(text: string, { trim = true, stripQuotes = true }: Pa
 
   for (const raw of text.replaceAll("\r\n", "\n").split("\n")) {
     let line = raw.trimStart();
-    const indent = raw.slice(0, raw.length - line.length);
-    if (!line.trim() || line.startsWith("#") || line.startsWith("//")) continue;
+    if (!line || line.startsWith("#") || line.startsWith("//")) continue;
     if (line.startsWith("export ")) line = line.slice("export ".length).trimStart();
 
     const at = delimiterIndex(line);
@@ -49,7 +48,7 @@ export function parsePairs(text: string, { trim = true, stripQuotes = true }: Pa
       key = unquote(key);
       value = unquote(value);
     }
-    if (key) pairs.push({ key: trim ? key : indent + key, value });
+    if (key) pairs.push({ key, value });
   }
 
   return pairs;

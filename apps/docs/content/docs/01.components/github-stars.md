@@ -1,6 +1,6 @@
 ---
 title: GitHub Stars
-description: Animated GitHub star count with NumberFlow digits, fill icon sync, burst particles, and optional live fetch from the GitHub REST API.
+description: A GitHub star count that counts up, fills a star, and bursts sparks. Pass a fixed value or fetch it from GitHub.
 new: true
 component: true
 links:
@@ -10,17 +10,6 @@ links:
     Vue: https://number-flow.barvian.me/vue
   Motion:
     component: https://motion.dev/docs/vue-motion-component
-    useReducedMotion: https://motion.dev/docs/vue-use-reduced-motion
-  VueUse:
-    useTransition: https://vueuse.org/core/useTransition/
-    usePreferredReducedMotion: https://vueuse.org/core/usePreferredReducedMotion/
-    useMounted: https://vueuse.org/core/useMounted/
-    useTimeoutFn: https://vueuse.org/shared/useTimeoutFn/
-    watchImmediate: https://vueuse.org/shared/watchImmediate/
-    tryOnScopeDispose: https://vueuse.org/shared/tryOnScopeDispose/
-    useFetch: https://vueuse.org/core/useFetch/
-  GitHub:
-    REST repositories: https://docs.github.com/en/rest/repos/repos
 item: reka/github-stars
 ---
 
@@ -34,7 +23,7 @@ replay: true
 
 ::
 
-`GitHubStars` shows the star count of a repository. Put the number, star icon, particles, and GitHub logo inside it, in any layout. Pass a fixed `value`, or pass `username` and `repo` to get the count from GitHub in the browser.
+`GitHubStars` shows the star count of a repository. Put the number, star, sparks, and GitHub logo inside it, in any layout. Pass a fixed `value`, or pass `username` and `repo` to get the count from GitHub.
 
 ## Installation
 
@@ -114,7 +103,7 @@ replay: true
 
 ### Colors
 
-The particles take the color of the star. Set `particlesColor` on `GitHubStarsParticles` to give them another one.
+The sparks take the color of the star. Set `particlesColor` to give them another one.
 
 ::component-preview
 ---
@@ -130,23 +119,23 @@ replay: true
 
 ### GitHubStars
 
-The root. It shares the count with the parts inside it. It renders a `div` and sets `aria-busy` while the count loads. If a fetch fails, the last count stays.
+The root. It shares the count with the parts inside it, and sets `aria-busy` while the count loads. If a fetch fails, the last count stays.
 
 | Prop       | Type      | Default | Description                                                                                       |
 | :--------- | :-------- | :------ | :------------------------------------------------------------------------------------------------ |
-| `username` | `string`  | —       | GitHub owner for REST fetch.                                                                      |
-| `repo`     | `string`  | —       | Repository name for REST fetch.                                                                   |
-| `value`    | `number`  | —       | Fixed star count; when set, fetch is skipped.                                                     |
+| `username` | `string`  | —       | GitHub owner to fetch from.                                                                       |
+| `repo`     | `string`  | —       | Repository to fetch.                                                                              |
+| `value`    | `number`  | —       | Fixed star count. No fetch.                                                                       |
 | `delay`    | `number`  | `0`     | Seconds to wait before the count starts. A fetch always waits at least 0.5 s for input to settle. |
 | `as`       | `string`  | `"div"` | Element or component to render.                                                                   |
-| `asChild`  | `boolean` | `false` | Merge onto a single child via Reka UI `Primitive` `as-child`.                                     |
+| `asChild`  | `boolean` | `false` | Render the single child as the root.                                                              |
 | `class`    | `string`  | —       | Classes on the root.                                                                              |
 
 #### Slots
 
-| Slot      | Description                                                                                            |
-| :-------- | :----------------------------------------------------------------------------------------------------- |
-| `default` | `GitHubStarsNumber`, `GitHubStarsIcon`, `GitHubStarsParticles`, `GitHubStarsLogo`, or your own layout. |
+| Slot      | Description                    |
+| :-------- | :----------------------------- |
+| `default` | The parts, or your own layout. |
 
 ### GitHubStarsNumber
 
@@ -169,34 +158,29 @@ To style it, use `class` with `::part(suffix)`, or the `--number-flow-mask-heigh
 
 A gray star that fills with color as the count goes up.
 
-| Prop       | Type              | Default | Description                                                                                    |
-| :--------- | :---------------- | :------ | :--------------------------------------------------------------------------------------------- |
-| `color`    | `string \| Color` | —       | Color of the filled star: a CSS color string or a Reka UI `Color`. Omit to use the text color. |
-| `size`     | `number`          | —       | Width and height in px. Without it the star is 18 px.                                          |
-| `delay`    | `number`          | `0`     | Seconds before the star fills.                                                                 |
-| `duration` | `number`          | `0.9`   | Seconds the star takes to fill.                                                                |
-| `class`    | `string`          | —       | Classes for the icon.                                                                          |
+| Prop    | Type              | Default | Description                                                                                    |
+| :------ | :---------------- | :------ | :--------------------------------------------------------------------------------------------- |
+| `color` | `string \| Color` | —       | Color of the filled star: a CSS color string or a Reka UI `Color`. Omit to use the text color. |
+| `size`  | `number`          | `18`    | Width and height in px. You can also size it with `class`.                                     |
+| `class` | `string`          | —       | Classes for the icon.                                                                          |
 
-Other attributes go to the root element of the icon. Both stars are hidden from screen readers, so keep the number or a text label near them.
+The star is hidden from screen readers, so keep the number or a text label near it.
 
 ### GitHubStarsParticles
 
-A burst of dots around its content, usually `GitHubStarsIcon`. The burst starts when the star is full. Without an icon, it starts when the count ends. The dots use the `color` of the icon. If the icon has no `color`, they use the text color of this wrapper.
+A burst of dots around its content, usually `GitHubStarsIcon`. The burst starts when the count ends. The dots use the `color` of the icon. If the icon has no `color`, they use the text color of this wrapper.
 
-| Prop                 | Type                            | Default    | Description                                                    |
-| :------------------- | :------------------------------ | :--------- | :------------------------------------------------------------- |
-| `particlesColor`     | `string \| Color`               | —          | Color of the particles. Omit to match the star.                |
-| `particlesSize`      | `number`                        | `4`        | Particle diameter in px.                                       |
-| `particlesCount`     | `number`                        | `6`        | Number of particles.                                           |
-| `particlesRadius`    | `number`                        | `30`       | Travel radius in px.                                           |
-| `particlesSpread`    | `number`                        | `360`      | Arc spread in degrees.                                         |
-| `particlesDuration`  | `number`                        | `0.8`      | Seconds each particle flies.                                   |
-| `particlesHoldDelay` | `number`                        | `0.05`     | Seconds between particles.                                     |
-| `particlesDelay`     | `number`                        | `0`        | Seconds before the burst. The particles are hidden until then. |
-| `particlesOrder`     | `"first" \| "last" \| "random"` | `"random"` | Which particle leaves first.                                   |
-| `particlesInherit`   | `boolean`                       | `false`    | Take color, size, radius, delay and duration from the star.    |
-
-With `particlesInherit`, the props for those five values are ignored. Size and radius grow with the `size` of the icon: an 18 px star gives 4 px particles and a 30 px radius.
+| Prop                 | Type              | Default | Description                                                    |
+| :------------------- | :---------------- | :------ | :------------------------------------------------------------- |
+| `particlesColor`     | `string \| Color` | —       | Color of the particles. Omit to match the star.                |
+| `particlesSize`      | `number`          | `4`     | Particle diameter in px.                                       |
+| `particlesCount`     | `number`          | `6`     | Number of particles.                                           |
+| `particlesRadius`    | `number`          | `30`    | Travel radius in px.                                           |
+| `particlesSpread`    | `number`          | `360`   | Arc spread in degrees.                                         |
+| `particlesDuration`  | `number`          | `0.8`   | Seconds each particle flies.                                   |
+| `particlesHoldDelay` | `number`          | `0.05`  | Seconds between particles.                                     |
+| `particlesDelay`     | `number`          | `0`     | Seconds before the burst. The particles are hidden until then. |
+| `class`              | `string`          | —       | Classes for the wrapper.                                       |
 
 The dots are hidden from screen readers and do not block clicks. There is no burst if the user turns off motion.
 
@@ -212,34 +196,32 @@ The GitHub mark, named "GitHub" for screen readers. It has no props. Set its siz
 
 #### Exported types
 
-| Name                        | Shape | Description                                                |
-| :-------------------------- | :---- | :--------------------------------------------------------- |
-| `GitHubStarsProps`          | —     | Root props; see **GitHubStars** table.                     |
-| `GitHubStarsNumberProps`    | —     | See **GitHubStarsNumber** table.                           |
-| `GitHubStarsIconProps`      | —     | See **GitHubStarsIcon** table.                             |
-| `GitHubStarsParticlesProps` | —     | See **GitHubStarsParticles** table.                        |
-| `GitHubStarsContext`        | —     | Provider context; see **GitHubStarsContext** fields below. |
-| `GitHubStarsStarState`      | —     | What `GitHubStarsIcon` shares with the particles.          |
+| Name                        | Shape | Description                                |
+| :-------------------------- | :---- | :----------------------------------------- |
+| `GitHubStarsProps`          | —     | See **GitHubStars** table.                 |
+| `GitHubStarsNumberProps`    | —     | See **GitHubStarsNumber** table.           |
+| `GitHubStarsIconProps`      | —     | See **GitHubStarsIcon** table.             |
+| `GitHubStarsParticlesProps` | —     | See **GitHubStarsParticles** table.        |
+| `GitHubStarsContext`        | —     | What the root shares; see the table below. |
 
 #### GitHubStarsContext
 
 Injected by `GitHubStars` (`useGitHubStarsContext`).
 
-| Field          | Type                                     | Description                                                          |
-| :------------- | :--------------------------------------- | :------------------------------------------------------------------- |
-| `stars`        | `Ref<number>`                            | Target count.                                                        |
-| `displayStars` | `Ref<number>`                            | Animated count on its way to `stars`; drives the fill and particles. |
-| `isLoading`    | `Ref<boolean>`                           | True while the count loads: during a fetch or a `delay`.             |
-| `isComplete`   | `Ref<boolean>`                           | `displayStars === stars` and `stars > 0`.                            |
-| `star`         | `Ref<GitHubStarsStarState \| undefined>` | Color, size, delay, duration and `isFull` of `GitHubStarsIcon`.      |
+| Field          | Type                       | Description                                                 |
+| :------------- | :------------------------- | :---------------------------------------------------------- |
+| `stars`        | `Ref<number>`              | Target count.                                               |
+| `displayStars` | `Ref<number>`              | Animated count on its way to `stars`. Drives the star fill. |
+| `isLoading`    | `Ref<boolean>`             | True while the count loads: during a fetch or a `delay`.    |
+| `isComplete`   | `Ref<boolean>`             | `displayStars === stars` and `stars > 0`. Starts the burst. |
+| `starColor`    | `Ref<string \| undefined>` | Color of `GitHubStarsIcon`, so the particles can match it.  |
 
-#### Composables and functions
+#### Composables
 
-| Name                     | Parameters                                                      | Returns              | Description                                                        |
-| :----------------------- | :-------------------------------------------------------------- | :------------------- | :----------------------------------------------------------------- |
-| `useGitHubStarsProvider` | `options`: `MaybeRefOrGetter<object>`                           | `GitHubStarsContext` | Used by `GitHubStars`. Takes `username`, `repo`, `value`, `delay`. |
-| `useGitHubStarsContext`  | —                                                               | `GitHubStarsContext` | Inject context; throws outside `GitHubStars`.                      |
-| `useAnimatedStarCount`   | `starsSource`: `Ref<number>`, `options?`: `{ delay, duration }` | `Ref<number>`        | Counts from 0, then from old to new. In seconds. Default 0.9 s.    |
+| Name                     | Parameters                            | Returns              | Description                                                        |
+| :----------------------- | :------------------------------------ | :------------------- | :----------------------------------------------------------------- |
+| `useGitHubStarsProvider` | `options`: `MaybeRefOrGetter<object>` | `GitHubStarsContext` | Used by `GitHubStars`. Takes `username`, `repo`, `value`, `delay`. |
+| `useGitHubStarsContext`  | —                                     | `GitHubStarsContext` | Inject context; throws outside `GitHubStars`.                      |
 
 ### Package exports
 
@@ -250,7 +232,6 @@ import {
   GitHubStarsIcon,
   GitHubStarsParticles,
   GitHubStarsLogo,
-  useAnimatedStarCount,
   useGitHubStarsContext,
   useGitHubStarsProvider,
 } from "@/components/github-stars";
@@ -260,6 +241,5 @@ import type {
   GitHubStarsNumberProps,
   GitHubStarsParticlesProps,
   GitHubStarsProps,
-  GitHubStarsStarState,
 } from "@/components/github-stars";
 ```

@@ -1,13 +1,22 @@
 <script setup lang="ts">
-import { ArchiveIcon, Copy, ShareIcon, Trash2Icon, X } from "@lucide/vue";
+import { ArchiveIcon, Copy, ShareIcon, Trash2Icon } from "@lucide/vue";
 import { useCached } from "@vueuse/core";
-import { computed, ref } from "vue";
+import { computed, ref, useId } from "vue";
 import { toast } from "vue-sonner";
 
 import type { ActionBarProps } from "../types";
 
-const props = withDefaults(defineProps<ActionBarProps>(), { open: undefined, loop: true });
+const props = withDefaults(defineProps<ActionBarProps>(), {
+  open: undefined,
+  loop: true,
+  orientation: "vertical",
+  side: "bottom",
+  align: "end",
+  sideOffset: 16,
+  alignOffset: 16,
+});
 
+const titleId = useId();
 const files = ["Intro.mp4", "Teaser.mp4", "Outtakes.mp4"];
 const selected = ref<string[]>([]);
 // Keeps the last count while the bar fades out.
@@ -28,27 +37,25 @@ function notify(action: string) {
 </script>
 
 <template>
-  <div class="flex w-full max-w-sm flex-col gap-2">
+  <div role="group" :aria-labelledby="titleId" class="flex w-full max-w-sm flex-col gap-2">
+    <p :id="titleId" class="text-sm font-medium">Videos:</p>
     <label
       v-for="file in files"
       :key="file"
       class="flex cursor-pointer items-center gap-3 rounded-lg border bg-card p-3 text-sm has-data-[state=checked]:bg-accent"
     >
-      <Checkbox :model-value="selected.includes(file)" @update:model-value="toggle(file)" />
+      <Checkbox
+        :model-value="selected.includes(file)"
+        @update:model-value="toggle(file)"
+        @keydown.enter="toggle(file)"
+      />
       {{ file }}
     </label>
-    <ActionBar
-      v-bind="props"
-      :open="selected.length > 0"
-      orientation="vertical"
-      align="end"
-      :align-offset="16"
-      @update:open="selected = []"
-    >
+    <ActionBar v-bind="props" :open="selected.length > 0" @update:open="selected = []">
       <ActionBarSelection>
         <span>{{ count }} selected</span>
         <ActionBarSeparator class="h-4" />
-        <ActionBarClose><X /></ActionBarClose>
+        <ActionBarClose />
       </ActionBarSelection>
       <ActionBarSeparator />
       <ActionBarGroup>

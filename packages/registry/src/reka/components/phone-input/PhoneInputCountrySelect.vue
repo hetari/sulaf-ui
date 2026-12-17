@@ -34,12 +34,15 @@ import { phoneInputCountrySelectVariants } from "./variants";
 
 defineOptions({ inheritAttrs: false });
 
-const props = withDefaults(defineProps<PhoneInputCountrySelectProps>(), { align: "start" });
+const props = withDefaults(defineProps<PhoneInputCountrySelectProps>(), {
+  align: "start",
+  showFlag: true,
+});
 const emits = defineEmits<PopoverRootEmits & PopoverContentEmits>();
 
 const rootProps = useForwardProps(reactivePick(props, "open", "defaultOpen", "modal"));
 const contentProps = useForwardPropsEmits(
-  reactiveOmit(props, "open", "defaultOpen", "modal", "class", "showCountryName"),
+  reactiveOmit(props, "open", "defaultOpen", "modal", "class", "showCountryName", "showFlag"),
   emits,
 );
 
@@ -76,7 +79,7 @@ function selectCountry(code: CountryCode, close: () => void) {
         :class="cn(phoneInputCountrySelectVariants({ variant: root.variant }), props.class)"
       >
         <span class="flex min-w-0 flex-1 items-center gap-2">
-          <PhoneFieldCountryFlag :country-code="selected.code" />
+          <PhoneFieldCountryFlag v-if="props.showFlag" :country-code="selected.code" />
           <span v-if="props.showCountryName" class="truncate text-sm font-medium">
             {{ selected.label }}
           </span>
@@ -106,7 +109,11 @@ function selectCountry(code: CountryCode, close: () => void) {
                 class="gap-3 data-[state=checked]:bg-accent"
                 @select="selectCountry(option.code, close)"
               >
-                <PhoneFieldCountryFlag :country-code="option.code" class="shrink-0" />
+                <PhoneFieldCountryFlag
+                  v-if="props.showFlag"
+                  :country-code="option.code"
+                  class="shrink-0"
+                />
                 <!-- The search reads the item's text, so hidden text is searchable too. -->
                 <span :class="props.showCountryName ? 'min-w-0 flex-1 truncate' : 'sr-only'">
                   {{ option.label }}

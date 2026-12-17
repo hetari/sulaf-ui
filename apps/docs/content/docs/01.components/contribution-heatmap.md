@@ -6,20 +6,10 @@ component: true
 links:
   Reka UI:
     Primitive: https://reka-ui.com/docs/utilities/primitive
-    Tooltip: https://reka-ui.com/docs/components/tooltip
-    ConfigProvider: https://reka-ui.com/docs/utilities/config-provider
-    useDirection: https://reka-ui.com/docs/utilities/use-direction
-    createContext: https://reka-ui.com/docs/guides/inject-context
   shadcn-vue:
     Card: https://www.shadcn-vue.com/docs/components/card
     Tooltip: https://www.shadcn-vue.com/docs/components/tooltip
-    Badge: https://www.shadcn-vue.com/docs/components/badge
-  VueUse:
-    useDateFormat: https://vueuse.org/shared/useDateFormat/
-    reactiveOmit: https://vueuse.org/shared/reactiveomit/
-    refDebounced: https://vueuse.org/shared/refDebounced/
-  GitHub:
-    Contributions API: https://github.com/grubersjoe/github-contributions-api
+    Scroll Area: https://www.shadcn-vue.com/docs/components/scroll-area
 item: reka/contribution-heatmap
 ---
 
@@ -33,7 +23,7 @@ customize: true
 
 ::
 
-`Heatmap` shows one cell for each day. A stronger color means more activity. Give it a count for each date, or a GitHub username. Dates and labels are in English.
+`Heatmap` shows one cell for each day. A stronger color means more activity. Give it a count for each date, or a GitHub username. Dates and labels are in English only.
 
 ## Installation
 
@@ -85,12 +75,11 @@ import {
 
 ## API Reference
 
-::item-docs{name="reka/contribution-heatmap"}
-::
-
 ### Heatmap
 
-The root. It builds the days and shares them with the parts inside it.
+Built on top of [Card](https://www.shadcn-vue.com/docs/components/card) and [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
+
+The root. It builds the days and shares them with its parts.
 
 | Prop             | Type                     | Default                                          | Description                                                        |
 | :--------------- | :----------------------- | :----------------------------------------------- | :----------------------------------------------------------------- |
@@ -112,7 +101,7 @@ The root. It builds the days and shares them with the parts inside it.
 
 ### HeatmapHeader, HeatmapContent, HeatmapFooter
 
-The header, the body, and the footer of the card. The body scrolls sideways. Each takes `class`. The header names the heatmap for screen readers.
+The header, the body, and the footer of the [Card](https://www.shadcn-vue.com/docs/components/card). The body is a [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area) that scrolls sideways. Each takes `class`. The header names the heatmap for screen readers.
 
 | Part             | Slot props                                                           |
 | :--------------- | :------------------------------------------------------------------- |
@@ -131,7 +120,7 @@ The `default` slot of `HeatmapGrid` gives `cells` and `cellGrid` (cells as `[row
 
 ### HeatmapCell
 
-One day, with a tooltip.
+One day, with a [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
 
 | Prop    | Type              | Description          |
 | :------ | :---------------- | :------------------- |
@@ -147,7 +136,17 @@ One day, with a tooltip.
 | `default` | `cell: HeatmapCellProp` | Content of the cell.    |
 | `tooltip` | `cell: HeatmapCellProp` | Content of the tooltip. |
 
+| Data Attribute | Value                        |
+| :------------- | :--------------------------- |
+| `[data-state]` | `"open" \| "closed"`         |
+| `[data-level]` | Level of the day, from `0`   |
+| `[data-date]`  | The day, as `YYYY-MM-DD`     |
+| `[data-row]`   | Row in the grid, from `0`    |
+| `[data-col]`   | Column in the grid, from `0` |
+
 ### HeatmapLegend
+
+Built on top of [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
 
 A swatch for each level. It takes `class`, `as`, and `asChild`.
 
@@ -262,16 +261,13 @@ customize: true
 
 ## Accessibility
 
-Each day has a name with its count and date. The grid has one tab stop, and the arrow keys move between days. See [Keyboard interactions](#contribution-heatmap-keyboard).
+### Keyboard Interactions
 
-## RTL
+Follows the [Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) pattern. The grid has one tab stop. Each day is named with its count and date.
 
-Pass the direction to Reka with `ConfigProvider`. The weeks then run from right to left, and the arrow keys follow.
-
-```vue
-<ConfigProvider dir="rtl">
-  <Heatmap :data="data">
-    <!-- parts -->
-  </Heatmap>
-</ConfigProvider>
-```
+| Key                     | Description                                          |
+| :---------------------- | :--------------------------------------------------- |
+| `Tab` / `Shift` + `Tab` | Moves into and out of the grid.                      |
+| `Arrow keys`            | Moves to the next day or week and shows its tooltip. |
+| `Enter` / `Space`       | Emits `click:cell` for the focused day.              |
+| `Escape`                | Closes the tooltip.                                  |

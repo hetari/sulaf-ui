@@ -21,8 +21,6 @@ export type MasonryProps = Omit<PrimitiveProps, "asChild"> & {
   defaultWidth?: number;
   /** Screens of items to render above and below the window. */
   overscan?: number;
-  /** Most scroll updates per second. */
-  scrollFps?: number;
   class?: HTMLAttributes["class"];
 };
 

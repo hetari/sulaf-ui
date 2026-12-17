@@ -1,39 +1,32 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import { reactiveOmit, unrefElement, useEventListener, useMounted, useVModel } from "@vueuse/core";
-import { Presence, ToolbarRoot, useForwardProps } from "reka-ui";
-import { computed, provide, toRef, useTemplateRef } from "vue";
-import type { Ref } from "vue";
+import { reactiveOmit, unrefElement, useLiveAnnouncer, useMounted } from "@vueuse/core";
+import { Presence, ToolbarRoot, injectConfigProviderContext, useForwardProps } from "reka-ui";
+import { computed, toRef, useTemplateRef } from "vue";
 
-import { ACTION_BAR_KEY } from "./context";
+import { provideActionBar } from "./context";
 import type { ActionBarEmits, ActionBarProps } from "./types";
+import { useActionBarDismiss } from "./useActionBarDismiss";
 
 defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(defineProps<ActionBarProps>(), {
-  open: undefined,
-  defaultOpen: false,
   side: "bottom",
   align: "center",
   sideOffset: 16,
-  alignOffset: 0,
+  alignOffset: 16,
   orientation: "horizontal",
   loop: true,
-  to: "body",
 });
 const emit = defineEmits<ActionBarEmits>();
 
-const open = useVModel(props, "open", emit, {
-  passive: (props.open === undefined) as false,
-  defaultValue: props.defaultOpen,
-}) as Ref<boolean>;
+const open = defineModel<boolean>("open", { default: false });
 
 const forwarded = useForwardProps(
   reactiveOmit(
     props,
     "class",
     "open",
-    "defaultOpen",
     "side",
     "align",
     "sideOffset",
@@ -43,25 +36,24 @@ const forwarded = useForwardProps(
   ),
 );
 
-provide(ACTION_BAR_KEY, {
+provideActionBar({
   orientation: toRef(() => props.orientation),
   close: () => (open.value = false),
 });
 
+// Same target as Reka portals.
+const config = injectConfigProviderContext(null);
 // The server has no element to move the bar to.
 const mounted = useMounted();
 const bar = useTemplateRef("bar");
 
-useEventListener("keydown", (event: KeyboardEvent) => {
-  if (!open.value || event.key !== "Escape" || event.defaultPrevented) return;
-  // A menu or dialog above the bar takes Escape first.
-  const layer = (event.target as Element).closest?.(
-    '[role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"]',
-  );
-  if (layer && !layer.contains(unrefElement(bar) ?? null)) return;
+const { onFocusin } = useActionBarDismiss(bar, open, (event) => {
   emit("escapeKeyDown", event);
   if (!event.defaultPrevented) open.value = false;
 });
+
+// Creates the live region early, so `ActionBarSelection` can announce as soon as it shows.
+useLiveAnnouncer();
 
 const position = computed(() => ({
   [props.side]: `calc(${props.sideOffset}px + env(safe-area-inset-${props.side}, 0px))`,
@@ -74,7 +66,11 @@ const position = computed(() => ({
 </script>
 
 <template>
-  <Teleport v-if="mounted" :to="props.to" :disabled="props.disablePortal">
+  <Teleport
+    v-if="mounted || props.disablePortal"
+    :to="props.to ?? config?.teleportTo?.value ?? 'body'"
+    :disabled="props.disablePortal"
+  >
     <Presence :present="open">
       <ToolbarRoot
         ref="bar"
@@ -86,6 +82,7 @@ const position = computed(() => ({
         :data-align="props.align"
         :data-orientation="props.orientation"
         :style="position"
+        @focusin="onFocusin"
         :class="
           cn(
             'fixed z-50 flex w-max max-w-[calc(100%-2rem)] gap-2 rounded-lg border bg-popover text-popover-foreground shadow-lg outline-none',

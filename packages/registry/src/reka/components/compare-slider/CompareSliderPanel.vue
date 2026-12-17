@@ -1,16 +1,13 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
 import { Primitive } from "reka-ui";
-import type { PrimitiveProps } from "reka-ui";
 import { computed } from "vue";
-import type { HTMLAttributes } from "vue";
 
 import { injectCompareSliderContext, provideCompareSliderSide } from "./context";
+import type { CompareSliderBeforeProps } from "./types";
 
 // Shared by `CompareSliderBefore` and `CompareSliderAfter`.
-const props = defineProps<
-  PrimitiveProps & { side: "before" | "after"; class?: HTMLAttributes["class"] }
->();
+const props = defineProps<CompareSliderBeforeProps & { side: "before" | "after" }>();
 
 const { position, vertical, rtl } = injectCompareSliderContext();
 provideCompareSliderSide(props.side);

@@ -11,11 +11,6 @@ import {
   oneOrMore,
 } from "magic-regexp";
 
-export const NAV_SEGMENT_ORDER_PREFIX_RE = createRegExp(
-  oneOrMore(digit).at.lineStart(),
-  exactly("."),
-);
-
 export const PROSE_PRE_TITLE_RE = createRegExp(
   exactly('title="', oneOrMore(charNotIn('"')).grouped(), '"'),
 );

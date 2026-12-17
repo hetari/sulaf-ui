@@ -2,7 +2,7 @@
 import CompareSliderPanel from "./CompareSliderPanel.vue";
 import type { CompareSliderAfterProps } from "./types";
 
-const props = withDefaults(defineProps<CompareSliderAfterProps>(), { as: "div" });
+const props = defineProps<CompareSliderAfterProps>();
 </script>
 
 <template>

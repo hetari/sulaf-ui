@@ -86,10 +86,7 @@ export default defineComponent({
             maxWidth: "100%",
             height: `${height}px`,
             maxHeight: `${height}px`,
-            willChange: context.isScrolling.value ? "contents" : undefined,
-            pointerEvents: context.isScrolling.value ? "none" : undefined,
           },
-          "data-version": mounted.value ? context.layoutVersion.value : undefined,
         },
         // Keep the DOM in the order of the items, for screen readers and for tabbing.
         rendered.sort((a, b) => a.index - b.index).map(({ vnode }) => vnode),

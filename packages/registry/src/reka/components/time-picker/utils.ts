@@ -138,6 +138,15 @@ export function withPart(
   return formatTime(clamped, options.showSeconds);
 }
 
+/** Focuses the first editable part of a time field inside `root`. */
+export function focusFirstPart(root: Element | null) {
+  root
+    ?.querySelector<HTMLElement>(
+      "[data-reka-time-field-segment]:not([data-reka-time-field-segment=literal])",
+    )
+    ?.focus();
+}
+
 /** Digits in the script of the locale, such as `٠٩` for `ar-EG`. */
 export function formatNumber(locale: string, value: number): string {
   return new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false }).format(

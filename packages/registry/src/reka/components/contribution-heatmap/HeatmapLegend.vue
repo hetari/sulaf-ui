@@ -8,10 +8,7 @@ import { injectHeatmapContext } from "./context";
 import type { HeatmapLegendProps, HeatmapPartProps } from "./types";
 import { getPaletteColor } from "./utils";
 
-const props = withDefaults(defineProps<HeatmapPartProps & HeatmapLegendProps>(), {
-  as: "div",
-  label: undefined,
-});
+const props = defineProps<HeatmapPartProps & HeatmapLegendProps>();
 const forwarded = reactiveOmit(props, "class", "label");
 
 const { thresholds, palette } = injectHeatmapContext();

@@ -1,5 +1,3 @@
-import { createIntervalTree } from "./interval-tree";
-
 export type PositionerItem = {
   top: number;
   left: number;
@@ -18,7 +16,7 @@ export type Positioner = {
   range: (
     low: number,
     high: number,
-    onItemRender: (index: number, left: number, top: number) => void,
+    onItem: (index: number, left: number, top: number) => void,
   ) => void;
   /** Number of items measured so far. */
   size: () => number;
@@ -36,22 +34,7 @@ export type PositionerOptions = {
   linear: boolean;
 };
 
-function binarySearch(values: number[], target: number) {
-  let low = 0;
-  let high = values.length - 1;
-
-  while (low <= high) {
-    const middle = (low + high) >>> 1;
-    const value = values[middle];
-    if (value === target) return middle;
-    if (value === undefined || value <= target) low = middle + 1;
-    else high = middle - 1;
-  }
-
-  return -1;
-}
-
-/** Puts items in columns from their heights, and keeps the spans in an interval tree. */
+/** Puts items in columns from their heights. */
 export function createPositioner(options: PositionerOptions): Positioner {
   const { width, columnWidth, columnGap, rowGap, columnCount, maxColumnCount, linear } = options;
 
@@ -68,20 +51,33 @@ export function createPositioner(options: PositionerOptions): Positioner {
       : columnGap;
   const computedColumnWidth = Math.max(0, Math.floor((width - gap * (count - 1)) / count));
 
-  const tree = createIntervalTree();
   const columnHeights = Array.from<number>({ length: count }).fill(0);
+  // The item indexes of each column. They grow from the top down, so each list is sorted.
   const columnItems = Array.from({ length: count }, () => [] as number[]);
   const items: (PositionerItem | undefined)[] = [];
+  let size = 0;
 
   function pickColumn(index: number, height: number) {
-    if (!linear) return columnHeights.indexOf(Math.min(...columnHeights));
+    const shortest = Math.min(...columnHeights);
+    const shortestIndex = columnHeights.indexOf(shortest);
+    if (!linear) return shortestIndex;
 
     // Prefer the column that keeps the reading order, unless it grows too tall.
     const preferred = index % count;
-    const shortest = Math.min(...columnHeights);
-    const shortestIndex = columnHeights.indexOf(shortest);
     const preferredHeight = (columnHeights[preferred] ?? 0) + height;
     return preferredHeight <= shortest + height * 2.5 ? preferred : shortestIndex;
+  }
+
+  /** The place in `list` of the first item for which `isAfter` is true. */
+  function findFirst(list: number[], isAfter: (item: PositionerItem) => boolean) {
+    let low = 0;
+    let high = list.length;
+    while (low < high) {
+      const middle = (low + high) >>> 1;
+      if (isAfter(items[list[middle]!]!)) high = middle;
+      else low = middle + 1;
+    }
+    return low;
   }
 
   return {
@@ -102,7 +98,7 @@ export function createPositioner(options: PositionerOptions): Positioner {
         height,
         columnIndex,
       };
-      tree.insert(top, top + height, index);
+      size++;
     },
 
     get: (index) => items[index],
@@ -117,8 +113,6 @@ export function createPositioner(options: PositionerOptions): Positioner {
         if (!item) continue;
 
         item.height = updates[i + 1]!;
-        tree.remove(index);
-        tree.insert(item.top, item.top + item.height, index);
         const first = changed[item.columnIndex];
         changed[item.columnIndex] = first === undefined ? index : Math.min(index, first);
       }
@@ -127,38 +121,40 @@ export function createPositioner(options: PositionerOptions): Positioner {
         const list = columnItems[column];
         if (first === undefined || !list) return;
 
-        const start = binarySearch(list, first);
-        const startItem = start === -1 ? undefined : items[list[start]!];
-        if (!startItem) return;
-
-        columnHeights[column] = startItem.top + startItem.height + rowGap;
-
-        for (let j = start + 1; j < list.length; j++) {
-          const index = list[j]!;
-          const item = items[index];
-          if (!item) continue;
-
-          item.top = columnHeights[column]!;
-          columnHeights[column] = item.top + item.height + rowGap;
-          tree.remove(index);
-          tree.insert(item.top, item.top + item.height, index);
+        // The first item keeps its top, and each item after it follows the one above.
+        const start = list.indexOf(first);
+        let top = items[list[start]!]!.top;
+        for (let i = start; i < list.length; i++) {
+          const item = items[list[i]!]!;
+          item.top = top;
+          top += item.height + rowGap;
         }
+        columnHeights[column] = top;
       });
     },
 
-    range: (low, high, onItemRender) =>
-      tree.search(low, high, (index, top) => {
-        const item = items[index];
-        if (item) onItemRender(index, item.left, top);
-      }),
+    range(low, high, onItem) {
+      for (const list of columnItems) {
+        // Start at the first item that ends at or after `low`, and stop past `high`.
+        for (
+          let i = findFirst(list, (item) => item.top + item.height >= low);
+          i < list.length;
+          i++
+        ) {
+          const item = items[list[i]!]!;
+          if (item.top > high) break;
+          onItem(list[i]!, item.left, item.top);
+        }
+      }
+    },
 
-    size: () => tree.size,
+    size: () => size,
 
     estimateHeight(itemCount, defaultItemHeight) {
       const tallest = Math.max(0, ...columnHeights);
-      return itemCount === tree.size
+      return itemCount === size
         ? tallest
-        : tallest + Math.ceil((itemCount - tree.size) / count) * defaultItemHeight;
+        : tallest + Math.ceil((itemCount - size) / count) * defaultItemHeight;
     },
 
     shortestColumn: () => Math.min(...columnHeights),

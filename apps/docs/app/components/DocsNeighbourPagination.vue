@@ -30,17 +30,6 @@ const paginationNavLabel = computed(() =>
 
 const itemSize = computed(() => (props.compact ? "icon-sm" : "sm"));
 
-const itemClasses = computed(() =>
-  cn(
-    buttonVariants({
-      variant: "secondary",
-      size: itemSize.value,
-    }),
-    "shadow-none max-w-[min(100%,14rem)]",
-    props.compact && "extend-touch-target size-8 md:size-7",
-  ),
-);
-
 function neighbourAriaLabel(kind: "previous" | "next", title: string) {
   const direction = kind === "previous" ? "Previous" : "Next";
   return props.compact ? `${direction}: ${title}` : title;
@@ -59,7 +48,19 @@ function neighbourAriaLabel(kind: "previous" | "next", title: string) {
     :aria-label="paginationNavLabel"
   >
     <PaginationContent :class="cn('w-full gap-2', compact ? 'justify-end' : 'justify-between')">
-      <PaginationItem v-if="previous" :value="1" as-child :size="itemSize" :class="itemClasses">
+      <PaginationItem
+        v-if="previous"
+        :value="1"
+        as-child
+        :size="itemSize"
+        :class="
+          cn(
+            buttonVariants({ variant: 'secondary', size: itemSize }),
+            'shadow-none max-w-[min(100%,14rem)]',
+            compact && 'extend-touch-target size-8 md:size-7',
+          )
+        "
+      >
         <NuxtLink
           :to="previous.path"
           prefetch-on="interaction"
@@ -78,7 +79,9 @@ function neighbourAriaLabel(kind: "previous" | "next", title: string) {
         :size="itemSize"
         :class="
           cn(
-            itemClasses,
+            buttonVariants({ variant: 'secondary', size: itemSize }),
+            'shadow-none max-w-[min(100%,14rem)]',
+            compact && 'extend-touch-target size-8 md:size-7',
             !compact && 'ms-auto',
             !compact && !previous && 'ms-auto',
             compact && 'ms-0',

@@ -23,7 +23,7 @@ customize: true
 
 ::
 
-`CircularProgress` shows the progress of a task as a ring. It is built on Reka UI `Progress`. Set the value to `null` when you do not know how long the task takes.
+`CircularProgress` shows how far a task is as a ring. Use it for uploads, loads and goals. Set the value to `null` when you do not know how long the task takes. For a ready ring in one tag, use `CircularProgressCombined`.
 
 ## Installation
 
@@ -67,7 +67,7 @@ import {
 | `size`          | `number`                                                                   | `48`    | Width and height in pixels.                          |
 | `thickness`     | `number`                                                                   | `4`     | Width of the ring in pixels.                         |
 | `getValueLabel` | `(value: number \| null \| undefined, max: number) => string \| undefined` | Percent | Makes the accessible name. `aria-label` replaces it. |
-| `getValueText`  | `(value: number \| null \| undefined, max: number) => string \| undefined` | —       | Makes `aria-valuetext`.                              |
+| `getValueText`  | `(value: number \| null \| undefined, max: number) => string \| undefined` | Percent | Makes `aria-valuetext`.                              |
 | `as`            | `AsTag \| Component`                                                       | `"div"` | Element or component to render.                      |
 | `asChild`       | `boolean`                                                                  | `false` | Merges the root into its child.                      |
 
@@ -76,25 +76,32 @@ import {
 | `update:modelValue` | `number \| null` | Reka replaced a value that is not valid.   |
 | `update:max`        | `number`         | Reka replaced a maximum that is not valid. |
 
-A value below `0` or above `max` logs an error and becomes indeterminate. The default slot gives `modelValue`.
-
-Pass `aria-label` to name the task, such as `Upload`.
+A value below `0` or above `max` is clamped to that range. A `max` that is not valid logs an error and becomes `100`. A value that is not a number logs an error and becomes indeterminate. The default slot gives `modelValue`. Pass `aria-label` to name the task, such as `Upload`.
 
 ### CircularProgressIndicator
 
-The SVG that holds the ring. It spins while the value is indeterminate. With reduced motion, it pulses.
+The SVG that holds the ring. It spins while the value is indeterminate, and pulses if the user turns off motion.
 
 ### CircularProgressTrack
 
-The full ring behind the range. Use `class` to set its color.
+The full ring behind the range. It uses the text color at 20% opacity.
 
 ### CircularProgressRange
 
-The arc for the value. It starts at the top and runs the other way in right-to-left text.
+The arc for the value. It uses the text color. It starts at the top and turns the other way in right-to-left text.
+
+### CircularProgressCombined
+
+`CircularProgress`, `CircularProgressIndicator`, `CircularProgressTrack` and `CircularProgressRange` in one tag. It takes every prop of `CircularProgress`. Its default slot goes inside the ring, so put `CircularProgressValueText` there.
+
+| Prop         | Type                      | Default | Description                               |
+| :----------- | :------------------------ | :------ | :---------------------------------------- |
+| `trackClass` | `HTMLAttributes["class"]` | —       | Classes for the ring behind the value.    |
+| `rangeClass` | `HTMLAttributes["class"]` | —       | Classes for the arc that shows the value. |
 
 ### CircularProgressValueText
 
-The text in the middle. It shows the percent, and nothing while indeterminate. The default slot gives `modelValue`, `max` and `percentage`.
+The text in the middle. It shows the percent, and nothing while indeterminate. The default slot gives `percentage`, from `0` to `100`.
 
 | Prop | Type                 | Default  | Description                     |
 | :--- | :------------------- | :------- | :------------------------------ |
@@ -106,6 +113,7 @@ The text in the middle. It shows the percent, and nothing while indeterminate. T
 | :------------------------------- | :---- | :------------------------------------ |
 | `CircularProgressProps`          | —     | Props of `CircularProgress`.          |
 | `CircularProgressEmits`          | —     | Events of `CircularProgress`.         |
+| `CircularProgressCombinedProps`  | —     | Props of `CircularProgressCombined`.  |
 | `CircularProgressIndicatorProps` | —     | Props of `CircularProgressIndicator`. |
 | `CircularProgressTrackProps`     | —     | Props of `CircularProgressTrack`.     |
 | `CircularProgressRangeProps`     | —     | Props of `CircularProgressRange`.     |
@@ -116,6 +124,7 @@ The text in the middle. It shows the percent, and nothing while indeterminate. T
 ```typescript
 import {
   CircularProgress,
+  CircularProgressCombined,
   CircularProgressIndicator,
   CircularProgressRange,
   CircularProgressTrack,
@@ -123,6 +132,7 @@ import {
 } from "@/components/circular-progress";
 
 export type {
+  CircularProgressCombinedProps,
   CircularProgressEmits,
   CircularProgressIndicatorProps,
   CircularProgressProps,
@@ -133,6 +143,20 @@ export type {
 ```
 
 ## Examples
+
+### Combined
+
+One tag draws the whole ring. Color it with `trackClass` and `rangeClass`.
+
+::component-preview
+---
+
+name: circular-progress/combined
+align: center
+customize: true
+---
+
+::
 
 ### Indeterminate
 
@@ -162,9 +186,9 @@ customize: true
 
 ::
 
-### Themes
+### Colors
 
-Color the parts with classes.
+Set a text color on the root. The ring and the track follow it. Color the value text on its own.
 
 ::component-preview
 ---
@@ -175,3 +199,11 @@ customize: true
 ---
 
 ::
+
+## Accessibility
+
+`CircularProgress` has the `progressbar` role. It sets `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`. A `null` value leaves out `aria-valuenow`, so it reads as indeterminate. Use `aria-label` to name the task. The ring itself is hidden from screen readers.
+
+## Customization
+
+The ring uses the text color, so a class such as `text-chart-1` on the root colors it. The indeterminate spin is Tailwind `animate-spin`. Change it with the `--animate-spin` theme variable.

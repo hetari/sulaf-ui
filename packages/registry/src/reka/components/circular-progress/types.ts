@@ -24,6 +24,13 @@ export type CircularProgressTrackProps = { class?: HTMLAttributes["class"] };
 
 export type CircularProgressRangeProps = { class?: HTMLAttributes["class"] };
 
+export type CircularProgressCombinedProps = CircularProgressProps & {
+  /** Classes for the ring behind the value, such as `stroke-muted`. */
+  trackClass?: HTMLAttributes["class"];
+  /** Classes for the arc that shows the value, such as `stroke-primary`. */
+  rangeClass?: HTMLAttributes["class"];
+};
+
 export type CircularProgressValueTextProps = PrimitiveProps & {
   class?: HTMLAttributes["class"];
 };

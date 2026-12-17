@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { cn } from "@sulaf/ui/lib/utils";
 import { unrefElement } from "@vueuse/core";
 import { Primitive } from "reka-ui";
 import { computed, onWatcherCleanup, useTemplateRef, watch } from "vue";
@@ -27,7 +26,6 @@ watch(
 
 const style = computed(() => {
   const hidden = item.hidden.value;
-  const scrolling = context.isScrolling.value && !hidden;
   return {
     position: "absolute" as const,
     writingMode: "horizontal-tb" as const,
@@ -39,8 +37,6 @@ const style = computed(() => {
     insetInlineStart: `${item.left.value ?? 0}px`,
     top: `${item.top.value ?? 0}px`,
     zIndex: hidden ? -1000 : undefined,
-    transform: scrolling ? "translateZ(0)" : undefined,
-    willChange: scrolling ? "transform" : undefined,
   };
 });
 </script>
@@ -52,7 +48,7 @@ const style = computed(() => {
     :as-child="asChild"
     data-slot="masonry-item"
     :inert="item.hidden.value"
-    :class="cn(props.class)"
+    :class="props.class"
     :style="style"
   >
     <slot />

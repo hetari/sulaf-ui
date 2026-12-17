@@ -4,23 +4,26 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import type { ListboxRootEmits } from "reka-ui";
 import { useForwardPropsEmits } from "reka-ui";
-import { computed, watch } from "vue";
+import { computed, toRef, watch } from "vue";
 
 import CommandStackSearch from "./CommandStackSearch.vue";
 import { DEFAULT_ROOT_PAGE, provideCommandStackContext } from "./context";
 import type { CommandStackProps, CommandStackValue } from "./types";
 import { useCommandStackState } from "./useCommandStackState";
 
-const props = defineProps<CommandStackProps>();
+const props = withDefaults(defineProps<CommandStackProps>(), {
+  highlightOnHover: true,
+  showBreadcrumb: false,
+});
 const emits = defineEmits<Omit<ListboxRootEmits, "update:modelValue">>();
 
 const value = defineModel<CommandStackValue>({ default: () => ({}) });
 const pages = defineModel<string[]>("pages", { default: () => [DEFAULT_ROOT_PAGE] });
 const search = defineModel<string>("search", { default: "" });
 
-const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);
+const forwarded = useForwardPropsEmits(reactiveOmit(props, "class", "showBreadcrumb"), emits);
 
-const context = useCommandStackState(pages, value, search);
+const context = useCommandStackState(pages, value, search, toRef(props, "showBreadcrumb"));
 provideCommandStackContext(context);
 
 const announcement = computed(() =>

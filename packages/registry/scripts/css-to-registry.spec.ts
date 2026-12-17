@@ -17,7 +17,7 @@ describe("cssSourceToRegistryCss", () => {
     expect(css["@property --border-beam-angle"]).toMatchObject({
       syntax: '"<angle>"',
       "initial-value": "0deg",
-      inherits: "false",
+      inherits: "true",
     });
 
     expect(css["@keyframes border-beam"]).toEqual({

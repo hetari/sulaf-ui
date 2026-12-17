@@ -44,9 +44,7 @@ const dataAttributes = computed(() => {
   return {
     "data-country": country.value,
     "data-variant": props.variant,
-    "data-format": props.format,
     "data-validation-state": state,
-    "data-empty": state === "empty",
     "data-valid": state === "valid",
     "data-invalid": state !== "empty" && state !== "valid",
   };

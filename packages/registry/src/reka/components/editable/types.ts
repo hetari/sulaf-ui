@@ -13,7 +13,7 @@ import type { HTMLAttributes } from "vue";
 
 type WithClass = { class?: HTMLAttributes["class"] };
 
-type TriggerButtonProps = {
+type TriggerProps = WithClass & {
   variant?: ButtonVariants["variant"];
   size?: ButtonVariants["size"];
 };
@@ -23,12 +23,6 @@ export type EditableEmits = EditableRootEmits;
 export type EditableAreaProps = RekaEditableAreaProps & WithClass;
 export type EditablePreviewProps = RekaEditablePreviewProps & WithClass;
 export type EditableInputProps = RekaEditableInputProps & WithClass;
-export type EditableEditTriggerProps = RekaEditableEditTriggerProps &
-  TriggerButtonProps &
-  WithClass;
-export type EditableSubmitTriggerProps = RekaEditableSubmitTriggerProps &
-  TriggerButtonProps &
-  WithClass;
-export type EditableCancelTriggerProps = RekaEditableCancelTriggerProps &
-  TriggerButtonProps &
-  WithClass;
+export type EditableEditTriggerProps = RekaEditableEditTriggerProps & TriggerProps;
+export type EditableSubmitTriggerProps = RekaEditableSubmitTriggerProps & TriggerProps;
+export type EditableCancelTriggerProps = RekaEditableCancelTriggerProps & TriggerProps;

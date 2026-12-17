@@ -4,8 +4,8 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import { ToolbarButton, useForwardProps } from "reka-ui";
 
+import { useActionBar } from "./context";
 import type { ActionBarItemEmits, ActionBarItemProps } from "./types";
-import { useActionBar } from "./useActionBar";
 
 const props = withDefaults(defineProps<ActionBarItemProps>(), {
   variant: "secondary",
@@ -31,7 +31,13 @@ function onClick(event: MouseEvent) {
       data-slot="action-bar-item"
       :variant="props.variant"
       :size="props.size"
-      :class="cn(orientation === 'vertical' && 'w-full justify-start', props.class)"
+      :class="
+        cn(
+          'pointer-coarse:min-h-11 pointer-coarse:min-w-11',
+          orientation === 'vertical' && 'w-full justify-start',
+          props.class,
+        )
+      "
       @click="onClick"
     >
       <slot />

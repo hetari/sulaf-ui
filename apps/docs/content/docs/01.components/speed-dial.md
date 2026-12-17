@@ -6,18 +6,8 @@ component: true
 links:
   Reka UI:
     Primitive: https://reka-ui.com/docs/utilities/primitive
-    useForwardExpose: https://reka-ui.com/docs/utilities/use-forward-expose
-    useForwardProps: https://reka-ui.com/docs/utilities/use-forward-props
   shadcn-vue:
     Button: https://www.shadcn-vue.com/docs/components/button
-    Sonner: https://www.shadcn-vue.com/docs/components/sonner
-  VueUse:
-    onClickOutside: https://vueuse.org/core/onClickOutside/
-    useEventListener: https://vueuse.org/core/useEventListener/
-    useMutationObserver: https://vueuse.org/core/useMutationObserver/
-    useTimeoutFn: https://vueuse.org/shared/useTimeoutFn/
-    useVModel: https://vueuse.org/core/useVModel/
-    reactiveOmit: https://vueuse.org/shared/reactiveomit/
 item: reka/speed-dial
 ---
 
@@ -68,9 +58,6 @@ import {
 
 ## API Reference
 
-::item-docs{name="reka/speed-dial"}
-::
-
 ### SpeedDial
 
 It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primitive) `as` and `asChild`.
@@ -93,11 +80,19 @@ It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primit
 | :-------- | :-------------- |
 | `default` | `open: boolean` |
 
-The dial closes on `Escape`, on a click outside, and when focus leaves it. Hover opening works for a mouse only. On touch screens, tap the trigger.
+The dial closes on `Escape`, on a click outside, and when focus leaves it. Hover opens the dial for a mouse only. On touch screens, tap the trigger.
+
+| Data Attribute    | Value                                    |
+| :---------------- | :--------------------------------------- |
+| `[data-state]`    | `"open" \| "closed"`                     |
+| `[data-side]`     | `"top" \| "right" \| "bottom" \| "left"` |
+| `[data-disabled]` | Present when `disabled`.                 |
 
 ### SpeedDialTrigger
 
-A [shadcn-vue Button](https://www.shadcn-vue.com/docs/components/button). Give it an `aria-label`, because it holds only an icon. The `default` slot gets `open`, so you can turn a plus into a cross.
+Built on top of [Button](https://www.shadcn-vue.com/docs/components/button).
+
+Give it an `aria-label`, because it holds only an icon. The `default` slot gets `open`, so you can turn a plus into a cross.
 
 | Prop       | Type             | Default     | Description                |
 | :--------- | :--------------- | :---------- | :------------------------- |
@@ -105,6 +100,10 @@ A [shadcn-vue Button](https://www.shadcn-vue.com/docs/components/button). Give i
 | `size`     | Button `size`    | `"icon-lg"` | Button size.               |
 | `disabled` | `boolean`        | —           | Disables only the trigger. |
 | `class`    | `string`         | —           | Classes on the button.     |
+
+| Data Attribute | Value                |
+| :------------- | :------------------- |
+| `[data-state]` | `"open" \| "closed"` |
 
 ### SpeedDialContent
 
@@ -119,19 +118,30 @@ The box that holds the items. It is always in the page. Closed actions are hidde
 
 Each action gets `--speed-dial-index`, and the box gets `--speed-dial-count`. The closest action has index `0`. The animation stops if the user turns off motion.
 
+| Data Attribute | Value                                    |
+| :------------- | :--------------------------------------- |
+| `[data-state]` | `"open" \| "closed"`                     |
+| `[data-side]`  | `"top" \| "right" \| "bottom" \| "left"` |
+
 ### SpeedDialItem
 
 Holds one action, and an optional label. It takes `as`, `asChild`, and `class`.
 
+| Data Attribute | Value                                    |
+| :------------- | :--------------------------------------- |
+| `[data-state]` | `"open" \| "closed"`                     |
+| `[data-side]`  | `"top" \| "right" \| "bottom" \| "left"` |
+
 ### SpeedDialAction
 
-A round [shadcn-vue Button](https://www.shadcn-vue.com/docs/components/button). Give it an `aria-label`, unless the item has a `SpeedDialLabel`.
+A round [Button](https://www.shadcn-vue.com/docs/components/button). Give it an `aria-label`, unless the item has a `SpeedDialLabel`.
 
-| Prop      | Type             | Default     | Description            |
-| :-------- | :--------------- | :---------- | :--------------------- |
-| `variant` | Button `variant` | `"outline"` | Button style.          |
-| `size`    | Button `size`    | `"icon-lg"` | Button size.           |
-| `class`   | `string`         | —           | Classes on the button. |
+| Prop       | Type             | Default     | Description               |
+| :--------- | :--------------- | :---------- | :------------------------ |
+| `variant`  | Button `variant` | `"outline"` | Button style.             |
+| `size`     | Button `size`    | `"icon-lg"` | Button size.              |
+| `disabled` | `boolean`        | —           | Disables only the action. |
+| `class`    | `string`         | —           | Classes on the button.    |
 
 | Emit     | Payload      | Description                                                      |
 | :------- | :----------- | :--------------------------------------------------------------- |
@@ -140,60 +150,6 @@ A round [shadcn-vue Button](https://www.shadcn-vue.com/docs/components/button). 
 ### SpeedDialLabel
 
 Text next to an action. It names the action for screen readers. Put it before the action for `top` and `bottom`. It takes `as`, `asChild`, and `class`.
-
-#### Functions
-
-| Function                  | Returns                | Description                        |
-| :------------------------ | :--------------------- | :--------------------------------- |
-| `useSpeedDialRootContext` | `SpeedDialRootContext` | Call it in a child of `SpeedDial`. |
-| `useSpeedDialItemContext` | `SpeedDialItemContext` | Call it in a child of an item.     |
-
-#### Exported types
-
-| Name                      | Shape                                             | Description                    |
-| :------------------------ | :------------------------------------------------ | :----------------------------- |
-| `SpeedDialProps`          | `PrimitiveProps` and the props above              | See **SpeedDial**.             |
-| `SpeedDialEmits`          | `{ "update:open" }`                               | See **SpeedDial**.             |
-| `SpeedDialSide`           | `"top" \| "right" \| "bottom" \| "left"`          | Value of `side`.               |
-| `SpeedDialActivationMode` | `"click" \| "hover"`                              | Value of `activationMode`.     |
-| `SpeedDialTriggerProps`   | `{ variant, size, disabled, as, asChild, class }` | See **SpeedDialTrigger**.      |
-| `SpeedDialContentProps`   | `{ offset, gap, stagger, as, asChild, class }`    | See **SpeedDialContent**.      |
-| `SpeedDialItemProps`      | `{ as, asChild, class }`                          | See **SpeedDialItem**.         |
-| `SpeedDialActionProps`    | `{ variant, size, disabled, as, asChild, class }` | See **SpeedDialAction**.       |
-| `SpeedDialActionEmits`    | `{ select }`                                      | See **SpeedDialAction**.       |
-| `SpeedDialLabelProps`     | `{ as, asChild, class }`                          | See **SpeedDialLabel**.        |
-| `SpeedDialRootContext`    | `{ open, side, disabled, contentId, setOpen }`    | State shared by all the parts. |
-| `SpeedDialItemContext`    | `{ labelId, hasLabel }`                           | State of one item.             |
-
-### Package exports
-
-```typescript
-import {
-  SpeedDial,
-  SpeedDialAction,
-  SpeedDialContent,
-  SpeedDialItem,
-  SpeedDialLabel,
-  SpeedDialTrigger,
-  useSpeedDialItemContext,
-  useSpeedDialRootContext,
-} from "@/components/speed-dial";
-
-export type {
-  SpeedDialActionEmits,
-  SpeedDialActionProps,
-  SpeedDialActivationMode,
-  SpeedDialContentProps,
-  SpeedDialEmits,
-  SpeedDialItemContext,
-  SpeedDialItemProps,
-  SpeedDialLabelProps,
-  SpeedDialProps,
-  SpeedDialRootContext,
-  SpeedDialSide,
-  SpeedDialTriggerProps,
-} from "@/components/speed-dial";
-```
 
 ## Examples
 
@@ -212,3 +168,15 @@ align: center
 ---
 
 ::
+
+## Accessibility
+
+### Keyboard Interactions
+
+Follows the [WAI-ARIA Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
+
+| Key                  | Description                                              |
+| :------------------- | :------------------------------------------------------- |
+| `Enter`, `Space`     | On the trigger, opens or closes the actions.             |
+| `Tab`, `Shift + Tab` | Moves between the actions. Leaving them closes the dial. |
+| `Escape`             | Closes the dial and moves focus to the trigger.          |

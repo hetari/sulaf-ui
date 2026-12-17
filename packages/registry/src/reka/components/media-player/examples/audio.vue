@@ -22,7 +22,7 @@ const audio = reactiveOmit(props, "autoHide");
     <MediaPlayerAudio v-bind="audio" />
     <MediaPlayerControls :auto-hide="props.autoHide" class="bg-muted static w-full">
       <MediaPlayerSeek />
-      <div class="flex items-center gap-1">
+      <div class="flex flex-wrap items-center gap-1">
         <MediaPlayerPlay />
         <MediaPlayerSeekButton :seconds="-10" />
         <MediaPlayerSeekButton :seconds="10" />

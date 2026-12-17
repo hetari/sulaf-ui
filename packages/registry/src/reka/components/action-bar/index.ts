@@ -4,7 +4,7 @@ export { default as ActionBarGroup } from "./ActionBarGroup.vue";
 export { default as ActionBarItem } from "./ActionBarItem.vue";
 export { default as ActionBarSelection } from "./ActionBarSelection.vue";
 export { default as ActionBarSeparator } from "./ActionBarSeparator.vue";
-export { useActionBar } from "./useActionBar";
+export { useActionBar } from "./context";
 export type { ActionBarContext } from "./context";
 export type {
   ActionBarAlign,

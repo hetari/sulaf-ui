@@ -11,10 +11,7 @@ import { useHeatmap } from "./useHeatmap";
 import { useHeatmapTooltip } from "./useHeatmapTooltip";
 
 const props = withDefaults(defineProps<HeatmapProps & { class?: HTMLAttributes["class"] }>(), {
-  startDate: undefined,
-  endDate: undefined,
   data: () => ({}),
-  githubUsername: undefined,
   thresholds: () => [0, 1, 3, 5, 7],
   palette: () => ["bg-muted", "bg-primary/25", "bg-primary/50", "bg-primary/75", "bg-primary"],
 });

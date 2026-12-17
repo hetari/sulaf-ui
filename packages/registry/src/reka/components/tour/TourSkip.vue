@@ -6,7 +6,7 @@ import { useForwardProps } from "reka-ui";
 import { useTourContext } from "./context";
 import type { TourButtonProps } from "./types";
 
-const props = withDefaults(defineProps<TourButtonProps>(), { variant: "ghost", size: "sm" });
+const props = withDefaults(defineProps<TourButtonProps>(), { variant: "outline" });
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
 
 const root = useTourContext();
@@ -17,6 +17,7 @@ const root = useTourContext();
     v-bind="forwarded"
     type="button"
     data-slot="tour-skip"
+    aria-label="Skip tour"
     :class="props.class"
     :disabled="root.required.value"
     @click="root.skip()"

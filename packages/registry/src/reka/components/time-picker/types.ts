@@ -2,6 +2,8 @@ import type { ButtonVariants } from "@sulaf/ui/components/ui/button";
 import type { PopoverContentEmits, PopoverContentProps, PrimitiveProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
+import type { TimeParts } from "./utils";
+
 export type TimePickerHourCycle = 12 | 24;
 export type TimePickerPart = "hour" | "minute" | "second" | "period";
 export type TimePickerPeriodValue = "AM" | "PM";
@@ -107,6 +109,8 @@ export type TimePickerColumnEmits = {
 export type TimePickerRootContext = {
   /** `""` or `HH:mm` or `HH:mm:ss`. */
   value: TimePickerValue;
+  /** `value` as numbers, or `null` while a part is empty. */
+  time: TimeParts | null;
   open: boolean;
   disabled: boolean;
   readonly: boolean;
@@ -127,7 +131,6 @@ export type TimePickerRootContext = {
   /** True when the list was opened by focus, so focus must stay in the field. */
   openedViaFocus: boolean;
   labelId: string;
-  triggerId: string;
   contentId: string;
   /** Sets one part of the time, and keeps the time between `min` and `max`. */
   setPart: (part: TimePickerPart, value: number | TimePickerPeriodValue) => void;

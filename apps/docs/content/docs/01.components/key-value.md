@@ -7,8 +7,6 @@ links:
   shadcn-vue:
     Button: https://www.shadcn-vue.com/docs/components/button
     Input: https://www.shadcn-vue.com/docs/components/input
-  VueUse:
-    reactiveOmit: https://vueuse.org/shared/reactiveOmit/
 item: reka/key-value
 ---
 
@@ -86,11 +84,15 @@ The root. Bind the pairs with `v-model`. Each pair is `{ id, key, value }`. Use 
 | `as`                 | `AsTag \| Component` | `"div"` | Element or component to render.                                         |
 | `asChild`            | `boolean`            | `false` | Merges the root into its child.                                         |
 
-The default slot gives `pairs`, `canAdd`, `add` and `remove`.
+| Data Attribute    | Value                            |
+| :---------------- | :------------------------------- |
+| `[data-disabled]` | Present when disabled            |
+| `[data-readonly]` | Present when read only           |
+| `[data-invalid]`  | Present when a pair has an error |
 
 ### KeyValueList
 
-Holds the rows. Its slot gives `pairs`.
+Holds the rows. Its slot gives `pairs`, so you can loop over them.
 
 ### KeyValueItem
 
@@ -100,17 +102,19 @@ One row. Pass the `pair` it shows, and give it the pair `id` as `key`. Put the i
 | :----- | :------------- | :------------------- |
 | `pair` | `KeyValuePair` | The pair of the row. |
 
+| Data Attribute   | Value                              |
+| :--------------- | :--------------------------------- |
+| `[data-invalid]` | Present when the pair has an error |
+
 ### KeyValueKeyInput, KeyValueValueInput
 
-Inputs for the key and the value. Other attributes, such as `placeholder` and `maxlength`, go to the `<input>`. Each one has the default label `Key 1`, `Value 1`, and so on. Pass `aria-label` to change it.
+[Inputs](https://www.shadcn-vue.com/docs/components/input) for the key and the value. Other attributes, such as `placeholder` and `maxlength`, go to the `<input>`. Each one has the default label `Key 1`, `Value 1`, and so on. Pass `aria-label` to change it.
 
-Paste text with `KEY=value`, `KEY: value` or tab separated lines into a key input to add one pair for each line. An empty row takes the first pair. A value input takes a paste only when it has more than one line.
-
-Press `Enter` in a key input to go to its value. Press `Enter` in a value input to go to the next key, or to add a pair after the last row.
+Paste `KEY=value`, `KEY: value` or tab separated lines into a key input to add one pair for each line. An empty row takes the first pair. A value input reads a paste as pairs only when it has more than one line.
 
 ### KeyValueRemove, KeyValueAdd
 
-Buttons that remove the pair of the row and add an empty pair. Each one renders a shadcn-vue `Button`. Pass your own content in the slot.
+[Buttons](https://www.shadcn-vue.com/docs/components/button) that remove the pair of the row and add an empty pair. Pass your own content in the slot. After a pair is removed, focus moves to a neighbor row.
 
 | Prop      | Type               | Default                           | Description          |
 | :-------- | :----------------- | :-------------------------------- | :------------------- |
@@ -126,6 +130,13 @@ Shows the error of one field of the row. It renders nothing when there is no err
 | `field` | `"key" \| "value"` | The field to report. |
 
 A key is an error when it is empty and its value is not, when it repeats another key, or when `validateKey` returns a message.
+
+### Helpers
+
+| Function                                  | Description                                                                                         |
+| :---------------------------------------- | :-------------------------------------------------------------------------------------------------- |
+| `createKeyValuePair(key?, value?)`        | Makes a pair with a new `id`.                                                                       |
+| `parsePairs(text, { trim, stripQuotes })` | Reads pasted text into `{ key, value }` objects. Use it to import pairs from a file or a text area. |
 
 #### Exported types
 
@@ -170,7 +181,14 @@ export type {
 } from "@/components/key-value";
 ```
 
-`parsePairs(text, { trim, stripQuotes })` is the function that reads pasted text. Use it to import pairs from a file or a text area.
+## Accessibility
+
+### Keyboard Interactions
+
+| Key     | Description                                                                                                     |
+| :------ | :-------------------------------------------------------------------------------------------------------------- |
+| `Tab`   | Moves between inputs and buttons.                                                                               |
+| `Enter` | In a key input, moves to its value. In a value input, moves to the next key, or adds a pair after the last row. |
 
 ## Examples
 

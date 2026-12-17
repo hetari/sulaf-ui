@@ -32,11 +32,11 @@ export default defineItem({
       a11y: {
         pattern: "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
         keys: [
-          { key: "Tab", description: "Moves to the items, then to the close button." },
-          { key: "ArrowRight / ArrowLeft", description: "Moves to the next or previous item." },
-          { key: "ArrowDown / ArrowUp", description: "Moves between items in a vertical bar." },
-          { key: "Home / End", description: "Moves to the first or last item." },
-          { key: "Enter / Space", description: "Runs the item." },
+          { key: "Tab", description: "Moves into and out of the bar." },
+          { key: "ArrowRight / ArrowLeft", description: "Moves to the next or previous button." },
+          { key: "ArrowDown / ArrowUp", description: "Moves between buttons in a vertical bar." },
+          { key: "Home / End", description: "Moves to the first or last button." },
+          { key: "Enter / Space", description: "Runs the button." },
           { key: "Escape", description: "Closes the bar." },
         ],
       },
