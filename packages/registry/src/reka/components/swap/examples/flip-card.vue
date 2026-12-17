@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SwapProps } from "..";
+import type { SwapProps } from "@sulaf/registry/reka/components/swap";
 
 const props = withDefaults(defineProps<SwapProps>(), {
   swapped: undefined,

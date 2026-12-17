@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { StackProps } from "..";
+import type { StackProps } from "@sulaf/registry/reka/components/stack";
 
 const props = withDefaults(defineProps<StackProps>(), {
   side: "bottom",

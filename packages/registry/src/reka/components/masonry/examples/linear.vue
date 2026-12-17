@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MasonryProps } from "..";
+import type { MasonryProps } from "@sulaf/registry/reka/components/masonry";
 
 const props = withDefaults(defineProps<MasonryProps>(), {
   columnWidth: 160,

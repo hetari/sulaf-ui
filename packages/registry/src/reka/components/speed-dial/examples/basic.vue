@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { CopyIcon, HeartIcon, PlusIcon, Share2Icon } from "@lucide/vue";
+import type {
+  SpeedDialContentProps,
+  SpeedDialProps,
+  SpeedDialTriggerProps,
+} from "@sulaf/registry/reka/components/speed-dial";
 import { reactivePick } from "@vueuse/core";
 import { toast } from "vue-sonner";
-
-import type { SpeedDialContentProps, SpeedDialProps, SpeedDialTriggerProps } from "..";
 
 type DemoProps = SpeedDialProps & SpeedDialContentProps & Pick<SpeedDialTriggerProps, "variant">;
 

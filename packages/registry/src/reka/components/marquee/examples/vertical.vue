@@ -1,7 +1,6 @@
 <script setup lang="ts">
+import type { MarqueeProps } from "@sulaf/registry/reka/components/marquee";
 import { Card, CardDescription, CardTitle } from "@sulaf/ui/components/ui/card";
-
-import type { MarqueeProps } from "..";
 
 const props = withDefaults(defineProps<MarqueeProps>(), {
   orientation: "vertical",

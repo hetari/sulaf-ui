@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { MoonIcon, SunIcon } from "@lucide/vue";
-
-import type { SwapProps } from "..";
+import type { SwapProps } from "@sulaf/registry/reka/components/swap";
 
 const props = withDefaults(defineProps<SwapProps>(), {
   swapped: undefined,

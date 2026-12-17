@@ -1,7 +1,6 @@
 <script setup lang="ts">
+import type { MarqueeProps } from "@sulaf/registry/reka/components/marquee";
 import { Badge } from "@sulaf/ui/components/ui/badge";
-
-import type { MarqueeProps } from "..";
 
 const props = withDefaults(defineProps<MarqueeProps>(), {
   speed: 40,

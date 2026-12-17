@@ -76,6 +76,14 @@ describe("findProblems", () => {
     expect(problems({}, { item: { description: "Too short." } })).toContain("40 to 160");
   });
 
+  it('rejects a demo that imports its item by ".."', () => {
+    const demo = (path: string) => ({
+      "src/reka/ui/a/examples/types.vue": script(`import type { AProps } from "${path}";`),
+    });
+    expect(problems(demo(".."))).toContain('not ".."');
+    expect(problems(demo("@sulaf/registry/reka/ui/a"))).toBe("");
+  });
+
   it("rejects a name that is not the folder name", () => {
     expect(problems({}, { item: { name: "b" } })).toContain("folder name");
   });

@@ -1,7 +1,6 @@
 <script setup lang="ts">
+import type { StackProps } from "@sulaf/registry/reka/components/stack";
 import { ref } from "vue";
-
-import type { StackProps } from "..";
 
 const props = withDefaults(defineProps<StackProps>(), {
   side: "bottom",

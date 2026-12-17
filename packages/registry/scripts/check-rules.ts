@@ -7,7 +7,7 @@ import { type IconMap, iconProblems } from "./check-icons";
 import { findItemFileProblems, formatItemFileProblems } from "./check-items";
 import { docsSchema } from "./docs-schema";
 import { type LoadedItem, itemId } from "./load";
-import { HEADLESS_FILE, PHYSICAL_CLASS, STYLING } from "./regexp/items";
+import { HEADLESS_FILE, PHYSICAL_CLASS, RELATIVE_ITEM_IMPORT, STYLING } from "./regexp/items";
 
 export type CheckOptions = {
   root: string;
@@ -33,7 +33,7 @@ export function findProblems({ root, items, packages, icons }: CheckOptions): st
   const unreadable = new Set<string>();
   const imports: { name: string; files: { path: string }[]; registryDependencies: string[] }[] = [];
 
-  for (const { item, type, kind, id, dir, files } of items) {
+  for (const { item, type, kind, base, id, dir, files } of items) {
     const err = (message: string) => errors.push(`${id}: ${message}`);
 
     if (item.name !== basename(dir)) err(`name must equal its folder name "${basename(dir)}"`);
@@ -49,6 +49,20 @@ export function findProblems({ root, items, packages, icons }: CheckOptions): st
     }
     if (NEEDS_DEMO.has(type) && !hasDemo(resolve(root, dir, "examples"))) {
       err(`missing demo in ${dir}/examples/`);
+    }
+
+    const examples = resolve(root, dir, "examples");
+    if (existsSync(examples)) {
+      for (const file of readdirSync(examples).filter((name) => name.endsWith(".vue"))) {
+        const source = readFileSync(resolve(examples, file), "utf8");
+        source.split("\n").forEach((line, i) => {
+          if (RELATIVE_ITEM_IMPORT.test(line)) {
+            err(
+              `${dir}/examples/${file}:${i + 1} import the item from "@sulaf/registry/${base}/${kind}/${item.name}", not ".."`,
+            );
+          }
+        });
+      }
     }
 
     const length = item.description?.length ?? 0;

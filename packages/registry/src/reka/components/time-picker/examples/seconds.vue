@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TimePickerProps } from "..";
+import type { TimePickerProps } from "@sulaf/registry/reka/components/time-picker";
 
 const props = withDefaults(defineProps<TimePickerProps>(), {
   modelValue: undefined,

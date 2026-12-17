@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { MoonIcon, SunIcon } from "@lucide/vue";
-
-import type { SwapAnimation } from "..";
+import type { SwapAnimation } from "@sulaf/registry/reka/components/swap";
 
 const animations: SwapAnimation[] = ["fade", "rotate", "flip", "scale"];
 </script>

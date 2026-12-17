@@ -45,7 +45,7 @@ export const NAVIGATION = {
     docs: { name: "Docs", href: "/docs/getting-started/introduction" },
     components: { name: "Components", href: "/docs/components" },
     composables: { name: "Composables", href: "/docs/composables" },
-    animation: { name: "Animation", href: "/docs/animation" },
+    utilities: { name: "Utilities", href: "/docs/utilities" },
   },
   /**
    * The first sidebar group. A page listed here leaves its content folder group.
@@ -60,7 +60,7 @@ export const NAVIGATION = {
       "/docs/getting-started/changelog",
       "/docs/components",
       "/docs/composables",
-      "/docs/animation",
+      "/docs/utilities",
     ],
     /** Files listed after the pages in the same group. */
     files: [
