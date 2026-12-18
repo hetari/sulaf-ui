@@ -286,6 +286,11 @@ const player = injectMediaPlayerContext();
 | `MediaPlayerStore`         | —     | The Video.js store of the player.            |
 | `MediaPlayerState`         | —     | A frozen copy of the state of the store.     |
 
+### Package exports
+
+::package-exports{item="reka/media-player"}
+::
+
 ## Examples
 
 ### HLS and quality

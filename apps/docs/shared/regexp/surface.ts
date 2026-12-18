@@ -63,3 +63,21 @@ export const DOCS_LINK_RE = createRegExp(
 
 /** `soon: true` in a page's front matter. */
 export const SOON_RE = createRegExp(exactly("soon: true").at.lineStart(), [multiline]);
+
+/**
+ * `::api-reference{item="..."}` or `::package-exports{item="..."}` with its closing line. The config
+ * replaces it with generated Markdown. Groups: the block name, the item id.
+ */
+export const REFERENCE_RE = createRegExp(
+  exactly(
+    "::",
+    anyOf("api-reference", "package-exports").grouped(),
+    '{item="',
+    oneOrMore(charNotIn('"')).grouped(),
+    '"}\n::',
+  ),
+  [global],
+);
+
+/** A word, such as a prop name. */
+export const NAME_RE = createRegExp(oneOrMore(anyOf(letter, digit, "_", "$")), [global]);

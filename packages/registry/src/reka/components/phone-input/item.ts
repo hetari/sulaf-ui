@@ -13,6 +13,8 @@ export default defineItem({
   },
   meta: {
     docs: {
+      whenToUse: ["Phone numbers from many countries, with a country list and validation."],
+      avoid: ["Other formatted text: use mask-input."],
       anatomy: `<PhoneInput>
   <PhoneInputCountrySelect />
   <PhoneInputField />

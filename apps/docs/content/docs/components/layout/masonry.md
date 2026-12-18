@@ -87,11 +87,8 @@ import { Masonry, MasonryItem } from "@/components/masonry";
 
 ### Package exports
 
-```typescript
-import { Masonry, MasonryItem } from "@/components/masonry";
-
-export type { MasonryGap, MasonryItemProps, MasonryProps } from "@/components/masonry";
-```
+::package-exports{item="reka/masonry"}
+::
 
 ## Examples
 

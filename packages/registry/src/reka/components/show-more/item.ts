@@ -8,6 +8,8 @@ export default defineItem({
     "Cuts long content to a set number of lines, with a button to show the rest, an optional fade and a height animation.",
   meta: {
     docs: {
+      whenToUse: ["Long content that shows a few lines first."],
+      avoid: ["Hiding all of the content behind a title: use the shadcn-vue Accordion."],
       anatomy: `<ShowMore>
   <ShowMoreItem value="item">
     <ShowMoreContent />

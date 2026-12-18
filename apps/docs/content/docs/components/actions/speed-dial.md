@@ -153,6 +153,11 @@ A round [Button](https://www.shadcn-vue.com/docs/components/button). Give it an 
 
 Text next to an action. It names the action for screen readers. Put it before the action for `top` and `bottom`. It takes `as`, `asChild`, and `class`.
 
+### Package exports
+
+::package-exports{item="reka/speed-dial"}
+::
+
 ## Examples
 
 The demos show a toast when you click an action. They use `toast` from `vue-sonner` and the shadcn-vue [Sonner](https://www.shadcn-vue.com/docs/components/sonner) `Toaster`. To run them in your app, install it with `npx shadcn-vue@latest add sonner`. The component itself does not need it.

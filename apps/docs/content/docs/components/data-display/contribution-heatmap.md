@@ -178,32 +178,8 @@ A swatch for each level. It takes `class`, `as`, and `asChild`.
 
 ### Package exports
 
-```typescript
-import {
-  Heatmap,
-  HeatmapCell,
-  HeatmapContent,
-  HeatmapFooter,
-  HeatmapGrid,
-  HeatmapHeader,
-  HeatmapLegend,
-  HeatmapMain,
-  HeatmapMonths,
-  HeatmapRow,
-  HeatmapWeekdays,
-} from "@/components/contribution-heatmap";
-import type {
-  HeatmapCellProp,
-  HeatmapCellProps,
-  HeatmapDataRootContext,
-  HeatmapEmits,
-  HeatmapLegendProps,
-  HeatmapMotionProps,
-  HeatmapPartProps,
-  HeatmapProps,
-  HeatmapWeekdaysProps,
-} from "@/components/contribution-heatmap";
-```
+::package-exports{item="reka/contribution-heatmap"}
+::
 
 ## Examples
 

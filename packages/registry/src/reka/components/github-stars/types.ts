@@ -4,8 +4,11 @@ import type { Color, PrimitiveProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
 export interface GitHubStarsProps extends PrimitiveProps {
+  /** GitHub owner to fetch from. */
   username?: string;
+  /** Repository to fetch. */
   repo?: string;
+  /** Fixed star count. No fetch. */
   value?: number;
   /** Seconds to wait before the count starts. @preview min=0 max=10 step=0.5 */
   delay?: number;
@@ -29,6 +32,7 @@ type NumberFlowProps = Omit<
 export interface GitHubStarsNumberProps extends /* @vue-ignore */ NumberFlowProps {
   /** `Intl.NumberFormat` options. Defaults to GitHub style: 3200 → 3.2k */
   format?: Format;
+  /** `Intl.NumberFormat` locales. */
   locales?: Intl.LocalesArgument;
 }
 
@@ -46,6 +50,7 @@ export interface GitHubStarsParticlesProps {
   /** Diameter in px. @preview min=0 max=5 step=1 */
   particlesSize?: number;
   /** @preview min=0 max=10 step=1 */
+  /** Number of particles. */
   particlesCount?: number;
   /** Travel distance in px. */
   particlesRadius?: number;

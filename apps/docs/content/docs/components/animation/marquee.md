@@ -88,11 +88,8 @@ import { Marquee } from "@/components/marquee";
 
 ### Package exports
 
-```typescript
-import { Marquee } from "@/components/marquee";
-
-export type { MarqueeOrientation, MarqueeProps } from "@/components/marquee";
-```
+::package-exports{item="reka/marquee"}
+::
 
 ## Examples
 

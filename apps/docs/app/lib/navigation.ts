@@ -58,6 +58,7 @@ export const NAVIGATION = {
     paths: [
       "/docs/getting-started/introduction",
       "/docs/getting-started/installation",
+      "/docs/getting-started/ai-agents",
       "/docs/getting-started/registries",
       "/docs/getting-started/changelog",
       ...SECTION_LIST.map(([slug]) => `/docs/${slug}`),

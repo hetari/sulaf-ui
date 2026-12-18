@@ -40,6 +40,7 @@ export type CropperOptions = {
   fixedCropArea?: boolean;
   /** How the image fills the cropper at a zoom of 1. */
   fit?: "contain" | "cover";
+  /** Turns off all input. */
   disabled?: boolean;
   /** Controlled crop area, in pixels of the cropper. Use with `v-model:crop`. */
   crop?: Rect;
@@ -51,6 +52,7 @@ export type CropperOptions = {
   maxHeight?: number;
   /** Controlled zoom. Use with `v-model:zoom`. */
   zoom?: number;
+  /** Zoom at start. */
   defaultZoom?: number;
   minZoom?: number;
   maxZoom?: number;
@@ -58,9 +60,11 @@ export type CropperOptions = {
   zoomStep?: number;
   /** Controlled rotation in degrees. Use with `v-model:rotation`. */
   rotation?: number;
+  /** Rotation at start. */
   defaultRotation?: number;
   /** Controlled flip. Use with `v-model:flip`. */
   flip?: Flip;
+  /** Flip at start. */
   defaultFlip?: Flip;
   /** Pixels that an arrow key moves the crop area. Shift moves ten times as far. */
   nudgeStep?: number;
@@ -77,8 +81,11 @@ export type CropperListeners = {
 export type CropperEmits = {
   /** The user or a method changed the crop area. */
   "update:crop": [crop: Rect];
+  /** The zoom changed. */
   "update:zoom": [zoom: number];
+  /** The rotation changed. */
   "update:rotation": [rotation: number];
+  /** The flip changed. */
   "update:flip": [flip: Flip];
   /** The result changed. Fires once the changes stop. */
   cropComplete: [data: CropData];
@@ -101,6 +108,7 @@ export type CropperFileProps = PrimitiveProps & {
 export type CropperSelectionProps = PrimitiveProps & { class?: HTMLAttributes["class"] };
 
 export type CropperHandleProps = SliderAreaThumbProps & {
+  /** Side or corner that the handle resizes. */
   position: HandlePosition;
   /** A drag just outside a corner handle rotates the image. */
   rotatable?: boolean;
@@ -108,11 +116,13 @@ export type CropperHandleProps = SliderAreaThumbProps & {
 };
 
 export type CropperRotateHandleProps = PrimitiveProps & {
+  /** Corner that the area sits on. */
   position: CornerPosition;
   class?: HTMLAttributes["class"];
 };
 
 export type CropperGridProps = PrimitiveProps & {
+  /** Direction of the two lines. */
   axis?: "horizontal" | "vertical";
   class?: HTMLAttributes["class"];
 };

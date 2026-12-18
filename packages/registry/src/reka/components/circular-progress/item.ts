@@ -7,6 +7,10 @@ export default defineItem({
   description: "A ring that shows how far a task is, or spins while the length is unknown.",
   meta: {
     docs: {
+      whenToUse: [
+        "The progress of a task as a ring. Set the value to null when the length is unknown.",
+      ],
+      avoid: ["A straight bar: use the shadcn-vue Progress."],
       anatomy: `<CircularProgress>
   <CircularProgressIndicator>
     <CircularProgressTrack />

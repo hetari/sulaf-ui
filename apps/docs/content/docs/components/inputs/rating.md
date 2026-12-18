@@ -87,11 +87,8 @@ import { Rating } from "@/components/rating";
 
 ### Package exports
 
-```typescript
-import { Rating } from "@/components/rating";
-
-export type { RatingEmits, RatingProps } from "@/components/rating";
-```
+::package-exports{item="reka/rating"}
+::
 
 ## Examples
 

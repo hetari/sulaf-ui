@@ -71,9 +71,10 @@ if (kind === "ui" || kind === "blocks" || kind === "components") {
     `${dir}/${Pascal}.vue`,
     `<script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import type { HTMLAttributes } from "vue";
 
-const props = defineProps<{ class?: HTMLAttributes["class"] }>();
+import type { ${Pascal}Props } from "./types";
+
+const props = defineProps<${Pascal}Props>();
 </script>
 
 <template>
@@ -83,8 +84,29 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
 </template>
 `,
   );
-  await put(`${dir}/index.ts`, `export { default as ${Pascal} } from "./${Pascal}.vue";\n`);
-  await put(`${dir}/item.ts`, item());
+  await put(
+    `${dir}/types.ts`,
+    `import type { HTMLAttributes } from "vue";
+
+// Comment each prop and event: the docs and the MCP server read them from here.
+export type ${Pascal}Props = {
+  class?: HTMLAttributes["class"];
+};
+`,
+  );
+  await put(
+    `${dir}/index.ts`,
+    `export { default as ${Pascal} } from "./${Pascal}.vue";\nexport type { ${Pascal}Props } from "./types";\n`,
+  );
+  await put(
+    `${dir}/item.ts`,
+    item(`
+  meta: {
+    docs: {
+      whenToUse: ["TODO: when to pick this item."],
+    },
+  },`),
+  );
   await put(
     `${dir}/${Pascal}.spec.ts`,
     `import { mount } from "@vue/test-utils";

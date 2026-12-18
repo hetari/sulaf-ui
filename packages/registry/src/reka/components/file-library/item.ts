@@ -7,6 +7,10 @@ export default defineItem({
   description: "Saved files for File Upload. Drag one back in and it is not uploaded again.",
   meta: {
     docs: {
+      whenToUse: [
+        "An add-on of file-upload that keeps uploaded files in the browser, so people can add them again.",
+      ],
+      avoid: ["On its own: it must be inside FileUpload."],
       anatomy: `<FileUpload>
   <FileUploadDropzone />
   <FileUploadPanel>

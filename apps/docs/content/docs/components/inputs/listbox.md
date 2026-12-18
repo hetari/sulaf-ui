@@ -148,28 +148,8 @@ The item shows a check mark when it is selected.
 
 ### Package exports
 
-```typescript
-import {
-  Listbox,
-  ListboxContent,
-  ListboxFilter,
-  ListboxGroup,
-  ListboxGroupLabel,
-  ListboxItem,
-} from "@/components/listbox";
-
-export type {
-  ListboxContentProps,
-  ListboxEmits,
-  ListboxFilterEmits,
-  ListboxFilterProps,
-  ListboxGroupLabelProps,
-  ListboxGroupProps,
-  ListboxItemEmits,
-  ListboxItemProps,
-  ListboxProps,
-} from "@/components/listbox";
-```
+::package-exports{item="reka/listbox"}
+::
 
 ## Accessibility
 

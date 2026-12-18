@@ -7,6 +7,7 @@ export default defineItem({
   description: "A list of key and value inputs with paste, validation and form support.",
   meta: {
     docs: {
+      whenToUse: ["A list of key and value pairs, such as environment variables or HTTP headers."],
       anatomy: `<KeyValue>
   <KeyValueList>
     <KeyValueItem>

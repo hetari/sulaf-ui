@@ -187,30 +187,8 @@ Shows a copy of the card or column while you drag it. Put it inside `Kanban`, on
 
 ### Package exports
 
-```typescript
-import {
-  Kanban,
-  KanbanBoard,
-  KanbanColumn,
-  KanbanColumnHandle,
-  KanbanItem,
-  KanbanItemHandle,
-  KanbanOverlay,
-} from "@/components/kanban";
-
-export type {
-  KanbanBoardProps,
-  KanbanColumnHandleProps,
-  KanbanColumnProps,
-  KanbanDragType,
-  KanbanItemHandleProps,
-  KanbanItemProps,
-  KanbanOverlayProps,
-  KanbanProps,
-  KanbanValue,
-  UniqueIdentifier,
-} from "@/components/kanban";
-```
+::package-exports{item="reka/kanban"}
+::
 
 ## Accessibility
 

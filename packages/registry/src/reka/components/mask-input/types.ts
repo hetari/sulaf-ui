@@ -69,7 +69,9 @@ export interface MaskInputProps {
   invalid?: boolean;
   /** Turns the mask off. The input works like a plain `Input`. */
   withoutMask?: boolean;
+  /** Placeholder when the input has no focus. */
   placeholder?: string;
+  /** Keyboard type. Each preset sets a default. */
   inputmode?: HTMLAttributes["inputmode"];
   /** Lowest value for the `percentage` preset. */
   min?: number | string;
@@ -77,13 +79,17 @@ export interface MaskInputProps {
   max?: number | string;
   /** Longest text. A pattern with `#` sets it from the pattern. */
   maxlength?: number;
+  /** Blocks editing. */
   disabled?: boolean;
+  /** Shows the value and blocks editing. */
   readonly?: boolean;
+  /** Marks the input as required in a form. */
   required?: boolean;
   class?: HTMLAttributes["class"];
 }
 
 export type MaskInputEmits = {
+  /** The text changed. */
   "update:modelValue": [masked: string];
   /** The text changed. `unmasked` has no mask characters. */
   valueChange: [masked: string, unmasked: string];

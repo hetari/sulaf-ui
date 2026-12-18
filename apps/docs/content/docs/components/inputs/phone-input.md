@@ -183,39 +183,8 @@ An emoji flag. Some systems, such as Windows, show two letters in place of it.
 
 The `phoneInput…Variants` names are the class variants of the parts.
 
-```typescript
-import {
-  PhoneFieldCountryFlag,
-  PhoneInput,
-  PhoneInputClear,
-  PhoneInputCountrySelect,
-  PhoneInputField,
-  buildCountryOptions,
-  getPhoneValidationState,
-  parsePhone,
-  phoneInputClearVariants,
-  phoneInputCountrySelectVariants,
-  phoneInputFieldVariants,
-  phoneInputVariants,
-  validatePhoneNumber,
-} from "@/components/phone-input";
-
-export type {
-  CountryCode,
-  CountryOption,
-  PhoneFieldCountryFlagProps,
-  PhoneFormat,
-  PhoneInputClearProps,
-  PhoneInputCountrySelectProps,
-  PhoneInputEmits,
-  PhoneInputFieldProps,
-  PhoneInputProps,
-  PhoneInputVariant,
-  PhoneValidationError,
-  PhoneValidationResult,
-  PhoneValidationState,
-} from "@/components/phone-input";
-```
+::package-exports{item="reka/phone-input"}
+::
 
 ## Examples
 

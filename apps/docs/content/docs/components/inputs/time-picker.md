@@ -258,47 +258,8 @@ One value in a column.
 
 ### Package exports
 
-```typescript
-import {
-  TimePicker,
-  TimePickerClear,
-  TimePickerColumn,
-  TimePickerContent,
-  TimePickerHour,
-  TimePickerInputGroup,
-  TimePickerLabel,
-  TimePickerMinute,
-  TimePickerPeriod,
-  TimePickerSecond,
-  TimePickerTrigger,
-  useTimePickerContext,
-} from "@/components/time-picker";
-
-export type {
-  TimePickerClearProps,
-  TimePickerColumnEmits,
-  TimePickerColumnItem,
-  TimePickerColumnProps,
-  TimePickerContentEmits,
-  TimePickerContentProps,
-  TimePickerEmits,
-  TimePickerGroupClickAction,
-  TimePickerHourCycle,
-  TimePickerHourProps,
-  TimePickerInputGroupProps,
-  TimePickerLabelProps,
-  TimePickerMinuteProps,
-  TimePickerPart,
-  TimePickerPartProps,
-  TimePickerPeriodProps,
-  TimePickerPeriodValue,
-  TimePickerProps,
-  TimePickerRootContext,
-  TimePickerSecondProps,
-  TimePickerTriggerProps,
-  TimePickerValue,
-} from "@/components/time-picker";
-```
+::package-exports{item="reka/time-picker"}
+::
 
 ## Examples
 

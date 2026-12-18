@@ -123,26 +123,8 @@ The text in the middle. It shows the percent, and nothing while indeterminate. T
 
 ### Package exports
 
-```typescript
-import {
-  CircularProgress,
-  CircularProgressCombined,
-  CircularProgressIndicator,
-  CircularProgressRange,
-  CircularProgressTrack,
-  CircularProgressValueText,
-} from "@/components/circular-progress";
-
-export type {
-  CircularProgressCombinedProps,
-  CircularProgressEmits,
-  CircularProgressIndicatorProps,
-  CircularProgressProps,
-  CircularProgressRangeProps,
-  CircularProgressTrackProps,
-  CircularProgressValueTextProps,
-} from "@/components/circular-progress";
-```
+::package-exports{item="reka/circular-progress"}
+::
 
 ## Examples
 

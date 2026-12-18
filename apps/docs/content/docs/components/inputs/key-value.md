@@ -156,32 +156,8 @@ A key is an error when it is empty and its value is not, when it repeats another
 
 ### Package exports
 
-```typescript
-import {
-  KeyValue,
-  KeyValueAdd,
-  KeyValueError,
-  KeyValueItem,
-  KeyValueKeyInput,
-  KeyValueList,
-  KeyValueRemove,
-  KeyValueValueInput,
-  createKeyValuePair,
-  parsePairs,
-} from "@/components/key-value";
-
-export type {
-  KeyValueButtonProps,
-  KeyValueErrorProps,
-  KeyValueErrors,
-  KeyValueInputProps,
-  KeyValueItemProps,
-  KeyValueListProps,
-  KeyValuePair,
-  KeyValueProps,
-  KeyValueValidator,
-} from "@/components/key-value";
-```
+::package-exports{item="reka/key-value"}
+::
 
 ## Accessibility
 

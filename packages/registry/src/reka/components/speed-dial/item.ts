@@ -8,6 +8,10 @@ export default defineItem({
     "A floating action button that opens a set of actions with a staggered animation. Opens on click or hover, in any direction.",
   meta: {
     docs: {
+      whenToUse: [
+        "A floating button that opens the few main actions of a screen, such as share, copy and like.",
+      ],
+      avoid: ["Actions that depend on a selection: use action-bar."],
       anatomy: `<SpeedDial>
   <SpeedDialContent>
     <SpeedDialItem>

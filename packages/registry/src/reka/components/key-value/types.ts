@@ -23,9 +23,13 @@ export type KeyValueProps = PrimitiveProps &
     trim?: boolean;
     /** Remove matching quotes around a pasted key or value. */
     stripQuotes?: boolean;
+    /** Returns an error message for a key, or nothing if it is valid. */
     validateKey?: KeyValueValidator;
+    /** Returns an error message for a value, or nothing if it is valid. */
     validateValue?: KeyValueValidator;
+    /** Blocks all changes. */
     disabled?: boolean;
+    /** Shows the pairs and blocks changes. */
     readonly?: boolean;
     /** Name sent with the form. The value is a JSON array of `{ key, value }`. */
     name?: string;
@@ -41,6 +45,8 @@ export type KeyValueInputProps = WithClass;
 export type KeyValueErrorProps = PrimitiveProps & WithClass & { field: "key" | "value" };
 export type KeyValueButtonProps = PrimitiveProps &
   WithClass & {
+    /** Style of the button. */
     variant?: ButtonVariants["variant"];
+    /** Size of the button. */
     size?: ButtonVariants["size"];
   };

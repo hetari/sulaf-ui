@@ -178,40 +178,8 @@ Call it in a part inside `FloatingPanel`. It returns `stage`, `setStage()`, `rec
 
 ### Package exports
 
-```typescript
-import {
-  FloatingPanel,
-  FloatingPanelBody,
-  FloatingPanelClose,
-  FloatingPanelContent,
-  FloatingPanelHeader,
-  FloatingPanelMaximize,
-  FloatingPanelMinimize,
-  FloatingPanelOutlet,
-  FloatingPanelTitle,
-  FloatingPanelTrigger,
-  useFloatingPanel,
-} from "@/components/floating-panel";
-
-export type {
-  FloatingPanelBodyProps,
-  FloatingPanelButtonProps,
-  FloatingPanelCloseProps,
-  FloatingPanelContentProps,
-  FloatingPanelContext,
-  FloatingPanelEdge,
-  FloatingPanelEmits,
-  FloatingPanelHeaderProps,
-  FloatingPanelPoint,
-  FloatingPanelProps,
-  FloatingPanelRect,
-  FloatingPanelSize,
-  FloatingPanelStage,
-  FloatingPanelState,
-  FloatingPanelTitleProps,
-  FloatingPanelTriggerProps,
-} from "@/components/floating-panel";
-```
+::package-exports{item="reka/floating-panel"}
+::
 
 ## Examples
 

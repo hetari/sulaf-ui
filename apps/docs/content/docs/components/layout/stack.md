@@ -99,17 +99,8 @@ A card with a border and padding. It takes `as`, `asChild`, and `class`. Use you
 
 ### Package exports
 
-```typescript
-import { Stack, StackItem, useStackRootContext } from "@/components/stack";
-
-export type {
-  StackEmits,
-  StackItemProps,
-  StackProps,
-  StackRootContext,
-  StackSide,
-} from "@/components/stack";
-```
+::package-exports{item="reka/stack"}
+::
 
 ## Examples
 

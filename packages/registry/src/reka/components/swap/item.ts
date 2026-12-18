@@ -8,6 +8,9 @@ export default defineItem({
     "Swaps between two states on click or hover, with fade, rotate, flip and scale animations.",
   meta: {
     docs: {
+      whenToUse: [
+        "An icon that toggles between two states, such as sun and moon, or copy and check.",
+      ],
       anatomy: `<Swap>
   <SwapOn />
   <SwapOff />

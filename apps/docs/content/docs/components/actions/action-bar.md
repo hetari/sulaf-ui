@@ -179,31 +179,8 @@ Call it in a component inside `ActionBar`. It returns `orientation` as a ref, an
 
 ### Package exports
 
-```typescript
-import {
-  ActionBar,
-  ActionBarClose,
-  ActionBarGroup,
-  ActionBarItem,
-  ActionBarSelection,
-  ActionBarSeparator,
-  useActionBar,
-} from "@/components/action-bar";
-
-export type {
-  ActionBarAlign,
-  ActionBarCloseProps,
-  ActionBarContext,
-  ActionBarEmits,
-  ActionBarGroupProps,
-  ActionBarItemEmits,
-  ActionBarItemProps,
-  ActionBarProps,
-  ActionBarSelectionProps,
-  ActionBarSeparatorProps,
-  ActionBarSide,
-} from "@/components/action-bar";
-```
+::package-exports{item="reka/action-bar"}
+::
 
 ## Examples
 

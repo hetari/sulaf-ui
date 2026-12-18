@@ -61,7 +61,9 @@ export type QrCodeDownloadProps = PrimitiveProps & {
    * @preview min=256 max=2048 step=128
    */
   resolution?: number;
+  /** Button style. */
   variant?: ButtonVariants["variant"];
+  /** Button size. */
   size?: ButtonVariants["size"];
   class?: HTMLAttributes["class"];
 };

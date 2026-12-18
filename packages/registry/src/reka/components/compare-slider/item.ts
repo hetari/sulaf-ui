@@ -8,6 +8,7 @@ export default defineItem({
     "Compare two images or blocks with a draggable divider, horizontal or vertical, in LTR and RTL.",
   meta: {
     docs: {
+      whenToUse: ["Before and after photos, or two designs on top of each other."],
       anatomy: `<CompareSlider>
   <CompareSliderBefore>
     <CompareSliderLabel />

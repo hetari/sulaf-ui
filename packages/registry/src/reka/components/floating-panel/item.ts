@@ -7,6 +7,10 @@ export default defineItem({
   description: "A window over the page that the user can drag, resize, minimize and maximize.",
   meta: {
     docs: {
+      whenToUse: [
+        "A tool that stays open while the user works in the page, such as an inspector, notes or a chat.",
+      ],
+      avoid: ["A question or form that must be finished first: use the shadcn-vue Dialog."],
       anatomy: `<FloatingPanel>
   <FloatingPanelTrigger />
   <FloatingPanelContent>

@@ -8,6 +8,14 @@ export default defineItem({
     "A floating bar at the top or bottom of the viewport with actions for the selected items.",
   meta: {
     docs: {
+      whenToUse: [
+        "Actions for the items a user selected in a list, a table or a file view.",
+        "A bar for unsaved changes.",
+      ],
+      avoid: [
+        "Actions for selected text: use selection-toolbar.",
+        "The main actions of a screen: use speed-dial.",
+      ],
       anatomy: `<ActionBar>
   <ActionBarSelection>
     <ActionBarSeparator />

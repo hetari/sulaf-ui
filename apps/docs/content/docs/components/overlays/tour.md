@@ -238,38 +238,8 @@ Call it in a component inside `Tour`, to build your own controls.
 
 ### Package exports
 
-```typescript
-import {
-  Tour,
-  TourArrow,
-  TourClose,
-  TourDescription,
-  TourFooter,
-  TourHeader,
-  TourNext,
-  TourPrev,
-  TourSkip,
-  TourSpotlight,
-  TourSpotlightRing,
-  TourStep,
-  TourStepCounter,
-  TourTitle,
-  useTour,
-} from "@/components/tour";
-
-export type {
-  TourArrowProps,
-  TourButtonProps,
-  TourEmits,
-  TourPartProps,
-  TourProps,
-  TourSpotlightProps,
-  TourSpotlightRingProps,
-  TourStepEmits,
-  TourStepProps,
-  TourTarget,
-} from "@/components/tour";
-```
+::package-exports{item="reka/tour"}
+::
 
 ## Examples
 

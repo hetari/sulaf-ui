@@ -7,21 +7,25 @@
  * - a category with no items has a `soon: true` page (`pnpm docs:sync` adds it);
  * - a family folder sits in a category, has an `index.md` overview and two or more item pages;
  * - every `/docs/...` link in a page goes to a page that exists;
+ * - prop tables match the source of the item, and every part and Sulaf prop is named on the page;
  * - every item stylesheet is imported by the docs stylesheet, so its demos render.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
+import type { ItemApi } from "../../../packages/registry/scripts/agent-schema";
 import { fromRoot } from "../shared/from-root";
 import {
   DOCS_LINK_RE,
   FRONTMATTER_ITEM_RE,
   INSTALL_TABS_RE,
+  REFERENCE_RE,
   SOON_RE,
 } from "../shared/regexp/surface";
 import { REGISTRY_DIST, REGISTRY_SRC } from "../shared/repo-paths";
 import { CATEGORIES, PAGE_TYPES, SECTIONS, sectionOf } from "../shared/taxonomy";
 import { listPages, pagePath, stripOrder } from "../shared/utils/content-pages";
+import { referenceProblems } from "../shared/utils/item-reference";
 
 const path = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
 
@@ -29,6 +33,9 @@ type IndexEntry = { id: string; type: string; categories?: string[] };
 const index = JSON.parse(
   readFileSync(fromRoot(`${REGISTRY_DIST}/r/index.json`), "utf8"),
 ) as IndexEntry[];
+const apis = JSON.parse(
+  readFileSync(fromRoot(`${REGISTRY_DIST}/docs/item-api.json`), "utf8"),
+) as Record<string, ItemApi>;
 const byId = new Map(index.map((entry) => [entry.id, entry]));
 
 // Pages name items by id: `reka/<name>`, or `<name>` for a shared item.
@@ -111,6 +118,13 @@ for (const file of files) {
     if (!need.has(item)) errors.push(`${file}: item "${item}" does not exist in the registry`);
     if (pages.has(item)) errors.push(`${file}: item "${item}" already has a page`);
     pages.set(item, file);
+  }
+
+  for (const problem of referenceProblems(source, [...items], apis)) {
+    errors.push(`${file}: ${problem}`);
+  }
+  for (const match of source.matchAll(REFERENCE_RE)) {
+    if (!byId.has(match[2]!)) errors.push(`${file}: ::${match[1]} of "${match[2]}", not an item`);
   }
 
   for (const match of source.matchAll(DOCS_LINK_RE)) {

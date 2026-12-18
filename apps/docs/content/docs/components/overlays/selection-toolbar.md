@@ -134,23 +134,8 @@ Call it in a part inside `SelectionToolbar`. It returns `selectedText`, `open` a
 
 ### Package exports
 
-```typescript
-import {
-  SelectionToolbar,
-  SelectionToolbarItem,
-  SelectionToolbarSeparator,
-  useSelectionToolbar,
-} from "@/components/selection-toolbar";
-
-export type {
-  SelectionCommand,
-  SelectionToolbarEmits,
-  SelectionToolbarItemEmits,
-  SelectionToolbarItemProps,
-  SelectionToolbarProps,
-  SelectionToolbarSeparatorProps,
-} from "@/components/selection-toolbar";
-```
+::package-exports{item="reka/selection-toolbar"}
+::
 
 ## Examples
 

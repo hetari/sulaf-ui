@@ -73,13 +73,5 @@ useGithub(options);
 
 Import the composable by name. Nuxt does not auto-import this file, because it is in a subfolder.
 
-```typescript
-import type {
-  GitHubContributionDay,
-  GitHubContributionsResponse,
-  GitHubProfile,
-  GitHubRepo,
-  UseGithubOptions,
-} from "@/composables/use-github";
-import { useGithub } from "@/composables/use-github/useGithub";
-```
+::package-exports{item="use-github"}
+::

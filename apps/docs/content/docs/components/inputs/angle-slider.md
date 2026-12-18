@@ -141,24 +141,8 @@ The default slot gives `modelValue`, so you can format the text.
 
 ### Package exports
 
-```typescript
-import {
-  AngleSlider,
-  AngleSliderRange,
-  AngleSliderThumb,
-  AngleSliderTrack,
-  AngleSliderValue,
-} from "@/components/angle-slider";
-
-export type {
-  AngleSliderEmits,
-  AngleSliderProps,
-  AngleSliderRangeProps,
-  AngleSliderThumbProps,
-  AngleSliderTrackProps,
-  AngleSliderValueProps,
-} from "@/components/angle-slider";
-```
+::package-exports{item="reka/angle-slider"}
+::
 
 ## Examples
 

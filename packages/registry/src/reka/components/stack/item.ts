@@ -8,6 +8,8 @@ export default defineItem({
     "Items piled on top of each other that fan out into a list on hover, like stacked toasts.",
   meta: {
     docs: {
+      whenToUse: ["Notifications or a short list that stays small until the user looks at it."],
+      avoid: ["Long lists: every item is in the page."],
       anatomy: `<Stack>
   <StackItem />
 </Stack>`,

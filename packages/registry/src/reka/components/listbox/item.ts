@@ -7,6 +7,8 @@ export default defineItem({
   description: "A keyboard-navigable list of options with single or multiple selection.",
   meta: {
     docs: {
+      whenToUse: ["The options are always visible, such as a list of channels."],
+      avoid: ["A list in a popup: use the shadcn-vue Select, or autocomplete to search it."],
       anatomy: `<Listbox>
   <ListboxFilter />
   <ListboxContent>

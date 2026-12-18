@@ -7,6 +7,10 @@ export default defineItem({
   description: "A drag and drop board that moves cards between columns and reorders the columns.",
   meta: {
     docs: {
+      whenToUse: [
+        "Cards that move between columns, such as tasks by status, and columns that reorder.",
+      ],
+      avoid: ["Reordering one list: use sortable."],
       anatomy: `<Kanban>
   <KanbanBoard>
     <KanbanColumn>

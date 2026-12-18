@@ -8,6 +8,8 @@ export default defineItem({
     "A floating toolbar that appears on text selection with formatting and utility actions.",
   meta: {
     docs: {
+      whenToUse: ["Formatting, copy and other actions on text that the user selects."],
+      avoid: ["Actions for selected rows or cards: use action-bar."],
       anatomy: `<SelectionToolbar>
   <SelectionToolbarItem />
   <SelectionToolbarSeparator />

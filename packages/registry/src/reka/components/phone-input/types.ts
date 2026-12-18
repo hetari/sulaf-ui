@@ -5,6 +5,7 @@ import type { PopoverContentProps, PopoverRootProps, PrimitiveProps } from "reka
 import type { ComputedRef, HTMLAttributes, Ref } from "vue";
 
 export type PhoneFieldCountryFlagProps = {
+  /** Country of the flag. */
   countryCode: CountryCode;
   /** Name of the flag for screen readers. Without it, the flag is decoration. */
   alt?: string;
@@ -60,8 +61,11 @@ export interface PhoneInputProps {
   defaultCountry?: CountryCode;
   /** Countries in the list. All countries when empty. */
   countries?: CountryOption[];
+  /** Turns off every part. */
   disabled?: boolean;
+  /** Colors of the field. */
   variant?: PhoneInputVariant;
+  /** Placeholder of the field. */
   placeholder?: string;
   /** How the field writes the number when it loses focus. */
   format?: PhoneFormat;
@@ -69,7 +73,9 @@ export interface PhoneInputProps {
   locale?: string;
   /** Name of the input, for forms. */
   name?: string;
+  /** Marks the input as required. */
   required?: boolean;
+  /** Autocomplete hint of the input. */
   autocomplete?: string;
   /** Select the country of a number that starts with `+` or `00`. */
   autoDetectCountry?: boolean;

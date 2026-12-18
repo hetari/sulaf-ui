@@ -31,6 +31,7 @@ export interface ActionBarProps extends ToolbarRootProps {
 }
 
 export type ActionBarEmits = {
+  /** An item, the close button, or `Escape` closed it. */
   "update:open": [open: boolean];
   /** Call `event.preventDefault()` to keep the bar open. */
   escapeKeyDown: [event: KeyboardEvent];
@@ -45,7 +46,9 @@ export interface ActionBarGroupProps extends PrimitiveProps {
 }
 
 export interface ActionBarItemProps extends ToolbarButtonProps {
+  /** Style of the button. */
   variant?: ButtonVariants["variant"];
+  /** Size of the button. */
   size?: ButtonVariants["size"];
   class?: HTMLAttributes["class"];
 }
@@ -56,7 +59,9 @@ export type ActionBarItemEmits = {
 };
 
 export interface ActionBarCloseProps extends ToolbarButtonProps {
+  /** Style of the button. */
   variant?: ButtonVariants["variant"];
+  /** Size of the button. */
   size?: ButtonVariants["size"];
   class?: HTMLAttributes["class"];
 }

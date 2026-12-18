@@ -15,6 +15,7 @@ export interface SpeedDialProps extends PrimitiveProps {
   activationMode?: SpeedDialActivationMode;
   /** Milliseconds before a hover opens the dial. @preview min=0 max=1000 step=50 */
   delay?: number;
+  /** Stops the dial from opening. */
   disabled?: boolean;
   /** Turns all animation off. Reduced motion is followed even when this is `false`. */
   disableAnimation?: boolean;
@@ -26,8 +27,11 @@ export type SpeedDialEmits = {
 };
 
 export interface SpeedDialTriggerProps extends PrimitiveProps {
+  /** Button style. */
   variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+  /** Button size. */
   size?: "default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg";
+  /** Disables only the trigger. */
   disabled?: boolean;
   class?: HTMLAttributes["class"];
 }
@@ -47,8 +51,11 @@ export interface SpeedDialItemProps extends PrimitiveProps {
 }
 
 export interface SpeedDialActionProps extends PrimitiveProps {
+  /** Button style. */
   variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+  /** Button size. */
   size?: "default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg";
+  /** Disables only the action. */
   disabled?: boolean;
   class?: HTMLAttributes["class"];
 }

@@ -8,6 +8,11 @@ export default defineItem({
     "An editable data grid with virtual rows and columns, keyboard navigation, copy and paste, undo and search.",
   meta: {
     docs: {
+      whenToUse: [
+        "People edit a table like a spreadsheet, with copy and paste, undo and keyboard control.",
+        "Thousands of rows: only the rows and columns on screen are rendered.",
+      ],
+      avoid: ["A table that people only read or sort: use the shadcn-vue Data Table."],
       anatomy: `<DataGrid />`,
       dataAttributes: [
         { part: "DataGrid", name: "data-slot", values: "data-grid" },

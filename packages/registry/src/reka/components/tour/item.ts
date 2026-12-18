@@ -8,6 +8,8 @@ export default defineItem({
     "A guided tour that highlights elements and walks users through them, one step at a time.",
   meta: {
     docs: {
+      whenToUse: ["Showing new users around, or announcing a feature, one element at a time."],
+      avoid: ["A hint on one element: use the shadcn-vue Tooltip or Popover."],
       anatomy: `<Tour>
   <TourSpotlight />
   <TourSpotlightRing />

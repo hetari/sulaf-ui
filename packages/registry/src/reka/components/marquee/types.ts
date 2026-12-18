@@ -5,6 +5,7 @@ export type MarqueeOrientation = "horizontal" | "vertical";
 
 // `asChild` is left out: the root renders several copies of the slot, so it needs its own element.
 export interface MarqueeProps extends Pick<PrimitiveProps, "as"> {
+  /** Direction of the loop. A vertical marquee needs a height, such as `h-64`. */
   orientation?: MarqueeOrientation;
   /** Moves the other way: right or down. */
   reverse?: boolean;
@@ -12,7 +13,9 @@ export interface MarqueeProps extends Pick<PrimitiveProps, "as"> {
   speed?: number;
   /** Space between items, in pixels. @preview min=0 max=64 */
   gap?: number;
+  /** Slows to a stop while the pointer is over the root. */
   pauseOnHover?: boolean;
+  /** Slows the loop to a stop. */
   paused?: boolean;
   /** Fades both ends. */
   fade?: boolean;

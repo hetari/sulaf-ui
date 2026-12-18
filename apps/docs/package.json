@@ -22,6 +22,7 @@
     "@nuxt/fonts": "catalog:",
     "@nuxt/image": "catalog:",
     "@nuxtjs/color-mode": "catalog:",
+    "@nuxtjs/mcp-toolkit": "catalog:",
     "@sulaf/registry": "workspace:*",
     "@sulaf/ui": "workspace:*",
     "@tailwindcss/vite": "catalog:",
@@ -46,13 +47,14 @@
     "vue": "catalog:",
     "vue-router": "catalog:",
     "vue-sonner": "catalog:",
-    "zod": "catalog:"
+    "zod": "catalog:docs"
   },
   "devDependencies": {
     "@nuxt/a11y": "catalog:",
     "@nuxt/hints": "catalog:",
     "@nuxt/kit": "catalog:",
     "@tailwindcss/typography": "catalog:",
+    "shadcn-vue": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "vue-tsc": "catalog:"

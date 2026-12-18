@@ -242,21 +242,5 @@ Injected by `GitHubStars` (`useGitHubStarsContext`).
 
 ### Package exports
 
-```typescript
-import {
-  GitHubStars,
-  GitHubStarsNumber,
-  GitHubStarsIcon,
-  GitHubStarsParticles,
-  GitHubStarsLogo,
-  useGitHubStarsContext,
-  useGitHubStarsProvider,
-} from "@/components/github-stars";
-import type {
-  GitHubStarsContext,
-  GitHubStarsIconProps,
-  GitHubStarsNumberProps,
-  GitHubStarsParticlesProps,
-  GitHubStarsProps,
-} from "@/components/github-stars";
-```
+::package-exports{item="reka/github-stars"}
+::

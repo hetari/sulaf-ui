@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,6 +14,7 @@ import { REKA_UI_CHUNK_RE, VUE_VENDOR_CHUNK_RE } from "./shared/regexp/path";
 import { INSTALL_TABS_RE } from "./shared/regexp/surface";
 import { REGISTRY_DIST, REGISTRY_SRC, UI_SRC } from "./shared/repo-paths";
 import { flatRedirects } from "./shared/utils/content-pages";
+import { expandReferences } from "./shared/utils/item-reference";
 
 /** The `sources` options take paths from this app, not absolute ones. */
 const fromApp = (path: string) => `../../${path}`;
@@ -60,6 +61,15 @@ const DEMO_KINDS = ["ui", "blocks", "components", "hooks", "lib", "styles"];
 const REGISTRY_URL_PLACEHOLDER = "<NUXT_PUBLIC_REGISTRY_URL>";
 const registryUrl =
   process.env.NUXT_PUBLIC_REGISTRY_URL || process.env.SULAF_REGISTRY_URL || "https://sulaf.dev/r";
+
+/** The site itself. The MCP server and the agent pages are on the same host as the registry. */
+const siteUrl = process.env.NUXT_SITE_URL || new URL(registryUrl).origin;
+const SITE_URL_PLACEHOLDER = "<NUXT_SITE_URL>";
+const AI_PAGE = "/docs/getting-started/ai-agents";
+
+/** Markdown that the registry build generates from the source of each item. */
+const referenceFile = fromRoot(`${REGISTRY_DIST}/docs/item-reference.json`);
+const references = existsSync(referenceFile) ? readFileSync(referenceFile, "utf8") : "{}";
 
 const LLMS_DESCRIPTION =
   "Vue and Nuxt components, blocks, hooks and themes you install with the shadcn-vue CLI.";
@@ -110,6 +120,7 @@ export default defineNuxtConfig({
     "nuxt-og-image",
     "@nuxt/content",
     "nuxt-llms",
+    "@nuxtjs/mcp-toolkit",
     "nuxt-shiki",
     "@nuxt/fonts",
     "@nuxt/image",
@@ -350,6 +361,9 @@ export default defineNuxtConfig({
           // headings inside MDC blocks (doc-tabs, steps, …)
           searchDepth: 4,
         },
+        // Content keeps a parsed page until the page or these options change. Generated text comes
+        // from outside the page, so a change there must count too. Content ignores the key.
+        ...{ generated: createHash("md5").update(references).update(registryUrl).digest("hex") },
       },
     },
     experimental: { sqliteConnector: "better-sqlite3" },
@@ -357,11 +371,23 @@ export default defineNuxtConfig({
 
   // /llms.txt and /llms-full.txt, built from the docs pages.
   llms: {
-    domain: process.env.NUXT_SITE_URL || new URL(registryUrl).origin,
+    domain: siteUrl,
     title: "Sulaf",
     description: LLMS_DESCRIPTION,
     full: { title: "Sulaf – Full Documentation", description: LLMS_DESCRIPTION },
     sections: [
+      {
+        title: "Item reference",
+        description:
+          "One page per item: install command, the API read from the source, an example.",
+        links: [
+          {
+            title: "All items",
+            description: "Links to every page",
+            href: `${siteUrl}/md/index.md`,
+          },
+        ],
+      },
       {
         title: "Contact",
         description: "Social networks",
@@ -373,7 +399,25 @@ export default defineNuxtConfig({
     ],
   },
 
+  // The MCP server at /mcp. Its tools are in `server/mcp/`. It reads the same build as the registry
+  // and the docs, so an agent cannot get the API of another release.
+  mcp: {
+    name: "sulaf",
+    version: DOCS_VERSION,
+    description: LLMS_DESCRIPTION,
+    browserRedirect: AI_PAGE,
+    instructions: `Sulaf is a shadcn-vue registry for Vue 3 and Nuxt. Its items are source code that the shadcn-vue CLI copies into a project; there is no npm package to import.
+
+1. Before you write UI by hand, call search-items with the need.
+2. Call get-item before you use an item. Use only the props, events, slots and exports it lists.
+3. Install with the command from get-item. Never paste the source, and never edit files in components/ui.
+4. If no item fits, use shadcn-vue.`,
+  },
+
   nitro: {
+    // The MCP tools get the request with `useEvent()`.
+    experimental: { asyncContext: true },
+    serverAssets: [{ baseName: "registry", dir: fromRoot(`${REGISTRY_DIST}/docs`) }],
     alias: {
       "@vue/compiler-sfc": compilerSfcEsmBrowser,
     },
@@ -422,6 +466,8 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       routes: ["/"],
+      // The MCP routes need a live server, and their links are on a docs page.
+      ignore: ["/mcp"],
       failOnError: false,
       autoSubfolderIndex: false,
     },
@@ -468,13 +514,14 @@ export default defineNuxtConfig({
     "content:file:beforeParse"({ file }) {
       if (!file.path?.endsWith(".md")) return;
       // The install command is real Markdown, so Copy Page, llms.txt and search have it too.
-      file.body = file.body
+      file.body = expandReferences(file.body, JSON.parse(references))
         .replace(
           INSTALL_TABS_RE,
           (_match, line: string, item: string) =>
             `${line}\n\`\`\`bash\nnpx shadcn-vue@latest add ${registryUrl}/${item}.json\n\`\`\``,
         )
-        .replaceAll(REGISTRY_URL_PLACEHOLDER, registryUrl);
+        .replaceAll(REGISTRY_URL_PLACEHOLDER, registryUrl)
+        .replaceAll(SITE_URL_PLACEHOLDER, siteUrl);
     },
     "content:file:afterParse"({ file, content }) {
       if (file.path?.endsWith(".md")) {

@@ -3,7 +3,9 @@ import { writeFile } from "node:fs/promises";
 import { execa } from "execa";
 import { resolve } from "pathe";
 
+import { readApis, readPrimitives } from "./api";
 import { emitAgentFiles } from "./emit-agent-files";
+import { createExampleReader } from "./examples";
 import { loadItems, root } from "./load";
 import { stageRegistry } from "./staging";
 
@@ -61,4 +63,14 @@ await writeFile(
     items: built.map(({ entry, loaded }) => ({ ...entry, name: loaded.id })),
   }),
 );
-await emitAgentFiles(items, resolve(root, "dist"), baseUrl);
+
+// Last, because it loads the types of every item. In dev, the registry is already served by now.
+const apis = readApis(items);
+await emitAgentFiles({
+  items,
+  distDir: resolve(root, "dist"),
+  baseUrl,
+  apis,
+  examplesOf: createExampleReader(items, apis, readPrimitives()),
+  dependencies: new Map(built.map(({ entry, loaded }) => [loaded.id, entry])),
+});

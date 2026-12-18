@@ -8,6 +8,8 @@ export default defineItem({
     "An input that formats what the user types with a pattern, such as a phone number, a date or a card number.",
   meta: {
     docs: {
+      whenToUse: ["Text with one fixed format, such as a date or a card number."],
+      avoid: ["Phone numbers from many countries: use phone-input."],
       anatomy: `<MaskInput />`,
       dataAttributes: [
         { part: "MaskInput", name: "data-slot", values: "mask-input" },

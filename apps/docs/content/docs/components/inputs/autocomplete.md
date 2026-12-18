@@ -155,29 +155,8 @@ The buttons have the names `Clear` and `Toggle autocomplete options`. Set `aria-
 
 ### Package exports
 
-```typescript
-import {
-  Autocomplete,
-  AutocompleteClear,
-  AutocompleteContent,
-  AutocompleteControl,
-  AutocompleteEmpty,
-  AutocompleteGroup,
-  AutocompleteInput,
-  AutocompleteItem,
-  AutocompleteLabel,
-  AutocompleteList,
-  AutocompleteLoading,
-  AutocompleteTrigger,
-  useAutocompleteContext,
-} from "@/components/autocomplete";
-
-export type {
-  AutocompleteContext,
-  AutocompleteEmits,
-  AutocompleteProps,
-} from "@/components/autocomplete";
-```
+::package-exports{item="reka/autocomplete"}
+::
 
 ## Examples
 

@@ -266,6 +266,7 @@ export type DataGridBaseProps<TData extends RowData = AnyRow> = DataGridStylePro
 /** Props of every menu that opens from a button. */
 export type DataGridMenuProps = DataGridBaseProps &
   Pick<PopoverContentProps, "align" | "side" | "sideOffset"> & {
+    /** Blocks the menu. */
     disabled?: boolean;
   };
 

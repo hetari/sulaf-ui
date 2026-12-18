@@ -7,6 +7,7 @@ export default defineItem({
   description: "A star rating input with half values, keyboard support and an animated pop.",
   meta: {
     docs: {
+      whenToUse: ["A score with stars, such as in reviews and feedback forms."],
       anatomy: `<Rating />`,
       dataAttributes: [
         { part: "Rating", name: "data-slot", values: "rating" },

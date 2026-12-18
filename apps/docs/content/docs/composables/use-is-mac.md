@@ -36,6 +36,5 @@ The CLI writes `useIsMac.ts` and `index.ts` to `use-is-mac/` in your composables
 
 Import the composable by name. Nuxt does not auto-import this file, because it is in a subfolder.
 
-```typescript
-import { useIsMac } from "@/composables/use-is-mac/useIsMac";
-```
+::package-exports{item="use-is-mac"}
+::

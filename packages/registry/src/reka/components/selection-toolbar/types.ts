@@ -29,6 +29,7 @@ export type SelectionToolbarProps = Omit<PopoverContentProps, "reference"> &
   };
 
 export type SelectionToolbarEmits = {
+  /** The toolbar opened or closed. */
   "update:open": [open: boolean];
   /** The trimmed selected text, or an empty string when the selection is cleared. */
   selectionChange: [text: string];
@@ -36,7 +37,9 @@ export type SelectionToolbarEmits = {
 
 export type SelectionToolbarItemProps = ToolbarButtonProps &
   WithClass & {
+    /** Style of the button. */
     variant?: ButtonVariants["variant"];
+    /** Size of the button. */
     size?: ButtonVariants["size"];
     /**
      * Runs a built-in action on the selection. Outside an editable area, it wraps the text in a tag.
@@ -46,6 +49,7 @@ export type SelectionToolbarItemProps = ToolbarButtonProps &
   };
 
 export type SelectionToolbarItemEmits = {
+  /** The user ran the item. The first value is the selected text. */
   select: [text: string, event: MouseEvent];
 };
 

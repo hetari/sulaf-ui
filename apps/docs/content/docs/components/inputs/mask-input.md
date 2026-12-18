@@ -143,28 +143,8 @@ Pass an object as `mask`.
 
 ### Package exports
 
-```typescript
-import {
-  applyCurrencyMask,
-  applyMask,
-  applyPercentageMask,
-  getUnmaskedValue,
-  MASK_PATTERNS,
-  MaskInput,
-  unmaskCurrencyValue,
-  useMaskInput,
-} from "@/components/mask-input";
-
-export type {
-  MaskInputEmits,
-  MaskInputProps,
-  MaskPattern,
-  MaskPatternKey,
-  TransformOptions,
-  ValidateOptions,
-  ValidationMode,
-} from "@/components/mask-input";
-```
+::package-exports{item="reka/mask-input"}
+::
 
 ## Examples
 

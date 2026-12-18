@@ -105,19 +105,8 @@ The hidden part is `absolute`, invisible, and inert. Add `flex` and `gap-*` on a
 
 ### Package exports
 
-```typescript
-import { Swap, SwapOff, SwapOn, useSwapContext } from "@/components/swap";
-
-export type {
-  SwapActivationMode,
-  SwapAnimation,
-  SwapEmits,
-  SwapOffProps,
-  SwapOnProps,
-  SwapProps,
-  SwapRootContext,
-} from "@/components/swap";
-```
+::package-exports{item="reka/swap"}
+::
 
 ## Examples
 

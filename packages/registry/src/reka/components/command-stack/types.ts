@@ -26,6 +26,7 @@ export type CommandStackBreadcrumbProps = WithClass;
 export type CommandStackInputProps = WithClass & {
   /** `default` is a boxed input. `line` is a flat input with a bottom border. */
   variant?: "default" | "line";
+  /** Used when the open page has no `placeholder`. */
   placeholder?: string;
   disabled?: boolean;
 };

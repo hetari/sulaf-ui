@@ -147,25 +147,8 @@ Shows a copy of the item under the pointer while people drag. Put it inside `Sor
 
 ### Package exports
 
-```typescript
-import {
-  Sortable,
-  SortableContent,
-  SortableItem,
-  SortableItemHandle,
-  SortableOverlay,
-} from "@/components/sortable";
-
-export type {
-  SortableContentProps,
-  SortableItemHandleProps,
-  SortableItemProps,
-  SortableOrientation,
-  SortableOverlayProps,
-  SortableProps,
-  UniqueIdentifier,
-} from "@/components/sortable";
-```
+::package-exports{item="reka/sortable"}
+::
 
 ## Accessibility
 

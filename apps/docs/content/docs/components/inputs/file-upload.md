@@ -289,47 +289,11 @@ The install adds `--success` for light and dark themes. It colors the "Uploaded"
 
 ### Package exports
 
-```typescript
-import { FileLibrary, FileLibraryBadge, useFileLibrary } from "@/components/file-library";
-import {
-  FileUpload,
-  FileUploadClear,
-  FileUploadDropzone,
-  FileUploadFileIcon,
-  FileUploadItem,
-  FileUploadItemDelete,
-  FileUploadItemMetadata,
-  FileUploadItemPreview,
-  FileUploadItemProgress,
-  FileUploadItemRetry,
-  FileUploadList,
-  FileUploadPanel,
-  FileUploadTrigger,
-  formatBytes,
-  getFileKey,
-  injectFileUploadContext,
-  injectFileUploadItemContext,
-} from "@/components/file-upload";
+::package-exports{item="reka/file-upload"}
+::
 
-export type {
-  FileUploadButtonProps,
-  FileUploadChange,
-  FileUploadContext,
-  FileUploadEmits,
-  FileUploadHandler,
-  FileUploadHandlerOptions,
-  FileUploadItemContext,
-  FileUploadItemProps,
-  FileUploadPartProps,
-  FileUploadProps,
-  FileUploadRejection,
-  FileUploadRejectReason,
-  FileUploadSavedFile,
-  FileUploadState,
-  FileUploadStatus,
-} from "@/components/file-upload";
-export type { FileLibraryEntry, FileLibraryProps } from "@/components/file-library";
-```
+::package-exports{item="reka/file-library"}
+::
 
 ## Examples
 

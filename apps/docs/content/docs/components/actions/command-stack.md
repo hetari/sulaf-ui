@@ -214,33 +214,8 @@ const { pages, activePage, search, value, pushPage, popPage, setPages, setValue 
 
 ### Package exports
 
-```typescript
-import {
-  CommandStack,
-  CommandStackBreadcrumb,
-  CommandStackEmpty,
-  CommandStackGroup,
-  CommandStackInput,
-  CommandStackItem,
-  CommandStackList,
-  CommandStackLoading,
-  CommandStackPage,
-  CommandStackSeparator,
-  CommandStackShortcut,
-  useCommandStack,
-} from "@/components/command-stack";
-
-export type {
-  CommandStackBreadcrumbProps,
-  CommandStackInputProps,
-  CommandStackItemProps,
-  CommandStackPageData,
-  CommandStackPageProps,
-  CommandStackProps,
-  CommandStackSelectionMode,
-  CommandStackValue,
-} from "@/components/command-stack";
-```
+::package-exports{item="reka/command-stack"}
+::
 
 ## Accessibility
 

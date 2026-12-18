@@ -29,7 +29,9 @@ export type ShowMoreContentProps = Omit<AccordionContentProps, "forceMount"> & {
 };
 
 export interface ShowMoreButtonProps extends PrimitiveProps {
+  /** Button style. */
   variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+  /** Button size. */
   size?: "default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg";
   class?: HTMLAttributes["class"];
 }

@@ -7,6 +7,8 @@ export default defineItem({
   description: "A drag and drop list that reorders items with the pointer or the keyboard.",
   meta: {
     docs: {
+      whenToUse: ["The user reorders one list."],
+      avoid: ["Moving cards between columns: use kanban."],
       anatomy: `<Sortable>
   <SortableContent>
     <SortableItem>

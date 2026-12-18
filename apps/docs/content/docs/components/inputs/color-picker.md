@@ -211,22 +211,8 @@ It also takes the [Reka UI Color Swatch](https://reka-ui.com/docs/components/col
 
 ### Package exports
 
-```typescript
-import {
-  ColorPicker,
-  ColorPickerContent,
-  ColorPickerSwatch,
-  ColorPickerTrigger,
-} from "@/components/color-picker";
-
-export type {
-  ColorPickerContentProps,
-  ColorPickerContext,
-  ColorPickerRootProps,
-  ColorPickerSwatchProps,
-  ColorPickerTriggerProps,
-} from "@/components/color-picker";
-```
+::package-exports{item="reka/color-picker"}
+::
 
 ## Accepted colors
 

@@ -14,7 +14,9 @@ import type { HTMLAttributes } from "vue";
 type WithClass = { class?: HTMLAttributes["class"] };
 
 type TriggerProps = WithClass & {
+  /** Style of the button. */
   variant?: ButtonVariants["variant"];
+  /** Size of the button. */
   size?: ButtonVariants["size"];
 };
 

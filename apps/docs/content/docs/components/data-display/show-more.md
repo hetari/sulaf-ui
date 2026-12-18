@@ -132,26 +132,8 @@ It renders only if the content is too long. It shows after the browser measures 
 
 ### Package exports
 
-```typescript
-import {
-  ShowMore,
-  ShowMoreButton,
-  ShowMoreContent,
-  ShowMoreItem,
-  useShowMoreItemContext,
-  useShowMoreRootContext,
-} from "@/components/show-more";
-
-export type {
-  ShowMoreButtonProps,
-  ShowMoreContentProps,
-  ShowMoreEmits,
-  ShowMoreItemContext,
-  ShowMoreItemProps,
-  ShowMoreProps,
-  ShowMoreRootContext,
-} from "@/components/show-more";
-```
+::package-exports{item="reka/show-more"}
+::
 
 ## Examples
 

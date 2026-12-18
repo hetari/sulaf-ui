@@ -208,42 +208,8 @@ A video is recorded while it plays once, so saving takes as long as the video. T
 
 ### Package exports
 
-```typescript
-import {
-  Cropper,
-  CropperContext,
-  CropperGrid,
-  CropperHandle,
-  CropperFile,
-  CropperRootProvider,
-  CropperRotateHandle,
-  CropperSelection,
-  useCropper,
-} from "@/components/cropper";
-
-export type {
-  CornerPosition,
-  CropData,
-  CroppedImageOptions,
-  CroppedVideoOptions,
-  CropperEmits,
-  CropperGridProps,
-  CropperHandleProps,
-  CropperFileProps,
-  CropperListeners,
-  CropperOptions,
-  CropperProps,
-  CropperRotateHandleProps,
-  CropperRootProviderProps,
-  CropperSelectionProps,
-  Flip,
-  HandlePosition,
-  Point,
-  Rect,
-  Size,
-  UseCropperReturn,
-} from "@/components/cropper";
-```
+::package-exports{item="reka/cropper"}
+::
 
 ## Examples
 

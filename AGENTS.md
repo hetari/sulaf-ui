@@ -28,6 +28,7 @@ Sulaf is a shadcn-vue registry: a pnpm monorepo with the registry, a shared UI p
 - Sections and categories: `packages/registry/scripts/categories.ts`, the one place that sets the docs sections, their categories, titles and order. An item sets its category in `categories`, and its page sits in `content/docs/<section>/<category>/`. After changing it, run `pnpm docs:sync` (also run by `pnpm dev`) to add missing folders and coming-soon pages. A family is a folder in a category with an `index.md` and two or more item pages.
 - Demos: `examples/` inside the item's folder
 - Docs pages: `apps/docs/content/docs/`
+- MCP server for users: `apps/docs/server/mcp/`. It reads `packages/registry/dist/docs`, which the registry build writes from the source: comment each prop, event and slot where you declare it.
 - Decisions: `docs/adr/`. Full rules: `CONTRIBUTING.md`.
 
 ## Before you finish

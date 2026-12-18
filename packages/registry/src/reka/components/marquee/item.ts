@@ -9,6 +9,10 @@ export default defineItem({
 
   meta: {
     docs: {
+      whenToUse: ["Logos, tags or reviews that scroll in a loop."],
+      avoid: [
+        "Content that people must read or use in full: only the first copy has working links, and the text moves.",
+      ],
       anatomy: `<Marquee>
   Items
 </Marquee>`,

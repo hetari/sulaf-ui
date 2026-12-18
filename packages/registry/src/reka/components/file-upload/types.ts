@@ -57,6 +57,7 @@ export type FileUploadProps = PrimitiveProps & {
   maxSize?: number;
   /** Lets the user add more than one file. */
   multiple?: boolean;
+  /** Blocks changes. */
   disabled?: boolean;
   /** A form needs a file before it sends. */
   required?: boolean;
@@ -74,9 +75,13 @@ export type FileUploadProps = PrimitiveProps & {
 };
 
 export type FileUploadEmits = {
+  /** The list changed. */
   "update:modelValue": [files: File[]];
+  /** Some files were not allowed. */
   reject: [rejections: FileUploadRejection[]];
+  /** An upload worked. The second value is what `upload` gave. */
   success: [file: File, result: unknown];
+  /** An upload failed. */
   error: [file: File, error: unknown];
 };
 

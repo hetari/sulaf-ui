@@ -8,6 +8,8 @@ export default defineItem({
     "A circular slider to pick angles or ranges with mouse, touch or keyboard, in LTR and RTL.",
   meta: {
     docs: {
+      whenToUse: ["A value or a range on a circle, such as a rotation or a direction."],
+      avoid: ["A value on a line: use the shadcn-vue Slider."],
       anatomy: `<AngleSlider>
   <AngleSliderTrack>
     <AngleSliderRange />

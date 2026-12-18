@@ -13,6 +13,7 @@ export interface SwapProps extends PrimitiveProps {
   activationMode?: SwapActivationMode;
   /** How the two states change. */
   animation?: SwapAnimation;
+  /** Stops the swap from changing. */
   disabled?: boolean;
   /** Turns all animation off. Reduced motion is followed even when this is `false`. */
   disableAnimation?: boolean;

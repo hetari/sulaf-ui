@@ -8,6 +8,15 @@ export default defineItem({
     "Searchable single or multiple select with a filtered list, built on Reka UI Combobox and shadcn-vue.",
   meta: {
     docs: {
+      whenToUse: [
+        "The list is too long to scan, so the user types to filter it.",
+        "The value must be an item of the list, one or many.",
+      ],
+      avoid: [
+        "Free text with suggestions: use Reka UI Autocomplete.",
+        "Options that are always visible: use listbox.",
+        "Commands or nested pages: use command-stack.",
+      ],
       anatomy: `<Autocomplete>
   <AutocompleteControl>
     <AutocompleteInput />

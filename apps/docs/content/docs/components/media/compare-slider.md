@@ -123,24 +123,8 @@ A tag in the corner of its layer. Put it inside `CompareSliderBefore` or `Compar
 
 ### Package exports
 
-```typescript
-import {
-  CompareSlider,
-  CompareSliderAfter,
-  CompareSliderBefore,
-  CompareSliderHandle,
-  CompareSliderLabel,
-} from "@/components/compare-slider";
-
-export type {
-  CompareSliderAfterProps,
-  CompareSliderBeforeProps,
-  CompareSliderEmits,
-  CompareSliderHandleProps,
-  CompareSliderLabelProps,
-  CompareSliderProps,
-} from "@/components/compare-slider";
-```
+::package-exports{item="reka/compare-slider"}
+::
 
 ## Examples
 

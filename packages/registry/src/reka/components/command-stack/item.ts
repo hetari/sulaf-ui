@@ -8,6 +8,10 @@ export default defineItem({
     "A searchable command list with nested pages that works inline, in a popover, or in a dialog.",
   meta: {
     docs: {
+      whenToUse: [
+        "A command palette, a filter menu, or a search with steps, where an item can open another page.",
+      ],
+      avoid: ["Picking a value for a form: use autocomplete."],
       anatomy: `<CommandStack>
   <CommandStackBreadcrumb />
   <CommandStackInput />

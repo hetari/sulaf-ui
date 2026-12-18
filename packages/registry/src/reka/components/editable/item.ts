@@ -7,6 +7,8 @@ export default defineItem({
   description: "A text field that shows as plain text and switches to an input for inline edits.",
   meta: {
     docs: {
+      whenToUse: ["Short text that people fix in place, such as a title or a name."],
+      avoid: ["A form with many fields: use the shadcn-vue Input."],
       anatomy: `<Editable>
   <EditableArea>
     <EditablePreview />

@@ -582,45 +582,35 @@ The `rule` slot holds the controls of one rule, and gives `rule`, `column` and `
 
 ### Package exports
 
-```typescript
-import { DataGrid, useDataGrid } from "@/components/data-grid";
-import { getDataGridActionsColumn } from "@/components/data-grid-actions-column";
-import { DataGridFilterMenu } from "@/components/data-grid-filter-menu";
-import { DataGridKeyboardShortcuts } from "@/components/data-grid-keyboard-shortcuts";
-import { DataGridRowHeightMenu } from "@/components/data-grid-row-height-menu";
-import { DataGridRuleMenu } from "@/components/data-grid-rule-menu";
-import { getDataGridSelectColumn } from "@/components/data-grid-select-column";
-import {
-  DataGridSkeleton,
-  DataGridSkeletonGrid,
-  DataGridSkeletonToolbar,
-} from "@/components/data-grid-skeleton";
-import { DataGridSortMenu } from "@/components/data-grid-sort-menu";
-import { DataGridViewMenu } from "@/components/data-grid-view-menu";
+::package-exports{item="reka/data-grid"}
+::
 
-export type {
-  DataGridCellUpdate,
-  DataGridColumnDef,
-  DataGridInstance,
-  DataGridProps,
-} from "@/components/data-grid";
-export type {
-  DataGridAction,
-  DataGridActionContext,
-  GetDataGridActions,
-} from "@/components/data-grid-actions-column";
-export type { DataGridSortMenuProps } from "@/components/data-grid-sort-menu";
-export type { DataGridFilterMenuProps } from "@/components/data-grid-filter-menu";
-export type { DataGridRowHeightMenuProps } from "@/components/data-grid-row-height-menu";
-export type { DataGridViewMenuProps } from "@/components/data-grid-view-menu";
-export type { DataGridKeyboardShortcutsProps } from "@/components/data-grid-keyboard-shortcuts";
-export type {
-  DataGridSkeletonGridProps,
-  DataGridSkeletonProps,
-  DataGridSkeletonToolbarProps,
-} from "@/components/data-grid-skeleton";
-export type { DataGridRule, DataGridRuleMenuProps } from "@/components/data-grid-rule-menu";
-```
+::package-exports{item="reka/data-grid-select-column"}
+::
+
+::package-exports{item="reka/data-grid-actions-column"}
+::
+
+::package-exports{item="reka/data-grid-sort-menu"}
+::
+
+::package-exports{item="reka/data-grid-filter-menu"}
+::
+
+::package-exports{item="reka/data-grid-row-height-menu"}
+::
+
+::package-exports{item="reka/data-grid-view-menu"}
+::
+
+::package-exports{item="reka/data-grid-keyboard-shortcuts"}
+::
+
+::package-exports{item="reka/data-grid-skeleton"}
+::
+
+::package-exports{item="reka/data-grid-rule-menu"}
+::
 
 ## Accessibility
 

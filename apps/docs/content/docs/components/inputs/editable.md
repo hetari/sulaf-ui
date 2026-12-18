@@ -149,28 +149,8 @@ The input shown while editing. It has the default name `editable input`. Pass `a
 
 ### Package exports
 
-```typescript
-import {
-  Editable,
-  EditableArea,
-  EditableCancelTrigger,
-  EditableEditTrigger,
-  EditableInput,
-  EditablePreview,
-  EditableSubmitTrigger,
-} from "@/components/editable";
-
-export type {
-  EditableAreaProps,
-  EditableCancelTriggerProps,
-  EditableEditTriggerProps,
-  EditableEmits,
-  EditableInputProps,
-  EditablePreviewProps,
-  EditableProps,
-  EditableSubmitTriggerProps,
-} from "@/components/editable";
-```
+::package-exports{item="reka/editable"}
+::
 
 ## Examples
 

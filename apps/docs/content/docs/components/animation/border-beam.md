@@ -199,16 +199,5 @@ replay: true
 
 ### Package exports
 
-```typescript
-import { BorderBeam, buildBorderBeamGradient } from "@/components/border-beam";
-
-export type {
-  BorderBeamColor,
-  BorderBeamColorMode,
-  BorderBeamColorStops,
-  BorderBeamColorValue,
-  BorderBeamProps,
-  BorderBeamThemeColors,
-  RevealOn,
-} from "@/components/border-beam";
-```
+::package-exports{item="reka/border-beam"}
+::

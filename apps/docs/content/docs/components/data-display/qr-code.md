@@ -124,20 +124,8 @@ The file keeps the colors on screen. It includes a logo only if the logo is an `
 
 ### Package exports
 
-```typescript
-import { QrCode, QrCodeDownload, QrCodeOverlay, QrCodeSvg } from "@/components/qr-code";
-
-export type {
-  QrCodeDownloadProps,
-  QrCodeEmits,
-  QrCodeFormat,
-  QrCodeLevel,
-  QrCodeOverlayProps,
-  QrCodeProps,
-  QrCodeShape,
-  QrCodeSvgProps,
-} from "@/components/qr-code";
-```
+::package-exports{item="reka/qr-code"}
+::
 
 ## Examples
 

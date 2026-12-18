@@ -43,8 +43,11 @@ export interface TimePickerProps extends PrimitiveProps {
   locale?: string;
   /** Name of the hidden input, for forms. It sends `HH:mm:ss`. */
   name?: string;
+  /** Stops all input. */
   disabled?: boolean;
+  /** Shows the time, and stops edits. */
   readonly?: boolean;
+  /** The hidden input is required. */
   required?: boolean;
   /** Marks the field as invalid. A time outside `min` and `max` is invalid too. */
   invalid?: boolean;
@@ -67,7 +70,9 @@ export interface TimePickerInputGroupProps extends PrimitiveProps {
 }
 
 export interface TimePickerTriggerProps extends PrimitiveProps {
+  /** Button style. */
   variant?: ButtonVariants["variant"];
+  /** Button size. */
   size?: ButtonVariants["size"];
   class?: HTMLAttributes["class"];
 }
@@ -97,6 +102,7 @@ export interface TimePickerColumnItem {
 }
 
 export interface TimePickerColumnProps extends TimePickerPartProps {
+  /** The items. Each has `value`, `label`, and `disabled`. */
   items: TimePickerColumnItem[];
   /** Value of the selected item. */
   modelValue?: number | string;

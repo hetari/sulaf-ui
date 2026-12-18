@@ -39,10 +39,15 @@ export interface MediaPlayerProps extends PrimitiveProps, ClassProp {
 }
 
 export type MediaPlayerEmits = {
+  /** Playback started. */
   play: [];
+  /** Playback paused. */
   pause: [];
+  /** The media reached the end. */
   ended: [];
+  /** The media failed to play. */
   error: [error: { code: number; message: string }];
+  /** Fullscreen turned on or off. */
   fullscreenChange: [fullscreen: boolean];
 };
 
@@ -62,16 +67,22 @@ export interface MediaPlayerMediaProps extends ClassProp {
   src?: string;
   /** Engine options, such as hls.js settings, DRM or YouTube and Vimeo parameters. */
   source?: MediaPlayerSource;
+  /** Starts playback on its own. Browsers need `muted`. */
   autoplay?: boolean;
+  /** Restarts at the end. */
   loop?: boolean;
+  /** Starts without sound. */
   muted?: boolean;
+  /** How much to load before playback. */
   preload?: "none" | "metadata" | "auto";
+  /** CORS mode. Needed for captions from another origin. */
   crossorigin?: "anonymous" | "use-credentials";
 }
 
 export interface MediaPlayerVideoProps extends MediaPlayerMediaProps {
   /** The kind of source. It is read from `src` when you leave it out. */
   kind?: MediaPlayerSourceKind;
+  /** Image shown before playback. */
   poster?: string;
   /** An image shown behind the poster while it loads, such as a tiny blurred copy. */
   placeholder?: string;

@@ -11,6 +11,7 @@ export default defineItem({
   },
   meta: {
     docs: {
+      whenToUse: ["People pick, drop or paste files, with a preview and progress for each one."],
       anatomy: `<FileUpload>
   <FileUploadDropzone>
     <FileUploadTrigger />
