@@ -80,12 +80,12 @@ export function useAngleSlider(
     if (key === "Home") return getLimits(index)[0];
     if (key === "End") return getLimits(index)[1];
 
-    const direction = STEP_KEYS[key];
-    if (!direction) return;
+    const stepDirection = STEP_KEYS[key];
+    if (!stepDirection) return;
     // Up always adds. Left and right follow the way the dial runs.
     const flip = (key === "ArrowLeft" || key === "ArrowRight") && rtl.value !== props.inverted;
     const size = shift || key.startsWith("Page") ? 10 : 1;
-    return values.value[index]! + (flip ? -direction : direction) * step.value * size;
+    return values.value[index]! + (flip ? -stepDirection : stepDirection) * step.value * size;
   }
 
   function onThumbKeydown(event: KeyboardEvent, index: number) {

@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "show-more",
   title: "Show More",
+  categories: ["data-display"],
   description:
     "Cuts long content to a set number of lines, with a button to show the rest, an optional fade and a height animation.",
   meta: {

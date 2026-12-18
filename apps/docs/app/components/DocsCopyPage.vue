@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Check, ChevronDown, Copy } from "@lucide/vue";
+import { Swap, SwapOff, SwapOn } from "@sulaf/registry/reka/components/swap";
 import { isClient, useClipboard } from "@vueuse/core";
 
 defineProps<{
@@ -128,15 +129,19 @@ const { copy, copied } = useClipboard();
   <Popover>
     <div class="group/buttons relative flex rounded-lg bg-secondary">
       <PopoverAnchor />
-      <Button
-        variant="secondary"
-        size="sm"
-        class="h-8 shadow-none focus-visible:relative focus-visible:z-10 md:h-7 md:text-[0.8rem]"
-        @click="copy(rawbody)"
-      >
-        <Check v-if="copied" /> <Copy v-else />
-        Copy Page
-      </Button>
+      <Swap :swapped="copied" animation="scale" as-child @click="copy(rawbody)">
+        <Button
+          variant="secondary"
+          size="sm"
+          class="h-8 shadow-none focus-visible:relative focus-visible:z-10 md:h-7 md:text-[0.8rem]"
+        >
+          <span class="relative inline-flex size-4 items-center justify-center">
+            <SwapOn as="span"><Check /></SwapOn>
+            <SwapOff as="span"><Copy /></SwapOff>
+          </span>
+          Copy Page
+        </Button>
+      </Swap>
       <DropdownMenu>
         <DropdownMenuTrigger as-child class="hidden sm:flex">
           <Button

@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "phone-input",
   title: "Phone Input",
+  categories: ["inputs"],
   description:
     "Phone number field with a searchable country list, formatting and validation, built on libphonenumber-js.",
   cssVars: {

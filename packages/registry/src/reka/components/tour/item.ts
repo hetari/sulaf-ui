@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "tour",
   title: "Tour",
+  categories: ["overlays"],
   description:
     "A guided tour that highlights elements and walks users through them, one step at a time.",
   meta: {

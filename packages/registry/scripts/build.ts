@@ -37,14 +37,17 @@ const built = registries.flatMap(({ manifest, loaded }) =>
 await writeFile(
   resolve(root, "dist/r/index.json"),
   json(
-    built.map(({ entry: { name, type, title, description }, loaded: { id, base } }) => ({
-      id,
-      name,
-      base,
-      type,
-      title,
-      description,
-    })),
+    built.map(
+      ({ entry: { name, type, title, description, categories }, loaded: { id, base } }) => ({
+        id,
+        name,
+        base,
+        type,
+        title,
+        description,
+        categories,
+      }),
+    ),
   ),
 );
 // `shadcn-vue search @sulaf` reads `/r/registry.json`, which the shared build wrote with only its

@@ -219,7 +219,7 @@ onMounted(() => {
             <CommandStackGroup v-for="group in groups" :key="group.title" :heading="group.title">
               <CommandStackItem
                 v-for="item in group.items"
-                :key="item.title"
+                :key="item.path"
                 :value="item.title?.toString() ? `${group.title} ${item.title}` : ''"
                 :keywords="item.type === 'component' ? ['component'] : undefined"
                 :class="itemClass"

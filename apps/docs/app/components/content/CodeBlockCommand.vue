@@ -3,7 +3,6 @@ import { TerminalIcon } from "@lucide/vue";
 import {
   CodeBlock,
   CodeBlockActions,
-  CodeBlockCopyButton,
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockToken,
@@ -86,7 +85,7 @@ if (import.meta.server || nuxtApp.isHydrating) {
         </Tabs>
       </div>
       <CodeBlockActions class="static! me-2 opacity-100!">
-        <CodeBlockCopyButton :value="activeCommand" />
+        <DocsCodeCopyButton :value="activeCommand" />
       </CodeBlockActions>
     </CodeBlockHeader>
     <DocsCodeBlockContent class="mt-0">

@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "action-bar",
   title: "Action Bar",
+  categories: ["actions"],
   description:
     "A floating bar at the top or bottom of the viewport with actions for the selected items.",
   meta: {

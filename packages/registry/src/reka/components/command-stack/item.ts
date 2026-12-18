@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "command-stack",
   title: "Command Stack",
+  categories: ["actions"],
   description:
     "A searchable command list with nested pages that works inline, in a popover, or in a dialog.",
   meta: {

@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "stack",
   title: "Stack",
+  categories: ["layout"],
   description:
     "Items piled on top of each other that fan out into a list on hover, like stacked toasts.",
   meta: {

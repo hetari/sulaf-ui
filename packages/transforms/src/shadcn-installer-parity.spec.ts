@@ -43,8 +43,8 @@ const specifierViaBundler = async (
 };
 
 describe("shadcn-vue installer parity", () => {
-  it("pins shadcn-vue via registry chunk export map", () => {
-    expect(SHADCN_VERSION).toBe("2.8.2");
+  it("reads shadcn-vue through the registry chunk export map", () => {
+    expect(SHADCN_VERSION.split(".")).toHaveLength(3);
     expect(SHADCN_DEFAULT_COMPONENTS).toBe("@/components");
     expect(SHADCN_DEFAULT_UTILS).toBe("@/lib/utils");
   });

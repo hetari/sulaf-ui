@@ -36,7 +36,7 @@ export const INSTALLER_KIND_TOKEN = createRegExp(
 
 /**
  * `@/registry/<middle>/ui` from the start of a specifier.
- * Group 1 is the greedy middle (shadcn-vue@2.8.2 `(.+)`), not used in the replacement.
+ * Group 1 is the greedy middle (shadcn-vue `(.+)`), not used in the replacement.
  */
 const registryKindSegment = (kind: string) =>
   createRegExp(exactly("@/registry/", oneOrMore(char).grouped(), "/", kind).at.lineStart());

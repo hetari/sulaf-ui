@@ -1,0 +1,93 @@
+/*
+ * Grows the click and touch area of an element with an ::after box, so nothing on the page moves.
+ * The size and side utilities set their variables on the ::after box itself,
+ * so a hitbox never changes the size of a hitbox nested inside it.
+ */
+@utility hitbox {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(var(--hitbox-t, var(--hitbox-size, 12px)) * -1);
+    inset-block-end: calc(var(--hitbox-b, var(--hitbox-size, 12px)) * -1);
+    inset-inline-start: calc(var(--hitbox-s, var(--hitbox-size, 12px)) * -1);
+    inset-inline-end: calc(var(--hitbox-e, var(--hitbox-size, 12px)) * -1);
+    border-radius: inherit;
+  }
+}
+
+@utility hitbox-sm {
+  &::after {
+    --hitbox-size: 8px;
+  }
+}
+
+@utility hitbox-lg {
+  &::after {
+    --hitbox-size: 16px;
+  }
+}
+
+/* Any length: `hitbox-size-[18px]`. */
+@utility hitbox-size-* {
+  &::after {
+    --hitbox-size: --value([length]);
+  }
+}
+
+/* Sides. Use one: each sets the sides that do not grow to 0. */
+@utility hitbox-x {
+  &::after {
+    --hitbox-t: 0px;
+    --hitbox-b: 0px;
+  }
+}
+
+@utility hitbox-y {
+  &::after {
+    --hitbox-s: 0px;
+    --hitbox-e: 0px;
+  }
+}
+
+@utility hitbox-t {
+  &::after {
+    --hitbox-b: 0px;
+    --hitbox-s: 0px;
+    --hitbox-e: 0px;
+  }
+}
+
+@utility hitbox-b {
+  &::after {
+    --hitbox-t: 0px;
+    --hitbox-s: 0px;
+    --hitbox-e: 0px;
+  }
+}
+
+@utility hitbox-s {
+  &::after {
+    --hitbox-t: 0px;
+    --hitbox-b: 0px;
+    --hitbox-e: 0px;
+  }
+}
+
+@utility hitbox-e {
+  &::after {
+    --hitbox-t: 0px;
+    --hitbox-b: 0px;
+    --hitbox-s: 0px;
+  }
+}
+
+/* Shows the extra area. Remove it before you ship. */
+@utility hitbox-debug {
+  &::after {
+    outline: 1px dashed var(--destructive);
+    outline-offset: -1px;
+    background-color: color-mix(in oklab, var(--destructive) 20%, transparent);
+  }
+}

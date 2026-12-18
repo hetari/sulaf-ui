@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "mask-input",
   title: "Mask Input",
+  categories: ["inputs"],
   description:
     "An input that formats what the user types with a pattern, such as a phone number, a date or a card number.",
   meta: {

@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "circular-progress",
   title: "Circular Progress",
+  categories: ["feedback"],
   description: "A ring that shows how far a task is, or spins while the length is unknown.",
   meta: {
     docs: {

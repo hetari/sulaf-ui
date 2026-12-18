@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "sortable",
   title: "Sortable",
+  categories: ["layout"],
   description: "A drag and drop list that reorders items with the pointer or the keyboard.",
   meta: {
     docs: {

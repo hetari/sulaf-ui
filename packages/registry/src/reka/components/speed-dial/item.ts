@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "speed-dial",
   title: "Speed Dial",
+  categories: ["actions"],
   description:
     "A floating action button that opens a set of actions with a staggered animation. Opens on click or hover, in any direction.",
   meta: {

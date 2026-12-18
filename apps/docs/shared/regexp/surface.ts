@@ -6,6 +6,7 @@ import {
   exactly,
   global,
   letter,
+  maybe,
   multiline,
   not,
   oneOrMore,
@@ -42,3 +43,17 @@ export const FRONTMATTER_ITEM_RE = createRegExp(
   oneOrMore(not.whitespace).grouped(),
   [multiline],
 );
+
+/** The order prefix of a content file or folder name, such as `01.` in `01.inputs`. Group: the number. */
+export const ORDER_PREFIX_RE = createRegExp(
+  exactly(oneOrMore(digit).grouped(), ".").at.lineStart(),
+);
+
+/** A Markdown link to a docs page, `](/docs/...)`. Group: the path, without a `#hash`. */
+export const DOCS_LINK_RE = createRegExp(
+  exactly("](", exactly("/docs", maybe(oneOrMore(charNotIn(")# \n")))).grouped()),
+  [global],
+);
+
+/** `soon: true` in a page's front matter. */
+export const SOON_RE = createRegExp(exactly("soon: true").at.lineStart(), [multiline]);

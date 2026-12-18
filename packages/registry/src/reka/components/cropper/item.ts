@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "cropper",
   title: "Cropper",
+  categories: ["media"],
   description:
     "Crop an image or video with resize handles, zoom, rotation, flip and a fixed or free crop area.",
   meta: {

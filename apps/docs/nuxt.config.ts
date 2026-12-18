@@ -13,6 +13,7 @@ import { fromRoot } from "./shared/from-root";
 import { REKA_UI_CHUNK_RE, VUE_VENDOR_CHUNK_RE } from "./shared/regexp/path";
 import { INSTALL_TABS_RE } from "./shared/regexp/surface";
 import { REGISTRY_DIST, REGISTRY_SRC, UI_SRC } from "./shared/repo-paths";
+import { flatRedirects } from "./shared/utils/content-pages";
 
 /** The `sources` options take paths from this app, not absolute ones. */
 const fromApp = (path: string) => `../../${path}`;
@@ -53,7 +54,7 @@ const registryFolders = (folder: string) =>
     existsSync(fromRoot(path)),
   );
 /** Item kinds whose items can hold an `examples/` folder of demos. */
-const DEMO_KINDS = ["ui", "blocks", "components", "hooks", "lib"];
+const DEMO_KINDS = ["ui", "blocks", "components", "hooks", "lib", "styles"];
 
 // The docs pages write a placeholder. Each build fills in the URL it serves the registry from.
 const REGISTRY_URL_PLACEHOLDER = "<NUXT_PUBLIC_REGISTRY_URL>";
@@ -150,6 +151,13 @@ export default defineNuxtConfig({
     "/": { prerender: true },
     "/docs": { redirect: NAVIGATION.main.docs.href },
     "/docs/introduction": { redirect: NAVIGATION.main.docs.href },
+    // Pages that moved into a category folder keep their old flat URL.
+    ...Object.fromEntries(
+      Object.entries(flatRedirects(`${CONTENT_DIR}/docs`)).map(([from, to]) => [
+        from,
+        { redirect: { to, statusCode: 301 } },
+      ]),
+    ),
     // Pages only change with a deploy, so build them once.
     "/docs/**": { prerender: true },
     "/raw/**": {

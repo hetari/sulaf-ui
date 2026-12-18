@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Check, Copy } from "@lucide/vue";
+import { Swap, SwapOff, SwapOn } from "@sulaf/registry/reka/components/swap";
 import type { ButtonVariants } from "@sulaf/ui/components/ui/button";
 import { Button } from "@sulaf/ui/components/ui/button";
 import {
@@ -39,22 +40,25 @@ function handleCopy() {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger as-child>
-        <Button
-          data-slot="copy-button"
-          size="icon"
-          :variant="variant"
-          :class="
-            cn(
-              'absolute top-3 right-2 z-10 size-7 bg-code hover:opacity-100 focus-visible:opacity-100',
-              props.class,
-            )
-          "
-          v-bind="$attrs"
+        <Swap
+          :swapped="copied"
+          animation="scale"
+          as-child
+          class="absolute top-3 end-2 z-10"
           @click="handleCopy"
         >
-          <span class="sr-only">Copy</span>
-          <Check v-if="copied" /><Copy v-else />
-        </Button>
+          <Button
+            data-slot="copy-button"
+            size="icon"
+            :variant="variant"
+            :class="cn('size-7 bg-code hover:opacity-100 focus-visible:opacity-100', props.class)"
+            v-bind="$attrs"
+          >
+            <span class="sr-only">Copy</span>
+            <SwapOn as="span"><Check /></SwapOn>
+            <SwapOff as="span"><Copy /></SwapOff>
+          </Button>
+        </Swap>
       </TooltipTrigger>
       <TooltipContent>
         {{ copied ? "Copied" : tooltip }}

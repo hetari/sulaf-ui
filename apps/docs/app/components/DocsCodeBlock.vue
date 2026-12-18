@@ -3,7 +3,6 @@ import type { CodeBlockLineVariants } from "@sulaf/ui/components/ui/code-block";
 import {
   CodeBlock,
   CodeBlockActions,
-  CodeBlockCopyButton,
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
@@ -99,11 +98,11 @@ function lineVariant(index: number): CodeBlockLineVariants["variant"] {
           {{ title }}
         </CodeBlockTitle>
         <CodeBlockActions>
-          <CodeBlockCopyButton :value="trimmedCode" />
+          <DocsCodeCopyButton :value="trimmedCode" />
         </CodeBlockActions>
       </CodeBlockHeader>
       <CodeBlockActions v-else>
-        <CodeBlockCopyButton :value="trimmedCode" />
+        <DocsCodeCopyButton :value="trimmedCode" />
       </CodeBlockActions>
       <DocsCodeBlockContent :line-numbers="lineNumbers" :class="cn(preview && 'max-h-100')">
         <CodeBlockLine v-for="(line, index) in lines" :key="index" :variant="lineVariant(index)">

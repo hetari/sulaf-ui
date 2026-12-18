@@ -74,7 +74,7 @@ const STAGED_REGISTRY_PREFIX: Record<ItemKind, string> = {
  * Staged cn specifier rewritten by shadcn-vue `updateImportAliases` + utils retarget.
  * Uses the registry lib path so `aliases.lib` (default `@/lib`) maps to `@/lib/utils`
  * even when `aliases.components` uses a different path root (e.g. `~/components`), which
- * satisfies shadcn-vue@2.8.2 retarget (`updatedImport === "@/lib/utils"`).
+ * satisfies shadcn-vue retarget (`updatedImport === "@/lib/utils"`).
  * For non-default `aliases.lib`, installers still resolve `${aliases.lib}/utils`; cn
  * must live at that path or use the canonical `@/lib/utils` retarget flow (see tests).
  */
@@ -116,7 +116,7 @@ export function rewriteImports(
     throw new RegistryValidationError(`${file}: import "${spec}" ${why}`);
   };
 
-  /** shadcn-vue@2.8.2 retargets aliases.utils only for `import { cn } from "@/lib/utils"`. */
+  /** shadcn-vue retargets aliases.utils only for `import { cn } from "@/lib/utils"`. */
   const assertUtilsImportForm = (node: ts.ImportDeclaration): void => {
     if (!node.moduleSpecifier || !ts.isStringLiteralLike(node.moduleSpecifier)) return;
     if (node.moduleSpecifier.text !== SULAF_UTILS_SPEC) return;
@@ -169,7 +169,7 @@ export function rewriteImports(
     if (updateImportAliases(staged, { aliases: DEFAULT_ALIASES }) !== expected) {
       fail(
         spec,
-        "would resolve to an installer-unsafe path under shadcn-vue@2.8.2; avoid kind tokens in item names and file paths (e.g. ui-helper)",
+        "would resolve to an installer-unsafe path under shadcn-vue; avoid kind tokens in item names and file paths (e.g. ui-helper)",
       );
     }
     return staged;
@@ -281,7 +281,7 @@ export function rewriteImports(
           start: node.moduleSpecifier.getStart(sf) + scriptOffset,
           end: node.moduleSpecifier.getEnd() + scriptOffset,
           text: node.moduleSpecifier.text,
-          // shadcn-vue@2.8.2 transformImport only rewrites ImportDeclaration and dynamic import().
+          // shadcn-vue transformImport only rewrites ImportDeclaration and dynamic import().
           installerRewritable: ts.isImportDeclaration(node),
         });
       } else if (

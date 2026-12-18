@@ -1,7 +1,36 @@
 <script setup lang="ts">
-const { path } = toRefs(useRoute());
+import { ChevronDown } from "@lucide/vue";
+
+import type { NavCategory } from "~/lib/navigation";
 
 const groups = await useNavGroups();
+const { path } = toRefs(useRoute());
+
+/** Open state by category path. Kept across pages, so a closed category stays closed. */
+const open = useState<Record<string, boolean>>("docs-sidebar-categories", () => ({}));
+
+const contains = (category: NavCategory) =>
+  category.overview?.path === path.value ||
+  category.entries.some(
+    (entry) =>
+      entry.path === path.value || entry.variants?.some((variant) => variant.path === path.value),
+  );
+
+/** Categories start closed; the one holding the current page opens. */
+const isOpen = (category: NavCategory) => open.value[category.path] ?? false;
+
+// Opening a page opens its category.
+watch(
+  path,
+  () => {
+    for (const group of groups.value) {
+      for (const category of group.categories) {
+        if (contains(category)) open.value[category.path] = true;
+      }
+    }
+  },
+  { immediate: true },
+);
 </script>
 
 <template>
@@ -15,36 +44,67 @@ const groups = await useNavGroups();
       />
 
       <SidebarGroup v-for="group in groups" :key="group.title">
-        <SidebarGroupLabel class="flex items-center gap-2 font-medium text-muted-foreground">
-          <LucideIcon v-if="group.icon" :name="group.icon" class="me-2 size-4 shrink-0" />
+        <SidebarGroupLabel
+          class="flex items-center gap-2 px-2 text-[0.8rem] font-semibold text-foreground"
+        >
+          <LucideIcon
+            v-if="group.icon"
+            :name="group.icon"
+            class="size-4 shrink-0 text-muted-foreground"
+          />
           {{ group.title }}
-          <NavBadge :item="group" />
+          <span v-if="group.soon" class="ms-auto text-xs font-normal text-muted-foreground/70">
+            Soon
+          </span>
+          <span
+            v-else-if="group.count"
+            class="ms-auto text-xs font-normal text-muted-foreground/70 tabular-nums"
+          >
+            {{ group.count }}
+          </span>
         </SidebarGroupLabel>
         <SidebarGroupContent>
-          <SidebarMenu class="gap-0.5">
-            <SidebarMenuItem v-for="item in group.items" :key="item.path">
-              <SidebarMenuButton
-                as-child
-                :is-active="item.path === path"
-                class="relative h-7.5 w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48"
-              >
-                <NuxtLink
-                  :to="item.path"
-                  :external="item.external"
-                  :target="item.external ? '_blank' : undefined"
-                >
-                  <span class="absolute inset-0 flex w-(--sidebar-width) bg-transparent" />
-                  <LucideIcon
-                    v-if="item.navigation?.icon"
-                    :name="item.navigation.icon"
-                    class="mr-2 size-4 shrink-0"
-                  />
-                  {{ item.title }}
-                  <NavBadge :item="item" class="ms-auto" />
-                </NuxtLink>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
+          <DocsSidebarEntries v-if="group.entries.length" :entries="group.entries" />
+
+          <Collapsible
+            v-for="category in group.categories"
+            :key="category.path"
+            :open="isOpen(category)"
+            class="group/category"
+            @update:open="(value: boolean) => (open[category.path] = value)"
+          >
+            <CollapsibleTrigger
+              :class="[
+                'flex h-7 w-full items-center gap-2 rounded-md px-2 text-start text-[0.8rem] text-muted-foreground outline-none transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring group-data-[state=open]/category:text-foreground',
+                category.soon && 'text-muted-foreground/60',
+              ]"
+            >
+              <ChevronDown
+                class="size-3.5 shrink-0 -rotate-90 text-muted-foreground/70 transition-transform group-data-[state=open]/category:rotate-0 rtl:rotate-90 rtl:group-data-[state=open]/category:rotate-0"
+              />
+              {{ category.title }}
+              <span class="ms-auto text-xs text-muted-foreground/60 tabular-nums">
+                {{ category.soon ? "Soon" : category.entries.length }}
+              </span>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <DocsSidebarEntries
+                class="ms-[0.95rem] mt-0.5 mb-1.5 border-s border-border ps-1.5"
+                :entries="
+                  category.soon
+                    ? [
+                        {
+                          ...category.overview,
+                          title: 'Coming soon',
+                          path: category.overview?.path ?? category.path,
+                          soon: false,
+                        },
+                      ]
+                    : category.entries
+                "
+              />
+            </CollapsibleContent>
+          </Collapsible>
         </SidebarGroupContent>
       </SidebarGroup>
       <div

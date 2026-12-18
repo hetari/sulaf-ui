@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "editable",
   title: "Editable",
+  categories: ["inputs"],
   description: "A text field that shows as plain text and switches to an input for inline edits.",
   meta: {
     docs: {

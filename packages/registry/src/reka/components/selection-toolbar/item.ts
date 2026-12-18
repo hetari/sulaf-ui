@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "selection-toolbar",
   title: "Selection Toolbar",
+  categories: ["overlays"],
   description:
     "A floating toolbar that appears on text selection with formatting and utility actions.",
   meta: {

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev",
+    "dev": "tsx scripts/sync-sections.ts && nuxt dev",
     "build": "nuxt build",
     "postbuild": "node scripts/patch-output-srvx.mjs",
     "generate": "nuxt generate",
@@ -12,7 +12,8 @@
     "postinstall": "node scripts/sync-fonts.mjs && nuxt prepare",
     "typecheck": "nuxt typecheck",
     "check": "tsx scripts/check-pages.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "docs:sync": "tsx scripts/sync-sections.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",

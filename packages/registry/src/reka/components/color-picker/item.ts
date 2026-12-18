@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "color-picker",
   title: "Color Picker",
+  categories: ["inputs"],
   description: "Pick a color as a hex string, in a popover. Built from Reka UI color parts.",
   meta: {
     docs: {

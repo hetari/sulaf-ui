@@ -29,7 +29,7 @@ Also skip on sync: `**/__fixtures__/**`, `bun.lock`, template `eslint.config.mjs
 
 ### Content from template
 
-Sulaf uses `content/docs/00.getting-started/`, `01.components/`, `02.customization/`, `03.components/`, etc. Upstream uses `1.getting-started/`, `2.customization/`, `3.components/`, …
+Sulaf uses `content/docs/00.getting-started/`, then unnumbered registry sections (`components/`, `blocks/`, `composables/`, `utilities/`) ordered by `packages/registry/scripts/categories.ts`. Upstream uses `1.getting-started/`, `2.customization/`, `3.components/`, …
 
 Do **not** replace Sulaf `content/**` on sync. Only port template meta-docs (MDC, ComponentPreview reference) into the matching Sulaf section **when explicitly requested**: map `2.*` / `3.*` → `02.*` / `03.*`, and use registry example names (`border-beam/basic`), not `app/components/demo`.
 

@@ -54,7 +54,7 @@ export function resolveInstallerAliases(aliases: InstallerAliasInput): Installer
 }
 
 /**
- * shadcn-vue@2.8.2 `updateImportAliases` (packages/cli/src/utils/transformers/transform-import.ts).
+ * shadcn-vue `updateImportAliases` (packages/cli/src/utils/transformers/transform-import.ts).
  * Not exported from `shadcn-vue` yet; kept in sync via shadcn-installer-parity.spec.ts.
  */
 export function updateImportAliases(
@@ -150,7 +150,7 @@ export async function applyUtilsImportRetarget(
 
 /**
  * Non-registry `@/…` paths (e.g. staged cn) use the components alias root. Retargeting
- * only runs when that root matches the utils alias root (shadcn-vue@2.8.2).
+ * only runs when that root matches the utils alias root (shadcn-vue).
  */
 export const installerAliasRootsCompatible = (
   aliases: InstallerAliasInput | InstallerAliases,

@@ -45,7 +45,7 @@ reviews:
         questions: Ask only when verification needs local execution; cite concrete file paths.
     - path: "packages/transforms/**"
       instructions: |
-        rewriteImports maps Sulaf sources to paths shadcn-vue@2.8.2 rewrites on install
+        rewriteImports maps Sulaf sources to paths shadcn-vue rewrites on install
         (@/registry/sulaf/ui, /components, /composables, /lib).
         transformImport rewrites ImportDeclaration and dynamic import() only—not export-from or import() types.
         Full specifier builtins (e.g. buffer/index.js) must remain npm dependencies when not isBuiltin(spec).

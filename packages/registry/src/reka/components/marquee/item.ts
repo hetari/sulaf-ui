@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "marquee",
   title: "Marquee",
+  categories: ["animation"],
   description:
     "Content that scrolls in a loop, sideways or up and down. Set speed, gap, direction, and edge fade.",
 

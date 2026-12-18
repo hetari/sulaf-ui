@@ -2,35 +2,32 @@ import type { ContentNavigationItem } from "@nuxt/content";
 
 import type { NavigationItem } from "~/lib/navigation";
 
-function navigationItemType(
-  item: ContentNavigationItem,
-  parent: ContentNavigationItem | null,
-): "component" | "block" | "group" | "page" {
-  if (parent) {
-    if (parent.title === "Components") {
-      return "component";
-    }
-    if (parent.title === "Blocks") {
-      return "block";
-    }
-  }
+import { SECTION_LIST } from "../taxonomy";
+
+/** Pages anywhere under a section folder (categories and families included) take its type. */
+const SECTION_TYPES = SECTION_LIST.flatMap(([slug, section]): [string, "component" | "block"][] =>
+  section.types.includes("registry:ui") || section.types.includes("registry:component")
+    ? [[`/docs/${slug}/`, "component"]]
+    : section.types.includes("registry:block")
+      ? [[`/docs/${slug}/`, "block"]]
+      : [],
+);
+
+function navigationItemType(item: ContentNavigationItem): "component" | "block" | "group" | "page" {
   if (item.children && item.children.length > 0) {
     return "group";
   }
-  return "page";
+  return SECTION_TYPES.find(([prefix]) => item.path.startsWith(prefix))?.[1] ?? "page";
 }
 
-function mapWithType(
-  item: ContentNavigationItem,
-  parent: ContentNavigationItem | null,
-): NavigationItem {
+function mapWithType(item: ContentNavigationItem): NavigationItem {
   const isLeaf = !item.children || item.children.length === 0;
   const customTitle = (item.navigation as { title?: string } | undefined)?.title;
   return {
     ...item,
     title: isLeaf && customTitle ? customTitle : item.title,
-    type: navigationItemType(item, parent),
-    children: item.children?.map((child) => mapWithType(child, item)),
+    type: navigationItemType(item),
+    children: item.children?.map(mapWithType),
   };
 }
 
@@ -40,7 +37,7 @@ export function transformDocsNavigation(data: ContentNavigationItem[]): Navigati
     return [];
   }
 
-  const allDocs = doc.children?.map((i) => mapWithType(i, doc)) ?? [];
+  const allDocs = doc.children?.map(mapWithType) ?? [];
 
   return [
     {

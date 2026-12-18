@@ -3,13 +3,13 @@ import { fileURLToPath } from "node:url";
 
 import { configSchema } from "shadcn-vue/schema";
 
-/** Pinned registry chunk bindings for shadcn-vue@2.8.2 (see shadcn-installer-parity.spec.ts). */
+/** Minified exports of the installed shadcn-vue registry chunk. Update them on every bump (see shadcn-installer-parity.spec.ts). */
 const REGISTRY_CHUNK_EXPORTS = {
-  configWithDefaults: "ct",
-  createConfig: "pt",
-  transformInstallerSource: "et",
-  defaultComponents: "lt",
-  defaultUtils: "ft",
+  configWithDefaults: "pt",
+  createConfig: "vt",
+  transformInstallerSource: "at",
+  defaultComponents: "mt",
+  defaultUtils: "_t",
 } as const;
 
 type Config = typeof configSchema._output;
@@ -17,7 +17,7 @@ type Config = typeof configSchema._output;
 type RegistryChunk = Record<string, unknown>;
 
 const shadcnRoot = await import.meta.resolve("shadcn-vue");
-const registryChunkUrl = new URL("registry-hxzbzXMt.js", shadcnRoot).href;
+const registryChunkUrl = new URL("registry-da30aYzj.js", shadcnRoot).href;
 const registryChunk = (await import(registryChunkUrl)) as RegistryChunk;
 
 const shadcnVersion = (

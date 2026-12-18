@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "time-picker",
   title: "Time Picker",
+  categories: ["inputs"],
   description:
     "A time field with inline editing and a list to pick from. It uses a 12-hour or 24-hour cycle, based on the locale.",
   meta: {

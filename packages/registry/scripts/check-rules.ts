@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { rewriteImports } from "@sulaf/transforms";
 import { basename, resolve } from "pathe";
 
+import { CATEGORIES, CATEGORISED_TYPES, PAGE_TYPES, SECTIONS, isCategory } from "./categories";
 import { type IconMap, iconProblems } from "./check-icons";
 import { findItemFileProblems, formatItemFileProblems } from "./check-items";
 import { docsSchema } from "./docs-schema";
@@ -17,7 +18,12 @@ export type CheckOptions = {
   icons: IconMap;
 };
 
-const NEEDS_DEMO = new Set(["registry:ui", "registry:block", "registry:component"]);
+const NEEDS_DEMO = new Set([
+  "registry:ui",
+  "registry:block",
+  "registry:component",
+  "registry:style",
+]);
 const FILELESS_KINDS = new Set(["themes", "styles"]);
 
 /** Demos live inside their item: `src/<base>/<kind>/<name>/examples/`. */
@@ -62,6 +68,27 @@ export function findProblems({ root, items, packages, icons }: CheckOptions): st
             );
           }
         });
+      }
+    }
+
+    if (NEEDS_DEMO.has(type) && !PAGE_TYPES.has(type)) {
+      err(`no docs section holds ${type} items; add one to scripts/categories.ts`);
+    }
+    const categories = item.categories ?? [];
+    const valid = `one of: ${Object.keys(CATEGORIES).join(", ")}`;
+    if (CATEGORISED_TYPES.has(type) && categories.length !== 1) {
+      err(`set categories to exactly one category (${valid})`);
+    } else if (categories.length > 1) {
+      err("set at most one category");
+    }
+    for (const category of categories) {
+      if (!isCategory(category)) {
+        err(`unknown category "${category}" (${valid})`);
+        continue;
+      }
+      const section = CATEGORIES[category]!.section;
+      if (!(SECTIONS[section].types as readonly string[]).includes(type)) {
+        err(`category "${category}" is in ${section}, which holds no ${type} items`);
       }
     }
 

@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "key-value",
   title: "Key Value",
+  categories: ["inputs"],
   description: "A list of key and value inputs with paste, validation and form support.",
   meta: {
     docs: {

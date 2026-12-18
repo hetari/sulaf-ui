@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "media-player",
   title: "Media Player",
+  categories: ["media"],
   description:
     "A video and audio player built on Video.js, with composable controls for files, HLS, YouTube and Vimeo.",
   // Video.js loads these engines itself, so no file imports them.

@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "swap",
   title: "Swap",
+  categories: ["actions"],
   description:
     "Swaps between two states on click or hover, with fade, rotate, flip and scale animations.",
   meta: {
