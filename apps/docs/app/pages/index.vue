@@ -17,10 +17,13 @@ const description = siteConfig.description;
 //   twitterCard: "summary_large_image",
 // });
 
-defineOgImage("Custom", {
-  title,
-  description,
-});
+// Skipped while hydrating, for the reason in `docs/[...slug].vue`.
+if (!useNuxtApp().isHydrating) {
+  defineOgImage("Custom", {
+    title,
+    description,
+  });
+}
 </script>
 
 <template>

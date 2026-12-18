@@ -17,7 +17,15 @@ const registryItems = import.meta.glob<RegistryItem>("@sulaf/registry-dist/r/**/
 
 const { data } = await useAsyncData(`registry-item:${props.item}`, async () => {
   const key = Object.keys(registryItems).find((path) => path.endsWith(`/r/${props.item}.json`));
-  return key ? await registryItems[key]!() : null;
+  if (!key) return null;
+  // The built file also holds every source file. Keep only what this component reads.
+  const { dependencies, registryDependencies, files, css } = await registryItems[key]!();
+  return {
+    dependencies,
+    registryDependencies,
+    files: files.map(({ path }) => ({ path })),
+    css: Boolean(css),
+  };
 });
 
 const { registryUrl } = useRuntimeConfig().public;

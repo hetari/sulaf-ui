@@ -51,10 +51,14 @@ useSeoMeta({
   ogDescription: () => page.value?.description,
 });
 
-defineOgImage("Custom", {
-  title: () => page.value?.title,
-  description: () => page.value?.description,
-});
+// The server sets the image. A link clicked before the first page has hydrated runs this setup
+// while `isHydrating` is still true, and then `defineOgImage` throws in dev.
+if (!useNuxtApp().isHydrating) {
+  defineOgImage("Custom", {
+    title: () => page.value?.title,
+    description: () => page.value?.description,
+  });
+}
 </script>
 
 <template>
