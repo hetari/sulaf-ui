@@ -2,6 +2,7 @@
 @import "../../../../../packages/ui/src/styles/globals.css";
 @import "../../../../../packages/registry/src/reka/components/border-beam/border-beam.css";
 @import "../../../../../packages/registry/src/reka/components/marquee/marquee.css";
+@import "../../../../../packages/registry/src/reka/components/qr-code/qr-code.css";
 @import "../../../../../packages/registry/src/shared/styles/hitbox/hitbox.css";
 
 @custom-variant dark (&:where(.dark, .dark *));

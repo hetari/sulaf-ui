@@ -39,12 +39,12 @@ function propLine(checker: ts.TypeChecker, prop: ts.Symbol, at: ts.Node): string
 }
 
 function flattenFile(checker: ts.TypeChecker, source: ts.SourceFile): string | null {
-  const rekaImports = source.statements
-    .filter(ts.isImportDeclaration)
-    .filter((node) => ts.isStringLiteral(node.moduleSpecifier))
-    .filter((node) => (node.moduleSpecifier as ts.StringLiteral).text === "reka-ui")
-    .map((node) => node.getText(source));
-  if (rekaImports.length === 0) return null;
+  const imports = source.statements.filter(ts.isImportDeclaration).map((node) => ({
+    text: node.getText(source),
+    from: ts.isStringLiteral(node.moduleSpecifier) ? node.moduleSpecifier.text : "",
+  }));
+  const rekaImports = imports.filter(({ from }) => from === "reka-ui").map(({ text }) => text);
+  if (rekaImports.length === 0 && !imports.some(({ from }) => from.startsWith("../"))) return null;
 
   const blocks = source.statements
     .filter(
@@ -65,9 +65,10 @@ function flattenFile(checker: ts.TypeChecker, source: ts.SourceFile): string | n
 }
 
 /**
- * Plain prop lists for the registry `types.ts` files that build on Reka UI types.
- * The Customize panel reads source text and cannot follow `reka-ui`, so it reads
- * these lists instead. Keys match the `import.meta.glob` keys of the raw files.
+ * Plain prop lists for the registry `types.ts` files that build on Reka UI types, or on
+ * the types of a sibling item. The Customize panel reads source text and cannot follow
+ * `reka-ui` or `../<item>`, so it reads these lists instead. Keys match the
+ * `import.meta.glob` keys of the raw files.
  */
 export function flattenRegistryTypes(
   rootDir: string,

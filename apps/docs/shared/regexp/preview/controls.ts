@@ -145,9 +145,7 @@ export function cvaVariantPropertyPattern(propName: string) {
 }
 
 export function typeAliasDeclPattern(name: string) {
-  return createRegExp(
-    exactly("type", whitespace.times.any(), wordBoundary, name, whitespace.times.any(), "="),
-  );
+  return createRegExp(exactly("type", whitespace.times.any(), wordBoundary, name, wordBoundary));
 }
 
 export const DIGITS_ONLY_RE = createRegExp(oneOrMore(digit).at.lineStart().at.lineEnd());

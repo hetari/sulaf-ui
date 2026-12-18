@@ -1,0 +1,133 @@
+<script setup lang="ts">
+import { Loader2, UploadIcon, X } from "@lucide/vue";
+import { Button } from "@sulaf/ui/components/ui/button";
+import { ScrollArea } from "@sulaf/ui/components/ui/scroll-area";
+import { useDropZone, useFileDialog } from "@vueuse/core";
+import { computed, ref, useTemplateRef } from "vue";
+
+import { useDataGridContext } from "./context";
+import DataGridPopoverEditor from "./DataGridPopoverEditor.vue";
+import type { DataGridEditorEmits, DataGridEditorProps, DataGridFile } from "./types";
+import { getFiles, getLabel, getMeta, getPosition } from "./values";
+
+const props = defineProps<DataGridEditorProps>();
+const emit = defineEmits<DataGridEditorEmits>();
+
+const { grid } = useDataGridContext();
+
+// The row can be gone by the time an upload ends, so keep where the cell was.
+const position = getPosition(props.cell);
+const meta = computed(() => getMeta(props.cell.column));
+const limits = computed(() => (meta.value.variant === "file" ? meta.value : undefined));
+const multiple = computed(() => limits.value?.multiple ?? true);
+const files = computed(() => getFiles(props.value));
+
+const busy = ref(false);
+const error = ref("");
+const dropArea = useTemplateRef("dropArea");
+
+const { isOverDropZone } = useDropZone(dropArea, (dropped) => void add(dropped ?? []));
+const { open, onChange } = useFileDialog({ reset: true });
+onChange((list) => void add(Array.from(list ?? [])));
+
+/** Checks a file against `accept`. A dropped file skips the check of the browser. */
+function isAccepted(file: File) {
+  const accept = limits.value?.accept;
+  if (!accept) return true;
+  return accept.split(",").some((entry) => {
+    const type = entry.trim().toLowerCase();
+    if (type.startsWith(".")) return file.name.toLowerCase().endsWith(type);
+    return type.endsWith("/*") ? file.type.startsWith(type.slice(0, -1)) : file.type === type;
+  });
+}
+
+const toLocalFile = (file: File, index: number): DataGridFile => ({
+  id: `${Date.now()}-${index}`,
+  name: file.name,
+  size: file.size,
+  type: file.type,
+  url: URL.createObjectURL(file),
+});
+
+async function add(added: File[]) {
+  if (!added.length || busy.value) return;
+  error.value = "";
+  const maxSize = limits.value?.maxFileSize ?? Infinity;
+  const room = multiple.value ? (limits.value?.maxFiles ?? Infinity) - files.value.length : 1;
+  const accepted = added
+    .filter((file) => file.size <= maxSize && isAccepted(file))
+    .slice(0, Math.max(0, room));
+  const refused = added.length - accepted.length;
+  if (refused) error.value = `${refused} ${refused === 1 ? "file does" : "files do"} not fit here.`;
+  if (!accepted.length) return;
+
+  busy.value = true;
+  try {
+    const uploaded = grid.uploadFiles
+      ? await grid.uploadFiles({ ...position, files: accepted })
+      : accepted.map(toLocalFile);
+    const value = multiple.value ? [...files.value, ...uploaded] : uploaded;
+    grid.editCell({ ...position, value });
+  } catch {
+    error.value = "The upload failed. Try again.";
+  } finally {
+    busy.value = false;
+  }
+}
+
+async function remove(file: DataGridFile) {
+  error.value = "";
+  try {
+    await grid.deleteFiles?.({ ...position, fileIds: [file.id] });
+    grid.editCell({ ...position, value: files.value.filter(({ id }) => id !== file.id) });
+  } catch {
+    error.value = "The file was not deleted. Try again.";
+  }
+}
+</script>
+
+<template>
+  <DataGridPopoverEditor
+    :label="getLabel(cell.column)"
+    class="flex w-72 flex-col gap-2 p-2"
+    @close="emit('cancel')"
+    @cancel="emit('cancel')"
+  >
+    <div
+      ref="dropArea"
+      :data-over="isOverDropZone ? '' : undefined"
+      class="data-over:border-primary data-over:bg-accent rounded-md border border-dashed"
+    >
+      <Button
+        variant="ghost"
+        class="text-muted-foreground h-20 w-full flex-col"
+        :aria-disabled="busy"
+        @click="!busy && open({ accept: limits?.accept, multiple })"
+      >
+        <!-- Shows that work goes on, so it spins without animation too. -->
+        <Loader2 v-if="busy" class="animate-spin" />
+        <UploadIcon v-else />
+        {{ busy ? "Uploading..." : "Drop files, or choose" }}
+      </Button>
+    </div>
+    <p v-if="error" role="alert" class="text-destructive px-1 text-xs">{{ error }}</p>
+    <ScrollArea
+      v-if="files.length"
+      class="flex max-h-40 flex-col *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1"
+    >
+      <ul class="flex flex-col gap-1">
+        <li v-for="file in files" :key="file.id" class="flex items-center gap-2 ps-1 text-sm">
+          <span class="min-w-0 flex-1 truncate">{{ file.name }}</span>
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            :aria-label="`Remove ${file.name}`"
+            @click="remove(file)"
+          >
+            <X />
+          </Button>
+        </li>
+      </ul>
+    </ScrollArea>
+  </DataGridPopoverEditor>
+</template>

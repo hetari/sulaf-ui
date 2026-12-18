@@ -173,6 +173,7 @@ components/
 - Components (`ui`, `components`) and blocks go in a category folder. Composables (hooks) and utilities (lib, styles) may.
 - Section and category folders are named by their slug, with no `NN.` prefix and no `.navigation.yml`: the config sets the order and titles.
 - The page sits in the folder of its item's category.
+- Optional parts of one component, such as the menus of `data-grid`, have no page of their own. They share its page: install them there with `:::install-tabs{compact item="reka/<name>"}`.
 - A family sits in a category. It has an `index.md` overview and two or more item pages.
 - Every category in `categories.ts` has a folder. An empty one holds only an `index.md` with `soon: true`, which the sidebar shows as "Coming soon". `pnpm docs:sync` writes it. Remove `soon` when its first item lands.
 - Categories collapse in the sidebar. They start closed, and the category of the open page always opens.

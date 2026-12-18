@@ -75,7 +75,7 @@ const viewport = [
     ref="menu"
     v-model="open"
     aria-label="Built with"
-    class="z-20 w-fit max-w-full justify-start p-0!"
+    class="z-40 w-fit max-w-full justify-start p-0!"
     :class="viewport"
     :style="rowBottom ? { '--docs-links-row': `${rowBottom}px` } : undefined"
   >

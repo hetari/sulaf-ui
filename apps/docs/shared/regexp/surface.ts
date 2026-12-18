@@ -31,9 +31,15 @@ export const LUCIDE_PASCAL_SEGMENT_RE = createRegExp(
   [global],
 );
 
-/** The opening line of an `::install-tabs` block. Groups: the line, the item name. */
+/** The opening line of an `::install-tabs` block, maybe `compact`. Groups: the line, the item name. */
 export const INSTALL_TABS_RE = createRegExp(
-  exactly('::install-tabs{item="', oneOrMore(charNotIn('"')).grouped(), '"}').grouped(),
+  exactly(
+    "::install-tabs{",
+    maybe("compact "),
+    'item="',
+    oneOrMore(charNotIn('"')).grouped(),
+    '"}',
+  ).grouped(),
   [global],
 );
 

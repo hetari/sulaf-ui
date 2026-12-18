@@ -375,6 +375,21 @@ function isDeclarationStart(script: string, at: number): boolean {
   return index < 0 || script[index] === "\n" || script[index] === ";";
 }
 
+/** The index of the `=` of a type alias, past its type parameters. */
+function typeAliasEquals(script: string, from: number): number | null {
+  const skipSpace = (index: number) => {
+    while (WHITESPACE_CHAR_RE.test(script[index] ?? "")) index++;
+    return index;
+  };
+  let cursor = skipSpace(from);
+  if (script[cursor] === "<") {
+    const end = closeDelimiterIndex(script, cursor, "<", ">");
+    if (end === null) return null;
+    cursor = skipSpace(end + 1);
+  }
+  return script[cursor] === "=" ? cursor : null;
+}
+
 function typeAliasRhs(script: string, name: string): string | null {
   const pattern = typeAliasDeclPattern(name);
   let from = 0;
@@ -383,11 +398,11 @@ function typeAliasRhs(script: string, name: string): string | null {
     const match = pattern.exec(script.slice(from));
     if (!match) return null;
     const at = from + (match.index ?? 0);
-    if (isDeclarationStart(script, at)) {
-      const rhs = readUntilStatementEnd(script, at + match[0].length).trim();
-      return rhs || null;
-    }
     from = at + match[0].length;
+    if (!isDeclarationStart(script, at)) continue;
+
+    const equals = typeAliasEquals(script, from);
+    if (equals !== null) return readUntilStatementEnd(script, equals + 1).trim() || null;
   }
 
   return null;
@@ -510,9 +525,12 @@ function propsFromInterface(
   return props;
 }
 
-function parsePickUtility(part: string): { base: string; keys: string[] } | null {
+function parseKeyUtility(
+  part: string,
+  utility: "Pick" | "Omit",
+): { base: string; keys: string[] } | null {
   const trimmed = withoutComments(part).trim();
-  if (!trimmed.startsWith("Pick<")) return null;
+  if (!trimmed.startsWith(`${utility}<`)) return null;
 
   const inner = sliceDelimited(trimmed, trimmed.indexOf("<"), "<", ">");
   if (!inner) return null;
@@ -543,7 +561,7 @@ function collectPropsFromType(
       continue;
     }
 
-    const pick = parsePickUtility(part);
+    const pick = parseKeyUtility(part, "Pick");
     if (pick) {
       const baseProps = collectPropsFromType(script, pick.base, new Set(seen));
       for (const key of pick.keys) {
@@ -552,7 +570,16 @@ function collectPropsFromType(
       continue;
     }
 
-    const name = part.match(TYPE_ALIAS_NAME_RE)?.[1];
+    const omit = parseKeyUtility(part, "Omit");
+    if (omit) {
+      const baseProps = collectPropsFromType(script, omit.base, new Set(seen));
+      for (const key of omit.keys) delete baseProps[key];
+      Object.assign(props, baseProps);
+      continue;
+    }
+
+    // `Props<TData>` is declared as `Props`.
+    const name = part.split("<")[0]?.trim().match(TYPE_ALIAS_NAME_RE)?.[1];
     if (!name || seen.has(name)) continue;
 
     seen.add(name);

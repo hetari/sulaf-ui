@@ -57,6 +57,8 @@ const colorMode = useColorMode();
         <NuxtLayout>
           <NuxtPage />
         </NuxtLayout>
+        <!-- Keeps floating panels with `persist` open across pages. -->
+        <FloatingPanelOutlet />
       </TooltipProvider>
     </ConfigProvider>
 
