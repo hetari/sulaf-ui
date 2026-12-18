@@ -144,4 +144,36 @@ describe("ColorPicker", () => {
     expect(find<HTMLInputElement>('input[aria-label="Hue"]')!.disabled).toBe(true);
     expect(find<HTMLInputElement>('input[aria-label="Hex color"]')!.disabled).toBe(true);
   });
+
+  it("turns all animation off with disableAnimation", async () => {
+    await render(
+      `<ColorPicker disable-animation open><ColorPickerTrigger /><ColorPickerContent /></ColorPicker>`,
+    );
+    expect(content()!.classList).toContain("animate-none!");
+    expect(content()!.classList).not.toContain("animation-duration-200");
+  });
+
+  it("closes faster than it opens", async () => {
+    await render(full);
+    expect(content()!.classList).toContain("animation-duration-200");
+    expect(content()!.classList).toContain("data-[state=closed]:animation-duration-140");
+  });
+
+  it("keeps the press ring with disableAnimation, and eases it only for safe motion", async () => {
+    await render(
+      `<ColorPicker disable-animation open><ColorPickerTrigger /><ColorPickerContent /></ColorPicker>`,
+    );
+    const thumb = area().querySelector('[role="slider"]')!;
+    expect(thumb.classList).toContain("not-data-disabled:group-active/control:ring-3");
+    expect(thumb.classList).toContain("motion-safe:transition-shadow");
+  });
+
+  // jsdom runs no media queries, so check the classes that answer to reduced motion.
+  it("drops popover movement for reduced motion", async () => {
+    await render(full);
+    expect(content()!.classList).not.toContain("animate-none!");
+    expect(content()!.classList).toContain("motion-reduce:[--tw-enter-scale:1]!");
+    expect(content()!.classList).toContain("motion-reduce:[--tw-enter-translate-y:0]!");
+    expect(content()!.classList).toContain("motion-reduce:[--tw-exit-scale:1]!");
+  });
 });

@@ -5,7 +5,7 @@ import { type HTMLAttributes, computed, useTemplateRef } from "vue";
 
 import { injectHeatmapContext } from "./context";
 import type { HeatmapCellProp, HeatmapCellProps } from "./types";
-import { formatContributions, getPaletteColor } from "./utils";
+import { formatContributions, getPaletteColor, getTooltipMotion } from "./utils";
 
 defineOptions({ inheritAttrs: false });
 
@@ -14,7 +14,8 @@ const emits = defineEmits<{
   click: [cell: HeatmapCellProp];
 }>();
 
-const { id, onCellClick, palette, tabStop, setTabStop, tooltip } = injectHeatmapContext();
+const { id, onCellClick, palette, disableAnimation, tabStop, setTabStop, tooltip } =
+  injectHeatmapContext();
 const tooltipId = `${id}-tooltip`;
 const button = useTemplateRef<HTMLButtonElement>("button");
 
@@ -68,6 +69,7 @@ function activate() {
     :class="
       cn(
         'size-3.5 cursor-pointer rounded-[3px] border border-border/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:outline-none sm:size-4',
+        !disableAnimation && 'motion-safe:transition-[background-color] motion-safe:duration-200',
         getPaletteColor(palette, props.cell.level),
         props.class,
       )
@@ -92,7 +94,11 @@ function activate() {
   >
     <!-- Gives the position of the button to the tooltip, and is not shown. -->
     <TooltipTrigger as="span" class="hidden" :reference="button ?? undefined" />
-    <TooltipContent @pointerenter="tooltip.keep" @pointerleave="tooltip.leave">
+    <TooltipContent
+      :class="getTooltipMotion(!disableAnimation && !tooltip.isInstant.value)"
+      @pointerenter="tooltip.keep"
+      @pointerleave="tooltip.leave"
+    >
       <div :id="tooltipId">
         <slot name="tooltip" :cell="props.cell">
           <div class="flex flex-col gap-1">

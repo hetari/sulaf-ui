@@ -6,6 +6,7 @@ import {
 import { computed, ref } from "vue";
 
 type DemoProps = {
+  disableAnimation?: boolean;
   autoDetectCountry?: boolean;
   placeholder?: string;
   /** Variant of a number that is not valid yet. */
@@ -35,6 +36,7 @@ const variant = computed(() => {
       v-model:country="country"
       :variant="variant"
       :auto-detect-country="props.autoDetectCountry"
+      :disable-animation="props.disableAnimation"
       :placeholder="props.placeholder"
     >
       <PhoneInputCountrySelect />

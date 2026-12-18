@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Check } from "@lucide/vue";
 import { Button } from "@sulaf/ui/components/ui/button";
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
@@ -17,11 +18,22 @@ const emit = defineEmits<SelectionToolbarItemEmits>();
 const forwarded = useForwardProps(
   reactiveOmit(props, "class", "variant", "size", "as", "asChild", "command"),
 );
-const { selectedText, refresh } = useSelectionToolbar();
+const { selectedText, refresh, copied, showCopied, disableAnimation } = useSelectionToolbar();
+
+// Both icons stay mounted, so a swap can turn around.
+const swapClass = (shown: boolean) =>
+  cn(
+    !shown && "opacity-0",
+    !disableAnimation.value && [
+      "ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[opacity,scale,filter] motion-reduce:transition-opacity",
+      shown ? "duration-200" : "duration-140 motion-safe:scale-50 motion-safe:blur-[3px]",
+    ],
+  );
 
 async function onClick(event: MouseEvent) {
   emit("select", selectedText.value, event);
   if (props.command) await runSelectionCommand(props.command, selectedText.value);
+  if (props.command === "copy") showCopied();
   // The action may change the text, so measure the selection again.
   refresh();
 }
@@ -37,11 +49,23 @@ async function onClick(event: MouseEvent) {
       data-slot="selection-toolbar-item"
       :variant="props.variant"
       :size="props.size"
-      :class="cn(props.class)"
+      :class="
+        cn(
+          'duration-150 ease-out motion-safe:transition-[color,background-color,box-shadow,scale] motion-safe:active:scale-[0.97]',
+          props.class,
+        )
+      "
       @mousedown.prevent
       @click="onClick"
     >
-      <slot />
+      <span
+        v-if="props.command === 'copy' && !props.asChild"
+        class="inline-grid place-items-center *:[grid-area:1/1]"
+      >
+        <span :class="cn('inline-flex items-center gap-2', swapClass(!copied))"><slot /></span>
+        <Check :class="swapClass(copied)" aria-hidden="true" />
+      </span>
+      <slot v-else />
     </Button>
   </ToolbarButton>
 </template>

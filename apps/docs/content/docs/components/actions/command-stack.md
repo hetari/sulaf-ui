@@ -19,6 +19,7 @@ item: reka/command-stack
 name: command-stack/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -82,6 +83,7 @@ The root. It takes the same props and events, except `modelValue`, `defaultValue
 | :----------------- | :-------- | :------ | :------------------------------------------------------- |
 | `showBreadcrumb`   | `boolean` | `false` | Shows `CommandStackBreadcrumb`. It is hidden by default. |
 | `highlightOnHover` | `boolean` | `true`  | Highlights an item when the pointer is over it.          |
+| `disableAnimation` | `boolean` | `false` | Turns all animation off.                                 |
 
 | Model     | Type                | Default    | Description                                                     |
 | :-------- | :------------------ | :--------- | :-------------------------------------------------------------- |
@@ -116,7 +118,7 @@ The search input. It shows a back button on a nested page, and a search icon on 
 
 Built on top of [Command](https://www.shadcn-vue.com/docs/components/command) and [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
 
-Holds the pages. It scrolls, and goes back to the top when the page changes.
+Holds the pages. It scrolls, and goes back to the top when the page changes. A deeper page slides in from the end side, and an earlier one from the start side.
 
 | Data Attribute       | Value                        |
 | :------------------- | :--------------------------- |
@@ -257,7 +259,7 @@ Follows the [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) pattern
 
 ### Popover
 
-A filter menu. Set `selection-mode` on a page to check its items, and bind `v-model` to read them. The demo goes back to the first page when the popover closes.
+A filter menu. Set `selection-mode` on a page to check its items, and bind `v-model` to read them. The demo goes back to the first page when the popover opens.
 
 ::component-preview
 ---
@@ -265,6 +267,7 @@ A filter menu. Set `selection-mode` on a page to check its items, and bind `v-mo
 name: command-stack/popover
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -279,6 +282,7 @@ Put the stack in a `Dialog` and use the `line` input. Press `⌘J` to open it.
 name: command-stack/dialog
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -293,6 +297,22 @@ Show `CommandStackLoading` while a page loads. `CommandStackEmpty` stays hidden 
 name: command-stack/async
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, a new page, loaded items and check marks appear at once.
+
+::component-preview
+---
+
+name: command-stack/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

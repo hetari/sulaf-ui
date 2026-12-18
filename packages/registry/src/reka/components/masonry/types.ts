@@ -21,6 +21,8 @@ export type MasonryProps = Omit<PrimitiveProps, "asChild"> & {
   defaultWidth?: number;
   /** Screens of items to render above and below the window. */
   overscan?: number;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 };
 

@@ -49,10 +49,12 @@ export type TourProps = {
   align?: TourAlign;
   /** Default `alignOffset` of a step, in px. */
   alignOffset?: number;
-  /** How the page scrolls to the target. Smooth, unless the user asks for less motion. */
+  /** How the page scrolls to the target. Smooth by default, and instant with motion off. */
   scrollBehavior?: ScrollBehavior;
   /** Room to keep around the target when the page scrolls to it. */
   scrollOffset?: TourScrollOffset;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
 };
 
 export type TourEmits = PopoverContentEmits & {
@@ -134,12 +136,17 @@ export interface TourContext {
   open: Ref<boolean>;
   /** `open`, but only after mount, so the server and the first client render match. */
   visible: ComputedRef<boolean>;
+  /** Like `visible`, but also while the last step fades out. */
+  shown: ComputedRef<boolean>;
   /** Index of the current step. Change it with `goTo`. */
   value: ComputedRef<number>;
   total: ComputedRef<number>;
   isFirst: ComputedRef<boolean>;
   isLast: ComputedRef<boolean>;
   modal: ComputedRef<boolean>;
+  disableAnimation: ComputedRef<boolean>;
+  /** The parts may move. `false` with `disableAnimation` or reduced motion. */
+  animated: ComputedRef<boolean>;
   side: ComputedRef<TourSide>;
   sideOffset: ComputedRef<number>;
   align: ComputedRef<TourAlign>;
@@ -151,6 +158,10 @@ export interface TourContext {
   clipPath: ComputedRef<string | undefined>;
   steps: Readonly<ShallowRef<TourStepRecord[]>>;
   registerStep: (step: TourStepRecord) => () => void;
+  /** Tells the root that a step is on screen. Returns a function to call when it is gone. */
+  showStep: () => () => void;
+  /** Where the step before was on screen, so the next one can glide from there. */
+  lastStepBox: ShallowRef<DOMRect | null>;
   /** Puts the steps in the order of the page. */
   sortSteps: () => void;
   next: () => void;

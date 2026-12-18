@@ -53,7 +53,19 @@ function onKeydown(event: KeyboardEvent) {
     :id="context.contentId"
     data-slot="time-picker-content"
     aria-label="Select time"
-    :class="cn('flex w-auto divide-x p-0', props.class)"
+    :class="
+      cn(
+        'flex w-auto divide-x p-0',
+        context.disableAnimation
+          ? 'animate-none!'
+          : [
+              'animation-duration-200 data-[state=closed]:animation-duration-120 data-[state=closed]:pointer-events-none ease-[cubic-bezier(0.16,1,0.3,1)]',
+              // Reduced motion keeps only the fade.
+              'motion-reduce:[--tw-enter-scale:1]! motion-reduce:[--tw-enter-translate-x:0]! motion-reduce:[--tw-enter-translate-y:0]! motion-reduce:[--tw-exit-scale:1]!',
+            ],
+        props.class,
+      )
+    "
     @open-auto-focus="keepFocus"
     @close-auto-focus="keepFocus"
     @interact-outside="onInteractOutside"

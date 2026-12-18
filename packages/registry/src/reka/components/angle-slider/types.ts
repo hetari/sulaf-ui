@@ -32,6 +32,8 @@ export type AngleSliderProps = PrimitiveProps & {
   name?: string;
   /** Id of the form that owns the field, when the slider is outside it. */
   form?: string;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 };
 

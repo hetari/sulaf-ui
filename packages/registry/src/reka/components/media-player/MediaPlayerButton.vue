@@ -4,6 +4,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@sulaf/ui/components/ui
 import { cn } from "@sulaf/ui/lib/utils";
 import type { HTMLAttributes } from "vue";
 
+import { injectMediaPlayerContext } from "./context";
+import { popupMotion } from "./motion";
+
 defineOptions({ inheritAttrs: false });
 
 // The one icon button that every control of the player is built on.
@@ -13,6 +16,7 @@ const props = defineProps<{
   pressed?: boolean;
   class?: HTMLAttributes["class"];
 }>();
+const player = injectMediaPlayerContext();
 </script>
 
 <template>
@@ -31,6 +35,8 @@ const props = defineProps<{
         <slot />
       </Button>
     </TooltipTrigger>
-    <TooltipContent side="top" :side-offset="8">{{ label }}</TooltipContent>
+    <TooltipContent side="top" :side-offset="8" :class="popupMotion(player.disableAnimation.value)">
+      {{ label }}
+    </TooltipContent>
   </Tooltip>
 </template>

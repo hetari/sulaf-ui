@@ -2,7 +2,7 @@
 import { cn } from "@sulaf/ui/lib/utils";
 import { Primitive } from "reka-ui";
 
-import { provideCropperContext } from "./context";
+import { provideCropperAnimation, provideCropperContext } from "./context";
 import type { CropperRootProviderProps } from "./types";
 import type { UseCropperReturn } from "./useCropper";
 
@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<CropperRootProviderProps & { value: UseCr
 
 // The value is read once. Use a `key` to swap it.
 provideCropperContext(props.value);
+provideCropperAnimation(() => !props.disableAnimation);
 </script>
 
 <template>

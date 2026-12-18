@@ -31,7 +31,9 @@ function onClick(event: MouseEvent) {
     data-slot="speed-dial-action"
     :disabled="props.disabled ?? root.disabled"
     :aria-labelledby="item.hasLabel ? item.labelId : undefined"
-    :class="cn('shrink-0 rounded-full bg-accent shadow-md', props.class)"
+    :class="
+      cn('shrink-0 rounded-full bg-accent shadow-md motion-safe:active:scale-[0.97]', props.class)
+    "
     @click="onClick"
   >
     <slot />

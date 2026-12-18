@@ -27,6 +27,7 @@ const model = defineModel<number[]>();
 
 const {
   values,
+  drawnValues,
   direction,
   rtl,
   getAngle,
@@ -37,7 +38,15 @@ const {
   onLostpointercapture,
 } = useAngleSlider(props, model, (next) => emit("valueCommit", next));
 
-provideAngleSliderContext({ props, values, rtl, getAngle, getLimits, onThumbKeydown });
+provideAngleSliderContext({
+  props,
+  values,
+  drawnValues,
+  rtl,
+  getAngle,
+  getLimits,
+  onThumbKeydown,
+});
 </script>
 
 <template>

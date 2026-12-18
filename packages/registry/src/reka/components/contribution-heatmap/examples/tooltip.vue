@@ -1,18 +1,20 @@
 <script setup lang="ts">
 import type {
   HeatmapCellProp,
+  HeatmapMotionProps,
   HeatmapWeekdaysProps,
 } from "@sulaf/registry/reka/components/contribution-heatmap";
 import { formatDate } from "@vueuse/core";
 import { shallowRef } from "vue";
 
-type DemoProps = HeatmapWeekdaysProps & {
-  /** Theme color of the cells. */
-  color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
-  title?: string;
-  /** What one count is, in plural. */
-  unit?: string;
-};
+type DemoProps = HeatmapWeekdaysProps &
+  HeatmapMotionProps & {
+    /** Theme color of the cells. */
+    color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
+    title?: string;
+    /** What one count is, in plural. */
+    unit?: string;
+  };
 
 const props = withDefaults(defineProps<DemoProps>(), {
   color: "primary",
@@ -53,6 +55,7 @@ const selected = shallowRef<HeatmapCellProp>();
 <template>
   <div class="flex w-full flex-col items-center gap-4">
     <Heatmap
+      :disable-animation="props.disableAnimation"
       :palette="palettes[props.color]"
       :data="data"
       :start-date="startDate"

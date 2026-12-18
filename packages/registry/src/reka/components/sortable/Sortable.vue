@@ -1,17 +1,18 @@
 <script setup lang="ts" generic="T">
 import type { Plugins } from "@dnd-kit/abstract";
 import { RestrictToHorizontalAxis, RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers";
-import { Accessibility } from "@dnd-kit/dom";
+import { Accessibility, Feedback } from "@dnd-kit/dom";
 import { RestrictToElement } from "@dnd-kit/dom/modifiers";
 import { DragDropProvider } from "@dnd-kit/vue";
 import type { DragDropProviderEmits, DragEndEvent } from "@dnd-kit/vue";
 import { isSortable } from "@dnd-kit/vue/sortable";
-import { reactiveOmit } from "@vueuse/core";
+import { reactiveOmit, usePreferredReducedMotion } from "@vueuse/core";
 import { useForwardPropsEmits } from "reka-ui";
 import { computed, shallowRef, toRef } from "vue";
 
 import { createAnnouncements, createScreenReaderInstructions } from "./announcements";
 import { provideSortableContext } from "./context";
+import { MOVE } from "./motion";
 import type { SortableProps, UniqueIdentifier } from "./types";
 
 const props = withDefaults(defineProps<SortableProps<T>>(), { orientation: "vertical" });
@@ -25,6 +26,7 @@ const forwarded = useForwardPropsEmits(
     "orientation",
     "getItemValue",
     "getItemLabel",
+    "disableAnimation",
     "plugins",
     "modifiers",
   ),
@@ -42,7 +44,16 @@ function getValue(item: T): UniqueIdentifier {
 const ids = computed(() => model.value.map(getValue));
 const contentElement = shallowRef<HTMLElement | null>(null);
 
-provideSortableContext({ ids, orientation: toRef(props, "orientation"), contentElement });
+const reducedMotion = usePreferredReducedMotion();
+const animated = computed(() => !props.disableAnimation && reducedMotion.value !== "reduce");
+
+provideSortableContext({
+  ids,
+  orientation: toRef(props, "orientation"),
+  animated,
+  disableAnimation: toRef(props, "disableAnimation"),
+  contentElement,
+});
 
 const modifiers = computed(
   () =>
@@ -60,11 +71,12 @@ function getLabel(id: UniqueIdentifier) {
     : props.getItemLabel(item);
 }
 
-const plugins = computed(
-  () =>
+const plugins = computed(() => {
+  const own =
     props.plugins ??
     ((defaults: Plugins) => [
       ...defaults,
+      Feedback.configure({ dropAnimation: MOVE, keyboardTransition: MOVE }),
       Accessibility.configure({
         announcements: createAnnouncements({
           total: () => ids.value.length,
@@ -73,8 +85,15 @@ const plugins = computed(
         }),
         screenReaderInstructions: createScreenReaderInstructions(props.orientation),
       }),
-    ]),
-);
+    ]);
+  if (animated.value) return own;
+
+  // A zero duration, not `null`: `null` also skips the focus restore after a keyboard drop.
+  return (defaults: Plugins) => [
+    ...(typeof own === "function" ? own(defaults) : own),
+    Feedback.configure({ dropAnimation: { duration: 0 }, keyboardTransition: null }),
+  ];
+});
 
 function onDragEnd(event: DragEndEvent) {
   if (event.canceled) return;

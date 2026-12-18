@@ -17,6 +17,8 @@ export type CommandStackProps = Omit<ListboxRootProps, "modelValue" | "defaultVa
   WithClass & {
     /** Shows `CommandStackBreadcrumb`. It is hidden by default. */
     showBreadcrumb?: boolean;
+    /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+    disableAnimation?: boolean;
   };
 
 export type CommandStackBreadcrumbProps = WithClass;

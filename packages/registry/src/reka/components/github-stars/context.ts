@@ -6,6 +6,8 @@ export type GitHubStarsContext = {
   displayStars: Ref<number>;
   isLoading: Ref<boolean>;
   isComplete: Ref<boolean>;
+  /** False with `disableAnimation` or reduced motion. */
+  animated: Ref<boolean>;
   /** Set by `GitHubStarsIcon`, so the particles can match it. */
   starColor: Ref<string | undefined>;
 };

@@ -39,5 +39,7 @@ export interface BorderBeamProps extends Pick<PrimitiveProps, "as"> {
   revealOn?: RevealOn;
   showOnTouch?: boolean;
   colorMode?: BorderBeamColorMode;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 }

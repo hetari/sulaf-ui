@@ -15,6 +15,7 @@ export type {
   HeatmapDataRootContext,
   HeatmapEmits,
   HeatmapLegendProps,
+  HeatmapMotionProps,
   HeatmapPartProps,
   HeatmapProps,
   HeatmapWeekdaysProps,

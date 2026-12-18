@@ -8,6 +8,7 @@ export type KeyValueContext = {
   errors: ComputedRef<Map<string, KeyValueErrors>>;
   disabled: Ref<boolean>;
   readonly: Ref<boolean>;
+  disableAnimation: Ref<boolean>;
   canAdd: ComputedRef<boolean>;
   canRemove: ComputedRef<boolean>;
   add: (key?: string, value?: string) => void;

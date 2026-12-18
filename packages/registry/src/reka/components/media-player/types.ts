@@ -34,6 +34,8 @@ export interface MediaPlayerProps extends PrimitiveProps, ClassProp {
   variant?: MediaPlayerVariant;
   /** Turn the built-in keyboard shortcuts off, to set your own with `MediaPlayerHotkey`. */
   hotkeys?: boolean;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
 }
 
 export type MediaPlayerEmits = {

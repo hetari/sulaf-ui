@@ -48,6 +48,8 @@ export interface TimePickerProps extends PrimitiveProps {
   required?: boolean;
   /** Marks the field as invalid. A time outside `min` and `max` is invalid too. */
   invalid?: boolean;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 }
 
@@ -116,6 +118,7 @@ export type TimePickerRootContext = {
   readonly: boolean;
   invalid: boolean;
   required: boolean;
+  disableAnimation: boolean;
   showSeconds: boolean;
   hourCycle: TimePickerHourCycle;
   hourStep: number;

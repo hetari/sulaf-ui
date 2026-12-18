@@ -6,12 +6,12 @@ import { Primitive } from "reka-ui";
 
 import { injectHeatmapContext } from "./context";
 import type { HeatmapLegendProps, HeatmapPartProps } from "./types";
-import { getPaletteColor } from "./utils";
+import { getPaletteColor, getTooltipMotion } from "./utils";
 
 const props = defineProps<HeatmapPartProps & HeatmapLegendProps>();
 const forwarded = reactiveOmit(props, "class", "label");
 
-const { thresholds, palette } = injectHeatmapContext();
+const { thresholds, palette, disableAnimation } = injectHeatmapContext();
 </script>
 
 <template>
@@ -48,7 +48,12 @@ const { thresholds, palette } = injectHeatmapContext();
               "
             />
           </TooltipTrigger>
-          <TooltipContent>{{ min }}+ contributions</TooltipContent>
+          <TooltipContent
+            class="data-[state=instant-open]:animate-none"
+            :class="getTooltipMotion(!disableAnimation)"
+          >
+            {{ min }}+ contributions
+          </TooltipContent>
         </Tooltip>
       </div>
       <slot name="after">

@@ -24,6 +24,8 @@ export type SelectionToolbarProps = Omit<PopoverContentProps, "reference"> &
     container?: MaybeElement | null;
     /** A key combination that moves focus to the toolbar, such as `Control+Shift+F8`. `false` turns it off. */
     focusShortcut?: string | false;
+    /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+    disableAnimation?: boolean;
   };
 
 export type SelectionToolbarEmits = {

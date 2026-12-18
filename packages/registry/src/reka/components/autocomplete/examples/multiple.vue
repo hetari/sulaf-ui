@@ -3,6 +3,8 @@ import { SearchIcon, XIcon } from "@lucide/vue";
 import { ref } from "vue";
 
 type DemoProps = {
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   placeholder?: string;
   /** Accessible name of the input. */
   ariaLabel?: string;
@@ -20,6 +22,7 @@ const props = withDefaults(defineProps<DemoProps>(), {
   emptyText: "No framework found.",
   disabled: false,
   resetModelValueOnClear: false,
+  disableAnimation: false,
 });
 
 const frameworks = ["Vue", "React", "Svelte", "Angular", "Solid", "Nuxt", "Next.js"];
@@ -48,6 +51,7 @@ const remove = (framework: string) => {
     </div>
 
     <Autocomplete
+      :disable-animation="props.disableAnimation"
       v-model="value"
       multiple
       :disabled="props.disabled"

@@ -17,6 +17,7 @@ const props = withDefaults(defineProps<SpeedDialProps>(), {
       :activation-mode="props.activationMode"
       :delay="props.delay"
       :disabled="props.disabled"
+      :disable-animation="props.disableAnimation"
     >
       <SpeedDialContent>
         <SpeedDialItem>
@@ -33,7 +34,13 @@ const props = withDefaults(defineProps<SpeedDialProps>(), {
         </SpeedDialItem>
       </SpeedDialContent>
       <SpeedDialTrigger v-slot="{ open }" aria-label="Actions">
-        <PlusIcon class="transition-transform duration-200" :class="open && 'rotate-45'" />
+        <PlusIcon
+          :class="[
+            !props.disableAnimation &&
+              'motion-safe:transition-[rotate] motion-safe:duration-[240ms] motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
+            open && 'rotate-45',
+          ]"
+        />
       </SpeedDialTrigger>
     </SpeedDial>
   </div>

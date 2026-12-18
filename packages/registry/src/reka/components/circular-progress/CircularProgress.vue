@@ -14,12 +14,16 @@ const props = withDefaults(defineProps<CircularProgressProps>(), {
     typeof value === "number" ? `${Math.round((value / max) * 100)}%` : undefined,
 });
 const emits = defineEmits<CircularProgressEmits>();
-const forwarded = useForwardPropsEmits(reactiveOmit(props, "class", "size", "thickness"), emits);
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, "class", "size", "thickness", "disableAnimation"),
+  emits,
+);
 
 provideCircularProgressContext({
   size: toRef(props, "size"),
   thickness: toRef(props, "thickness"),
   radius: computed(() => Math.max(0, (props.size - props.thickness) / 2)),
+  disableAnimation: toRef(props, "disableAnimation"),
 });
 </script>
 

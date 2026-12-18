@@ -4,12 +4,14 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import { ListboxItem, ListboxItemIndicator, useForwardPropsEmits } from "reka-ui";
 
+import { useListboxContext } from "./context";
 import type { ListboxItemEmits, ListboxItemProps } from "./types";
 
 const props = defineProps<ListboxItemProps>();
 const emits = defineEmits<ListboxItemEmits>();
 
 const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);
+const { disableAnimation } = useListboxContext();
 </script>
 
 <template>
@@ -24,7 +26,22 @@ const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);
     "
   >
     <slot />
-    <ListboxItemIndicator data-slot="listbox-item-indicator" class="ms-auto">
+    <!-- Always mounted, so the mark can leave, and a row that a filter brings back does not replay it.
+         The tick is drawn the way a pen writes it, also in RTL. It leaves faster. -->
+    <ListboxItemIndicator
+      force-mount
+      data-slot="listbox-item-indicator"
+      :class="
+        cn(
+          'ms-auto data-[state=unchecked]:opacity-0',
+          !disableAnimation && [
+            'transition-opacity duration-140 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            'motion-safe:transition-[opacity,scale,clip-path] motion-safe:data-[state=checked]:[transition-duration:100ms,200ms,240ms]',
+            'motion-safe:[clip-path:inset(0)] motion-safe:data-[state=unchecked]:scale-90 motion-safe:data-[state=unchecked]:[clip-path:inset(0_100%_0_0)]',
+          ],
+        )
+      "
+    >
       <CheckIcon aria-hidden="true" />
     </ListboxItemIndicator>
   </ListboxItem>

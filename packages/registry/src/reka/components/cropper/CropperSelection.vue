@@ -2,15 +2,20 @@
 import { cn } from "@sulaf/ui/lib/utils";
 import { Primitive } from "reka-ui";
 
-import { injectCropperContext } from "./context";
+import { injectCropperAnimation, injectCropperContext } from "./context";
+import { GLIDE } from "./motion";
 import type { CropperSelectionProps } from "./types";
 
 const props = withDefaults(defineProps<CropperSelectionProps>(), { as: "div" });
 const cropper = injectCropperContext();
+const animated = injectCropperAnimation();
 </script>
 
 <template>
-  <!-- The wide ring dims everything around the crop area. -->
+  <!--
+    The wide ring dims everything around the crop area. A glide moves the real box, because a
+    scale would stretch the border, the grid and the handles.
+  -->
   <Primitive
     v-show="cropper.ready"
     :as="props.as"
@@ -24,6 +29,7 @@ const cropper = injectCropperContext();
         'absolute border border-primary ring-[100vmax] ring-background/70 outline-none focus-visible:border-ring',
         cropper.settings.cropShape === 'circle' && 'rounded-full',
         !cropper.settings.fixedCropArea && !cropper.settings.disabled && 'cursor-move',
+        animated() && cropper.gliding && ['motion-safe:transition-[left,top,width,height]', GLIDE],
         props.class,
       )
     "

@@ -72,7 +72,8 @@ function onClick(event: MouseEvent) {
       :aria-invalid="context.invalid || undefined"
       :class="
         cn(
-          'dark:bg-input/30 border-input flex h-9 w-full min-w-0 cursor-text items-center rounded-md border bg-transparent ps-3 pe-1.5 text-sm shadow-xs transition-[color,box-shadow]',
+          'dark:bg-input/30 border-input flex h-9 w-full min-w-0 cursor-text items-center rounded-md border bg-transparent ps-3 pe-1.5 text-sm shadow-xs',
+          'motion-safe:transition-[color,box-shadow]',
           'focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-3',
           'data-invalid:border-destructive data-invalid:ring-destructive/20 dark:data-invalid:ring-destructive/40',
           'aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40',

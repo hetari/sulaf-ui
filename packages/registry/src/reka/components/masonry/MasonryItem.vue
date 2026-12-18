@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { cn } from "@sulaf/ui/lib/utils";
 import { unrefElement } from "@vueuse/core";
 import { Primitive } from "reka-ui";
-import { computed, onWatcherCleanup, useTemplateRef, watch } from "vue";
+import { computed, onWatcherCleanup, shallowRef, useTemplateRef, watch } from "vue";
 
 import { injectMasonryContext, injectMasonryItemContext } from "./context";
 import type { MasonryItemProps } from "./types";
+import { useMasonryGlide } from "./useMasonryGlide";
 
 const props = defineProps<MasonryItemProps>();
 
@@ -23,6 +25,11 @@ watch(
   },
   { immediate: true },
 );
+
+useMasonryGlide(element, item, context.animated);
+
+// Only the first value counts. It ends with the animation, so a move in the DOM does not replay it.
+const entering = shallowRef(item.isNew.value);
 
 const style = computed(() => {
   const hidden = item.hidden.value;
@@ -48,8 +55,17 @@ const style = computed(() => {
     :as-child="asChild"
     data-slot="masonry-item"
     :inert="item.hidden.value"
-    :class="props.class"
+    :class="
+      cn(
+        entering &&
+          !item.hidden.value &&
+          context.animated.value &&
+          'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:animation-duration-300 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
+        props.class,
+      )
+    "
     :style="style"
+    @animationend.self="entering = false"
   >
     <slot />
   </Primitive>

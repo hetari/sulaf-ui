@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { isClient, useMounted, useScrollLock } from "@vueuse/core";
+import { isClient, useMounted, usePreferredReducedMotion, useScrollLock } from "@vueuse/core";
 import { computed, shallowRef, watch } from "vue";
 
 import { provideTourContext } from "./context";
@@ -60,18 +60,38 @@ function sortSteps() {
 }
 
 const total = computed(() => steps.value.length);
-const index = computed(() => Math.min(Math.max(value.value, 0), Math.max(total.value - 1, 0)));
+// The step that is fading out. `value` goes back to the start at once, but the step stays as it was.
+const leaving = shallowRef<number | null>(null);
+const index = computed(
+  () => leaving.value ?? Math.min(Math.max(value.value, 0), Math.max(total.value - 1, 0)),
+);
 const current = computed(() => steps.value[index.value]);
 const required = computed(() => Boolean(current.value?.required()));
 
+let stepsOnScreen = 0;
+function showStep() {
+  stepsOnScreen += 1;
+  return () => {
+    stepsOnScreen -= 1;
+    if (!stepsOnScreen) leaving.value = null;
+  };
+}
+
 const targetElement = useTourTarget(() => current.value?.target(), open);
+// The highlight, the step and the page scroll move only when motion is wanted.
+const reducedMotion = usePreferredReducedMotion();
+const animated = computed(() => !props.disableAnimation && reducedMotion.value !== "reduce");
+
 // Nothing is measured or listened to while the tour is closed.
 const { rect: spotlightRect, clipPath } = useTourSpotlight(
-  () => (open.value ? targetElement.value : null),
+  targetElement,
+  open,
   () => props.spotlightPadding,
+  animated,
 );
 useTourScroll(targetElement, () => open.value && props.autoScroll, {
-  behavior: () => props.scrollBehavior,
+  // `auto` would follow a `scroll-behavior: smooth` of the page.
+  behavior: () => (animated.value ? props.scrollBehavior : "instant"),
   offset: () => props.scrollOffset,
 });
 
@@ -101,8 +121,14 @@ function skip() {
 // Give focus back to where it was, and start the next tour at the first step.
 let returnFocus: HTMLElement | null = null;
 watch(open, (isOpen) => {
-  if (isOpen) returnFocus = document.activeElement as HTMLElement | null;
-  else value.value = props.defaultValue;
+  if (isOpen) {
+    // Opened again before the step was gone: the focus to give back is still the first one.
+    if (leaving.value === null) returnFocus = document.activeElement as HTMLElement | null;
+    leaving.value = null;
+    return;
+  }
+  if (stepsOnScreen) leaving.value = index.value;
+  value.value = props.defaultValue;
 });
 
 function onCloseAutoFocus(event: Event) {
@@ -119,11 +145,14 @@ function onCloseAutoFocus(event: Event) {
 provideTourContext({
   open,
   visible,
+  shown: computed(() => mounted.value && (open.value || leaving.value !== null)),
   value: index,
   total,
   isFirst: computed(() => index.value === 0),
   isLast: computed(() => index.value === total.value - 1),
   modal: computed(() => props.modal),
+  disableAnimation: computed(() => Boolean(props.disableAnimation)),
+  animated,
   side: computed(() => props.side),
   sideOffset: computed(() => props.sideOffset),
   align: computed(() => props.align),
@@ -133,6 +162,8 @@ provideTourContext({
   clipPath,
   steps,
   registerStep,
+  showStep,
+  lastStepBox: shallowRef(null),
   sortSteps,
   next,
   prev: () => goTo(index.value - 1),

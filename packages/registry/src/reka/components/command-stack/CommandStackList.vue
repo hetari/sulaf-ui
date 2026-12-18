@@ -13,16 +13,31 @@ import { injectCommandStackContext } from "./context";
 const props = defineProps<ListboxContentProps & { class?: HTMLAttributes["class"] }>();
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
 
-const { activePage } = injectCommandStackContext();
+const { pages, activePage, isLoading, enter } = injectCommandStackContext();
 const scrollArea = useTemplateRef<{ $el: HTMLElement }>("scrollArea");
 
-// Each page starts at the top.
+function getViewport() {
+  return scrollArea.value?.$el.querySelector<HTMLElement>("[data-slot=scroll-area-viewport]");
+}
+
+// Each page starts at the top. A deeper page comes from the end side, an earlier one from the start.
+// `overflow-x-clip` on the root keeps the slide from scrolling the stack sideways.
 watch(
-  activePage,
-  () => {
-    scrollArea.value?.$el
-      .querySelector<HTMLElement>("[data-slot=scroll-area-viewport]")
-      ?.scrollTo({ top: 0 });
+  [activePage, () => pages.value.length],
+  ([page, depth], [oldPage, oldDepth]) => {
+    if (page === oldPage) return;
+    const viewport = getViewport();
+    viewport?.scrollTo({ top: 0 });
+    enter(viewport, { x: Math.sign(depth - oldDepth) * 8 });
+  },
+  { flush: "post" },
+);
+
+// Loaded items fade in where the loader was.
+watch(
+  isLoading,
+  (loading) => {
+    if (!loading) enter(getViewport());
   },
   { flush: "post" },
 );
@@ -33,7 +48,7 @@ watch(
     ref="scrollArea"
     :class="
       cn(
-        'flex max-h-[300px] flex-col *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1 *:data-[slot=scroll-area-viewport]:scroll-py-1',
+        'flex max-h-[300px] flex-col overflow-x-clip *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1 *:data-[slot=scroll-area-viewport]:scroll-py-1',
         props.class,
       )
     "

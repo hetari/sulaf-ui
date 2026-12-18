@@ -71,13 +71,14 @@ export function useGitHubStarsProvider(options: MaybeRefOrGetter<UseGitHubStarsP
     },
   );
 
-  // Counts from 0 after mount, then from the old count to the new one.
   const mounted = useMounted();
   const motion = usePreferredReducedMotion();
-  const displayStars = useTransition(() => (mounted.value ? stars.value : 0), {
+  const animated = computed(() => !toValue(options).disableAnimation && motion.value !== "reduce");
+  // Counts from 0 after mount, then from the old count to the new one.
+  const displayStars = useTransition(() => (mounted.value || !animated.value ? stars.value : 0), {
     duration: COUNT_DURATION,
     easing: TransitionPresets.easeOutCubic,
-    disabled: computed(() => motion.value === "reduce"),
+    disabled: computed(() => !animated.value),
   });
   const isComplete = computed(() => displayStars.value === stars.value && stars.value > 0);
 
@@ -86,6 +87,7 @@ export function useGitHubStarsProvider(options: MaybeRefOrGetter<UseGitHubStarsP
     displayStars,
     isLoading,
     isComplete,
+    animated,
     starColor,
   };
 

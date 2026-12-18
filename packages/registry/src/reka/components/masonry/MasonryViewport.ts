@@ -24,6 +24,8 @@ export default defineComponent({
   setup(_, { slots }) {
     const context = injectMasonryContext();
     const mounted = useMounted();
+    // The window was full once, so the first items are in place.
+    let filled = false;
 
     return () => {
       // Read here so a change of the positioner renders this again.
@@ -33,7 +35,7 @@ export default defineComponent({
 
       const children = flatten(slots.default?.()).filter((node) => node.type === MasonryItem);
       const itemCount = children.length;
-      context.reconcile(children.map((child, index) => child.key ?? index));
+      const added = context.reconcile(children.map((child, index) => child.key ?? index));
       const positioner = context.positioner.value;
 
       // The window, and the overscan screens split above and below it.
@@ -49,11 +51,15 @@ export default defineComponent({
       const place = (index: number, left?: number, top?: number) => {
         const child = children[index];
         if (!child) return;
+        const key = child.key ?? index;
+        const hidden = left === undefined;
+        // Items that replace the fallback show at once, so the content does not blink.
+        const isNew = hidden ? filled || !slots.fallback : added.has(key);
         rendered.push({
           index,
           vnode: h(
             MasonryPositioned,
-            { key: child.key ?? index, index, left, top, hidden: left === undefined },
+            { key, index, left, top, hidden, isNew },
             { default: () => child },
           ),
         });
@@ -68,6 +74,7 @@ export default defineComponent({
         );
         for (let index = measured; index < measured + batch; index++) place(index);
       }
+      if (mounted.value && !outdated) filled = true;
 
       const measuredHeight = positioner.estimateHeight(measured, context.itemHeight.value);
       const height = Math.ceil(

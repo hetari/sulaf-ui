@@ -21,9 +21,20 @@ const label = computed(
     data-slot="media-player-seek-button"
     :label="label"
     :disabled="disabled || !player.duration.value"
-    :class="props.class"
+    :class="['group/seek-button', props.class]"
     @click="player.seekBy(seconds)"
   >
-    <RotateCwIcon :class="back && '-scale-x-100'" />
+    <!-- The press turns the arrow the way it points. -->
+    <RotateCwIcon
+      :class="[
+        back && '-scale-x-100',
+        !player.disableAnimation.value && [
+          'motion-safe:transition-[rotate] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
+          back
+            ? 'motion-safe:group-active/seek-button:-rotate-45'
+            : 'motion-safe:group-active/seek-button:rotate-45',
+        ],
+      ]"
+    />
   </MediaPlayerButton>
 </template>

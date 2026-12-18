@@ -11,6 +11,8 @@ export type CompareSliderProps = Pick<
   modelValue?: number;
   /** Initial position when uncontrolled. */
   defaultValue?: number;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 };
 

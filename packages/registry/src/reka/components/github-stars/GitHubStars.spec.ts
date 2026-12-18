@@ -1,7 +1,7 @@
 import NumberFlow from "@number-flow/vue";
 import { flushPromises, mount } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
-import { defineComponent, h, ref } from "vue";
+import { defineComponent, h } from "vue";
 
 import GitHubStars from "./GitHubStars.vue";
 import GitHubStarsIcon from "./GitHubStarsIcon.vue";
@@ -10,15 +10,17 @@ import GitHubStarsParticles from "./GitHubStarsParticles.vue";
 
 vi.mock("motion-v", async (importOriginal) => ({
   ...(await importOriginal<typeof import("motion-v")>()),
-  // Keeps `transition` readable in tests.
+  // Keeps `animate` and `transition` readable in tests.
   motion: {
     div: defineComponent({
       name: "MotionStub",
-      props: { transition: Object },
-      setup: () => () => h("div"),
+      props: { animate: Object, transition: Object },
+      setup:
+        (_, { slots }) =>
+        () =>
+          h("div", slots.default?.()),
     }),
   },
-  useReducedMotion: () => ref(false),
 }));
 
 describe("GitHubStars", () => {
@@ -135,6 +137,28 @@ describe("GitHubStars", () => {
     await wrapper.setProps({ value: 5 });
     expect(style()).toContain("inset(0%");
   });
+
+  it("keeps the star full when the count goes up again", async () => {
+    const wrapper = mount(GitHubStars, {
+      props: { value: 5 },
+      slots: { default: () => h(GitHubStarsIcon) },
+    });
+    const style = () => wrapper.findAll("svg")[1]?.attributes("style");
+    await vi.waitFor(() => expect(style()).toContain("inset(0%"), { timeout: 3000 });
+    await wrapper.setProps({ value: 5000 });
+    expect(style()).toContain("inset(0%");
+  });
+
+  it("shrinks the star while the count runs, then releases it", async () => {
+    const wrapper = mount(GitHubStars, {
+      props: { value: 5 },
+      slots: { default: () => h(GitHubStarsIcon) },
+    });
+    const animate = () => wrapper.findComponent({ name: "MotionStub" }).props("animate");
+    await flushPromises();
+    expect(animate()).toEqual({ scale: 0.8 });
+    await vi.waitFor(() => expect(animate()).toEqual({ scale: 1 }), { timeout: 3000 });
+  });
 });
 
 describe("GitHubStars delay and particle color", () => {
@@ -186,5 +210,37 @@ describe("GitHubStarsParticles queue", () => {
     const queue = () =>
       wrapper.findAllComponents({ name: "MotionStub" }).map((dot) => dot.props("transition").delay);
     await vi.waitFor(() => expect(queue()).toEqual([0, 0.1, 0.2]), { timeout: 3000 });
+  });
+});
+
+describe("GitHubStars motion off", () => {
+  it.each([
+    ["disableAnimation", true, false],
+    ["reduced motion", false, true],
+  ])("shows the end state with %s", async (_, disableAnimation, reduce) => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: reduce && query.includes("reduce"),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    const wrapper = mount(GitHubStars, {
+      props: { value: 5, disableAnimation },
+      slots: {
+        default: () => [
+          h(GitHubStarsNumber),
+          h(GitHubStarsParticles, null, () => h(GitHubStarsIcon)),
+        ],
+      },
+    });
+    await flushPromises();
+    const number = wrapper.findComponent(NumberFlow);
+    expect(number.props("value")).toBe(5);
+    expect(number.props("animated")).toBe(false);
+    expect(wrapper.findAll("svg")[1]?.attributes("style")).toContain("inset(0%");
+    expect(wrapper.findAll(".rounded-full")).toHaveLength(0);
+    const star = wrapper.findComponent({ name: "MotionStub" });
+    expect(star.props("animate")).toEqual({ scale: 1 });
+    expect(star.props("transition")).toEqual({ duration: 0 });
+    vi.unstubAllGlobals();
   });
 });

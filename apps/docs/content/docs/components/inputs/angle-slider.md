@@ -16,6 +16,7 @@ item: reka/angle-slider
 name: angle-slider/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -57,25 +58,26 @@ import {
 
 ### AngleSlider
 
-| Prop                    | Type                 | Default | Description                                                                 |
-| :---------------------- | :------------------- | :------ | :-------------------------------------------------------------------------- |
-| `modelValue`            | `number[]`           | —       | Controlled values, one for each thumb. Use with `v-model`.                  |
-| `defaultValue`          | `number[]`           | `[min]` | Initial values when uncontrolled.                                           |
-| `min`                   | `number`             | `0`     | Lowest value.                                                               |
-| `max`                   | `number`             | `100`   | Highest value.                                                              |
-| `step`                  | `number`             | `1`     | Size of one step.                                                           |
-| `minStepsBetweenThumbs` | `number`             | `0`     | Smallest gap between two thumbs, in steps.                                  |
-| `size`                  | `number`             | `60`    | Radius of the track in pixels.                                              |
-| `thickness`             | `number`             | `8`     | Width of the track in pixels.                                               |
-| `startAngle`            | `number`             | `-90`   | Angle of `min` in degrees. `0` is the right side and angles grow clockwise. |
-| `endAngle`              | `number`             | `270`   | Angle of `max` in degrees.                                                  |
-| `disabled`              | `boolean`            | `false` | Turns off pointer and keyboard input.                                       |
-| `inverted`              | `boolean`            | `false` | Runs the values the other way around the dial.                              |
-| `dir`                   | `'ltr' \| 'rtl'`     | —       | Reading direction. Defaults to the `ConfigProvider` direction.              |
-| `name`                  | `string`             | —       | Name of the form field. Several thumbs submit as `name[]`.                  |
-| `form`                  | `string`             | —       | Id of the form that owns the field, when the slider is outside it.          |
-| `as`                    | `AsTag \| Component` | `"div"` | Element or component to render.                                             |
-| `asChild`               | `boolean`            | `false` | Merges the root into its child.                                             |
+| Prop                    | Type                 | Default | Description                                                                    |
+| :---------------------- | :------------------- | :------ | :----------------------------------------------------------------------------- |
+| `modelValue`            | `number[]`           | —       | Controlled values, one for each thumb. Use with `v-model`.                     |
+| `defaultValue`          | `number[]`           | `[min]` | Initial values when uncontrolled.                                              |
+| `min`                   | `number`             | `0`     | Lowest value.                                                                  |
+| `max`                   | `number`             | `100`   | Highest value.                                                                 |
+| `step`                  | `number`             | `1`     | Size of one step.                                                              |
+| `minStepsBetweenThumbs` | `number`             | `0`     | Smallest gap between two thumbs, in steps.                                     |
+| `size`                  | `number`             | `60`    | Radius of the track in pixels.                                                 |
+| `thickness`             | `number`             | `8`     | Width of the track in pixels.                                                  |
+| `startAngle`            | `number`             | `-90`   | Angle of `min` in degrees. `0` is the right side and angles grow clockwise.    |
+| `endAngle`              | `number`             | `270`   | Angle of `max` in degrees.                                                     |
+| `disabled`              | `boolean`            | `false` | Turns off pointer and keyboard input.                                          |
+| `inverted`              | `boolean`            | `false` | Runs the values the other way around the dial.                                 |
+| `dir`                   | `'ltr' \| 'rtl'`     | —       | Reading direction. Defaults to the `ConfigProvider` direction.                 |
+| `name`                  | `string`             | —       | Name of the form field. Several thumbs submit as `name[]`.                     |
+| `form`                  | `string`             | —       | Id of the form that owns the field, when the slider is outside it.             |
+| `disableAnimation`      | `boolean`            | `false` | Turns all animation off. Reduced motion is followed even when this is `false`. |
+| `as`                    | `AsTag \| Component` | `"div"` | Element or component to render.                                                |
+| `asChild`               | `boolean`            | `false` | Merges the root into its child.                                                |
 
 | Event               | Payload    | Description                             |
 | :------------------ | :--------- | :-------------------------------------- |
@@ -170,6 +172,7 @@ Bind the values with `v-model` and set them from your own buttons.
 name: angle-slider/controlled
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -184,6 +187,7 @@ Two thumbs select a range of angles, with a smallest gap between them.
 name: angle-slider/range
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -198,6 +202,7 @@ Set the start and end angles to leave a gap at the bottom.
 name: angle-slider/arc
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -212,6 +217,7 @@ Color the parts with classes.
 name: angle-slider/theme
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -226,6 +232,22 @@ Give the slider a name to submit it with a form.
 name: angle-slider/form
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the thumb and its arc jump to a new value. Drags and keys move them at once in both cases.
+
+::component-preview
+---
+
+name: angle-slider/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

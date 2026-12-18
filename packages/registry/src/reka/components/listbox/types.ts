@@ -13,7 +13,11 @@ import type { HTMLAttributes } from "vue";
 
 type WithClass = { class?: HTMLAttributes["class"] };
 
-export type ListboxProps = ListboxRootProps & WithClass;
+export type ListboxProps = ListboxRootProps &
+  WithClass & {
+    /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+    disableAnimation?: boolean;
+  };
 export type ListboxEmits = ListboxRootEmits;
 export type ListboxContentProps = RekaListboxContentProps & WithClass;
 export type ListboxFilterProps = RekaListboxFilterProps & WithClass;

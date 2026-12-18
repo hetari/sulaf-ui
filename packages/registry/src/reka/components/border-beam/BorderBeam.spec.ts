@@ -1,7 +1,10 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import { mount } from "@vue/test-utils";
 import { normalizeColor } from "reka-ui";
-import { describe, expect, it } from "vitest";
-import { defineComponent, h } from "vue";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { defineComponent, h, nextTick } from "vue";
 
 import BorderBeam from "./BorderBeam.vue";
 import { buildBorderBeamGradient, isBorderBeamThemeColors } from "./useBorderBeam";
@@ -59,6 +62,8 @@ describe("buildBorderBeamGradient", () => {
 });
 
 describe("BorderBeam", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   it("renders the beam ring with data-slot", () => {
     const wrapper = mount(BorderBeam, {
       slots: { default: "<span>child</span>" },
@@ -115,6 +120,34 @@ describe("BorderBeam", () => {
     expect(paused.attributes("style")).not.toContain("--border-beam-duration");
   });
 
+  it("stops the turn while it is off screen", async () => {
+    let notify: IntersectionObserverCallback | undefined;
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          notify = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const report = async (time: number, isIntersecting: boolean) => {
+      notify?.([{ time, isIntersecting } as IntersectionObserverEntry], {} as IntersectionObserver);
+      await nextTick();
+    };
+
+    const wrapper = mount(BorderBeam);
+    await nextTick();
+    expect(wrapper.attributes("data-offscreen")).toBeUndefined();
+
+    await report(1, false);
+    expect(wrapper.attributes("data-offscreen")).toBeDefined();
+
+    await report(2, true);
+    expect(wrapper.attributes("data-offscreen")).toBeUndefined();
+  });
+
   it("renders as another element or component, with the ring inside", () => {
     const tag = mount(BorderBeam, { props: { as: "section" } });
     expect(tag.element.tagName).toBe("SECTION");
@@ -146,5 +179,23 @@ describe("BorderBeam", () => {
       slots: { default: "<span>child</span>" },
     });
     expect(press.attributes("data-reveal-on")).toBe("press");
+  });
+
+  it("stops all motion with disableAnimation", () => {
+    const wrapper = mount(BorderBeam, { props: { disableAnimation: true, revealOn: "hover" } });
+    expect(wrapper.attributes("data-animate")).toBeUndefined();
+    expect(wrapper.attributes("data-reveal-on")).toBe("hover");
+  });
+
+  it("follows reduced motion when disableAnimation is false", () => {
+    const wrapper = mount(BorderBeam, { props: { disableAnimation: false } });
+    expect(wrapper.attributes("data-animate")).toBeDefined();
+
+    // jsdom applies no media queries, so check that all motion is gated in the stylesheet.
+    const css = readFileSync(resolve(import.meta.dirname, "border-beam.css"), "utf8");
+    const outside = css.slice(0, css.indexOf("@media (prefers-reduced-motion: no-preference)"));
+    expect(outside.includes("animation:") || outside.includes("transition:")).toBe(false);
+    const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+    expect(reduced).toContain("display: none");
   });
 });

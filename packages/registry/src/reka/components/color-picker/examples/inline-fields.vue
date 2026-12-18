@@ -7,7 +7,7 @@ import type {
 import { reactiveOmit, reactivePick, useCloned } from "@vueuse/core";
 import { type Color, colorToString } from "reka-ui";
 
-type DemoProps = Pick<ColorPickerRootProps, "withAlpha" | "disabled"> &
+type DemoProps = Pick<ColorPickerRootProps, "withAlpha" | "disabled" | "disableAnimation"> &
   ColorPickerTriggerProps &
   ColorPickerContentProps & {
     /** Starting stroke color. */
@@ -34,13 +34,14 @@ const props = withDefaults(defineProps<DemoProps>(), {
   disableOutsidePointerEvents: undefined,
 });
 
-const rootProps = reactivePick(props, "withAlpha", "disabled");
+const rootProps = reactivePick(props, "withAlpha", "disabled", "disableAnimation");
 const contentProps = reactiveOmit(
   props,
   "strokeColor",
   "fillColor",
   "withAlpha",
   "disabled",
+  "disableAnimation",
   "variant",
   "ariaLabel",
   "class",

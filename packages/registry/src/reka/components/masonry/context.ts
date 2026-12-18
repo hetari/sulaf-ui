@@ -12,8 +12,13 @@ export type MasonryContext = {
   windowHeight: Ref<number>;
   itemHeight: Ref<number>;
   overscan: Ref<number>;
-  /** Takes the keys of the items in order, and moves the measured heights with them. */
-  reconcile: (keys: PropertyKey[]) => void;
+  /** Motion is on: not disabled, and the user did not ask for less of it. */
+  animated: Ref<boolean>;
+  /**
+   * Takes the keys of the items in order, and moves the measured heights with them. Returns the
+   * keys that are new between measured items.
+   */
+  reconcile: (keys: PropertyKey[]) => Set<PropertyKey>;
   register: (index: number, element: HTMLElement) => void;
   unregister: (element: HTMLElement) => void;
 };
@@ -27,6 +32,8 @@ export type MasonryItemContext = {
   top: Ref<number | undefined>;
   /** The item is only rendered to be measured. */
   hidden: Ref<boolean>;
+  /** The item is new, and not only back in range after a scroll. */
+  isNew: Ref<boolean>;
 };
 
 export const [injectMasonryItemContext, provideMasonryItemContext] =

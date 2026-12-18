@@ -4,8 +4,9 @@ import { reactiveOmit } from "@vueuse/core";
 import { SliderAreaRoot, SliderAreaThumb, useForwardProps } from "reka-ui";
 import { computed } from "vue";
 
-import { injectCropperContext } from "./context";
+import { injectCropperAnimation, injectCropperContext } from "./context";
 import CropperRotateHandle from "./CropperRotateHandle.vue";
+import { GLIDE } from "./motion";
 import type { CornerPosition, CropperHandleProps, HandlePosition } from "./types";
 
 defineOptions({ inheritAttrs: false });
@@ -13,6 +14,7 @@ defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<CropperHandleProps>(), { rotatable: true });
 const forwarded = useForwardProps(reactiveOmit(props, "class", "position", "rotatable"));
 const cropper = injectCropperContext();
+const animated = injectCropperAnimation();
 
 const CURSORS: Record<HandlePosition, string> = {
   top: "cursor-ns-resize",
@@ -42,6 +44,12 @@ const corner = computed(() =>
   props.position.includes("-") ? (props.position as CornerPosition) : undefined,
 );
 
+// The area cancels the move of the selection, and the handle moves inside the area. Both need
+// the glide, or the handles leave the corners.
+const glide = computed(
+  () => animated() && cropper.gliding && ["motion-safe:transition-[left,top]", GLIDE],
+);
+
 function update(values: number[][] | undefined) {
   const [x, y] = values?.[0] ?? [];
   if (x !== undefined && y !== undefined) cropper.resize(props.position, { x, y });
@@ -62,7 +70,7 @@ function update(values: number[][] | undefined) {
     :step-y="cropper.settings.nudgeStep"
     :disabled="cropper.settings.disabled"
     dir="ltr"
-    class="pointer-events-none absolute"
+    :class="cn('pointer-events-none absolute', glide)"
     :style="area"
     @update:model-value="update"
   >
@@ -75,6 +83,7 @@ function update(values: number[][] | undefined) {
         cn(
           'pointer-events-auto block size-3 rounded-full border border-primary bg-background ring-ring/50 outline-none *:pointer-events-none after:absolute after:-inset-2 focus-visible:ring-3',
           CURSORS[props.position],
+          glide,
           props.class,
         )
       "

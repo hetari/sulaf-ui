@@ -1,9 +1,10 @@
 import { flushPromises, mount } from "@vue/test-utils";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, ref } from "vue";
 
 import {
   TimePicker,
+  TimePickerClear,
   TimePickerContent,
   TimePickerHour,
   TimePickerInputGroup,
@@ -32,6 +33,8 @@ const wrappers: { unmount: () => void }[] = [];
 afterEach(() => {
   for (const wrapper of wrappers.splice(0)) wrapper.unmount();
   document.body.innerHTML = "";
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 function render(template: string, setup?: () => Record<string, unknown>) {
@@ -39,6 +42,7 @@ function render(template: string, setup?: () => Record<string, unknown>) {
     defineComponent({
       components: {
         TimePicker,
+        TimePickerClear,
         TimePickerContent,
         TimePickerHour,
         TimePickerInputGroup,
@@ -214,5 +218,59 @@ describe("TimePicker", () => {
     );
     await wrapper.get("[data-slot=time-picker-trigger]").trigger("click");
     expect(document.querySelector("[data-slot=time-picker-content]")).toBeNull();
+  });
+
+  // Opens the list, changes the value, and returns the content and how the list scrolled.
+  async function changeOpenList(attributes: string, typing = false) {
+    const scroll = vi.spyOn(Element.prototype, "scrollTo");
+    const value = ref("09:15");
+    const wrapper = render(
+      `<TimePicker v-model="value" :hour-cycle="24" default-open ${attributes}>
+        <TimePickerInputGroup><TimePickerClear /></TimePickerInputGroup>
+        <TimePickerContent><TimePickerHour /></TimePickerContent>
+      </TimePicker>`,
+      () => ({ value }),
+    );
+    await flushPromises();
+    if (typing) {
+      wrapper.get<HTMLElement>("[data-slot=time-picker-segment]").element.focus();
+      await flushPromises();
+    }
+    scroll.mockClear();
+    value.value = "17:15";
+    await flushPromises();
+    return {
+      wrapper,
+      content: document.querySelector("[data-slot=time-picker-content]")!,
+      scroll: scroll.mock.calls.at(-1)?.[0],
+    };
+  }
+
+  it("glides to a picked time, and jumps while the user types", async () => {
+    const picked = await changeOpenList("open-on-focus");
+    expect(picked.scroll).toMatchObject({ behavior: "smooth" });
+    picked.wrapper.unmount();
+    wrappers.length = 0;
+    const typed = await changeOpenList("open-on-focus", true);
+    expect(typed.scroll).toMatchObject({ behavior: "auto" });
+  });
+
+  it("turns all motion off with disableAnimation", async () => {
+    const { wrapper, content, scroll } = await changeOpenList("disable-animation");
+    expect(content.classList).toContain("animate-none!");
+    expect(wrapper.get("transition-stub").attributes("css")).toBe("false");
+    expect(scroll).toMatchObject({ behavior: "auto" });
+  });
+
+  it("follows reduced motion when disableAnimation is false", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query.includes("reduce"),
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    const { content, scroll } = await changeOpenList("");
+    expect(content.classList).toContain("motion-reduce:[--tw-enter-scale:1]!");
+    expect(scroll).toMatchObject({ behavior: "auto" });
   });
 });

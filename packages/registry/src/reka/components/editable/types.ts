@@ -18,7 +18,11 @@ type TriggerProps = WithClass & {
   size?: ButtonVariants["size"];
 };
 
-export type EditableProps = EditableRootProps & WithClass;
+export type EditableProps = EditableRootProps &
+  WithClass & {
+    /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+    disableAnimation?: boolean;
+  };
 export type EditableEmits = EditableRootEmits;
 export type EditableAreaProps = RekaEditableAreaProps & WithClass;
 export type EditablePreviewProps = RekaEditablePreviewProps & WithClass;

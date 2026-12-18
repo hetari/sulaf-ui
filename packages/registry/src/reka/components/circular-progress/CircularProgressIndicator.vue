@@ -1,14 +1,25 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
-import { ProgressIndicator } from "reka-ui";
+import { ProgressIndicator, injectProgressRootContext } from "reka-ui";
+import { ref, watch } from "vue";
 
 import { injectCircularProgressContext } from "./context";
 import type { CircularProgressIndicatorProps } from "./types";
 
 const props = withDefaults(defineProps<CircularProgressIndicatorProps>(), { as: "svg" });
 const forwarded = reactiveOmit(props, "class");
-const { size } = injectCircularProgressContext();
+const { size, disableAnimation } = injectCircularProgressContext();
+const { progressState } = injectProgressRootContext();
+
+// When a value arrives, the ring finishes its turn, so the arc does not jump back to the top.
+const finishingTurn = ref(false);
+watch(
+  () => progressState.value === "indeterminate",
+  (indeterminate) => {
+    finishingTurn.value = !indeterminate;
+  },
+);
 </script>
 
 <template>
@@ -22,11 +33,15 @@ const { size } = injectCircularProgressContext();
     :class="
       cn(
         'absolute inset-0 size-full -rotate-90 rtl:-scale-y-100',
-        'data-[state=indeterminate]:motion-safe:animate-spin',
-        'data-[state=indeterminate]:motion-reduce:animate-pulse',
+        !disableAnimation && [
+          'data-[state=indeterminate]:motion-safe:animate-spin',
+          'data-[state=indeterminate]:motion-reduce:animate-pulse',
+          finishingTurn && 'motion-safe:animate-spin',
+        ],
         props.class,
       )
     "
+    @animationiteration.self="finishingTurn = false"
   >
     <slot />
   </ProgressIndicator>

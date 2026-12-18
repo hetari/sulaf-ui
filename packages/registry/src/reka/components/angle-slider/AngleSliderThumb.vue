@@ -13,6 +13,7 @@ const forwarded = reactiveOmit(props, "class", "index");
 const {
   props: root,
   values,
+  drawnValues,
   rtl,
   getAngle,
   getLimits,
@@ -30,9 +31,9 @@ const label = computed(() => {
 });
 
 const style = computed(() => {
-  const angle = getAngle(value.value ?? root.min);
+  const angle = getAngle(drawnValues.value[props.index] ?? root.min);
   const { x, y } = getPoint(root.size, angle, rtl.value);
-  return { left: `${x}px`, top: `${y}px`, transform: "translate(-50%, -50%)" };
+  return { left: 0, top: 0, transform: `translate(${x}px, ${y}px) translate(-50%, -50%)` };
 });
 </script>
 
@@ -54,6 +55,7 @@ const style = computed(() => {
         'absolute block size-4 rounded-full border border-primary bg-background shadow-sm',
         'ring-ring/50 after:absolute after:-inset-3.5',
         'hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden data-disabled:pointer-events-none',
+        'motion-safe:transition-shadow motion-safe:duration-150 motion-safe:ease-out focus-visible:transition-none',
         props.class,
       )
     "

@@ -1,19 +1,29 @@
 <script setup lang="ts">
-import type { MediaPlayerVideoProps } from "@sulaf/registry/reka/components/media-player";
+import type {
+  MediaPlayerProps,
+  MediaPlayerVideoProps,
+} from "@sulaf/registry/reka/components/media-player";
+import { reactiveOmit } from "@vueuse/core";
 
-const props = withDefaults(defineProps<MediaPlayerVideoProps>(), {
+type Props = MediaPlayerVideoProps & {
+  /** Turns all animation off. */
+  disableAnimation?: MediaPlayerProps["disableAnimation"];
+};
+
+const props = withDefaults(defineProps<Props>(), {
   src: "https://stream.mux.com/BV3YZtogl89mg9VcNBhhnHm02Y34zI1nlMuMQfAbl3dM/highest.mp4",
   poster:
     "https://image.mux.com/BV3YZtogl89mg9VcNBhhnHm02Y34zI1nlMuMQfAbl3dM/thumbnail.webp?time=2",
   playsinline: true,
 });
+const video = reactiveOmit(props, "disableAnimation");
 </script>
 
 <template>
   <div class="grid w-full max-w-2xl gap-6">
     <!-- default: a floating frosted bar -->
-    <MediaPlayer variant="default" label="Default skin">
-      <MediaPlayerVideo v-bind="props" />
+    <MediaPlayer variant="default" label="Default skin" :disable-animation="props.disableAnimation">
+      <MediaPlayerVideo v-bind="video" />
       <MediaPlayerBigPlay />
       <MediaPlayerLoading />
       <MediaPlayerError />
@@ -32,8 +42,8 @@ const props = withDefaults(defineProps<MediaPlayerVideoProps>(), {
     </MediaPlayer>
 
     <!-- neutral: a flat bar along the bottom edge -->
-    <MediaPlayer variant="neutral" label="Neutral skin">
-      <MediaPlayerVideo v-bind="props" />
+    <MediaPlayer variant="neutral" label="Neutral skin" :disable-animation="props.disableAnimation">
+      <MediaPlayerVideo v-bind="video" />
       <MediaPlayerBigPlay />
       <MediaPlayerLoading />
       <MediaPlayerError />
@@ -56,8 +66,8 @@ const props = withDefaults(defineProps<MediaPlayerVideoProps>(), {
     </MediaPlayer>
 
     <!-- minimal: a big play button and a bare progress bar -->
-    <MediaPlayer variant="minimal" label="Minimal skin">
-      <MediaPlayerVideo v-bind="props" />
+    <MediaPlayer variant="minimal" label="Minimal skin" :disable-animation="props.disableAnimation">
+      <MediaPlayerVideo v-bind="video" />
       <MediaPlayerBigPlay />
       <MediaPlayerLoading />
       <MediaPlayerError />

@@ -12,6 +12,7 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { ref } from "vue";
 
 import { injectMediaPlayerContext } from "./context";
+import { popupMotion } from "./motion";
 import type { MediaPlayerQualityProps } from "./types";
 
 const props = withDefaults(defineProps<MediaPlayerQualityProps>(), { label: "Quality" });
@@ -40,9 +41,20 @@ player.lockControls(open);
           </Button>
         </DropdownMenuTrigger>
       </TooltipTrigger>
-      <TooltipContent v-if="!open" side="top" :side-offset="8">{{ props.label }}</TooltipContent>
+      <TooltipContent
+        v-if="!open"
+        side="top"
+        :side-offset="8"
+        :class="popupMotion(player.disableAnimation.value)"
+      >
+        {{ props.label }}
+      </TooltipContent>
     </Tooltip>
-    <DropdownMenuContent align="end" side="top" class="min-w-32">
+    <DropdownMenuContent
+      align="end"
+      side="top"
+      :class="cn('min-w-32', popupMotion(player.disableAnimation.value))"
+    >
       <DropdownMenuRadioGroup
         :model-value="player.quality.value"
         @update:model-value="(id) => player.setQuality(String(id))"

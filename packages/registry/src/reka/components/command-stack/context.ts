@@ -2,6 +2,7 @@ import { createContext } from "reka-ui";
 import type { ComputedRef, Ref } from "vue";
 
 import type { CommandStackPageData, CommandStackSelectionMode, CommandStackValue } from "./types";
+import type { CommandStackEnterOptions } from "./useCommandStackMotion";
 
 export const DEFAULT_ROOT_PAGE = "root";
 
@@ -14,6 +15,8 @@ export type CommandStackContext = {
   value: Ref<CommandStackValue>;
   pageData: Map<string, CommandStackPageData>;
   isLoading: ComputedRef<boolean>;
+  /** Plays the entrance of an element. Does nothing with `disableAnimation`. */
+  enter: (element: Element | null | undefined, options?: CommandStackEnterOptions) => void;
   pushPage: (page: string) => void;
   popPage: () => void;
   setPages: (pages: string[]) => void;

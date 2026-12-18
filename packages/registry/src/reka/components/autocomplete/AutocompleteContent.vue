@@ -9,6 +9,8 @@ import {
 } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
+import { useAutocompleteContext } from "./context";
+
 // `sticky` is left out: with it, `vue-tsc` in a Nuxt app types the component's props as `never`.
 const props = withDefaults(
   defineProps<Omit<ComboboxContentProps, "sticky"> & { class?: HTMLAttributes["class"] }>(),
@@ -21,13 +23,29 @@ const props = withDefaults(
 const emits = defineEmits<ComboboxContentEmits>();
 
 const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);
+
+const { disableAnimation } = useAutocompleteContext();
 </script>
 
 <template>
   <ComboboxList
     v-bind="forwarded"
     data-slot="autocomplete-content"
-    :class="cn('w-(--reka-combobox-trigger-width)', props.class)"
+    :class="
+      cn(
+        'w-(--reka-combobox-trigger-width) data-[state=closed]:pointer-events-none',
+        disableAnimation
+          ? 'animate-none!'
+          : [
+              'animation-duration-180 data-[state=closed]:animation-duration-130 ease-[cubic-bezier(0.16,1,0.3,1)]',
+              // The list goes back toward the input, the way it came.
+              'data-[side=bottom]:slide-out-to-top-2 data-[side=left]:slide-out-to-right-2 data-[side=right]:slide-out-to-left-2 data-[side=top]:slide-out-to-bottom-2' /* rtl-ok: follows the physical side */,
+              'motion-reduce:[--tw-enter-scale:1]! motion-reduce:[--tw-enter-translate-x:0]! motion-reduce:[--tw-enter-translate-y:0]!',
+              'motion-reduce:[--tw-exit-scale:1]! motion-reduce:[--tw-exit-translate-x:0]! motion-reduce:[--tw-exit-translate-y:0]!',
+            ],
+        props.class,
+      )
+    "
   >
     <slot />
   </ComboboxList>

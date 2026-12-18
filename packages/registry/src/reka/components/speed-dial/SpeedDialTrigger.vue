@@ -25,7 +25,7 @@ const root = useSpeedDialRootContext();
     :aria-expanded="root.open"
     :aria-controls="root.contentId"
     :disabled="props.disabled ?? root.disabled"
-    :class="cn('rounded-full shadow-lg', props.class)"
+    :class="cn('rounded-full shadow-lg motion-safe:active:scale-[0.97]', props.class)"
     @click="root.setOpen(!root.open)"
   >
     <slot :open="root.open" />

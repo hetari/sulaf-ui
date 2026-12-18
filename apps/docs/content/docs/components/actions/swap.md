@@ -15,6 +15,7 @@ item: reka/swap
 name: swap/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -49,13 +50,14 @@ import { Swap, SwapOff, SwapOn } from "@/components/swap";
 
 It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primitive) `as` and `asChild`.
 
-| Prop             | Type                                      | Default   | Description                                           |
-| :--------------- | :---------------------------------------- | :-------- | :---------------------------------------------------- |
-| `swapped`        | `boolean`                                 | —         | Swapped state. Use with `v-model:swapped`.            |
-| `defaultSwapped` | `boolean`                                 | `false`   | Swapped state at start.                               |
-| `activationMode` | `"click" \| "hover"`                      | `"click"` | Swap on click, or while the pointer is over the root. |
-| `animation`      | `"fade" \| "rotate" \| "flip" \| "scale"` | `"fade"`  | How the two parts change.                             |
-| `disabled`       | `boolean`                                 | `false`   | Stops the swap from changing.                         |
+| Prop               | Type                                      | Default   | Description                                           |
+| :----------------- | :---------------------------------------- | :-------- | :---------------------------------------------------- |
+| `swapped`          | `boolean`                                 | —         | Swapped state. Use with `v-model:swapped`.            |
+| `defaultSwapped`   | `boolean`                                 | `false`   | Swapped state at start.                               |
+| `activationMode`   | `"click" \| "hover"`                      | `"click"` | Swap on click, or while the pointer is over the root. |
+| `animation`        | `"fade" \| "rotate" \| "flip" \| "scale"` | `"fade"`  | How the two parts change.                             |
+| `disabled`         | `boolean`                                 | `false`   | Stops the swap from changing.                         |
+| `disableAnimation` | `boolean`                                 | `false`   | Turns all animation off.                              |
 
 | Emit             | Payload   | Description                |
 | :--------------- | :-------- | :------------------------- |
@@ -77,7 +79,7 @@ The root is a `button` with `aria-pressed`. Give it an `aria-label` when it hold
 
 `SwapOn` shows when the state is on. `SwapOff` shows when it is off. Each part takes `as`, `asChild`, and `class`.
 
-The hidden part is `absolute`, invisible, and inert. Add `flex` and `gap-*` on a part to put an icon next to a label. The parts change with no animation if the user turns off motion.
+The hidden part is `absolute`, invisible, and inert. Add `flex` and `gap-*` on a part to put an icon next to a label. If the user asks for reduced motion, the parts only fade. Set `disableAnimation` on `Swap` to change them with no animation.
 
 | Data Attribute | Value           |
 | :------------- | :-------------- |
@@ -91,15 +93,15 @@ The hidden part is `absolute`, invisible, and inert. Add `flex` and `gap-*` on a
 
 #### Exported types
 
-| Name                 | Shape                                     | Description                    |
-| :------------------- | :---------------------------------------- | :----------------------------- |
-| `SwapProps`          | `PrimitiveProps` and the props above      | See **Swap**.                  |
-| `SwapEmits`          | `{ "update:swapped" }`                    | See **Swap**.                  |
-| `SwapActivationMode` | `"click" \| "hover"`                      | Value of `activationMode`.     |
-| `SwapAnimation`      | `"fade" \| "rotate" \| "flip" \| "scale"` | Value of `animation`.          |
-| `SwapOnProps`        | `{ as, asChild, class }`                  | See **SwapOn and SwapOff**.    |
-| `SwapOffProps`       | `{ as, asChild, class }`                  | See **SwapOn and SwapOff**.    |
-| `SwapRootContext`    | `{ swapped }`                             | State shared by all the parts. |
+| Name                 | Shape                                      | Description                    |
+| :------------------- | :----------------------------------------- | :----------------------------- |
+| `SwapProps`          | `PrimitiveProps` and the props above       | See **Swap**.                  |
+| `SwapEmits`          | `{ "update:swapped" }`                     | See **Swap**.                  |
+| `SwapActivationMode` | `"click" \| "hover"`                       | Value of `activationMode`.     |
+| `SwapAnimation`      | `"fade" \| "rotate" \| "flip" \| "scale"`  | Value of `animation`.          |
+| `SwapOnProps`        | `{ as, asChild, class }`                   | See **SwapOn and SwapOff**.    |
+| `SwapOffProps`       | `{ as, asChild, class }`                   | See **SwapOn and SwapOff**.    |
+| `SwapRootContext`    | `{ swapped, animation, disableAnimation }` | State shared by all the parts. |
 
 ### Package exports
 
@@ -128,6 +130,7 @@ Set `animation` to `fade`, `rotate`, `flip`, or `scale`.
 
 name: swap/animations
 align: center
+replay: true
 ---
 
 ::
@@ -142,6 +145,7 @@ Set `activation-mode="hover"` to swap while the pointer is over the element. The
 name: swap/flip-card
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -155,6 +159,7 @@ Use `v-model:swapped` to read and set the state from outside.
 
 name: swap/controlled
 align: center
+replay: true
 ---
 
 ::
@@ -168,6 +173,7 @@ Put an icon next to a label in each part. The root changes width with the part t
 
 name: swap/bookmark
 align: center
+replay: true
 ---
 
 ::
@@ -181,6 +187,22 @@ Drive the swap from outside. It follows `copied` and goes back by itself after t
 
 name: swap/copy-button
 align: center
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the two parts change at once, with no fade, turn, flip, or scale.
+
+::component-preview
+---
+
+name: swap/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

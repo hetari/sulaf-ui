@@ -19,5 +19,10 @@ const tags = ref(["Vue", "Nuxt", "Reka UI", "Tailwind", "VueUse"]);
         {{ tag }}
       </SortableItem>
     </SortableContent>
+    <SortableOverlay v-slot="{ value }">
+      <div class="bg-secondary text-secondary-foreground rounded-full px-3 py-1 text-sm shadow-lg">
+        {{ value }}
+      </div>
+    </SortableOverlay>
   </Sortable>
 </template>

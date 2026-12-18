@@ -22,6 +22,8 @@ export interface StackProps extends PrimitiveProps {
   offset?: number;
   /** Expand when the pointer or focus is inside. Without it, control the stack with `v-model:expanded`. */
   expandOnHover?: boolean;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 }
 
@@ -41,6 +43,9 @@ export interface StackRootContext {
   scale: number;
   offset: number;
   expanded: boolean;
+  disableAnimation: boolean;
+  /** Motion is on: `disableAnimation` is off, and the first layout is painted. */
+  animated: boolean;
   /** Natural height of each item, by index. */
   sizes: number[];
   setSize: (index: number, size: number) => void;

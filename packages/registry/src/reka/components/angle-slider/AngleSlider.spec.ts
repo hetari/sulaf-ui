@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
-import { defineComponent, ref } from "vue";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { defineComponent, nextTick, ref } from "vue";
 
 import { AngleSlider, AngleSliderThumb } from ".";
 import { getValueAtPoint, snapValue } from "./geometry";
@@ -91,5 +91,58 @@ describe("AngleSlider", () => {
   it("submits each value in a form", () => {
     const { wrapper } = render(`<AngleSlider v-model="model" name="angle" />`, [10, 20]);
     expect(wrapper.findAll('input[name="angle[]"]')).toHaveLength(2);
+  });
+});
+
+describe("AngleSlider glide", () => {
+  const quiet = `<AngleSlider v-model="model" :max="360" disable-animation>
+    <AngleSliderThumb />
+  </AngleSlider>`;
+
+  function stubReducedMotion(reduce: boolean) {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: reduce && query.includes("reduce"),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+  }
+
+  /** Where the thumb is drawn when the dial starts at `value`. */
+  const getStyleAt = (value: number) => render(quiet, [value]).thumbs[0]!.attributes("style");
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    stubReducedMotion(false);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it("glides to a value set from outside, and reports it at once", async () => {
+    const { model, thumbs } = render(one, [0]);
+    model.value = [90];
+    await nextTick();
+    expect(thumbs[0]!.attributes("aria-valuenow")).toBe("90");
+    expect(thumbs[0]!.attributes("style")).toBe(getStyleAt(0));
+    await vi.advanceTimersByTimeAsync(400);
+    expect(thumbs[0]!.attributes("style")).toBe(getStyleAt(90));
+  });
+
+  it("follows the keyboard with no glide", async () => {
+    const { thumbs } = render(one, [0]);
+    await thumbs[0]!.trigger("keydown", { key: "PageUp" });
+    expect(thumbs[0]!.attributes("style")).toBe(getStyleAt(10));
+  });
+
+  it.each([
+    ["disableAnimation", quiet, false],
+    ["reduced motion", one, true],
+  ])("jumps to the value with %s", async (_, template, reduce) => {
+    stubReducedMotion(reduce);
+    const { model, thumbs } = render(template, [0]);
+    model.value = [90];
+    await nextTick();
+    expect(thumbs[0]!.attributes("style")).toBe(getStyleAt(90));
   });
 });

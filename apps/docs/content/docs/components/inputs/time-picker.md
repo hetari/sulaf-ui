@@ -22,6 +22,7 @@ item: reka/time-picker
 name: time-picker/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -101,6 +102,7 @@ It takes `as`, `asChild`, and `class`.
 | `readonly`              | `boolean`           | `false`   | Shows the time, and stops edits.                                                |
 | `required`              | `boolean`           | `false`   | The hidden input is required.                                                   |
 | `invalid`               | `boolean`           | `false`   | Marks the field as invalid. A time outside `min` and `max` is invalid too.      |
+| `disableAnimation`      | `boolean`           | `false`   | Turns all animation off. Reduced motion is followed even when this is `false`.  |
 
 | Emit                | Payload   | Description                |
 | :------------------ | :-------- | :------------------------- |
@@ -310,6 +312,7 @@ Set `show-seconds` to add a seconds part and a `TimePickerSecond` list.
 name: time-picker/seconds
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -324,6 +327,7 @@ Use `hour-step`, `minute-step`, and `second-step` to set the gap between the ite
 name: time-picker/step
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -337,6 +341,7 @@ The locale picks 12 or 24 hours. Set `hour-cycle` to choose for yourself. `TimeP
 
 name: time-picker/hour-cycle
 align: center
+replay: true
 ---
 
 ::
@@ -350,6 +355,7 @@ The field and the lists use the digits, the order, and the AM and PM text of the
 
 name: time-picker/locales
 align: center
+replay: true
 ---
 
 ::
@@ -363,6 +369,7 @@ Pass `navigator.language` to follow the language of the browser. Wait for the cl
 
 name: time-picker/user-locale
 align: center
+replay: true
 ---
 
 ::
@@ -376,6 +383,7 @@ Wrap the picker in a Reka [ConfigProvider](https://reka-ui.com/docs/utilities/co
 
 name: time-picker/rtl
 align: center
+replay: true
 ---
 
 ::
@@ -390,6 +398,7 @@ The lists disable items outside `min` and `max`. A list pick is moved inside the
 name: time-picker/min-max
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -403,6 +412,7 @@ Use one picker as the limit of the other.
 
 name: time-picker/range
 align: center
+replay: true
 ---
 
 ::
@@ -416,6 +426,7 @@ Use `v-model:open` to open and close the list from outside.
 
 name: time-picker/open-state
 align: center
+replay: true
 ---
 
 ::
@@ -430,6 +441,7 @@ Set `open-on-focus` to open the list when a part of the field gets focus. Focus 
 name: time-picker/open-on-focus
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -444,6 +456,7 @@ Set `input-group-click-action` to `open` to open the list when a user clicks the
 name: time-picker/group-click-action
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -457,6 +470,7 @@ Leave out the trigger and the content to get a time field without a list. To kee
 
 name: time-picker/inline
 align: center
+replay: true
 ---
 
 ::
@@ -470,6 +484,7 @@ align: center
 
 name: time-picker/custom-column
 align: center
+replay: true
 ---
 
 ::
@@ -483,6 +498,7 @@ Disabled, read only, invalid, and empty.
 
 name: time-picker/states
 align: center
+replay: true
 ---
 
 ::
@@ -496,6 +512,22 @@ The picker adds a hidden input when you set `name`. It sends the time as `HH:mm:
 
 name: time-picker/form
 align: center
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the list opens, closes, and scrolls at once.
+
+::component-preview
+---
+
+name: time-picker/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

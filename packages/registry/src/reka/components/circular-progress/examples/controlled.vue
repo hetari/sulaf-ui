@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CircularProgressProps } from "@sulaf/registry/reka/components/circular-progress";
 import { Button } from "@sulaf/ui/components/ui/button";
-import { reactiveOmit, useIntervalFn } from "@vueuse/core";
+import { reactiveOmit, useIntervalFn, useTimeoutFn } from "@vueuse/core";
 import { ref } from "vue";
 
 type Props = CircularProgressProps & {
@@ -17,19 +17,22 @@ const props = withDefaults(defineProps<Props>(), {
 });
 const progress = reactiveOmit(props, "step");
 
-const value = ref(0);
+const value = ref<number | null>(0);
 const { isActive, pause, resume } = useIntervalFn(
   () => {
-    value.value = Math.min(props.max, value.value + props.step);
+    value.value = Math.min(props.max, (value.value ?? 0) + props.step);
     if (value.value === props.max) pause();
   },
   300,
   { immediate: false },
 );
 
+// The size of the upload is not known for the first moment.
+const { isPending, start: connect } = useTimeoutFn(resume, 1400, { immediate: false });
+
 function start() {
-  value.value = 0;
-  resume();
+  value.value = null;
+  connect();
 }
 </script>
 
@@ -37,7 +40,7 @@ function start() {
   <div class="flex flex-col items-center gap-3">
     <CircularProgress
       v-bind="progress"
-      :model-value="Math.min(value, props.max)"
+      :model-value="value === null ? null : Math.min(value, props.max)"
       aria-label="Upload"
     >
       <CircularProgressIndicator>
@@ -46,6 +49,8 @@ function start() {
       </CircularProgressIndicator>
       <CircularProgressValueText class="text-lg" />
     </CircularProgress>
-    <Button size="sm" variant="outline" :disabled="isActive" @click="start">Start upload</Button>
+    <Button size="sm" variant="outline" :disabled="isPending || isActive" @click="start"
+      >Start upload</Button
+    >
   </div>
 </template>

@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
-import { defineComponent, ref } from "vue";
+import { defineComponent, nextTick, ref } from "vue";
 
 import { CompareSlider, CompareSliderAfter, CompareSliderBefore, CompareSliderHandle } from ".";
 
@@ -28,7 +28,13 @@ function render(attrs = "") {
   );
   const clip = (side: string) =>
     wrapper.get<HTMLElement>(`[data-slot="compare-slider-${side}"]`).element.style.clipPath;
-  return { model, clip, handle: wrapper.get('[role="slider"]') };
+  const glides = () =>
+    ["before", "after", "handle"].map((part) =>
+      [...wrapper.get(`[data-slot="compare-slider-${part}"]`).element.classList].filter((name) =>
+        name.includes("transition-"),
+      ),
+    );
+  return { model, clip, glides, handle: wrapper.get('[role="slider"]') };
 }
 
 describe("CompareSlider", () => {
@@ -52,5 +58,38 @@ describe("CompareSlider", () => {
     await handle.trigger("keydown", { key: "ArrowDown" });
     expect(model.value).toBe(51);
     expect(clip("after")).toBe("inset(51% 0 0 0)");
+  });
+
+  describe("animation", () => {
+    // CSS does the reduced motion check, so the glide must sit behind `motion-safe:`.
+    it("glides to a value from outside, only when motion is safe", async () => {
+      const { model, glides } = render();
+      expect(glides()).toEqual([[], [], []]);
+      model.value = 100;
+      await nextTick();
+      expect(glides()).toEqual([
+        ["motion-safe:transition-[clip-path]"],
+        ["motion-safe:transition-[clip-path]"],
+        ["motion-safe:transition-[left,right,top]"],
+      ]);
+    });
+
+    it("stays still for the keys and for small steps from outside", async () => {
+      const { model, glides, handle } = render();
+      await handle.trigger("keydown", { key: "End" });
+      expect(model.value).toBe(100);
+      expect(glides()).toEqual([[], [], []]);
+      model.value = 98;
+      await nextTick();
+      expect(glides()).toEqual([[], [], []]);
+    });
+
+    it("does not glide with disableAnimation", async () => {
+      const { model, clip, glides } = render("disable-animation");
+      model.value = 100;
+      await nextTick();
+      expect(clip("after")).toBe("inset(0 0 0 100%)");
+      expect(glides()).toEqual([[], [], []]);
+    });
   });
 });

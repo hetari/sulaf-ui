@@ -10,6 +10,8 @@ import {
   getValueAtPoint,
   snapValue,
 } from "./geometry";
+import { useGlide } from "./useGlide";
+
 /** Arrow and page keys, with the way they move a thumb. */
 const STEP_KEYS: Record<string, 1 | -1> = {
   ArrowUp: 1,
@@ -29,6 +31,7 @@ export function useAngleSlider(
   const rtl = computed(() => direction.value === "rtl");
   const values = computed(() => model.value ?? props.defaultValue ?? [props.min]);
   const step = computed(() => getStep(props.step));
+  const { drawnValues, skipGlide } = useGlide(values, () => props.disableAnimation);
   const gap = computed(() => props.minStepsBetweenThumbs * step.value);
 
   function getAngle(value: number) {
@@ -51,7 +54,11 @@ export function useAngleSlider(
   }
 
   /** Moves one thumb and returns its new index, because the values stay sorted. */
-  function updateValue(value: number, index: number, commit = false) {
+  function updateValue(
+    value: number,
+    index: number,
+    { commit = false, glide = false }: { commit?: boolean; glide?: boolean } = {},
+  ) {
     if (props.disabled || index < 0 || index >= values.value.length) return index;
 
     const snapped = snapValue(value, props.min, props.max, props.step);
@@ -70,6 +77,8 @@ export function useAngleSlider(
     // Stay on the same thumb when two values meet.
     const nextIndex = next[index] === snapped ? index : next.indexOf(snapped);
     model.value = next;
+    // Keys and drags repeat fast, so the thumb stays with them.
+    if (!glide) skipGlide();
     if (commit) commitValue(next);
     return nextIndex;
   }
@@ -95,7 +104,7 @@ export function useAngleSlider(
     const value = getKeyValue(event.key, event.shiftKey, index);
     if (value === undefined) return;
     event.preventDefault();
-    const nextIndex = updateValue(value, index, true);
+    const nextIndex = updateValue(value, index, { commit: true });
     if (nextIndex === index) return;
     const thumb = event.currentTarget as Element;
     focusThumb(thumb.closest('[data-slot="angle-slider"]'), nextIndex);
@@ -124,7 +133,7 @@ export function useAngleSlider(
     // A press on a thumb only grabs it. A press elsewhere moves the closest thumb there.
     if (index === undefined) {
       const value = getPointerValue(event);
-      index = updateValue(value, getClosestIndex(values.value, value));
+      index = updateValue(value, getClosestIndex(values.value, value), { glide: true });
     }
 
     drag = { pointerId: event.pointerId, index, start };
@@ -148,6 +157,7 @@ export function useAngleSlider(
 
   return {
     values,
+    drawnValues,
     direction,
     rtl,
     getAngle,

@@ -23,6 +23,7 @@ const props = withDefaults(defineProps<TimePickerProps>(), {
   hourStep: 1,
   minuteStep: 1,
   secondStep: 1,
+  disableAnimation: false,
   as: "div",
 });
 const emits = defineEmits<TimePickerEmits>();
@@ -49,6 +50,7 @@ const forwarded = useForwardProps(
     "readonly",
     "required",
     "invalid",
+    "disableAnimation",
     "class",
   ),
 );
@@ -105,6 +107,7 @@ provideTimePickerContext(
     readonly: computed(() => props.readonly),
     invalid: computed(() => props.invalid),
     required: computed(() => props.required),
+    disableAnimation: computed(() => props.disableAnimation),
     showSeconds: computed(() => props.showSeconds),
     hourCycle,
     hourStep: computed(() => props.hourStep),

@@ -115,21 +115,37 @@ replay: true
 
 ::
 
+### No animation
+
+With `disableAnimation`, the count and the filled star show at once, and no sparks burst.
+
+::component-preview
+---
+
+name: github-stars/no-animation
+align: center
+customize: true
+replay: true
+---
+
+::
+
 ## API Reference
 
 ### GitHubStars
 
 The root. It shares the count with the parts inside it, and sets `aria-busy` while the count loads. If a fetch fails, the last count stays.
 
-| Prop       | Type      | Default | Description                                                                                       |
-| :--------- | :-------- | :------ | :------------------------------------------------------------------------------------------------ |
-| `username` | `string`  | —       | GitHub owner to fetch from.                                                                       |
-| `repo`     | `string`  | —       | Repository to fetch.                                                                              |
-| `value`    | `number`  | —       | Fixed star count. No fetch.                                                                       |
-| `delay`    | `number`  | `0`     | Seconds to wait before the count starts. A fetch always waits at least 0.5 s for input to settle. |
-| `as`       | `string`  | `"div"` | Element or component to render.                                                                   |
-| `asChild`  | `boolean` | `false` | Render the single child as the root.                                                              |
-| `class`    | `string`  | —       | Classes on the root.                                                                              |
+| Prop               | Type      | Default | Description                                                                                       |
+| :----------------- | :-------- | :------ | :------------------------------------------------------------------------------------------------ |
+| `username`         | `string`  | —       | GitHub owner to fetch from.                                                                       |
+| `repo`             | `string`  | —       | Repository to fetch.                                                                              |
+| `value`            | `number`  | —       | Fixed star count. No fetch.                                                                       |
+| `delay`            | `number`  | `0`     | Seconds to wait before the count starts. A fetch always waits at least 0.5 s for input to settle. |
+| `disableAnimation` | `boolean` | `false` | Turns all animation off. Reduced motion is followed even when this is `false`.                    |
+| `as`               | `string`  | `"div"` | Element or component to render.                                                                   |
+| `asChild`          | `boolean` | `false` | Render the single child as the root.                                                              |
+| `class`            | `string`  | —       | Classes on the root.                                                                              |
 
 #### Slots
 
@@ -156,7 +172,7 @@ To style it, use `class` with `::part(suffix)`, or the `--number-flow-mask-heigh
 
 ### GitHubStarsIcon
 
-A gray star that fills with color as the count goes up.
+A gray star that fills with color as the count goes up, then pops when the count ends. After that it stays full, also when the count changes.
 
 | Prop    | Type              | Default | Description                                                                                    |
 | :------ | :---------------- | :------ | :--------------------------------------------------------------------------------------------- |
@@ -182,7 +198,7 @@ A burst of dots around its content, usually `GitHubStarsIcon`. The burst starts 
 | `particlesDelay`     | `number`          | `0`     | Seconds before the burst. The particles are hidden until then. |
 | `class`              | `string`          | —       | Classes for the wrapper.                                       |
 
-The dots are hidden from screen readers and do not block clicks. There is no burst if the user turns off motion.
+The dots are hidden from screen readers and do not block clicks. There is no burst with `disableAnimation`, or if the user asks for reduced motion. The count and the star then show their final state at once.
 
 #### Slots
 
@@ -214,14 +230,15 @@ Injected by `GitHubStars` (`useGitHubStarsContext`).
 | `displayStars` | `Ref<number>`              | Animated count on its way to `stars`. Drives the star fill. |
 | `isLoading`    | `Ref<boolean>`             | True while the count loads: during a fetch or a `delay`.    |
 | `isComplete`   | `Ref<boolean>`             | `displayStars === stars` and `stars > 0`. Starts the burst. |
+| `animated`     | `Ref<boolean>`             | False with `disableAnimation` or reduced motion.            |
 | `starColor`    | `Ref<string \| undefined>` | Color of `GitHubStarsIcon`, so the particles can match it.  |
 
 #### Composables
 
-| Name                     | Parameters                            | Returns              | Description                                                        |
-| :----------------------- | :------------------------------------ | :------------------- | :----------------------------------------------------------------- |
-| `useGitHubStarsProvider` | `options`: `MaybeRefOrGetter<object>` | `GitHubStarsContext` | Used by `GitHubStars`. Takes `username`, `repo`, `value`, `delay`. |
-| `useGitHubStarsContext`  | —                                     | `GitHubStarsContext` | Inject context; throws outside `GitHubStars`.                      |
+| Name                     | Parameters                            | Returns              | Description                                                                            |
+| :----------------------- | :------------------------------------ | :------------------- | :------------------------------------------------------------------------------------- |
+| `useGitHubStarsProvider` | `options`: `MaybeRefOrGetter<object>` | `GitHubStarsContext` | Used by `GitHubStars`. Takes `username`, `repo`, `value`, `delay`, `disableAnimation`. |
+| `useGitHubStarsContext`  | —                                     | `GitHubStarsContext` | Inject context; throws outside `GitHubStars`.                                          |
 
 ### Package exports
 

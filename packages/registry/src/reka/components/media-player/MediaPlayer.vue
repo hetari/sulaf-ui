@@ -6,6 +6,7 @@ import { ConfigProvider, Primitive, useDirection, useForwardProps } from "reka-u
 import { computed, toRef, useTemplateRef, watch } from "vue";
 
 import { provideMediaPlayerContext } from "./context";
+import type { MediaPlayerContext } from "./context";
 import type { MediaPlayerEmits, MediaPlayerProps } from "./types";
 import { useMediaHotkeys } from "./useMediaHotkeys";
 import { useMediaPlayer } from "./useMediaPlayer";
@@ -19,15 +20,20 @@ const props = withDefaults(defineProps<MediaPlayerProps>(), {
 const emit = defineEmits<MediaPlayerEmits>();
 
 const forwarded = useForwardProps(
-  reactiveOmit(props, "class", "dir", "label", "variant", "hotkeys"),
+  reactiveOmit(props, "class", "dir", "label", "variant", "hotkeys", "disableAnimation"),
 );
 const direction = useDirection(toRef(props, "dir"));
 
 const playerRef = useTemplateRef("playerEl");
 const containerRef = useTemplateRef("containerEl");
-const container = computed(() => unrefElement(containerRef) as HTMLElement | undefined);
+const container = computed<HTMLElement | undefined>(
+  () => unrefElement(containerRef) as HTMLElement | undefined,
+);
 
-const player = useMediaPlayer(() => unrefElement(playerRef) as HTMLElement | undefined, container);
+const player: MediaPlayerContext = {
+  ...useMediaPlayer(() => unrefElement(playerRef) as HTMLElement | undefined, container),
+  disableAnimation: computed(() => props.disableAnimation),
+};
 provideMediaPlayerContext(player);
 useMediaHotkeys(
   player,

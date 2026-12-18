@@ -27,7 +27,7 @@ const end = new Date(2026, 0, 17);
 // The last count is after the range, so it is not part of the total.
 const data = { "2026-01-01": 1, "2026-01-17": 40, "2026-02-01": 100 };
 
-async function render(dir: "ltr" | "rtl" = "ltr") {
+async function render(dir: "ltr" | "rtl" = "ltr", disableAnimation = false) {
   const onCell = vi.fn();
   wrappers.push(
     mount(
@@ -41,9 +41,15 @@ async function render(dir: "ltr" | "rtl" = "ltr") {
           HeatmapLegend,
           HeatmapRow,
         },
-        setup: () => ({ dir, start, end, data, onCell }),
+        setup: () => ({ dir, disableAnimation, start, end, data, onCell }),
         template: `<ConfigProvider :dir="dir">
-          <Heatmap :data="data" :start-date="start" :end-date="end" @click:cell="onCell">
+          <Heatmap
+            :data="data"
+            :start-date="start"
+            :end-date="end"
+            :disable-animation="disableAnimation"
+            @click:cell="onCell"
+          >
             <HeatmapHeader v-slot="{ totalContributions }">{{ totalContributions }} total</HeatmapHeader>
             <HeatmapGrid v-slot="{ cellGrid }">
               <HeatmapRow v-for="(row, i) in cellGrid" :key="i">
@@ -111,5 +117,56 @@ describe("Heatmap", () => {
     expect(document.activeElement).toBe(day("2026-01-04"));
     expect(day("2026-01-04").tabIndex).toBe(0);
     expect(first.tabIndex).toBe(-1);
+  });
+
+  const gridClass = () => find('[data-slot="contribution-heatmap-grid"]')!.className;
+
+  it("draws the grid in, and keeps only the fade with reduced motion", async () => {
+    await render();
+
+    expect(gridClass()).toContain("motion-safe:[transition:clip-path_");
+    expect(gridClass()).toContain("motion-reduce:[transition:opacity_");
+    expect(day("2026-01-01").className).toContain("motion-safe:transition-[background-color]");
+  });
+
+  it("does not animate the grid or the days with disableAnimation", async () => {
+    await render("ltr", true);
+
+    expect(gridClass()).not.toContain("transition");
+    expect(gridClass()).not.toContain("starting:");
+    expect(day("2026-01-01").className).not.toContain("transition");
+  });
+
+  const tooltipClass = () => find('[data-slot="tooltip-content"]')!.className;
+
+  // The animation is CSS, and jsdom has no media queries, so the classes are checked.
+  async function hover(date: string) {
+    vi.useFakeTimers();
+    day(date).dispatchEvent(new MouseEvent("pointerenter"));
+    await vi.advanceTimersByTimeAsync(250);
+    vi.useRealTimers();
+  }
+
+  it("keeps only the fade of the tooltip with reduced motion", async () => {
+    await render();
+    await hover("2026-01-01");
+
+    expect(tooltipClass()).toContain("motion-reduce:[--tw-enter-scale:1]!");
+    expect(tooltipClass()).not.toContain("animate-none!");
+  });
+
+  it("does not animate the tooltip with disableAnimation", async () => {
+    await render("ltr", true);
+    await hover("2026-01-01");
+
+    expect(tooltipClass()).toContain("animate-none!");
+  });
+
+  it("does not animate the tooltip of keyboard focus", async () => {
+    await render();
+    day("2026-01-01").focus();
+    await flushPromises();
+
+    expect(tooltipClass()).toContain("animate-none!");
   });
 });

@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import type {
   HeatmapLegendProps,
+  HeatmapMotionProps,
   HeatmapWeekdaysProps,
 } from "@sulaf/registry/reka/components/contribution-heatmap";
 import { formatDate } from "@vueuse/core";
 import { computed } from "vue";
 
 type DemoProps = HeatmapWeekdaysProps &
+  HeatmapMotionProps &
   HeatmapLegendProps & {
     /** Theme color of the cells. */
     color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
@@ -64,6 +66,7 @@ const startDate = computed(() => daysAgo((props.weeks - 1) * 7));
     :data="data"
     :start-date="startDate"
     :end-date="endDate"
+    :disable-animation="props.disableAnimation"
     :palette="palettes[props.color]"
   >
     <HeatmapHeader>

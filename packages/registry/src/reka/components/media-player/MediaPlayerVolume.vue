@@ -6,6 +6,7 @@ import { computed } from "vue";
 
 import { injectMediaPlayerContext } from "./context";
 import MediaPlayerButton from "./MediaPlayerButton.vue";
+import MediaPlayerIconSwap from "./MediaPlayerIconSwap.vue";
 import type { MediaPlayerVolumeProps } from "./types";
 
 const props = defineProps<MediaPlayerVolumeProps>();
@@ -35,12 +36,20 @@ function onUpdate(values: number[] | undefined) {
       :disabled="disabled || !player.store.value"
       @click="player.toggleMuted()"
     >
-      <VolumeOffIcon v-if="silent" />
-      <Volume2Icon v-else />
+      <MediaPlayerIconSwap :active="silent">
+        <Volume2Icon />
+        <template #active><VolumeOffIcon /></template>
+      </MediaPlayerIconSwap>
     </MediaPlayerButton>
-    <!-- The slider opens on hover and when focus is inside. -->
+    <!-- The slider opens on hover and when focus is inside. Its width moves, so the time makes room. -->
     <div
-      class="w-0 overflow-hidden opacity-0 transition-[width,opacity] duration-200 group-focus-within/volume:w-24 group-focus-within/volume:opacity-100 group-hover/volume:w-24 group-hover/volume:opacity-100 motion-reduce:transition-none"
+      :class="
+        cn(
+          'w-0 overflow-hidden opacity-0 group-focus-within/volume:w-24 group-focus-within/volume:opacity-100 group-hover/volume:w-24 group-hover/volume:opacity-100',
+          !player.disableAnimation.value &&
+            'duration-140 ease-[cubic-bezier(0.16,1,0.3,1)] group-focus-within/volume:duration-200 group-hover/volume:duration-200 motion-safe:transition-[width,opacity] motion-reduce:transition-opacity',
+        )
+      "
     >
       <Slider
         :model-value="[level]"

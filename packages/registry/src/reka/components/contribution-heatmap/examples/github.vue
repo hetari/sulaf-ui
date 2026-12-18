@@ -1,15 +1,19 @@
 <script setup lang="ts">
-import type { HeatmapWeekdaysProps } from "@sulaf/registry/reka/components/contribution-heatmap";
+import type {
+  HeatmapMotionProps,
+  HeatmapWeekdaysProps,
+} from "@sulaf/registry/reka/components/contribution-heatmap";
 import { refDebounced } from "@vueuse/core";
 import { toRef } from "vue";
 
-type DemoProps = HeatmapWeekdaysProps & {
-  /** Theme color of the cells. */
-  color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
-  username?: string;
-  /** Text in the legend. */
-  label?: string;
-};
+type DemoProps = HeatmapWeekdaysProps &
+  HeatmapMotionProps & {
+    /** Theme color of the cells. */
+    color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
+    username?: string;
+    /** Text in the legend. */
+    label?: string;
+  };
 
 const props = withDefaults(defineProps<DemoProps>(), {
   color: "primary",
@@ -39,7 +43,12 @@ const username = refDebounced(
 </script>
 
 <template>
-  <Heatmap v-slot="{ githubProfile }" :github-username="username" :palette="palettes[props.color]">
+  <Heatmap
+    v-slot="{ githubProfile }"
+    :disable-animation="props.disableAnimation"
+    :github-username="username"
+    :palette="palettes[props.color]"
+  >
     <HeatmapHeader v-slot="{ totalContributions }" class="justify-start sm:justify-start">
       <div class="flex items-center gap-3">
         <img

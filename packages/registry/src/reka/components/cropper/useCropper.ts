@@ -24,6 +24,7 @@ import type {
   Point,
   Rect,
 } from "./types";
+import { useCropperGlide } from "./useCropperGlide";
 
 const DEFAULTS = {
   cropShape: "rectangle",
@@ -316,6 +317,7 @@ export function useCropper(
     setFlip(defaultFlip);
     rawOffset.value = { x: 0, y: 0 };
     setCrop(initialRect());
+    glide.afterChange();
   }
 
   /** Draws the current frame of the crop on `canvas`, at the size of the source. */
@@ -467,6 +469,15 @@ export function useCropper(
   const pointers = new Map<number, Point>();
   let moving = false;
   const dragging = ref(false);
+  const glide = useCropperGlide({
+    natural,
+    rotation,
+    flip,
+    crop,
+    offset,
+    imageSize,
+    dragging,
+  });
   // The crop area before the limits, so that a drag past an edge does not drift.
   let dragRect: Rect | undefined;
 
@@ -620,6 +631,7 @@ export function useCropper(
     settings,
     ready,
     dragging,
+    gliding: glide.gliding,
     zoom,
     rotation,
     flip,
@@ -627,6 +639,8 @@ export function useCropper(
     cropData,
     offset,
     imageSize,
+    angle: glide.angle,
+    layoutSize: glide.layoutSize,
     viewportSize: computed(() => ({ width: width.value, height: height.value })),
     bounds,
     handlePoint: (handle: HandlePosition) => handlePoint(crop.value, handle),

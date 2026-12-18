@@ -25,6 +25,8 @@ export interface ActionBarProps extends ToolbarRootProps {
   to?: string | HTMLElement;
   /** Renders the bar where you write it. */
   disablePortal?: boolean;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 }
 

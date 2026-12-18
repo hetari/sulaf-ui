@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<GitHubStarsProps>(), {
   as: "div",
 });
 const forwarded = useForwardProps(
-  reactiveOmit(props, "class", "username", "repo", "value", "delay"),
+  reactiveOmit(props, "class", "username", "repo", "value", "delay", "disableAnimation"),
 );
 
 const { isLoading } = useGitHubStarsProvider(() => ({
@@ -19,6 +19,7 @@ const { isLoading } = useGitHubStarsProvider(() => ({
   repo: props.repo,
   value: props.value,
   delay: props.delay,
+  disableAnimation: props.disableAnimation,
 }));
 </script>
 

@@ -25,6 +25,7 @@ type DemoProps = GitHubStarsProps &
 const props = withDefaults(defineProps<DemoProps>(), {
   value: 3200,
   delay: 0,
+  disableAnimation: false,
   starColor: () => ({ match: "#eab308", pink: "#eab308", violet: "#0ea5e9", orange: "#10b981" }),
   particlesColor: () => ({ pink: "#ec4899", violet: "#8b5cf6", orange: "#f97316" }),
   starSize: 32,
@@ -47,14 +48,15 @@ const stars = [
 
 <template>
   <div class="flex flex-wrap justify-center gap-10">
-    <!-- A new delay only shows on a fresh start, so the preview restarts. -->
+    <!-- A new delay or animation setting only shows on a fresh start, so the preview restarts. -->
     <GitHubStars
       v-for="star in stars"
-      :key="`${star.id}-${props.delay}-${props.particlesDelay}`"
+      :key="`${star.id}-${props.delay}-${props.particlesDelay}-${props.disableAnimation}`"
       :username="props.username"
       :repo="props.repo"
       :value="props.username && props.repo ? undefined : props.value"
       :delay="props.delay"
+      :disable-animation="props.disableAnimation"
       :as-child="props.asChild"
       class="flex flex-col items-center gap-3"
     >

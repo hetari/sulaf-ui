@@ -15,9 +15,9 @@ const open = ref(false);
 const pages = ref(["root"]);
 const value = ref<CommandStackValue>({ status: ["open"] });
 
-// The stack goes back to the first page when the popover closes.
+// The stack goes back to the first page when the popover opens.
 watch(open, (isOpen) => {
-  if (!isOpen) pages.value = ["root"];
+  if (isOpen) pages.value = ["root"];
 });
 </script>
 

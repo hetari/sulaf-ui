@@ -9,7 +9,7 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import type { ListboxItemEmits } from "reka-ui";
 import { useForwardPropsEmits } from "reka-ui";
-import { computed } from "vue";
+import { computed, useTemplateRef, watch } from "vue";
 
 import { injectCommandStackContext, injectCommandStackPageContext } from "./context";
 import type { CommandStackItemProps } from "./types";
@@ -19,7 +19,7 @@ const emits = defineEmits<ListboxItemEmits>();
 
 const forwarded = useForwardPropsEmits(reactiveOmit(props, "class", "page", "keywords"), emits);
 
-const { value, pushPage, selectItem } = injectCommandStackContext();
+const { value, pushPage, selectItem, enter } = injectCommandStackContext();
 const pageContext = injectCommandStackPageContext(null);
 
 // `CommandItem` throws without a group, so an item outside one gets an empty group.
@@ -32,6 +32,9 @@ const checkable = computed(() => Boolean(mode.value && typeof props.value === "s
 const checked = computed(
   () => checkable.value && (value.value[pageId!] ?? []).includes(props.value as string),
 );
+
+const check = useTemplateRef("check");
+watch(checked, () => enter(check.value, { scale: 0.9 }), { flush: "post" });
 
 function onSelect(event: Event) {
   if (event.defaultPrevented) return;
@@ -53,7 +56,7 @@ function onSelect(event: Event) {
     <!-- `Command` filters by the text of the item, so hidden keywords match. -->
     <span v-if="keywords?.length" hidden>{{ keywords.join(" ") }}</span>
     <template v-if="checked">
-      <Check class="ms-auto" aria-hidden="true" />
+      <span ref="check" class="ms-auto" aria-hidden="true"><Check /></span>
       <span class="sr-only">, checked</span>
     </template>
     <ChevronRight

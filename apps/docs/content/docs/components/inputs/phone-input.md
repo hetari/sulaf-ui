@@ -22,6 +22,7 @@ item: reka/phone-input
 name: phone-input/basic
 customize: true
 align: center
+replay: true
 ---
 
 ::
@@ -81,6 +82,7 @@ Built on top of [Input Group](https://www.shadcn-vue.com/docs/components/input-g
 | `autocomplete`      | `string`                                          | `"tel"`          | Autocomplete hint of the input.                                     |
 | `required`          | `boolean`                                         | `false`          | Marks the input as required.                                        |
 | `disabled`          | `boolean`                                         | `false`          | Turns off every part.                                               |
+| `disableAnimation`  | `boolean`                                         | `false`          | Turns all animation off.                                            |
 | `class`             | `string`                                          | —                | Classes on the wrapper.                                             |
 
 | Emit                | Payload               | Description                                  |
@@ -91,6 +93,8 @@ Built on top of [Input Group](https://www.shadcn-vue.com/docs/components/input-g
 | `clear`             | —                     | The user cleared the field.                  |
 
 `v-model` holds the text in the field, such as `(415) 555-2671`. To get the E.164 number, call `parsePhone(phone, country)?.number`. A native form submit also sends the text in the field.
+
+The country list, the flag and the clear button animate when they change. With reduced motion, they only fade. `disableAnimation` turns off all animation in every part.
 
 The default slot takes the parts.
 
@@ -225,6 +229,7 @@ Filter `buildCountryOptions` and pass the result to `countries`. Pass your local
 name: phone-input/countries
 customize: true
 align: center
+replay: true
 ---
 
 ::
@@ -239,6 +244,7 @@ Leave out `PhoneInputCountrySelect` to show only the field. Set the country with
 name: phone-input/input-only
 customize: true
 align: center
+replay: true
 ---
 
 ::
@@ -253,6 +259,7 @@ Show a success, warning or danger state. Set `disabled` to turn off every part.
 name: phone-input/variants
 customize: true
 align: center
+replay: true
 ---
 
 ::
@@ -267,6 +274,7 @@ Pick the variant from `getPhoneValidationState`.
 name: phone-input/validation
 customize: true
 align: center
+replay: true
 ---
 
 ::
@@ -281,6 +289,22 @@ The field applies `format` when it loses focus, and when the country or the form
 name: phone-input/format
 customize: true
 align: center
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the country list, the flag and the clear button change at once.
+
+::component-preview
+---
+
+name: phone-input/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

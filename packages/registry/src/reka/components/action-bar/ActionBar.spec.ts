@@ -92,6 +92,45 @@ describe("ActionBar", () => {
     );
   });
 
+  describe("animation", () => {
+    const classes = async (disableAnimation: boolean) => {
+      mount(ActionBar, {
+        props: { open: true, disablePortal: true, disableAnimation },
+        attachTo: document.body,
+      });
+      await flushPromises();
+      return [...bar()!.classList];
+    };
+
+    it("has no animation classes with disableAnimation", async () => {
+      expect(
+        (await classes(true)).filter((name) =>
+          ["animat", "transition", "duration", "starting", "fade-"].some((part) =>
+            name.includes(part),
+          ),
+        ),
+      ).toEqual([]);
+    });
+
+    // CSS does the reduced motion check, so all motion must sit behind `motion-safe:`.
+    it("animates only when motion is safe", async () => {
+      const motion = (await classes(false)).filter((name) =>
+        ["animate-", "transition-", "starting:", "state=closed]:transform-"].some((part) =>
+          name.includes(part),
+        ),
+      );
+      expect(motion).toHaveLength(5);
+      expect(motion.every((name) => name.startsWith("motion-safe:"))).toBe(true);
+    });
+
+    // Without keyframes, `Presence` removes the bar before the exit shows.
+    it("times the exit for Presence", async () => {
+      expect(await classes(false)).toContain(
+        "motion-safe:data-[state=closed]:animate-[exit_150ms_step-end]",
+      );
+    });
+  });
+
   describe("Tab", () => {
     it("enters the toolbar on the close button, as one tab stop", async () => {
       await render();

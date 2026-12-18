@@ -17,7 +17,13 @@ export default defineItem({
         { part: "Marquee", name: "data-orientation", values: "horizontal | vertical" },
         { part: "Marquee", name: "data-reverse", values: "present when reversed" },
         { part: "Marquee", name: "data-paused", values: "present when paused" },
+        { part: "Marquee", name: "data-slowing", values: "present while slowing to a stop" },
         { part: "Marquee", name: "data-fade", values: "present when the ends fade" },
+        {
+          part: "Marquee",
+          name: "data-disable-animation",
+          values: "present when animation is off",
+        },
       ],
     },
   },

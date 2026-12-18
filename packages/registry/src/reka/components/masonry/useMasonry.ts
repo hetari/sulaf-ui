@@ -3,6 +3,7 @@ import {
   tryOnMounted,
   tryOnScopeDispose,
   useElementSize,
+  usePreferredReducedMotion,
   useRafFn,
   useResizeObserver,
   useWindowScroll,
@@ -27,6 +28,7 @@ export type MasonryOptions = {
   itemHeight: number;
   defaultWidth?: number;
   overscan: number;
+  disableAnimation: boolean;
 };
 
 const RESIZE_DELAY = 300;
@@ -96,11 +98,12 @@ export function useMasonry(
 
   // Items were removed, added or moved, so the heights follow their keys.
   function reconcile(keys: PropertyKey[]) {
+    const added = new Set<PropertyKey>();
     const previous = positioner.value;
     const measured = previous.size();
     const before = itemKeys;
     itemKeys = keys;
-    if (!before.slice(0, measured).some((key, index) => key !== keys[index])) return;
+    if (!before.slice(0, measured).some((key, index) => key !== keys[index])) return added;
 
     const heights = new Map<PropertyKey, number>();
     for (let index = 0; index < measured; index++) {
@@ -115,9 +118,12 @@ export function useMasonry(
 
     const created = createPositioner(options.value);
     for (let index = 0; index < count; index++) {
-      created.set(index, heights.get(keys[index]!) ?? props.itemHeight);
+      const key = keys[index]!;
+      if (!heights.has(key)) added.add(key);
+      created.set(index, heights.get(key) ?? props.itemHeight);
     }
     positioner.value = created;
+    return added;
   }
 
   const layoutVersion = ref(0);
@@ -154,6 +160,8 @@ export function useMasonry(
 
   tryOnScopeDispose(() => observer?.disconnect());
 
+  const reducedMotion = usePreferredReducedMotion();
+
   const { y } = useWindowScroll();
   const scrollY = ref(y.value);
   watchThrottled(
@@ -173,6 +181,7 @@ export function useMasonry(
     windowHeight,
     itemHeight: computed(() => props.itemHeight) as Ref<number>,
     overscan: computed(() => props.overscan) as Ref<number>,
+    animated: computed(() => !props.disableAnimation && reducedMotion.value !== "reduce"),
 
     reconcile,
 

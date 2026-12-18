@@ -17,15 +17,24 @@ const context = useTimePickerContext();
 </script>
 
 <template>
-  <Button
-    v-if="context.value && !context.disabled && !context.readonly"
-    v-bind="forwarded"
-    type="button"
-    aria-label="Clear time"
-    data-slot="time-picker-clear"
-    :class="props.class"
-    @click="context.setValue('')"
+  <!-- The button brings its own `transition-all`, so these classes only set the timing. -->
+  <Transition
+    :css="!context.disableAnimation"
+    enter-from-class="opacity-0 motion-safe:scale-90"
+    enter-active-class="duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
+    leave-active-class="pointer-events-none duration-140 ease-[cubic-bezier(0.16,1,0.3,1)]"
+    leave-to-class="opacity-0 motion-safe:scale-90"
   >
-    <slot><XIcon /></slot>
-  </Button>
+    <Button
+      v-if="context.value && !context.disabled && !context.readonly"
+      v-bind="forwarded"
+      type="button"
+      aria-label="Clear time"
+      data-slot="time-picker-clear"
+      :class="props.class"
+      @click="context.setValue('')"
+    >
+      <slot><XIcon /></slot>
+    </Button>
+  </Transition>
 </template>

@@ -23,6 +23,8 @@ export type AngleSliderResolvedProps = AngleSliderProps &
 export type AngleSliderContext = {
   props: AngleSliderResolvedProps;
   values: ComputedRef<number[]>;
+  /** Where to draw the values. Differs from `values` only while a thumb glides. */
+  drawnValues: ComputedRef<number[]>;
   rtl: ComputedRef<boolean>;
   /** Degrees on the dial where `value` sits. */
   getAngle: (value: number) => number;

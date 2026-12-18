@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import { motion, useReducedMotion } from "motion-v";
+import { motion } from "motion-v";
 import { computed } from "vue";
 
+import { EASE_OUT } from "./motion";
 import type { GitHubStarsParticlesProps } from "./types";
 import { toCssColor, useGitHubStarsContext } from "./useGitHubStars";
 
@@ -16,8 +17,7 @@ const props = withDefaults(defineProps<GitHubStarsParticlesProps>(), {
   particlesDelay: 0,
 });
 
-const { isComplete, starColor } = useGitHubStarsContext();
-const reduce = useReducedMotion();
+const { isComplete, animated, starColor } = useGitHubStarsContext();
 
 const color = computed(() => toCssColor(props.particlesColor) ?? starColor.value ?? "currentcolor");
 
@@ -38,7 +38,7 @@ const particles = computed(() => {
 <template>
   <div data-slot="github-stars-particles" :class="cn('relative', props.class)">
     <slot />
-    <template v-if="isComplete && !reduce">
+    <template v-if="isComplete && animated">
       <motion.div
         v-for="(particle, index) in particles"
         :key="index"
@@ -60,7 +60,7 @@ const particles = computed(() => {
         :transition="{
           duration: props.particlesDuration,
           delay: particle.delay,
-          ease: 'easeOut',
+          ease: EASE_OUT,
           // Stays hidden at the center until its delay ends.
           opacity: {
             duration: props.particlesDuration,

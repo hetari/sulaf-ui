@@ -9,12 +9,14 @@ export interface GitHubStarsProps extends PrimitiveProps {
   value?: number;
   /** Seconds to wait before the count starts. @preview min=0 max=10 step=0.5 */
   delay?: number;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 }
 
 export type UseGitHubStarsProviderOptions = Pick<
   GitHubStarsProps,
-  "username" | "repo" | "value" | "delay"
+  "username" | "repo" | "value" | "delay" | "disableAnimation"
 >;
 
 /** Every NumberFlow prop and event. The count and the two props below are set by the component. */

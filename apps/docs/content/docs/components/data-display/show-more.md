@@ -16,6 +16,7 @@ item: reka/show-more
 
 name: show-more/basic
 customize: true
+replay: true
 ---
 
 ::
@@ -52,18 +53,19 @@ import { ShowMore, ShowMoreItem, ShowMoreContent, ShowMoreButton } from "@/compo
 
 It takes all [Reka UI Accordion root props](https://reka-ui.com/docs/components/accordion#root), such as `type`, `modelValue`, `defaultValue`, and `disabled`. `unmountOnHide` has no effect, because the content is always rendered.
 
-| Prop          | Type      | Default | Description                                                |
-| :------------ | :-------- | :------ | :--------------------------------------------------------- |
-| `collapsible` | `boolean` | `true`  | Lets people close the open item when `type` is `"single"`. |
-| `threshold`   | `number`  | `3`     | Lines to show while collapsed.                             |
-| `fade`        | `boolean` | `false` | Fades out the bottom of collapsed content.                 |
-| `class`       | `string`  | —       | Classes on the root.                                       |
+| Prop               | Type      | Default | Description                                                |
+| :----------------- | :-------- | :------ | :--------------------------------------------------------- |
+| `collapsible`      | `boolean` | `true`  | Lets people close the open item when `type` is `"single"`. |
+| `threshold`        | `number`  | `3`     | Lines to show while collapsed.                             |
+| `fade`             | `boolean` | `false` | Fades out the bottom of collapsed content.                 |
+| `disableAnimation` | `boolean` | `false` | Turns all animation off.                                   |
+| `class`            | `string`  | —       | Classes on the root.                                       |
 
 | Emit                | Payload                           | Description             |
 | :------------------ | :-------------------------------- | :---------------------- |
 | `update:modelValue` | `string \| string[] \| undefined` | The open items changed. |
 
-The height change stops animating if the user turns off motion. If focus moves to a link in the hidden part, the item opens.
+The height change does not animate if the user turns off motion, even when `disableAnimation` is `false`. If focus moves to a link in the hidden part, the item opens.
 
 ### ShowMoreItem
 
@@ -125,7 +127,7 @@ It renders only if the content is too long. It shows after the browser measures 
 | `ShowMoreItemProps`    | `AccordionItemProps` and `class`         | See **ShowMoreItem**.          |
 | `ShowMoreContentProps` | `{ as, asChild, class }`                 | See **ShowMoreContent**.       |
 | `ShowMoreButtonProps`  | `{ variant, size, as, asChild, class }`  | See **ShowMoreButton**.        |
-| `ShowMoreRootContext`  | `{ threshold, fade }`                    | State shared by all the parts. |
+| `ShowMoreRootContext`  | `{ threshold, fade, disableAnimation }`  | State shared by all the parts. |
 | `ShowMoreItemContext`  | `{ isTruncated }`                        | State of one item.             |
 
 ### Package exports
@@ -163,6 +165,7 @@ Set `type="multiple"` to let people open several items at the same time.
 name: show-more/multiple
 customize: true
 align: center
+replay: true
 ---
 
 ::
@@ -177,6 +180,22 @@ Use `v-model` to read and set the open item.
 name: show-more/controlled
 customize: true
 align: center
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the content jumps to its new height and the chevron icon in this demo turns at once.
+
+::component-preview
+---
+
+name: show-more/no-animation
+customize: true
+align: center
+replay: true
 ---
 
 ::

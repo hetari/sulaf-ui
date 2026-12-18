@@ -2,7 +2,7 @@
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import { Primitive, useForwardProps } from "reka-ui";
-import { computed, reactive } from "vue";
+import { computed, reactive, toRef } from "vue";
 
 import { provideSwapContext } from "./context";
 import type { SwapEmits, SwapProps } from "./types";
@@ -11,6 +11,7 @@ const props = withDefaults(defineProps<SwapProps>(), {
   defaultSwapped: false,
   activationMode: "click",
   animation: "fade",
+  disableAnimation: false,
   as: "div",
 });
 defineEmits<SwapEmits>();
@@ -23,6 +24,7 @@ const forwarded = useForwardProps(
     "activationMode",
     "animation",
     "disabled",
+    "disableAnimation",
     "class",
   ),
 );
@@ -61,7 +63,10 @@ function onHover(event: PointerEvent) {
   swapped.value = event.type === "pointerenter";
 }
 
-provideSwapContext(reactive({ swapped }));
+const animation = toRef(() => props.animation);
+const disableAnimation = toRef(() => props.disableAnimation);
+
+provideSwapContext(reactive({ swapped, animation, disableAnimation }));
 </script>
 
 <template>

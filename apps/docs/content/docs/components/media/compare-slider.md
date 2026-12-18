@@ -16,6 +16,7 @@ item: reka/compare-slider
 name: compare-slider/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -61,18 +62,19 @@ import {
 
 The root has a 16:9 ratio and the full width. Set another size with `class`.
 
-| Prop           | Type                         | Default        | Description                                                        |
-| :------------- | :--------------------------- | :------------- | :----------------------------------------------------------------- |
-| `modelValue`   | `number`                     | —              | Position of the divider, from 0 to 100. Use with `v-model`.        |
-| `defaultValue` | `number`                     | `50`           | Initial position when uncontrolled.                                |
-| `orientation`  | `'horizontal' \| 'vertical'` | `"horizontal"` | Side by side, or one above the other.                              |
-| `step`         | `number`                     | `1`            | Size of one step. Use a small value such as `0.1` for smooth drag. |
-| `disabled`     | `boolean`                    | `false`        | Turns off pointer and keyboard input.                              |
-| `dir`          | `'ltr' \| 'rtl'`             | —              | Reading direction. Defaults to the `ConfigProvider` direction.     |
-| `name`         | `string`                     | —              | Name of the form field.                                            |
-| `required`     | `boolean`                    | `false`        | Marks the form field as required.                                  |
-| `as`           | `AsTag \| Component`         | `"div"`        | Element or component to render.                                    |
-| `asChild`      | `boolean`                    | `false`        | Merges the root into its child.                                    |
+| Prop               | Type                         | Default        | Description                                                            |
+| :----------------- | :--------------------------- | :------------- | :--------------------------------------------------------------------- |
+| `modelValue`       | `number`                     | —              | Position of the divider, from 0 to 100. Use with `v-model`.            |
+| `defaultValue`     | `number`                     | `50`           | Initial position when uncontrolled.                                    |
+| `orientation`      | `'horizontal' \| 'vertical'` | `"horizontal"` | Side by side, or one above the other.                                  |
+| `step`             | `number`                     | `1`            | Size of one step. Use a small value such as `0.1` for smooth drag.     |
+| `disabled`         | `boolean`                    | `false`        | Turns off pointer and keyboard input.                                  |
+| `dir`              | `'ltr' \| 'rtl'`             | —              | Reading direction. Defaults to the `ConfigProvider` direction.         |
+| `disableAnimation` | `boolean`                    | `false`        | Turns all animation off. Reduced motion is followed even when `false`. |
+| `name`             | `string`                     | —              | Name of the form field.                                                |
+| `required`         | `boolean`                    | `false`        | Marks the form field as required.                                      |
+| `as`               | `AsTag \| Component`         | `"div"`        | Element or component to render.                                        |
+| `asChild`          | `boolean`                    | `false`        | Merges the root into its child.                                        |
 
 | Event               | Payload  | Description                                |
 | :------------------ | :------- | :----------------------------------------- |
@@ -152,6 +154,7 @@ Stack the two layers. This suits tall images and screenshots.
 name: compare-slider/vertical
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -166,6 +169,7 @@ Bind the position with `v-model` and set it from your own buttons.
 name: compare-slider/controlled
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -180,6 +184,22 @@ Compare any content, not only images, and draw your own grip.
 name: compare-slider/custom
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the divider jumps to the new position at once.
+
+::component-preview
+---
+
+name: compare-slider/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

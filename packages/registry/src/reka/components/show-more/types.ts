@@ -12,6 +12,8 @@ export interface ShowMoreProps extends AccordionRootProps {
   threshold?: number;
   /** Fade out the bottom of collapsed content. */
   fade?: boolean;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 }
 
@@ -35,6 +37,7 @@ export interface ShowMoreButtonProps extends PrimitiveProps {
 export type ShowMoreRootContext = {
   threshold: number;
   fade: boolean;
+  disableAnimation: boolean;
 };
 
 export type ShowMoreItemContext = {

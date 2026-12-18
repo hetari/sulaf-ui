@@ -33,7 +33,8 @@ const forwarded = useForwardPropsEmits(
   emits,
 );
 
-const { color, hex, withAlpha, disabled, commitColor, commitHex } = injectColorPickerContext();
+const { color, hex, withAlpha, disabled, disableAnimation, commitColor, commitHex } =
+  injectColorPickerContext();
 
 // Every Reka color part gets the same props, so bind them in one go.
 const shared = computed(() => ({
@@ -60,8 +61,9 @@ function commitChannel(next: Color) {
   commitColor(next);
 }
 
+// The ring answers a press anywhere on the control, not only on the thumb itself.
 const thumbClass =
-  "block size-4 cursor-pointer rounded-full border-2 border-foreground bg-background shadow-md focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+  "block size-4 cursor-pointer rounded-full border-2 border-foreground bg-background shadow-md ring-ring/50 not-data-disabled:group-active/control:ring-3 motion-safe:transition-shadow focus-visible:outline-none focus-visible:ring-3";
 const labelClass = "text-[0.65rem] font-medium text-muted-foreground";
 const inputClass =
   "h-8 w-full min-w-0 rounded-md border border-input bg-background px-2 text-xs text-foreground shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
@@ -71,7 +73,16 @@ const inputClass =
   <PopoverContent
     v-bind="forwarded"
     data-slot="color-picker-content"
-    :class="cn('w-(--reka-popover-content-available-width) max-w-72 p-3', props.class)"
+    :class="
+      cn(
+        'w-(--reka-popover-content-available-width) max-w-72 p-3',
+        // The popover grows from its trigger and leaves faster. Reduced motion keeps only its fade.
+        disableAnimation
+          ? 'animate-none!'
+          : 'animation-duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=closed]:animation-duration-140 data-[state=closed]:pointer-events-none! motion-reduce:[--tw-enter-scale:1]! motion-reduce:[--tw-enter-translate-x:0]! motion-reduce:[--tw-enter-translate-y:0]! motion-reduce:[--tw-exit-scale:1]!',
+        props.class,
+      )
+    "
   >
     <div class="flex flex-col gap-3">
       <div v-if="!props.hidePreview" class="flex items-center gap-2">
@@ -85,7 +96,7 @@ const inputClass =
         v-bind="shared"
         x-channel="saturation"
         y-channel="lightness"
-        class="relative w-full"
+        class="group/control relative w-full"
         @update:color="commitColor"
       >
         <ColorAreaArea
@@ -102,7 +113,7 @@ const inputClass =
         <ColorSliderRoot
           v-bind="shared"
           :channel="channel"
-          class="relative flex h-6 w-full items-center"
+          class="group/control relative flex h-6 w-full items-center"
           @update:color="commitChannel"
         >
           <ColorSliderTrack

@@ -34,7 +34,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot="border-beam"] {
+  /* Without `data-animate` the ring stands still and the reveal is instant. */
+  [data-slot="border-beam"][data-animate] {
     animation: border-beam var(--border-beam-duration, 5s) linear infinite;
     animation-delay: var(--border-beam-delay, 0s);
   }
@@ -46,7 +47,10 @@
 
   [data-slot="border-beam"][data-reveal-on] > [data-slot="border-beam-ring"] {
     opacity: 0;
-    transition: opacity 500ms ease-out;
+  }
+
+  [data-slot="border-beam"][data-animate][data-reveal-on] > [data-slot="border-beam-ring"] {
+    transition: opacity var(--border-beam-fade, 150ms) cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* `:focus-visible` and not `:focus-within`: a mouse click must not leave the ring on. */
@@ -61,6 +65,8 @@
   [data-slot="border-beam"][data-reveal-on="press"]:active > [data-slot="border-beam-ring"],
   [data-slot="border-beam"][data-reveal-on]:focus-visible > [data-slot="border-beam-ring"],
   [data-slot="border-beam"][data-reveal-on]:has(:focus-visible) > [data-slot="border-beam-ring"] {
+    /* Shows in 200ms and leaves faster. */
+    --border-beam-fade: 200ms;
     opacity: 1;
   }
 
@@ -75,7 +81,8 @@
   }
 
   /* Last, so it beats the reveal rules above. */
-  [data-slot="border-beam"][data-paused] {
+  [data-slot="border-beam"][data-paused],
+  [data-slot="border-beam"][data-offscreen] {
     animation-play-state: paused !important;
   }
 }

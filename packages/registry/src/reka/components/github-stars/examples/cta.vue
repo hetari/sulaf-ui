@@ -16,6 +16,7 @@ type DemoProps = GitHubStarsProps &
 const props = withDefaults(defineProps<DemoProps>(), {
   value: 3200,
   delay: 0,
+  disableAnimation: false,
   starColor: "#eab308",
   starSize: 18,
   particlesSize: 3,
@@ -29,13 +30,14 @@ const props = withDefaults(defineProps<DemoProps>(), {
 </script>
 
 <template>
-  <!-- A new delay only shows on a fresh start, so the preview restarts. -->
+  <!-- A new delay or animation setting only shows on a fresh start, so the preview restarts. -->
   <GitHubStars
-    :key="`${props.delay}-${props.particlesDelay}`"
+    :key="`${props.delay}-${props.particlesDelay}-${props.disableAnimation}`"
     :username="props.username"
     :repo="props.repo"
     :value="props.username && props.repo ? undefined : props.value"
     :delay="props.delay"
+    :disable-animation="props.disableAnimation"
     :as-child="props.asChild"
     class="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2"
   >

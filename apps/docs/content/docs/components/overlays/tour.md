@@ -19,6 +19,7 @@ item: reka/tour
 
 name: tour/basic
 customize: true
+replay: true
 ---
 
 ::
@@ -84,22 +85,25 @@ Add one `TourStep` for each step, in the order you want. `Tour` draws nothing it
 
 `Tour` keeps the state. It has no element, so it takes no `class`.
 
-| Prop               | Type                                     | Default                     | Description                                                      |
-| :----------------- | :--------------------------------------- | :-------------------------- | :--------------------------------------------------------------- |
-| `open`             | `boolean`                                | —                           | Open state. Use with `v-model:open`.                             |
-| `defaultOpen`      | `boolean`                                | `false`                     | Open state at start.                                             |
-| `value`            | `number`                                 | —                           | Index of the current step. Use with `v-model:value`.             |
-| `defaultValue`     | `number`                                 | `0`                         | Index of the step at start. The tour goes back to it on close.   |
-| `modal`            | `boolean`                                | `true`                      | Blocks the page and keeps focus in the step.                     |
-| `dismissible`      | `boolean`                                | `true`                      | A click outside the step closes the tour.                        |
-| `spotlightPadding` | `number`                                 | `4`                         | Space around the highlighted element, in px.                     |
-| `autoScroll`       | `boolean`                                | `true`                      | Scrolls the target into view when the step changes.              |
-| `side`             | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"`                  | Default side of a step.                                          |
-| `sideOffset`       | `number`                                 | `16`                        | Default distance from the target, in px.                         |
-| `align`            | `"start" \| "center" \| "end"`           | `"center"`                  | Default alignment of a step.                                     |
-| `alignOffset`      | `number`                                 | `0`                         | Default shift along the target, in px.                           |
-| `scrollBehavior`   | `ScrollBehavior`                         | —                           | How the page scrolls. Smooth, unless the user wants less motion. |
-| `scrollOffset`     | `{ top?, bottom?, left?, right? }`       | `{ top: 100, bottom: 100 }` | Room to keep around the target when the page scrolls.            |
+| Prop               | Type                                     | Default                     | Description                                                       |
+| :----------------- | :--------------------------------------- | :-------------------------- | :---------------------------------------------------------------- |
+| `open`             | `boolean`                                | —                           | Open state. Use with `v-model:open`.                              |
+| `defaultOpen`      | `boolean`                                | `false`                     | Open state at start.                                              |
+| `value`            | `number`                                 | —                           | Index of the current step. Use with `v-model:value`.              |
+| `defaultValue`     | `number`                                 | `0`                         | Index of the step at start. The tour goes back to it on close.    |
+| `modal`            | `boolean`                                | `true`                      | Blocks the page and keeps focus in the step.                      |
+| `dismissible`      | `boolean`                                | `true`                      | A click outside the step closes the tour.                         |
+| `spotlightPadding` | `number`                                 | `4`                         | Space around the highlighted element, in px.                      |
+| `autoScroll`       | `boolean`                                | `true`                      | Scrolls the target into view when the step changes.               |
+| `side`             | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"`                  | Default side of a step.                                           |
+| `sideOffset`       | `number`                                 | `16`                        | Default distance from the target, in px.                          |
+| `align`            | `"start" \| "center" \| "end"`           | `"center"`                  | Default alignment of a step.                                      |
+| `alignOffset`      | `number`                                 | `0`                         | Default shift along the target, in px.                            |
+| `scrollBehavior`   | `ScrollBehavior`                         | —                           | How the page scrolls. Smooth by default, instant with motion off. |
+| `scrollOffset`     | `{ top?, bottom?, left?, right? }`       | `{ top: 100, bottom: 100 }` | Room to keep around the target when the page scrolls.             |
+| `disableAnimation` | `boolean`                                | `false`                     | Turns all animation off. Reduced motion is always followed.       |
+
+The layer, the ring and the step fade in and out. The highlight and the step glide from one target to the next. With reduced motion, only the fades stay: nothing moves or scales, and the page scrolls at once.
 
 | Emit                                                                     | Payload   | Description                                                      |
 | :----------------------------------------------------------------------- | :-------- | :--------------------------------------------------------------- |
@@ -123,17 +127,17 @@ The dark layer over the page. It has a hole where the target is. A click on the 
 | `to`    | `string \| HTMLElement` | `"body"` | Where to teleport the layer. |
 | `class` | `string`                | —        | Classes on the layer.        |
 
-| Data Attribute | Value    |
-| :------------- | :------- |
-| `[data-state]` | `"open"` |
+| Data Attribute | Value                |
+| :------------- | :------------------- |
+| `[data-state]` | `"open" \| "closed"` |
 
 ### TourSpotlightRing
 
 A ring around the target. It takes the same props as `TourSpotlight`. It is not drawn for a centered step.
 
-| Data Attribute | Value    |
-| :------------- | :------- |
-| `[data-state]` | `"open"` |
+| Data Attribute | Value                |
+| :------------- | :------------------- |
+| `[data-state]` | `"open" \| "closed"` |
 
 ### TourStep
 
@@ -279,6 +283,7 @@ Bind `v-model:open` and `v-model:value` to start the tour at any step.
 name: tour/controlled
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -293,6 +298,7 @@ A step with no `target` opens in the middle of the screen. Use it for a welcome 
 name: tour/centered
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -307,6 +313,7 @@ Set `side`, `align` and `sideOffset` on a step. The card flips to the other side
 name: tour/placement
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -321,6 +328,7 @@ Add `required` to a step the user must see. Skip, close, `Escape` and a click ou
 name: tour/required
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -335,6 +343,7 @@ Style the layer and the ring with `class`.
 name: tour/spotlight
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -349,6 +358,7 @@ Set `modal` to `false` to keep the page active. Also set `dismissible` to `false
 name: tour/non-modal
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -363,6 +373,7 @@ The page scrolls to a target that is out of view. Set `scrollBehavior` and `scro
 name: tour/scroll
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -377,6 +388,7 @@ The `default` slot of `Tour` gives `value` and `total`. Use them with a `Progres
 name: tour/progress
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -391,6 +403,22 @@ Listen to `complete` and `skip` on `Tour`, and to `enter` and `leave` on each st
 name: tour/events
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the layer, the ring and the step appear at once, and the highlight and the page jump to the next target.
+
+::component-preview
+---
+
+name: tour/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

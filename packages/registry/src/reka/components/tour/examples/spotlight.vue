@@ -23,7 +23,8 @@ const steps = [
     target: "#spotlight-b",
     title: "Pulse",
     text: "The ring pulses to draw the eye.",
-    ring: "ring-2 ring-primary motion-safe:animate-pulse",
+    ring: "ring-2 ring-primary",
+    pulse: true,
   },
 ];
 </script>
@@ -37,7 +38,13 @@ const steps = [
     <Button @click="open = true">Start tour</Button>
     <Tour v-bind="props" v-model:open="open" v-model:value="current">
       <TourSpotlight class="bg-black/70 backdrop-blur-[2px]" />
-      <TourSpotlightRing :class="['rounded-xl', steps[current]?.ring]" />
+      <TourSpotlightRing
+        :class="[
+          'rounded-xl',
+          steps[current]?.ring,
+          steps[current]?.pulse && !props.disableAnimation && 'motion-safe:animate-pulse',
+        ]"
+      />
       <TourStep v-for="step in steps" :key="step.target" :target="step.target">
         <TourArrow />
         <TourClose />

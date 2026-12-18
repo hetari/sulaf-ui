@@ -43,8 +43,12 @@ const opacity = computed(() => {
     :inert="!visible"
     :class="
       cn(
-        'start-0 w-full transition-[translate,scale,opacity] duration-300 ease-out motion-reduce:transition-none',
-        'translate-y-(--stack-translate) scale-(--stack-scale) opacity-(--stack-opacity)',
+        'start-0 w-full',
+        root.animated && [
+          'ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[translate,scale,opacity] motion-reduce:transition-opacity',
+          root.expanded ? 'duration-300' : 'duration-200',
+        ],
+        'z-(--stack-z) translate-y-[calc(var(--stack-translate)+var(--stack-shift,0px))] scale-(--stack-scale) opacity-(--stack-opacity)',
         front ? 'relative' : 'absolute',
         root.side === 'bottom' ? 'bottom-0 origin-bottom' : 'top-0 origin-top',
         !visible && 'pointer-events-none',
@@ -58,7 +62,8 @@ const opacity = computed(() => {
       '--stack-scale': itemScale,
       '--stack-opacity': opacity,
       '--stack-gap': `${root.gap}px`,
-      zIndex: -index,
+      // Steps of two leave room for an item that leaves, above the one that takes its place.
+      '--stack-z': index * -2,
     }"
   >
     <slot />

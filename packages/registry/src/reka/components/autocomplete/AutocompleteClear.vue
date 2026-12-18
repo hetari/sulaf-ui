@@ -21,7 +21,7 @@ const { searchTerm } = useAutocompleteContext();
     data-slot="autocomplete-clear"
     :class="
       cn(
-        'inline-flex cursor-pointer items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground',
+        'inline-flex cursor-pointer items-center justify-center rounded-sm text-muted-foreground outline-none motion-safe:transition-colors hover:text-foreground',
         props.class,
       )
     "

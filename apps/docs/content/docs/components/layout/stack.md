@@ -14,6 +14,7 @@ item: reka/stack
 
 name: stack/basic
 customize: true
+replay: true
 ---
 
 ::
@@ -58,13 +59,14 @@ It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primit
 | `scale`             | `number`            | `0.05`     | How much smaller each item behind the first one gets.                     |
 | `offset`            | `number`            | `10`       | How far each item behind the first one moves when collapsed, px.          |
 | `expandOnHover`     | `boolean`           | `false`    | Expand when a mouse or focus is inside. Otherwise use `v-model:expanded`. |
+| `disableAnimation`  | `boolean`           | `false`    | Turns all animation off. Reduced motion is followed even when `false`.    |
 | `class`             | `string`            | —          | Classes on the root.                                                      |
 
 | Emit              | Payload   | Description             |
 | :---------------- | :-------- | :---------------------- |
 | `update:expanded` | `boolean` | The open state changed. |
 
-The stack stays open while a mouse button is held down inside it. Items that are not shown are hidden from keyboard and screen reader users. Motion stops if the user turns it off.
+The stack stays open while a mouse button is held down inside it. Items that are not shown are hidden from keyboard and screen reader users. With reduced motion, the items only fade.
 
 | Data Attribute | Value                       |
 | :------------- | :-------------------------- |
@@ -87,13 +89,13 @@ A card with a border and padding. It takes `as`, `asChild`, and `class`. Use you
 
 #### Exported types
 
-| Name               | Shape                                                                                  | Description                    |
-| :----------------- | :------------------------------------------------------------------------------------- | :----------------------------- |
-| `StackProps`       | `PrimitiveProps` and the props above                                                   | See **Stack**.                 |
-| `StackEmits`       | `{ "update:expanded" }`                                                                | See **Stack**.                 |
-| `StackSide`        | `"top" \| "bottom"`                                                                    | Value of `side`.               |
-| `StackItemProps`   | `{ as, asChild, class }`                                                               | See **StackItem**.             |
-| `StackRootContext` | `{ side, itemCount, expandedItemCount, gap, scale, offset, expanded, sizes, setSize }` | State shared by all the parts. |
+| Name               | Shape                                                                                                              | Description                    |
+| :----------------- | :----------------------------------------------------------------------------------------------------------------- | :----------------------------- |
+| `StackProps`       | `PrimitiveProps` and the props above                                                                               | See **Stack**.                 |
+| `StackEmits`       | `{ "update:expanded" }`                                                                                            | See **Stack**.                 |
+| `StackSide`        | `"top" \| "bottom"`                                                                                                | Value of `side`.               |
+| `StackItemProps`   | `{ as, asChild, class }`                                                                                           | See **StackItem**.             |
+| `StackRootContext` | `{ side, itemCount, expandedItemCount, gap, scale, offset, expanded, disableAnimation, animated, sizes, setSize }` | State shared by all the parts. |
 
 ### Package exports
 
@@ -121,6 +123,7 @@ Set `side` to choose where the hidden items peek out. Leave room on that side, b
 name: stack/side
 customize: true
 align: center
+replay: true
 ---
 
 ::
@@ -135,6 +138,37 @@ Without `expandOnHover`, use `v-model:expanded` to open and close the stack.
 name: stack/controlled
 customize: true
 align: center
+replay: true
+---
+
+::
+
+### Add and remove
+
+Give each item its own `key`. A new item drops onto the pile, and a removed one goes back the same way.
+
+::component-preview
+---
+
+name: stack/dynamic
+customize: true
+align: center
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the items jump into place instead of sliding, scaling and fading.
+
+::component-preview
+---
+
+name: stack/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

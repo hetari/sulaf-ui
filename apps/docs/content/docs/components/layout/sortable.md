@@ -18,6 +18,7 @@ item: reka/sortable
 name: sortable/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -62,16 +63,17 @@ import {
 
 The root. It holds the list and has no element of its own. Bind the items with `v-model`.
 
-| Prop           | Type                                    | Default      | Description                                                      |
-| :------------- | :-------------------------------------- | :----------- | :--------------------------------------------------------------- |
-| `modelValue`   | `T[]`                                   | `[]`         | The items. Use `v-model`.                                        |
-| `orientation`  | `"vertical" \| "horizontal" \| "mixed"` | `"vertical"` | Direction of the list. It locks the axis and sets the key hints. |
-| `getItemValue` | `(item: T) => string \| number`         | —            | Returns the id of an item. Required when the items are objects.  |
-| `getItemLabel` | `(item: T) => string`                   | —            | Returns the name that screen readers say. Defaults to the id.    |
-| `modifiers`    | `Modifier[]`                            | —            | Replaces the axis lock. See the dnd-kit modifiers.               |
-| `plugins`      | `Plugin[] \| (defaults) => Plugin[]`    | —            | Replaces the plugins, including the screen reader text.          |
-| `sensors`      | `Sensor[] \| (defaults) => Sensor[]`    | —            | Pointer and keyboard sensors by default.                         |
-| `manager`      | `DragDropManager`                       | —            | Your own dnd-kit manager.                                        |
+| Prop               | Type                                    | Default      | Description                                                                    |
+| :----------------- | :-------------------------------------- | :----------- | :----------------------------------------------------------------------------- |
+| `modelValue`       | `T[]`                                   | `[]`         | The items. Use `v-model`.                                                      |
+| `orientation`      | `"vertical" \| "horizontal" \| "mixed"` | `"vertical"` | Direction of the list. It locks the axis and sets the key hints.               |
+| `getItemValue`     | `(item: T) => string \| number`         | —            | Returns the id of an item. Required when the items are objects.                |
+| `getItemLabel`     | `(item: T) => string`                   | —            | Returns the name that screen readers say. Defaults to the id.                  |
+| `modifiers`        | `Modifier[]`                            | —            | Replaces the axis lock. See the dnd-kit modifiers.                             |
+| `plugins`          | `Plugin[] \| (defaults) => Plugin[]`    | —            | Replaces the plugins, including the screen reader text.                        |
+| `sensors`          | `Sensor[] \| (defaults) => Sensor[]`    | —            | Pointer and keyboard sensors by default.                                       |
+| `manager`          | `DragDropManager`                       | —            | Your own dnd-kit manager.                                                      |
+| `disableAnimation` | `boolean`                               | `false`      | Turns all animation off. Reduced motion is followed even when this is `false`. |
 
 It emits the dnd-kit events `beforeDragStart`, `dragStart`, `dragMove`, `dragOver`, `dragEnd` and `collision`. The `v-model` updates on `dragEnd`. The default slot gives `items`.
 
@@ -123,7 +125,7 @@ A button that starts the drag. Put it inside `SortableItem`. It has the label `D
 
 ### SortableOverlay
 
-Shows a copy of the item under the pointer while people drag. Put it inside `Sortable`, once. The default slot gives the `value` of the dragged item. Without it, the item itself moves.
+Shows a copy of the item under the pointer while people drag. Put it inside `Sortable`, once. We recommend it for every list. The default slot gives the `value` of the dragged item. Without it, the item itself moves.
 
 | Prop            | Type                    | Default | Description                                      |
 | :-------------- | :---------------------- | :------ | :----------------------------------------------- |
@@ -182,7 +184,7 @@ The WAI-ARIA Authoring Practices have no drag and drop pattern. `Sortable` uses 
 
 ### Overlay
 
-Add `SortableOverlay` to show a copy of the item while people drag. This list holds plain strings, so `getItemValue` is not needed.
+`SortableOverlay` shows a copy of the item while people drag, and the item stays in the list as a faded placeholder. All examples on this page use it. This list holds plain strings, so `getItemValue` is not needed.
 
 ::component-preview
 ---
@@ -190,6 +192,7 @@ Add `SortableOverlay` to show a copy of the item while people drag. This list ho
 name: sortable/overlay
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -204,6 +207,22 @@ Set `orientation` to `horizontal` for a row of items.
 name: sortable/horizontal
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, items move to their new places at once, with no lift, slide or fade.
+
+::component-preview
+---
+
+name: sortable/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

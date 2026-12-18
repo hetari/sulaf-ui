@@ -9,7 +9,7 @@ import type { CompareSliderBeforeProps } from "./types";
 // Shared by `CompareSliderBefore` and `CompareSliderAfter`.
 const props = defineProps<CompareSliderBeforeProps & { side: "before" | "after" }>();
 
-const { position, vertical, rtl } = injectCompareSliderContext();
+const { position, vertical, rtl, gliding } = injectCompareSliderContext();
 provideCompareSliderSide(props.side);
 
 const clipPath = computed(() => {
@@ -26,7 +26,15 @@ const clipPath = computed(() => {
     :as="as"
     :as-child="asChild"
     :data-slot="`compare-slider-${side}`"
-    :class="cn('absolute inset-0 size-full [&>img]:size-full [&>img]:object-cover', props.class)"
+    :class="
+      cn(
+        'absolute inset-0 size-full [&>img]:size-full [&>img]:object-cover',
+        // Keep the time and the curve the same as in the handle.
+        gliding &&
+          'motion-safe:transition-[clip-path] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
+        props.class,
+      )
+    "
     :style="{ clipPath }"
   >
     <slot />

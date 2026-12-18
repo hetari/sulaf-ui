@@ -16,6 +16,7 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { computed, ref } from "vue";
 
 import { injectMediaPlayerContext } from "./context";
+import { popupMotion } from "./motion";
 import type { MediaPlayerSettingsProps } from "./types";
 
 const props = withDefaults(defineProps<MediaPlayerSettingsProps>(), { label: "Settings" });
@@ -52,13 +53,31 @@ const activeQuality = player.quality;
             data-slot="media-player-settings"
             :class="cn('shrink-0 rounded-lg', props.class)"
           >
-            <SettingsIcon />
+            <SettingsIcon
+              :class="
+                !player.disableAnimation.value && [
+                  'motion-safe:transition-[rotate] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
+                  open && 'motion-safe:rotate-60',
+                ]
+              "
+            />
           </Button>
         </DropdownMenuTrigger>
       </TooltipTrigger>
-      <TooltipContent v-if="!open" side="top" :side-offset="8">{{ label }}</TooltipContent>
+      <TooltipContent
+        v-if="!open"
+        side="top"
+        :side-offset="8"
+        :class="popupMotion(player.disableAnimation.value)"
+      >
+        {{ label }}
+      </TooltipContent>
     </Tooltip>
-    <DropdownMenuContent align="end" side="top" class="min-w-44">
+    <DropdownMenuContent
+      align="end"
+      side="top"
+      :class="cn('min-w-44', popupMotion(player.disableAnimation.value))"
+    >
       <DropdownMenuSub v-if="speeds.length">
         <DropdownMenuSubTrigger>
           Speed
@@ -66,7 +85,7 @@ const activeQuality = player.quality;
             >{{ player.playbackRate.value }}x</span
           >
         </DropdownMenuSubTrigger>
-        <DropdownMenuSubContent>
+        <DropdownMenuSubContent :class="popupMotion(player.disableAnimation.value)">
           <DropdownMenuRadioGroup
             :model-value="String(player.playbackRate.value)"
             @update:model-value="(rate) => player.run((s) => s.setPlaybackRate(Number(rate)))"
@@ -85,7 +104,7 @@ const activeQuality = player.quality;
             player.qualityLabel.value
           }}</span>
         </DropdownMenuSubTrigger>
-        <DropdownMenuSubContent>
+        <DropdownMenuSubContent :class="popupMotion(player.disableAnimation.value)">
           <DropdownMenuRadioGroup
             :model-value="activeQuality"
             @update:model-value="(id) => player.setQuality(String(id))"
@@ -109,7 +128,7 @@ const activeQuality = player.quality;
             activeCaption === "off" ? "Off" : "On"
           }}</span>
         </DropdownMenuSubTrigger>
-        <DropdownMenuSubContent>
+        <DropdownMenuSubContent :class="popupMotion(player.disableAnimation.value)">
           <DropdownMenuRadioGroup
             :model-value="activeCaption"
             @update:model-value="

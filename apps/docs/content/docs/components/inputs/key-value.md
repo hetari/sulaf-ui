@@ -16,6 +16,7 @@ item: reka/key-value
 name: key-value/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -81,6 +82,7 @@ The root. Bind the pairs with `v-model`. Each pair is `{ id, key, value }`. Use 
 | `readonly`           | `boolean`            | `false` | Shows the pairs and blocks changes.                                     |
 | `name`               | `string`             | —       | Name sent with the form. The value is a JSON array of `{ key, value }`. |
 | `form`               | `string`             | —       | Id of the form that owns the hidden input.                              |
+| `disableAnimation`   | `boolean`            | `false` | Turns all animation off. Reduced motion is followed even when `false`.  |
 | `as`                 | `AsTag \| Component` | `"div"` | Element or component to render.                                         |
 | `asChild`            | `boolean`            | `false` | Merges the root into its child.                                         |
 
@@ -92,7 +94,7 @@ The root. Bind the pairs with `v-model`. Each pair is `{ id, key, value }`. Use 
 
 ### KeyValueList
 
-Holds the rows. Its slot gives `pairs`, so you can loop over them.
+Holds the rows. Its slot gives `pairs`, so you can loop over them. With `asChild`, rows appear and leave without animation.
 
 ### KeyValueItem
 
@@ -202,6 +204,7 @@ Pass `validateKey` and `validateValue`. Set `max-items` to cap the list.
 name: key-value/validation
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -216,6 +219,22 @@ Set `name` to send the pairs with a form as JSON.
 name: key-value/form
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, pairs and errors appear and leave at once.
+
+::component-preview
+---
+
+name: key-value/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

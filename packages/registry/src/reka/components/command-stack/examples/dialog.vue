@@ -20,12 +20,12 @@ useEventListener("keydown", (event) => {
 
 function onOpenChange(isOpen: boolean) {
   open.value = isOpen;
-  if (!isOpen) pages.value = ["root"];
+  if (isOpen) pages.value = ["root"];
 }
 </script>
 
 <template>
-  <Button variant="outline" @click="open = true">
+  <Button variant="outline" @click="onOpenChange(true)">
     Open palette
     <Kbd>⌘J</Kbd>
   </Button>

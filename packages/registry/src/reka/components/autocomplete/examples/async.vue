@@ -4,6 +4,8 @@ import { refDebounced, useFetch } from "@vueuse/core";
 import { computed, ref } from "vue";
 
 type DemoProps = {
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   placeholder?: string;
   /** Accessible name of the input. */
   ariaLabel?: string;
@@ -26,6 +28,7 @@ const props = withDefaults(defineProps<DemoProps>(), {
   errorText: "Could not load users.",
   disabled: false,
   delay: 300,
+  disableAnimation: false,
 });
 
 type User = { id: number; firstName: string; username: string };
@@ -46,6 +49,7 @@ const { data, error, isFetching } = useFetch(url, { refetch: true }).json<{ user
   <div class="flex w-full max-w-xs flex-col gap-3">
     <!-- The server filters, so Reka must not. `by` keeps the check mark across requests. -->
     <Autocomplete
+      :disable-animation="props.disableAnimation"
       v-model="user"
       v-model:search-term="searchTerm"
       by="id"

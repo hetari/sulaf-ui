@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import { unrefElement, useElementSize } from "@vueuse/core";
+import { unrefElement, useElementHover, useElementSize } from "@vueuse/core";
 import { Primitive } from "reka-ui";
 import { computed, useTemplateRef } from "vue";
 
 import type { MarqueeProps } from "./types";
+import { useMarqueePlayback } from "./useMarqueePlayback";
 
 const props = withDefaults(defineProps<MarqueeProps>(), {
   as: "div",
@@ -14,7 +15,7 @@ const props = withDefaults(defineProps<MarqueeProps>(), {
 });
 
 const root = useTemplateRef("root");
-const rootEl = computed(() => unrefElement(root));
+const rootEl = computed(() => unrefElement(root) as HTMLElement | null | undefined);
 const trackEl = computed(() => rootEl.value?.firstElementChild as HTMLElement | null | undefined);
 
 const rootBox = useElementSize(rootEl);
@@ -30,11 +31,22 @@ const repeat = computed(() =>
   trackSize.value > 0 ? Math.max(2, Math.ceil(rootSize.value / lap.value) + 1) : 2,
 );
 
+const duration = computed(() =>
+  trackSize.value > 0 && props.speed > 0 ? `${lap.value / props.speed}s` : undefined,
+);
+
 const style = computed(() => ({
   "--marquee-gap": `${props.gap}px`,
-  "--marquee-duration":
-    trackSize.value > 0 && props.speed > 0 ? `${lap.value / props.speed}s` : undefined,
+  "--marquee-duration": duration.value,
 }));
+
+const hovered = useElementHover(rootEl);
+const { slowing } = useMarqueePlayback({
+  root: rootEl,
+  stopped: () => props.paused || (props.pauseOnHover && hovered.value),
+  duration,
+  repeat,
+});
 </script>
 
 <template>
@@ -45,8 +57,10 @@ const style = computed(() => ({
     :data-orientation="props.orientation"
     :data-reverse="props.reverse || undefined"
     :data-paused="props.paused || undefined"
+    :data-slowing="slowing || undefined"
     :data-pause-on-hover="props.pauseOnHover || undefined"
     :data-fade="props.fade || undefined"
+    :data-disable-animation="props.disableAnimation || undefined"
     :class="
       cn(
         'flex gap-(--marquee-gap) overflow-hidden data-[orientation=vertical]:flex-col',

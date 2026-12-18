@@ -132,28 +132,46 @@ replay: true
 
 ::
 
+### No animation
+
+With `disableAnimation`, the beam stops turning, and the ring shows and hides without a fade.
+
+::component-preview
+---
+
+name: border-beam/no-animation
+align: center
+customize: true
+replay: true
+---
+
+::
+
 ## API Reference
 
 ### BorderBeam
 
-| Prop          | Type                             | Default      | Description                                                                                                                                                                 |
-| :------------ | :------------------------------- | :----------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `color`       | `BorderBeamColor`                | `#41b883`    | One color, a list of colors, or a `{ light, dark }` object. A color is a CSS string or a Reka UI `Color`. `var(--token)` works too. `dark` applies under the `.dark` class. |
-| `length`      | `number`                         | `10`         | Position of the first comet color, in percent of the turn. A higher value makes a longer comet. Spectrum ignores it.                                                        |
-| `lengthEnd`   | `number`                         | _(computed)_ | Position of the last comet color, in percent. Used with two or more colors. Defaults to `length + 6` per extra color, up to 100.                                            |
-| `thickness`   | `number`                         | `1`          | Ring thickness in pixels.                                                                                                                                                   |
-| `duration`    | `number`                         | `5`          | Seconds for one turn. `0` stops the beam.                                                                                                                                   |
-| `delay`       | `number`                         | `0`          | Animation delay in seconds. A negative value starts the turn partway.                                                                                                       |
-| `revealOn`    | `'always' \| 'hover' \| 'press'` | `'always'`   | With `hover` or `press`, the ring shows only on that action or on keyboard focus inside the root.                                                                           |
-| `showOnTouch` | `boolean`                        | `false`      | With `reveal-on="hover"`, keeps the ring visible on devices that cannot hover.                                                                                              |
-| `colorMode`   | `'comet' \| 'spectrum'`          | _(auto)_     | Gradient layout. If you omit it, three or more colors use spectrum, and fewer use comet.                                                                                    |
-| `class`       | `string`                         | —            | Classes on the root element, such as layout, radius, and background.                                                                                                        |
-| `as`          | `AsTag \| Component`             | `"div"`      | Element or component to render. [`as-child`](https://reka-ui.com/docs/guides/composition) is not supported.                                                                 |
+| Prop               | Type                             | Default      | Description                                                                                                                                                                 |
+| :----------------- | :------------------------------- | :----------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `color`            | `BorderBeamColor`                | `#41b883`    | One color, a list of colors, or a `{ light, dark }` object. A color is a CSS string or a Reka UI `Color`. `var(--token)` works too. `dark` applies under the `.dark` class. |
+| `length`           | `number`                         | `10`         | Position of the first comet color, in percent of the turn. A higher value makes a longer comet. Spectrum ignores it.                                                        |
+| `lengthEnd`        | `number`                         | _(computed)_ | Position of the last comet color, in percent. Used with two or more colors. Defaults to `length + 6` per extra color, up to 100.                                            |
+| `thickness`        | `number`                         | `1`          | Ring thickness in pixels.                                                                                                                                                   |
+| `duration`         | `number`                         | `5`          | Seconds for one turn. `0` stops the beam.                                                                                                                                   |
+| `delay`            | `number`                         | `0`          | Animation delay in seconds. A negative value starts the turn partway.                                                                                                       |
+| `revealOn`         | `'always' \| 'hover' \| 'press'` | `'always'`   | With `hover` or `press`, the ring shows only on that action or on keyboard focus inside the root.                                                                           |
+| `showOnTouch`      | `boolean`                        | `false`      | With `reveal-on="hover"`, keeps the ring visible on devices that cannot hover.                                                                                              |
+| `colorMode`        | `'comet' \| 'spectrum'`          | _(auto)_     | Gradient layout. If you omit it, three or more colors use spectrum, and fewer use comet.                                                                                    |
+| `disableAnimation` | `boolean`                        | `false`      | Turns all animation off: the beam stands still, and the ring shows without a fade. Reduced motion is followed even when this is `false`.                                    |
+| `class`            | `string`                         | —            | Classes on the root element, such as layout, radius, and background.                                                                                                        |
+| `as`               | `AsTag \| Component`             | `"div"`      | Element or component to render. [`as-child`](https://reka-ui.com/docs/guides/composition) is not supported.                                                                 |
 
-| Data Attribute     | Value                          |
-| :----------------- | :----------------------------- |
-| `[data-paused]`    | Present when `duration` is `0` |
-| `[data-reveal-on]` | `hover` or `press`, when set   |
+| Data Attribute     | Value                                                     |
+| :----------------- | :-------------------------------------------------------- |
+| `[data-paused]`    | Present when `duration` is `0`                            |
+| `[data-animate]`   | Present unless `disableAnimation` is set                  |
+| `[data-offscreen]` | Present while the beam is out of view, and its turn waits |
+| `[data-reveal-on]` | `hover` or `press`, when set                              |
 
 #### Slots
 

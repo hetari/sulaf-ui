@@ -21,6 +21,7 @@ const props = withDefaults(defineProps<PhoneInputProps & { class?: HTMLAttribute
   required: false,
   autocomplete: "tel",
   autoDetectCountry: true,
+  disableAnimation: false,
 });
 const emits = defineEmits<PhoneInputEmits>();
 

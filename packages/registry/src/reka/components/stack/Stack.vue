@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import { reactiveOmit, useEventListener, useFocusWithin } from "@vueuse/core";
+import { reactiveOmit, tryOnMounted, useEventListener, useFocusWithin } from "@vueuse/core";
 import { Primitive, useForwardExpose, useForwardProps } from "reka-ui";
 import { computed, reactive, ref, toRef, watch } from "vue";
 
@@ -18,6 +18,7 @@ const props = withDefaults(defineProps<StackProps>(), {
   scale: 0.05,
   offset: 10,
   expandOnHover: false,
+  disableAnimation: false,
   as: "div",
 });
 const emits = defineEmits<StackEmits>();
@@ -34,6 +35,7 @@ const forwarded = useForwardProps(
     "scale",
     "offset",
     "expandOnHover",
+    "disableAnimation",
     "class",
   ),
 );
@@ -76,6 +78,13 @@ useEventListener("dragend", () => (pressed.value = false));
 
 const sizes = ref<number[]>([]);
 
+// The items get their height after mount. Wait until that is painted, or a stack
+// that starts expanded would fan out on page load.
+const ready = ref(false);
+tryOnMounted(() => {
+  requestAnimationFrame(() => requestAnimationFrame(() => (ready.value = true)));
+});
+
 provideStackRootContext(
   reactive({
     side: toRef(props, "side"),
@@ -85,6 +94,8 @@ provideStackRootContext(
     scale: toRef(props, "scale"),
     offset: toRef(props, "offset"),
     expanded: computed(() => Boolean(expanded.value)),
+    disableAnimation: toRef(props, "disableAnimation"),
+    animated: computed(() => ready.value && !props.disableAnimation),
     sizes,
     setSize: (index: number, size: number) => {
       if (sizes.value[index] !== size) sizes.value[index] = size;

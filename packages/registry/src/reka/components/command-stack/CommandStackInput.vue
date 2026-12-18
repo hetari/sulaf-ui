@@ -4,7 +4,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton } from "@sulaf/ui/compone
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import { ListboxFilter, useForwardProps } from "reka-ui";
-import { computed } from "vue";
+import { computed, useTemplateRef, watch } from "vue";
 
 import { injectCommandStackContext } from "./context";
 import type { CommandStackInputProps } from "./types";
@@ -14,16 +14,29 @@ defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<CommandStackInputProps>(), { variant: "default" });
 const forwarded = useForwardProps(reactiveOmit(props, "class", "variant", "placeholder"));
 
-const { search, isNested, activePage, pageData, popPage } = injectCommandStackContext();
+const { search, isNested, activePage, pageData, popPage, enter } = injectCommandStackContext();
 
 const placeholder = computed(
   () => pageData.get(activePage.value)?.placeholder ?? props.placeholder,
+);
+
+const wrapper = useTemplateRef("wrapper");
+
+// The back button and the search icon swap in the same direction as the pages.
+watch(
+  isNested,
+  (nested) => {
+    const icon = wrapper.value?.querySelector("[data-slot=command-stack-back], svg");
+    enter(icon, { x: nested ? 4 : -4, scale: 0.9 });
+  },
+  { flush: "post" },
 );
 </script>
 
 <template>
   <div
     v-if="variant === 'line'"
+    ref="wrapper"
     data-slot="command-stack-input-wrapper"
     data-variant="line"
     class="mx-1 mt-1 mb-1 flex h-9 items-center gap-2 border-b px-2.5"
@@ -55,7 +68,13 @@ const placeholder = computed(
     />
   </div>
 
-  <div v-else data-slot="command-stack-input-wrapper" data-variant="default" class="p-1 pb-0">
+  <div
+    v-else
+    ref="wrapper"
+    data-slot="command-stack-input-wrapper"
+    data-variant="default"
+    class="p-1 pb-0"
+  >
     <InputGroup
       class="bg-input/30 border-input/30 has-[[data-slot=command-stack-input]:focus-visible]:border-ring has-[[data-slot=command-stack-input]:focus-visible]:ring-ring/50 h-8 rounded-lg shadow-none has-[[data-slot=command-stack-input]:focus-visible]:ring-3 *:data-[slot=input-group-addon]:ps-2"
     >

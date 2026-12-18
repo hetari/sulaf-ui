@@ -34,9 +34,14 @@
   animation-direction: reverse;
 }
 
-[data-slot="marquee"][data-paused] > [data-slot="marquee-track"],
-[data-slot="marquee"][data-pause-on-hover]:hover > [data-slot="marquee-track"] {
+/* `data-slowing` holds the pause back while the loop slows to a stop. */
+[data-slot="marquee"][data-paused]:not([data-slowing]) > [data-slot="marquee-track"],
+[data-slot="marquee"][data-pause-on-hover]:hover:not([data-slowing]) > [data-slot="marquee-track"] {
   animation-play-state: paused;
+}
+
+[data-slot="marquee"][data-disable-animation] > [data-slot="marquee-track"] {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -6,12 +6,12 @@ import { computed } from "vue";
 
 import { injectHeatmapContext } from "./context";
 import type { HeatmapPartProps } from "./types";
-import { groupCellsByRow } from "./utils";
+import { getRevealMotion, groupCellsByRow } from "./utils";
 
 const props = defineProps<HeatmapPartProps>();
 const forwarded = reactiveOmit(props, "class");
 
-const { cells } = injectHeatmapContext();
+const { cells, disableAnimation } = injectHeatmapContext();
 const cellGrid = computed(() => groupCellsByRow(cells.value));
 const direction = useDirection();
 
@@ -45,7 +45,13 @@ function onKeydown(event: KeyboardEvent) {
     data-slot="contribution-heatmap-grid"
     role="grid"
     aria-label="Contributions by day"
-    :class="cn('col-start-2 row-start-2 flex flex-col gap-0.5 sm:gap-0.75', props.class)"
+    :class="
+      cn(
+        'col-start-2 row-start-2 flex flex-col gap-0.5 sm:gap-0.75',
+        getRevealMotion(!disableAnimation),
+        props.class,
+      )
+    "
     @keydown="onKeydown"
   >
     <slot :cells="cells" :cell-grid="cellGrid" />

@@ -21,6 +21,7 @@ item: reka/color-picker
 
 name: color-picker/basic
 customize: true
+replay: true
 ---
 
 ::
@@ -61,6 +62,7 @@ A square button without the hex text.
 name: color-picker/swatch
 customize: true
 align: center
+replay: true
 ---
 
 ::
@@ -75,6 +77,7 @@ Only the color area and sliders, for tight spaces.
 name: color-picker/minimal
 customize: true
 align: center
+replay: true
 ---
 
 ::
@@ -88,6 +91,7 @@ Add a slider for opacity.
 
 name: color-picker/with-alpha
 customize: true
+replay: true
 ---
 
 ::
@@ -101,6 +105,22 @@ Wrap each picker in a `<label>` to give it a visible label. Set `ariaLabel` on t
 
 name: color-picker/inline-fields
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the popover opens and closes at once.
+
+::component-preview
+---
+
+name: color-picker/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::
@@ -113,13 +133,14 @@ Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
 
 It takes all [Reka UI root props](https://reka-ui.com/docs/components/popover#root), such as `open`, `defaultOpen`, and `modal`.
 
-| Prop           | Type      | Default     | Description                                                               |
-| :------------- | :-------- | :---------- | :------------------------------------------------------------------------ |
-| `modelValue`   | `string`  | —           | The hex color. `v-model`.                                                 |
-| `defaultValue` | `string`  | `"#000000"` | First color without `v-model`, or if `modelValue` is not valid at start.  |
-| `withAlpha`    | `boolean` | `false`     | Adds the alpha slider. The hex has 8 digits when the color is not opaque. |
-| `disabled`     | `boolean` | `false`     | Turns off the trigger and every control.                                  |
-| `class`        | `string`  | —           | Classes on the wrapper.                                                   |
+| Prop               | Type      | Default     | Description                                                               |
+| :----------------- | :-------- | :---------- | :------------------------------------------------------------------------ |
+| `modelValue`       | `string`  | —           | The hex color. `v-model`.                                                 |
+| `defaultValue`     | `string`  | `"#000000"` | First color without `v-model`, or if `modelValue` is not valid at start.  |
+| `withAlpha`        | `boolean` | `false`     | Adds the alpha slider. The hex has 8 digits when the color is not opaque. |
+| `disabled`         | `boolean` | `false`     | Turns off the trigger and every control.                                  |
+| `disableAnimation` | `boolean` | `false`     | Turns all animation off. Reduced motion is followed either way.           |
+| `class`            | `string`  | —           | Classes on the wrapper.                                                   |
 
 | Emit                | Payload   | Description                   |
 | :------------------ | :-------- | :---------------------------- |
@@ -180,13 +201,13 @@ It also takes the [Reka UI Color Swatch](https://reka-ui.com/docs/components/col
 
 #### Exported types
 
-| Name                      | Shape                                                         | Description                 |
-| :------------------------ | :------------------------------------------------------------ | :-------------------------- |
-| `ColorPickerRootProps`    | `PopoverRootProps` and color props                            | See **ColorPicker**.        |
-| `ColorPickerTriggerProps` | `{ variant, ariaLabel, class }`                               | See **ColorPickerTrigger**. |
-| `ColorPickerContentProps` | `PopoverContentProps` and panel props                         | See **ColorPickerContent**. |
-| `ColorPickerSwatchProps`  | `ColorSwatchProps` and `class`                                | See **ColorPickerSwatch**.  |
-| `ColorPickerContext`      | `{ color, hex, withAlpha, disabled, commitColor, commitHex }` | State shared by the parts.  |
+| Name                      | Shape                                                                           | Description                 |
+| :------------------------ | :------------------------------------------------------------------------------ | :-------------------------- |
+| `ColorPickerRootProps`    | `PopoverRootProps` and color props                                              | See **ColorPicker**.        |
+| `ColorPickerTriggerProps` | `{ variant, ariaLabel, class }`                                                 | See **ColorPickerTrigger**. |
+| `ColorPickerContentProps` | `PopoverContentProps` and panel props                                           | See **ColorPickerContent**. |
+| `ColorPickerSwatchProps`  | `ColorSwatchProps` and `class`                                                  | See **ColorPickerSwatch**.  |
+| `ColorPickerContext`      | `{ color, hex, withAlpha, disabled, disableAnimation, commitColor, commitHex }` | State shared by the parts.  |
 
 ### Package exports
 

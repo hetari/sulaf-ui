@@ -22,6 +22,7 @@ defineExpose({ cropper });
     :value="cropper"
     :as="props.as"
     :as-child="props.asChild"
+    :disable-animation="props.disableAnimation"
     :class="props.class"
   >
     <slot :cropper="cropper" />

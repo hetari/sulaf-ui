@@ -17,6 +17,8 @@ const tasks = ref<Task[]>([
   { id: "docs", name: "Write the docs" },
   { id: "ship", name: "Ship it" },
 ]);
+
+const getName = (id?: string | number) => tasks.value.find((task) => task.id === id)?.name;
 </script>
 
 <template>
@@ -34,5 +36,11 @@ const tasks = ref<Task[]>([
         {{ task.name }}
       </SortableItem>
     </SortableContent>
+    <SortableOverlay v-slot="{ value }">
+      <div class="bg-card flex items-center gap-2 rounded-md border p-2 text-sm shadow-lg">
+        <span class="text-muted-foreground"><GripVertical class="size-4" /></span>
+        {{ getName(value) }}
+      </div>
+    </SortableOverlay>
   </Sortable>
 </template>

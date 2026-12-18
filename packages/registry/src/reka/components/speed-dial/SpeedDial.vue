@@ -25,6 +25,7 @@ const forwarded = useForwardProps(
     "activationMode",
     "delay",
     "disabled",
+    "disableAnimation",
     "class",
   ),
 );
@@ -82,6 +83,7 @@ provideSpeedDialRootContext(
     open,
     side: toRef(props, "side"),
     disabled: toRef(() => Boolean(props.disabled)),
+    disableAnimation: toRef(() => Boolean(props.disableAnimation)),
     contentId: useId(undefined, "speed-dial-content"),
     setOpen,
   }),

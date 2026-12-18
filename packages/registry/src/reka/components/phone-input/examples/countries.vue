@@ -3,6 +3,7 @@ import { buildCountryOptions } from "@sulaf/registry/reka/components/phone-input
 import { computed, ref } from "vue";
 
 type DemoProps = {
+  disableAnimation?: boolean;
   autoDetectCountry?: boolean;
   /** Language of the country names. */
   locale?: string;
@@ -28,6 +29,7 @@ const phone = ref("");
     default-country="SA"
     :countries="countries"
     :auto-detect-country="props.autoDetectCountry"
+    :disable-animation="props.disableAnimation"
     class="w-full max-w-sm"
   >
     <PhoneInputCountrySelect :show-country-name="props.showCountryName" />

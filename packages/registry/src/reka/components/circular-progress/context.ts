@@ -6,6 +6,7 @@ export type CircularProgressContext = {
   thickness: Ref<number>;
   /** Radius of the ring's centerline, shared by the track and the range. */
   radius: ComputedRef<number>;
+  disableAnimation: Ref<boolean>;
 };
 
 export const [injectCircularProgressContext, provideCircularProgressContext] =

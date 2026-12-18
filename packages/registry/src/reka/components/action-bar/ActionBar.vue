@@ -33,6 +33,7 @@ const forwarded = useForwardProps(
     "alignOffset",
     "to",
     "disablePortal",
+    "disableAnimation",
   ),
 );
 
@@ -86,11 +87,18 @@ const position = computed(() => ({
         :class="
           cn(
             'fixed z-50 flex w-max max-w-[calc(100%-2rem)] gap-2 rounded-lg border bg-popover text-popover-foreground shadow-lg outline-none',
-            'motion-safe:data-[state=open]:animate-in motion-safe:data-[state=open]:fade-in-0',
-            'motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=closed]:fade-out-0',
-            props.side === 'top'
-              ? 'data-[state=closed]:slide-out-to-top-4 data-[state=open]:slide-in-from-top-4'
-              : 'data-[state=closed]:slide-out-to-bottom-4 data-[state=open]:slide-in-from-bottom-4',
+            // A closing bar must not take clicks.
+            'data-[state=closed]:pointer-events-none',
+            !props.disableAnimation && [
+              // Transitions, not keyframes: a bar that reopens while it leaves turns around in place.
+              'motion-safe:transition-[opacity,transform] motion-safe:duration-[150ms,240ms] motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
+              'motion-safe:starting:opacity-0 motion-safe:data-[state=closed]:opacity-0 motion-safe:data-[state=closed]:duration-150',
+              // `Presence` waits only for keyframes. `step-end` holds these still, so they only time the exit.
+              'motion-safe:data-[state=closed]:animate-[exit_150ms_step-end] motion-safe:data-[state=closed]:fade-out-0',
+              props.side === 'top'
+                ? 'origin-top motion-safe:starting:transform-[translateY(-1rem)_scale(0.97)] motion-safe:data-[state=closed]:transform-[translateY(-1rem)_scale(0.97)]'
+                : 'origin-bottom motion-safe:starting:transform-[translateY(1rem)_scale(0.97)] motion-safe:data-[state=closed]:transform-[translateY(1rem)_scale(0.97)]',
+            ],
             props.orientation === 'vertical'
               ? 'flex-col items-stretch px-1.5 py-2'
               : 'flex-row flex-wrap items-center px-2 py-1.5',

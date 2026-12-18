@@ -84,7 +84,11 @@ export type CropperEmits = {
   cropComplete: [data: CropData];
 };
 
-export type CropperRootProviderProps = PrimitiveProps & { class?: HTMLAttributes["class"] };
+export type CropperRootProviderProps = PrimitiveProps & {
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
+  class?: HTMLAttributes["class"];
+};
 
 export type CropperProps = CropperOptions & CropperRootProviderProps;
 

@@ -44,6 +44,7 @@ const rootProps = reactivePick(
   "unmountOnHide",
   "withAlpha",
   "disabled",
+  "disableAnimation",
 );
 const contentProps = reactiveOmit(
   props,
@@ -53,6 +54,7 @@ const contentProps = reactiveOmit(
   "unmountOnHide",
   "withAlpha",
   "disabled",
+  "disableAnimation",
   "defaultValue",
   "variant",
   "ariaLabel",

@@ -2,6 +2,7 @@
 import { reactive } from "vue";
 
 type DemoProps = {
+  disableAnimation?: boolean;
   autoDetectCountry?: boolean;
   placeholder?: string;
   disabled?: boolean;
@@ -30,6 +31,7 @@ const phones = reactive({
       v-model="phones[variant]"
       default-country="US"
       :auto-detect-country="props.autoDetectCountry"
+      :disable-animation="props.disableAnimation"
       :variant="variant"
       :placeholder="props.placeholder"
       :disabled="props.disabled"

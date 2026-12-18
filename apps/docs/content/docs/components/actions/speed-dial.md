@@ -16,6 +16,7 @@ item: reka/speed-dial
 
 name: speed-dial/basic
 customize: true
+replay: true
 ---
 
 ::
@@ -62,15 +63,16 @@ import {
 
 It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primitive) `as` and `asChild`.
 
-| Prop             | Type                                     | Default   | Description                                          |
-| :--------------- | :--------------------------------------- | :-------- | :--------------------------------------------------- |
-| `open`           | `boolean`                                | —         | Open state. Use with `v-model:open`.                 |
-| `defaultOpen`    | `boolean`                                | `false`   | Open state at start.                                 |
-| `side`           | `"top" \| "right" \| "bottom" \| "left"` | `"top"`   | Where the actions open, relative to the trigger.     |
-| `activationMode` | `"click" \| "hover"`                     | `"click"` | Open on click, or when the pointer is over the dial. |
-| `delay`          | `number`                                 | `150`     | Milliseconds before a hover opens the dial.          |
-| `disabled`       | `boolean`                                | `false`   | Stops the dial from opening.                         |
-| `class`          | `string`                                 | —         | Classes on the root.                                 |
+| Prop               | Type                                     | Default   | Description                                                                    |
+| :----------------- | :--------------------------------------- | :-------- | :----------------------------------------------------------------------------- |
+| `open`             | `boolean`                                | —         | Open state. Use with `v-model:open`.                                           |
+| `defaultOpen`      | `boolean`                                | `false`   | Open state at start.                                                           |
+| `side`             | `"top" \| "right" \| "bottom" \| "left"` | `"top"`   | Where the actions open, relative to the trigger.                               |
+| `activationMode`   | `"click" \| "hover"`                     | `"click"` | Open on click, or when the pointer is over the dial.                           |
+| `delay`            | `number`                                 | `150`     | Milliseconds before a hover opens the dial.                                    |
+| `disabled`         | `boolean`                                | `false`   | Stops the dial from opening.                                                   |
+| `disableAnimation` | `boolean`                                | `false`   | Turns all animation off. Reduced motion is followed even when this is `false`. |
+| `class`            | `string`                                 | —         | Classes on the root.                                                           |
 
 | Emit          | Payload   | Description             |
 | :------------ | :-------- | :---------------------- |
@@ -109,14 +111,14 @@ Give it an `aria-label`, because it holds only an icon. The `default` slot gets 
 
 The box that holds the items. It is always in the page. Closed actions are hidden, so keyboard and screen reader users skip them.
 
-| Prop      | Type     | Default | Description                                    |
-| :-------- | :------- | :------ | :--------------------------------------------- |
-| `offset`  | `number` | `8`     | Space between the trigger and the actions, px. |
-| `gap`     | `number` | `8`     | Space between the actions, px.                 |
-| `stagger` | `number` | `50`    | Milliseconds between one action and the next.  |
-| `class`   | `string` | —       | Classes on the box.                            |
+| Prop      | Type     | Default | Description                                                                           |
+| :-------- | :------- | :------ | :------------------------------------------------------------------------------------ |
+| `offset`  | `number` | `8`     | Space between the trigger and the actions, px.                                        |
+| `gap`     | `number` | `8`     | Space between the actions, px.                                                        |
+| `stagger` | `number` | `50`    | Milliseconds between one action and the next when the dial opens. Closing takes half. |
+| `class`   | `string` | —       | Classes on the box.                                                                   |
 
-Each action gets `--speed-dial-index`, and the box gets `--speed-dial-count`. The closest action has index `0`. The animation stops if the user turns off motion.
+Each action gets `--speed-dial-index`, and the box gets `--speed-dial-count`. The closest action has index `0`. The animation stops if the user turns off motion, or with `disableAnimation` on `SpeedDial`.
 
 | Data Attribute | Value                                    |
 | :------------- | :--------------------------------------- |
@@ -165,6 +167,22 @@ Add a `SpeedDialLabel` to each item, and set `activationMode="hover"`.
 name: speed-dial/labels
 customize: true
 align: center
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the actions and the plus icon change at once, without sliding, fading, or turning.
+
+::component-preview
+---
+
+name: speed-dial/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

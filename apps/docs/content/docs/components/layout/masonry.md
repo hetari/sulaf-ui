@@ -14,6 +14,7 @@ item: reka/masonry
 
 name: masonry/basic
 customize: true
+replay: true
 ---
 
 ::
@@ -47,18 +48,19 @@ import { Masonry, MasonryItem } from "@/components/masonry";
 
 `Masonry` follows the scroll of the window, so use it in a page that scrolls, not in a box that scrolls. Items are measured in the browser, so they are not in the server HTML. Use `fallback` to avoid a jump.
 
-| Prop             | Type                                        | Default | Description                                                   |
-| :--------------- | :------------------------------------------ | :------ | :------------------------------------------------------------ |
-| `columnWidth`    | `number`                                    | `200`   | Wanted width of a column in pixels. The column count follows. |
-| `columnCount`    | `number`                                    | —       | Fixed number of columns. Overrides `columnWidth`.             |
-| `maxColumnCount` | `number`                                    | —       | Most columns to show.                                         |
-| `gap`            | `number \| { column: number; row: number }` | `0`     | Space between items in pixels.                                |
-| `linear`         | `boolean`                                   | `false` | Keeps the items close to reading order, from left to right.   |
-| `itemHeight`     | `number`                                    | `300`   | Height to guess for items that are not measured yet.          |
-| `defaultWidth`   | `number`                                    | —       | Width to use on the server.                                   |
-| `overscan`       | `number`                                    | `2`     | Screens of items to render above and below the window.        |
-| `as`             | `string \| Component`                       | `"div"` | Element to render.                                            |
-| `class`          | `string`                                    | —       | Classes on the root.                                          |
+| Prop               | Type                                        | Default | Description                                                   |
+| :----------------- | :------------------------------------------ | :------ | :------------------------------------------------------------ |
+| `columnWidth`      | `number`                                    | `200`   | Wanted width of a column in pixels. The column count follows. |
+| `columnCount`      | `number`                                    | —       | Fixed number of columns. Overrides `columnWidth`.             |
+| `maxColumnCount`   | `number`                                    | —       | Most columns to show.                                         |
+| `gap`              | `number \| { column: number; row: number }` | `0`     | Space between items in pixels.                                |
+| `linear`           | `boolean`                                   | `false` | Keeps the items close to reading order, from left to right.   |
+| `itemHeight`       | `number`                                    | `300`   | Height to guess for items that are not measured yet.          |
+| `defaultWidth`     | `number`                                    | —       | Width to use on the server.                                   |
+| `overscan`         | `number`                                    | `2`     | Screens of items to render above and below the window.        |
+| `disableAnimation` | `boolean`                                   | `false` | Turns all animation off. Reduced motion is always followed.   |
+| `as`               | `string \| Component`                       | `"div"` | Element to render.                                            |
+| `class`            | `string`                                    | —       | Classes on the root.                                          |
 
 | Slot       | Description                                                        |
 | :--------- | :----------------------------------------------------------------- |
@@ -67,7 +69,7 @@ import { Masonry, MasonryItem } from "@/components/masonry";
 
 ### MasonryItem
 
-`Masonry` sets the position and the width of an item, so set the height with content or with a class. The layout follows when the height changes.
+`Masonry` sets the position and the width of an item, so set the height with content or with a class. The layout follows when the height changes, and the items slide to their new places. Use a transition class that names its property, such as `transition-shadow`. With `transition-all`, the item moves twice.
 
 | Prop      | Type                  | Default | Description                   |
 | :-------- | :-------------------- | :------ | :---------------------------- |
@@ -102,6 +104,7 @@ Set `linear` to keep the items close to reading order. Without it, the shortest 
 
 name: masonry/linear
 customize: true
+replay: true
 ---
 
 ::
@@ -115,6 +118,22 @@ Use `defaultWidth` and the `fallback` slot to render something on the server. Th
 
 name: masonry/ssr
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, new items show at once, and items jump to their new places when the layout changes.
+
+::component-preview
+---
+
+name: masonry/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

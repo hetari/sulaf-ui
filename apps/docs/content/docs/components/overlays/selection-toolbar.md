@@ -19,6 +19,7 @@ item: reka/selection-toolbar
 name: selection-toolbar/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -71,6 +72,7 @@ It takes every prop of Reka `PopoverContent`, except `reference`. Common ones ar
 | `hideWhenDetached` | `boolean`                                | `false`     | Hides the toolbar when the selection scrolls out of view.                  |
 | `loop`             | `boolean`                                | `true`      | Wraps arrow key focus from the last item to the first.                     |
 | `dir`              | `"ltr" \| "rtl"`                         | —           | Reading direction. Reka `ConfigProvider` sets the default.                 |
+| `disableAnimation` | `boolean`                                | `false`     | Turns all animation off. Reduced motion is followed even when `false`.     |
 
 | Event             | Payload   | Description                                                 |
 | :---------------- | :-------- | :---------------------------------------------------------- |
@@ -91,12 +93,12 @@ The toolbar sets the CSS variables `--reka-popover-content-available-width`, `--
 
 A [Button](https://www.shadcn-vue.com/docs/components/button) that is one stop of the toolbar. Name every icon-only item with `aria-label`.
 
-| Prop       | Type               | Default     | Description                                                                                                                                                                                                                                 |
-| :--------- | :----------------- | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `variant`  | `Button` `variant` | `"ghost"`   | Style of the button.                                                                                                                                                                                                                        |
-| `size`     | `Button` `size`    | `"icon-sm"` | Size of the button.                                                                                                                                                                                                                         |
-| `command`  | `SelectionCommand` | —           | Runs a built-in action on the selection. In an editable area it uses the browser editing commands. In plain text it wraps the selection in `<strong>`, `<em>`, `<u>`, `<s>` or `<a>`, and a second click removes it. `link` asks for a URL. |
-| `disabled` | `boolean`          | `false`     | Skips the item in keyboard movement.                                                                                                                                                                                                        |
+| Prop       | Type               | Default     | Description                                                                                                                                                                                                                                                                                                           |
+| :--------- | :----------------- | :---------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variant`  | `Button` `variant` | `"ghost"`   | Style of the button.                                                                                                                                                                                                                                                                                                  |
+| `size`     | `Button` `size`    | `"icon-sm"` | Size of the button.                                                                                                                                                                                                                                                                                                   |
+| `command`  | `SelectionCommand` | —           | Runs a built-in action on the selection. In an editable area it uses the browser editing commands. In plain text it wraps the selection in `<strong>`, `<em>`, `<u>`, `<s>` or `<a>`, and a second click removes it. `link` asks for a URL. `copy` shows a check mark when the copy worked, and tells screen readers. |
+| `disabled` | `boolean`          | `false`     | Skips the item in keyboard movement.                                                                                                                                                                                                                                                                                  |
 
 | Event    | Payload                | Description                                                  |
 | :------- | :--------------------- | :----------------------------------------------------------- |
@@ -117,7 +119,7 @@ A vertical line between groups of items.
 
 ### useSelectionToolbar
 
-Call it in a part inside `SelectionToolbar`. It returns `selectedText` and `open` as refs, and `refresh()`. Call `refresh()` after an action changes the text, so the toolbar moves with it. `SelectionToolbarItem` does this for you.
+Call it in a part inside `SelectionToolbar`. It returns `selectedText`, `open` and `copied` as refs, and `refresh()`. Call `refresh()` after an action changes the text, so the toolbar moves with it. `SelectionToolbarItem` does this for you.
 
 #### Exported types
 
@@ -162,6 +164,7 @@ Pass an element to `container`. Text outside it does not open the toolbar. Items
 name: selection-toolbar/container
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -176,6 +179,22 @@ Listen to `selection-change` to show the word and character count.
 name: selection-toolbar/selection-info
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the toolbar opens and closes without a fade, zoom or slide.
+
+::component-preview
+---
+
+name: selection-toolbar/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

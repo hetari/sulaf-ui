@@ -81,7 +81,7 @@ async function onCommit(values: number[]) {
     @value-commit="onCommit"
   >
     <SliderTrack
-      class="bg-foreground/20 relative h-1 grow overflow-hidden rounded-full transition-[height] group-hover/seek:h-1.5 motion-reduce:transition-none"
+      class="bg-foreground/20 relative h-1 grow overflow-hidden rounded-full group-hover/seek:h-1.5 motion-safe:transition-[height] motion-safe:ease-out"
     >
       <div
         class="bg-foreground/25 absolute inset-y-0 start-0"
@@ -93,7 +93,7 @@ async function onCommit(values: number[]) {
     <SliderThumb
       :aria-label="label"
       :aria-valuetext="`${formatTime(value)} of ${formatTime(duration)}`"
-      class="bg-primary ring-ring/50 block size-3 rounded-full shadow-sm transition-[box-shadow] outline-none hover:ring-4 focus-visible:ring-4"
+      class="bg-primary ring-ring/50 block size-3 rounded-full shadow-sm outline-none hover:ring-4 focus-visible:ring-4 motion-safe:transition-[box-shadow]"
     />
     <span
       v-if="!isOutside && duration && dragging === null"

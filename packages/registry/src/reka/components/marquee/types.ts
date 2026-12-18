@@ -16,5 +16,7 @@ export interface MarqueeProps extends Pick<PrimitiveProps, "as"> {
   paused?: boolean;
   /** Fades both ends. */
   fade?: boolean;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 }

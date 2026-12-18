@@ -12,6 +12,7 @@ export function useKeyValue(
   const pairs = model;
   const disabled = computed(() => Boolean(props.disabled));
   const readonly = computed(() => Boolean(props.readonly));
+  const disableAnimation = computed(() => Boolean(props.disableAnimation));
   const locked = computed(() => disabled.value || readonly.value);
 
   const errors = computed(() => {
@@ -44,7 +45,9 @@ export function useKeyValue(
 
   function focus(index: number, field: "key" | "value") {
     nextTick(() => {
-      const item = root.value?.querySelectorAll('[data-slot="key-value-item"]')[index];
+      const items = root.value?.querySelectorAll('[data-slot="key-value-item"]') ?? [];
+      // A removed row stays in the page, inert, until its exit ends.
+      const item = [...items].filter((el) => !el.closest("[inert]"))[index];
       item?.querySelector<HTMLElement>(`[data-slot="key-value-${field}-input"]`)?.focus();
     });
   }
@@ -93,7 +96,10 @@ export function useKeyValue(
     const kept = pairs.value.length - (replaces ? 1 : 0);
     const room = props.maxItems === undefined ? parsed.length : props.maxItems - kept;
     const added = parsed.slice(0, Math.max(room, 0)).map((p) => createKeyValuePair(p.key, p.value));
-    if (!added.length) return true;
+    const first = added[0];
+    if (!first) return true;
+    // The empty row stays and fills in, so it keeps its focus and only the other rows open.
+    if (replaces && current) first.id = current.id;
 
     const next = [...pairs.value];
     next.splice(start, replaces ? 1 : 0, ...added);
@@ -106,6 +112,7 @@ export function useKeyValue(
     errors,
     disabled,
     readonly,
+    disableAnimation,
     canAdd,
     canRemove,
     add,

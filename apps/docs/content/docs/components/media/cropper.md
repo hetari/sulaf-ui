@@ -88,6 +88,7 @@ The root has a 16:9 ratio and the full width. Set another size with `class`. Cro
 | `defaultFlip`           | `Flip`                    | both `false`     | Flip at start.                                               |
 | `nudgeStep`             | `number`                  | `1`              | Pixels that an arrow key moves.                              |
 | `disabled`              | `boolean`                 | `false`          | Turns off all input.                                         |
+| `disableAnimation`      | `boolean`                 | `false`          | Turns off all animation.                                     |
 | `as`                    | `AsTag \| Component`      | `"div"`          | Element or component to render.                              |
 | `asChild`               | `boolean`                 | `false`          | Merges the root into its child.                              |
 
@@ -103,7 +104,7 @@ The default slot gives `cropper`.
 
 ### CropperFile
 
-The image or video to crop. Every cropper needs one. It accepts every `img` or `video` attribute. A file from another site needs `crossorigin="anonymous"`, or saving fails.
+The image or video to crop. Every cropper needs one. A flip, a quarter turn and a reset animate, unless the user asks for reduced motion. It accepts every `img` or `video` attribute. A file from another site needs `crossorigin="anonymous"`, or saving fails.
 
 | Prop  | Type                 | Default  | Description                |
 | :---- | :------------------- | :------- | :------------------------- |
@@ -145,11 +146,11 @@ Gives `cropper` to its slot, for controls inside the root.
 
 ### CropperRootProvider
 
-The root for a cropper that you create with `useCropper`. Pass the result as `value`.
+The root for a cropper that you create with `useCropper`. Pass the result as `value`. It also takes `as`, `asChild` and `disableAnimation`.
 
 ### useCropper
 
-`useCropper(options, listeners)` takes the props of `Cropper`, without `as`, `asChild` and `class`. It returns:
+`useCropper(options, listeners)` takes the props of `Cropper`, without `as`, `asChild`, `class` and `disableAnimation`. It returns:
 
 | Name                                                      | Description                                                  |
 | :-------------------------------------------------------- | :----------------------------------------------------------- |
@@ -479,6 +480,21 @@ Crop the current frame of a video.
 ---
 
 name: cropper/video
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, a flip, a quarter turn and a reset happen at once.
+
+::component-preview
+---
+
+name: cropper/no-animation
 align: center
 customize: true
 replay: true

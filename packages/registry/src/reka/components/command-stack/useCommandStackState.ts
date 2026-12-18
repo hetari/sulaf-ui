@@ -2,6 +2,7 @@ import { type Ref, computed, reactive, ref } from "vue";
 
 import { type CommandStackContext, DEFAULT_ROOT_PAGE } from "./context";
 import type { CommandStackPageData, CommandStackValue } from "./types";
+import { useCommandStackMotion } from "./useCommandStackMotion";
 
 /** Builds the state of one `CommandStack`. `useCommandStack` reads it back. */
 export function useCommandStackState(
@@ -9,6 +10,7 @@ export function useCommandStackState(
   value: Ref<CommandStackValue>,
   search: Ref<string>,
   showBreadcrumb: Ref<boolean | undefined>,
+  disableAnimation: Ref<boolean | undefined>,
 ): CommandStackContext {
   const pageData = reactive(new Map<string, CommandStackPageData>());
   const loadingCount = ref(0);
@@ -72,6 +74,7 @@ export function useCommandStackState(
     value,
     pageData,
     isLoading,
+    enter: useCommandStackMotion(disableAnimation),
     pushPage,
     popPage,
     setPages,

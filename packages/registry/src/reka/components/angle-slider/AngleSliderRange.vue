@@ -7,10 +7,10 @@ import { getArcPath } from "./geometry";
 import type { AngleSliderRangeProps } from "./types";
 
 const props = defineProps<AngleSliderRangeProps>();
-const { props: root, values, rtl, getAngle } = injectAngleSliderContext();
+const { props: root, drawnValues, rtl, getAngle } = injectAngleSliderContext();
 
 const path = computed(() => {
-  const [first, ...rest] = values.value;
+  const [first, ...rest] = drawnValues.value;
   if (first === undefined) return "";
   // One thumb fills from `min`. Several fill from the first to the last.
   const ends = rest.length ? [first, rest.at(-1)!] : [root.min, first];

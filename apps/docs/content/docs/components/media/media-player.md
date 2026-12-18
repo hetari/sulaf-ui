@@ -24,6 +24,7 @@ item: reka/media-player
 name: media-player/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -53,6 +54,7 @@ Video.js ships several skins. `variant` gives the player the same three looks. S
 name: media-player/variants
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -107,14 +109,15 @@ Built on top of [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
 
 The root. It has a 16:9 ratio and the full width. Set another size with `class`. It renders the Video.js `media-container` element, so fullscreen shows the controls too.
 
-| Prop      | Type                                  | Default             | Description                                                |
-| :-------- | :------------------------------------ | :------------------ | :--------------------------------------------------------- |
-| `label`   | `string`                              | `"Media player"`    | Name of the player for screen readers.                     |
-| `variant` | `'default' \| 'neutral' \| 'minimal'` | `"default"`         | The look of the player. See Skins.                         |
-| `hotkeys` | `boolean`                             | `true`              | Turns the built-in keyboard shortcuts on or off.           |
-| `dir`     | `'ltr' \| 'rtl'`                      | —                   | Reading direction. Defaults to the `ConfigProvider` value. |
-| `as`      | `AsTag \| Component`                  | `"media-container"` | Element or component to render.                            |
-| `asChild` | `boolean`                             | `false`             | Merges the root into its child.                            |
+| Prop               | Type                                  | Default             | Description                                                                    |
+| :----------------- | :------------------------------------ | :------------------ | :----------------------------------------------------------------------------- |
+| `label`            | `string`                              | `"Media player"`    | Name of the player for screen readers.                                         |
+| `variant`          | `'default' \| 'neutral' \| 'minimal'` | `"default"`         | The look of the player. See Skins.                                             |
+| `hotkeys`          | `boolean`                             | `true`              | Turns the built-in keyboard shortcuts on or off.                               |
+| `disableAnimation` | `boolean`                             | `false`             | Turns all animation off. Reduced motion is followed even when this is `false`. |
+| `dir`              | `'ltr' \| 'rtl'`                      | —                   | Reading direction. Defaults to the `ConfigProvider` value.                     |
+| `as`               | `AsTag \| Component`                  | `"media-container"` | Element or component to render.                                                |
+| `asChild`          | `boolean`                             | `false`             | Merges the root into its child.                                                |
 
 | Event              | Payload                             | Description                  |
 | :----------------- | :---------------------------------- | :--------------------------- |
@@ -295,6 +298,7 @@ Set an `.m3u8` address. The stream lists its quality levels, so `MediaPlayerQual
 name: media-player/hls
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -309,6 +313,7 @@ Set a YouTube address, such as a watch, share or Shorts link. YouTube keeps its 
 name: media-player/youtube
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -323,6 +328,7 @@ Set a Vimeo address.
 name: media-player/vimeo
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -337,6 +343,22 @@ Use `MediaPlayerAudio` and leave out the video. The bar stays on screen.
 name: media-player/audio
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the controls, overlays, icons, menus and tooltips change at once, and the loading spinner stays still.
+
+::component-preview
+---
+
+name: media-player/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::
@@ -354,6 +376,7 @@ Each guide matches a [Video.js guide](https://videojs.org/docs/framework/html/ll
 
 name: media-player/quality
 align: center
+replay: true
 ---
 
 ::
@@ -367,6 +390,7 @@ Put `<track>` elements in `MediaPlayerVideo`. `MediaPlayerCaptions` toggles them
 
 name: media-player/captions
 align: center
+replay: true
 ---
 
 ::
@@ -381,6 +405,7 @@ align: center
 name: media-player/poster
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -394,6 +419,7 @@ The built-in keys are listed in Keyboard. Set `:hotkeys="false"` on `MediaPlayer
 
 name: media-player/shortcuts
 align: center
+replay: true
 ---
 
 ::

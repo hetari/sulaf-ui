@@ -20,6 +20,7 @@ item: reka/action-bar
 name: action-bar/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -71,19 +72,20 @@ The bar stays hidden until it is open. Bind `open` to your selection, and clear 
 <ActionBar :open="selected.length > 0" @update:open="selected = []">
 ```
 
-| Prop            | Type                             | Default        | Description                                                |
-| :-------------- | :------------------------------- | :------------- | :--------------------------------------------------------- |
-| `open`          | `boolean`                        | —              | Shows the bar. Use `v-model:open`.                         |
-| `side`          | `"top" \| "bottom"`              | `"bottom"`     | Edge of the viewport.                                      |
-| `align`         | `"start" \| "center" \| "end"`   | `"center"`     | Position along that edge.                                  |
-| `sideOffset`    | `number`                         | `16`           | Gap to the edge, in pixels.                                |
-| `alignOffset`   | `number`                         | `16`           | Gap from the start or end. Not used with `center`.         |
-| `orientation`   | `"horizontal" \| "vertical"`     | `"horizontal"` | Direction of the items and arrow keys.                     |
-| `loop`          | `boolean`                        | `true`         | Wraps arrow key focus from the last item to the first.     |
-| `dir`           | `"ltr" \| "rtl"`                 | —              | Reading direction. Reka `ConfigProvider` sets the default. |
-| `to`            | `string \| HTMLElement`          | `"body"`       | Portal target. Else `ConfigProvider` `teleportTo` sets it. |
-| `disablePortal` | `boolean`                        | `false`        | Renders the bar where you write it.                        |
-| `as`, `asChild` | `string \| Component`, `boolean` | `"div"`        | Changes the element.                                       |
+| Prop               | Type                             | Default        | Description                                                            |
+| :----------------- | :------------------------------- | :------------- | :--------------------------------------------------------------------- |
+| `open`             | `boolean`                        | —              | Shows the bar. Use `v-model:open`.                                     |
+| `side`             | `"top" \| "bottom"`              | `"bottom"`     | Edge of the viewport.                                                  |
+| `align`            | `"start" \| "center" \| "end"`   | `"center"`     | Position along that edge.                                              |
+| `sideOffset`       | `number`                         | `16`           | Gap to the edge, in pixels.                                            |
+| `alignOffset`      | `number`                         | `16`           | Gap from the start or end. Not used with `center`.                     |
+| `orientation`      | `"horizontal" \| "vertical"`     | `"horizontal"` | Direction of the items and arrow keys.                                 |
+| `loop`             | `boolean`                        | `true`         | Wraps arrow key focus from the last item to the first.                 |
+| `dir`              | `"ltr" \| "rtl"`                 | —              | Reading direction. Reka `ConfigProvider` sets the default.             |
+| `to`               | `string \| HTMLElement`          | `"body"`       | Portal target. Else `ConfigProvider` `teleportTo` sets it.             |
+| `disablePortal`    | `boolean`                        | `false`        | Renders the bar where you write it.                                    |
+| `disableAnimation` | `boolean`                        | `false`        | Turns all animation off. Reduced motion is followed even when `false`. |
+| `as`, `asChild`    | `string \| Component`, `boolean` | `"div"`        | Changes the element.                                                   |
 
 | Event           | Payload         | Description                                       |
 | :-------------- | :-------------- | :------------------------------------------------ |
@@ -215,6 +217,7 @@ Select rows in a table. The bar copies or exports the selected rows.
 name: action-bar/data-table
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -229,6 +232,7 @@ Change `side` and `align` in **Customize** to move the bar.
 name: action-bar/position
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -243,6 +247,7 @@ Set `orientation="vertical"` to stack the items. Arrow up and down move between 
 name: action-bar/vertical
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -257,6 +262,22 @@ Prevent `select` to keep the bar open while the work runs. Use `aria-disabled`, 
 name: action-bar/loading
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the bar shows and closes at once, with no fade or slide.
+
+::component-preview
+---
+
+name: action-bar/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

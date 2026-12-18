@@ -45,6 +45,7 @@ provideHeatmapContext({
   isError,
   thresholds: computed(() => props.thresholds),
   palette: computed(() => props.palette),
+  disableAnimation: computed(() => Boolean(props.disableAnimation)),
   onCellClick: (cell) => emits("click:cell", cell),
   tabStop,
   setTabStop: (key) => (focusedKey.value = key),

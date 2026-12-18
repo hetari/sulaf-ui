@@ -4,6 +4,7 @@ import { reactiveOmit } from "@vueuse/core";
 import { Primitive, useForwardProps } from "reka-ui";
 
 import { useSwapContext } from "./context";
+import { swapTransition } from "./motion";
 import type { SwapOffProps } from "./types";
 
 const props = withDefaults(defineProps<SwapOffProps>(), { as: "div" });
@@ -21,11 +22,14 @@ const context = useSwapContext();
     :inert="context.swapped"
     :class="
       cn(
-        'transition-all duration-300 motion-reduce:transition-none',
+        !context.disableAnimation && swapTransition(context.animation, !context.swapped),
         'data-[state=on]:pointer-events-none data-[state=on]:absolute data-[state=on]:opacity-0',
-        'motion-safe:group-data-[animation=rotate]/swap:data-[state=on]:rotate-180',
+        context.animation !== 'flip' && 'motion-safe:data-[state=on]:blur-xs',
+        'motion-safe:group-data-[animation=rotate]/swap:data-[state=on]:rotate-90',
+        'motion-safe:group-data-[animation=scale]/swap:data-[state=on]:scale-50',
+        'group-data-[animation=flip]/swap:backface-hidden',
+        'motion-safe:group-data-[animation=flip]/swap:data-[state=on]:opacity-100',
         'motion-safe:group-data-[animation=flip]/swap:data-[state=on]:[transform:rotateY(180deg)]',
-        'motion-safe:group-data-[animation=scale]/swap:data-[state=on]:scale-0',
         props.class,
       )
     "

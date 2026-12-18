@@ -27,6 +27,11 @@ export function rotatePoint({ x, y }: Point, degrees: number): Point {
   return { x: x * cos - y * sin, y: x * sin + y * cos };
 }
 
+/** Degrees from one angle to another, the short way around. From -180 up to 180. */
+export function shortestTurn(from: number, to: number) {
+  return ((((to - from + 180) % 360) + 360) % 360) - 180;
+}
+
 export function centeredRect(area: Size, size: Size): Rect {
   return { ...size, x: (area.width - size.width) / 2, y: (area.height - size.height) / 2 };
 }

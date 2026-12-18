@@ -19,6 +19,7 @@ item: reka/circular-progress
 name: circular-progress/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -60,16 +61,17 @@ import {
 
 ### CircularProgress
 
-| Prop            | Type                                                                       | Default | Description                                          |
-| :-------------- | :------------------------------------------------------------------------- | :------ | :--------------------------------------------------- |
-| `modelValue`    | `number \| null`                                                           | —       | Value from `0` to `max`. `null` is indeterminate.    |
-| `max`           | `number`                                                                   | `100`   | Value of a finished task.                            |
-| `size`          | `number`                                                                   | `48`    | Width and height in pixels.                          |
-| `thickness`     | `number`                                                                   | `4`     | Width of the ring in pixels.                         |
-| `getValueLabel` | `(value: number \| null \| undefined, max: number) => string \| undefined` | Percent | Makes the accessible name. `aria-label` replaces it. |
-| `getValueText`  | `(value: number \| null \| undefined, max: number) => string \| undefined` | Percent | Makes `aria-valuetext`.                              |
-| `as`            | `AsTag \| Component`                                                       | `"div"` | Element or component to render.                      |
-| `asChild`       | `boolean`                                                                  | `false` | Merges the root into its child.                      |
+| Prop               | Type                                                                       | Default | Description                                                                    |
+| :----------------- | :------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------- |
+| `modelValue`       | `number \| null`                                                           | —       | Value from `0` to `max`. `null` is indeterminate.                              |
+| `max`              | `number`                                                                   | `100`   | Value of a finished task.                                                      |
+| `size`             | `number`                                                                   | `48`    | Width and height in pixels.                                                    |
+| `thickness`        | `number`                                                                   | `4`     | Width of the ring in pixels.                                                   |
+| `disableAnimation` | `boolean`                                                                  | `false` | Turns all animation off. Reduced motion is followed even when this is `false`. |
+| `getValueLabel`    | `(value: number \| null \| undefined, max: number) => string \| undefined` | Percent | Makes the accessible name. `aria-label` replaces it.                           |
+| `getValueText`     | `(value: number \| null \| undefined, max: number) => string \| undefined` | Percent | Makes `aria-valuetext`.                                                        |
+| `as`               | `AsTag \| Component`                                                       | `"div"` | Element or component to render.                                                |
+| `asChild`          | `boolean`                                                                  | `false` | Merges the root into its child.                                                |
 
 | Event               | Payload          | Description                                |
 | :------------------ | :--------------- | :----------------------------------------- |
@@ -80,7 +82,7 @@ A value below `0` or above `max` is clamped to that range. A `max` that is not v
 
 ### CircularProgressIndicator
 
-The SVG that holds the ring. It spins while the value is indeterminate, and pulses if the user turns off motion.
+The SVG that holds the ring. It spins while the value is indeterminate, and pulses if the user asks for reduced motion. When a value arrives, the ring finishes its turn first. With `disableAnimation`, it shows a still quarter arc.
 
 ### CircularProgressTrack
 
@@ -154,6 +156,7 @@ One tag draws the whole ring. Color it with `trackClass` and `rangeClass`.
 name: circular-progress/combined
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -168,13 +171,14 @@ Pass `null` as the value to spin the ring.
 name: circular-progress/indeterminate
 align: center
 customize: true
+replay: true
 ---
 
 ::
 
 ### Controlled
 
-Update the value while a task runs.
+Update the value while a task runs. Use `null` until you know its length.
 
 ::component-preview
 ---
@@ -182,6 +186,7 @@ Update the value while a task runs.
 name: circular-progress/controlled
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -196,6 +201,22 @@ Set a text color on the root. The ring and the track follow it. Color the value 
 name: circular-progress/theme
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the arc jumps to a new value, and the indeterminate ring does not spin or pulse.
+
+::component-preview
+---
+
+name: circular-progress/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::
@@ -205,5 +226,7 @@ customize: true
 `CircularProgress` has the `progressbar` role. It sets `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`. A `null` value leaves out `aria-valuenow`, so it reads as indeterminate. Use `aria-label` to name the task. The ring itself is hidden from screen readers.
 
 ## Customization
+
+The arc moves smoothly to a new value. To turn off this motion and the spin, set `disableAnimation`.
 
 The ring uses the text color, so a class such as `text-chart-1` on the root colors it. The indeterminate spin is Tailwind `animate-spin`. Change it with the `--animate-spin` theme variable.

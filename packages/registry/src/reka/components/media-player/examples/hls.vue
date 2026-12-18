@@ -11,6 +11,8 @@ type Props = MediaPlayerVideoProps & {
   autoHide?: MediaPlayerControlsProps["autoHide"];
   /** The look of the player. */
   variant?: MediaPlayerProps["variant"];
+  /** Turns all animation off. */
+  disableAnimation?: MediaPlayerProps["disableAnimation"];
 };
 
 const props = withDefaults(defineProps<Props>(), {
@@ -21,11 +23,16 @@ const props = withDefaults(defineProps<Props>(), {
   autoHide: true,
   variant: "default",
 });
-const video = reactiveOmit(props, "autoHide", "variant");
+const video = reactiveOmit(props, "autoHide", "variant", "disableAnimation");
 </script>
 
 <template>
-  <MediaPlayer class="max-w-2xl" label="HLS stream" :variant="props.variant">
+  <MediaPlayer
+    class="max-w-2xl"
+    label="HLS stream"
+    :variant="props.variant"
+    :disable-animation="props.disableAnimation"
+  >
     <MediaPlayerVideo v-bind="video" />
     <MediaPlayerBigPlay />
     <MediaPlayerLoading />

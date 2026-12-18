@@ -16,6 +16,8 @@ export interface SpeedDialProps extends PrimitiveProps {
   /** Milliseconds before a hover opens the dial. @preview min=0 max=1000 step=50 */
   delay?: number;
   disabled?: boolean;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 }
 
@@ -35,7 +37,7 @@ export interface SpeedDialContentProps extends PrimitiveProps {
   offset?: number;
   /** Space between the actions, in px. @preview min=0 max=32 step=1 */
   gap?: number;
-  /** Milliseconds between one action and the next. @preview min=0 max=200 step=5 */
+  /** Milliseconds between one action and the next when the dial opens. Closing takes half. @preview min=0 max=200 step=5 */
   stagger?: number;
   class?: HTMLAttributes["class"];
 }
@@ -64,6 +66,7 @@ export type SpeedDialRootContext = {
   open: boolean;
   side: SpeedDialSide;
   disabled: boolean;
+  disableAnimation: boolean;
   contentId: string;
   setOpen: (open: boolean) => void;
 };

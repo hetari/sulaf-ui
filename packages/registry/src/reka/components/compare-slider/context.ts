@@ -7,6 +7,8 @@ export type CompareSliderContext = {
   vertical: ComputedRef<boolean>;
   rtl: ComputedRef<boolean>;
   disabled: Ref<boolean | undefined>;
+  /** The divider jumped, so both sides and the handle glide to the new position. */
+  gliding: ComputedRef<boolean>;
 };
 
 export const [injectCompareSliderContext, provideCompareSliderContext] =

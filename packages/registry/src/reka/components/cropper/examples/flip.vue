@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import type { Flip } from "@sulaf/registry/reka/components/cropper";
+import type { CropperProps, Flip } from "@sulaf/registry/reka/components/cropper";
 import { Button } from "@sulaf/ui/components/ui/button";
+import { reactiveOmit } from "@vueuse/core";
 import { ref, useTemplateRef } from "vue";
 
-type Props = {
+type Props = CropperProps & {
   /** Image to crop. */
   src?: string;
 };
@@ -11,8 +12,9 @@ type Props = {
 const props = withDefaults(defineProps<Props>(), {
   src: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1200&q=80",
 });
+const options = reactiveOmit(props, "src", "flip");
 
-const flip = ref<Flip>({ horizontal: false, vertical: false });
+const flip = ref<Flip>(props.flip ?? { horizontal: false, vertical: false });
 
 const root = useTemplateRef("root");
 </script>
@@ -20,7 +22,7 @@ const root = useTemplateRef("root");
 <template>
   <div class="flex w-full max-w-lg flex-col items-center gap-3">
     <div class="flex w-full max-w-lg flex-col items-center gap-3">
-      <Cropper ref="root" v-model:flip="flip">
+      <Cropper ref="root" v-bind="options" v-model:flip="flip">
         <CropperFile :src="props.src" alt="Mountain lake at sunset" crossorigin="anonymous" />
         <CropperSelection>
           <CropperGrid axis="horizontal" />

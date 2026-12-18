@@ -73,6 +73,8 @@ export interface PhoneInputProps {
   autocomplete?: string;
   /** Select the country of a number that starts with `+` or `00`. */
   autoDetectCountry?: boolean;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
 }
 
 export type PhoneInputEmits = {
@@ -96,6 +98,7 @@ export type PhoneInputContext = {
         | "required"
         | "autocomplete"
         | "autoDetectCountry"
+        | "disableAnimation"
       >
     >
   >;

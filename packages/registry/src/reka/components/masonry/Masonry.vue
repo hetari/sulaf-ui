@@ -15,6 +15,7 @@ const props = withDefaults(defineProps<MasonryProps>(), {
   linear: false,
   itemHeight: 300,
   overscan: 2,
+  disableAnimation: false,
   columnCount: undefined,
   maxColumnCount: undefined,
   defaultWidth: undefined,

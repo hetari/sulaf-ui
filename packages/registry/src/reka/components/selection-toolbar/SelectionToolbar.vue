@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Popover, PopoverAnchor, PopoverContent } from "@sulaf/ui/components/ui/popover";
 import { cn } from "@sulaf/ui/lib/utils";
-import { reactiveOmit } from "@vueuse/core";
+import { reactiveOmit, refAutoReset } from "@vueuse/core";
 import { ToolbarRoot, useForwardProps } from "reka-ui";
-import { computed, provide, useTemplateRef } from "vue";
+import { computed, provide, toRef, useTemplateRef, watch } from "vue";
 
 import { SELECTION_TOOLBAR_KEY } from "./context";
 import type { SelectionToolbarEmits, SelectionToolbarProps } from "./types";
@@ -30,10 +30,32 @@ const { selectedText, reference, close, dismiss, refresh } = useSelectionToolbar
   onSelectionChange: (text) => emit("selectionChange", text),
 });
 
-provide(SELECTION_TOOLBAR_KEY, { selectedText, open, refresh });
+const copied = refAutoReset(false, 1500);
+// Not on an empty text: the toolbar then fades out, and the check mark must not swap back in it.
+watch(selectedText, (text) => {
+  if (text) copied.value = false;
+});
+
+provide(SELECTION_TOOLBAR_KEY, {
+  selectedText,
+  open,
+  refresh,
+  copied,
+  showCopied: () => (copied.value = true),
+  disableAnimation: toRef(() => props.disableAnimation),
+});
 
 const contentProps = useForwardProps(
-  reactiveOmit(props, "class", "open", "container", "focusShortcut", "dir", "loop"),
+  reactiveOmit(
+    props,
+    "class",
+    "open",
+    "container",
+    "focusShortcut",
+    "dir",
+    "loop",
+    "disableAnimation",
+  ),
 );
 const keyShortcuts = computed(() => props.focusShortcut || undefined);
 </script>
@@ -44,7 +66,19 @@ const keyShortcuts = computed(() => props.focusShortcut || undefined);
     <PopoverContent
       data-slot="selection-toolbar"
       v-bind="{ ...$attrs, ...contentProps }"
-      :class="cn('w-auto p-1', props.class)"
+      :class="
+        cn(
+          'w-auto p-1 data-[state=closed]:pointer-events-none',
+          // Rises from the selection, and goes back to it faster than it came.
+          'ease-[cubic-bezier(0.16,1,0.3,1)] animation-duration-160 data-[state=closed]:animation-duration-100',
+          'data-[side=bottom]:slide-out-to-top-1 data-[side=top]:slide-out-to-bottom-1',
+          'data-[side=left]:slide-out-to-right-1 data-[side=right]:slide-out-to-left-1' /* rtl-ok: follows the physical side */,
+          // Reduced motion keeps the fade and drops the zoom and slide.
+          'motion-reduce:[--tw-enter-scale:1]! motion-reduce:[--tw-enter-translate-x:0]! motion-reduce:[--tw-enter-translate-y:0]! motion-reduce:[--tw-exit-scale:1]! motion-reduce:[--tw-exit-translate-x:0]! motion-reduce:[--tw-exit-translate-y:0]!',
+          props.disableAnimation && 'animate-none!',
+          props.class,
+        )
+      "
       @open-auto-focus.prevent
       @close-auto-focus.prevent
       @escape-key-down.prevent="dismiss"
@@ -60,6 +94,8 @@ const keyShortcuts = computed(() => props.focusShortcut || undefined);
       >
         <slot :selected-text="selectedText" />
       </ToolbarRoot>
+      <!-- Outside the button, because screen readers skip live text inside one. -->
+      <span role="status" class="sr-only">{{ copied ? "Copied" : "" }}</span>
     </PopoverContent>
   </Popover>
 </template>

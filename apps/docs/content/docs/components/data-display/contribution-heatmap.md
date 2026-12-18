@@ -19,6 +19,7 @@ item: reka/contribution-heatmap
 name: contribution-heatmap/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -81,15 +82,16 @@ Built on top of [Card](https://www.shadcn-vue.com/docs/components/card) and [Too
 
 The root. It builds the days and shares them with its parts.
 
-| Prop             | Type                     | Default                                          | Description                                                        |
-| :--------------- | :----------------------- | :----------------------------------------------- | :----------------------------------------------------------------- |
-| `data`           | `Record<string, number>` | `{}`                                             | Count for each date (`YYYY-MM-DD`).                                |
-| `githubUsername` | `string`                 | —                                                | GitHub user to get contributions for. It replaces `data`.          |
-| `startDate`      | `Date`                   | 1 January, or one year ago with `githubUsername` | First day. The grid starts on the Sunday of that week.             |
-| `endDate`        | `Date`                   | 31 December, or today with `githubUsername`      | Last day.                                                          |
-| `thresholds`     | `number[]`               | `[0, 1, 3, 5, 7]`                                | Smallest count of each level, from level 0. Use ascending numbers. |
-| `palette`        | `string[]`               | `bg-muted`, then `bg-primary` in four steps      | One class for each level. Extra levels use the last class.         |
-| `class`          | `string`                 | —                                                | Classes on the card.                                               |
+| Prop               | Type                     | Default                                          | Description                                                                    |
+| :----------------- | :----------------------- | :----------------------------------------------- | :----------------------------------------------------------------------------- |
+| `data`             | `Record<string, number>` | `{}`                                             | Count for each date (`YYYY-MM-DD`).                                            |
+| `githubUsername`   | `string`                 | —                                                | GitHub user to get contributions for. It replaces `data`.                      |
+| `startDate`        | `Date`                   | 1 January, or one year ago with `githubUsername` | First day. The grid starts on the Sunday of that week.                         |
+| `endDate`          | `Date`                   | 31 December, or today with `githubUsername`      | Last day.                                                                      |
+| `thresholds`       | `number[]`               | `[0, 1, 3, 5, 7]`                                | Smallest count of each level, from level 0. Use ascending numbers.             |
+| `palette`          | `string[]`               | `bg-muted`, then `bg-primary` in four steps      | One class for each level. Extra levels use the last class.                     |
+| `disableAnimation` | `boolean`                | `false`                                          | Turns all animation off. Reduced motion is followed even when this is `false`. |
+| `class`            | `string`                 | —                                                | Classes on the card.                                                           |
 
 | Emit         | Payload           | Description                                      |
 | :----------- | :---------------- | :----------------------------------------------- |
@@ -165,6 +167,7 @@ A swatch for each level. It takes `class`, `as`, and `asChild`.
 | Name                     | Shape                                                                       | Description                     |
 | :----------------------- | :-------------------------------------------------------------------------- | :------------------------------ |
 | `HeatmapProps`           | Root props                                                                  | See **Heatmap**.                |
+| `HeatmapMotionProps`     | `{ disableAnimation? }`                                                     | See **Heatmap**.                |
 | `HeatmapEmits`           | `{ "click:cell" }`                                                          | Root events.                    |
 | `HeatmapCellProp`        | `{ key, row, col, date, dateLabel, weekdayLabel, contributions, level }`    | One day.                        |
 | `HeatmapCellProps`       | `{ cell }`                                                                  | See **HeatmapCell**.            |
@@ -195,6 +198,7 @@ import type {
   HeatmapDataRootContext,
   HeatmapEmits,
   HeatmapLegendProps,
+  HeatmapMotionProps,
   HeatmapPartProps,
   HeatmapProps,
   HeatmapWeekdaysProps,
@@ -213,6 +217,7 @@ Pass `githubUsername` to get the contributions of the last year. The demo shows 
 name: contribution-heatmap/github
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -227,6 +232,7 @@ For days that are only active or not, give two thresholds and two classes. The l
 name: contribution-heatmap/binary
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -241,6 +247,7 @@ Set [`thresholds`](#heatmap) to choose which counts get which color. The legend 
 name: contribution-heatmap/custom-level
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -255,6 +262,22 @@ Fill the [`tooltip` slot](#heatmapcell) to write your own text. Listen to [`clic
 name: contribution-heatmap/tooltip
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the grid, new colors and tooltips show at once.
+
+::component-preview
+---
+
+name: contribution-heatmap/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

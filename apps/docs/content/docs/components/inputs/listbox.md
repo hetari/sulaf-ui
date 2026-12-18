@@ -17,6 +17,7 @@ item: reka/listbox
 name: listbox/basic
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -77,6 +78,7 @@ import {
 | `dir`               | `"ltr" \| "rtl"`              | —            | Text direction. Reka `ConfigProvider` sets the default.       |
 | `as`                | `AsTag \| Component`          | `"div"`      | Element or component to render.                               |
 | `asChild`           | `boolean`                     | `false`      | Merges the root into its child.                               |
+| `disableAnimation`  | `boolean`                     | `false`      | Turns all animation off. Reduced motion is always obeyed.     |
 
 | Event               | Payload                       | Description                   |
 | :------------------ | :---------------------------- | :---------------------------- |
@@ -195,6 +197,7 @@ Set `multiple` to select more than one item.
 name: listbox/multiple
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -209,6 +212,7 @@ Use `ListboxGroup` and `ListboxGroupLabel` to group items.
 name: listbox/groups
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -223,6 +227,7 @@ Bind `ListboxFilter` with `v-model` and filter your own list.
 name: listbox/filter
 align: center
 customize: true
+replay: true
 ---
 
 ::
@@ -237,6 +242,22 @@ Set `name` to send the value with a form.
 name: listbox/form
 align: center
 customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the check mark shows and hides at once.
+
+::component-preview
+---
+
+name: listbox/no-animation
+align: center
+customize: true
+replay: true
 ---
 
 ::

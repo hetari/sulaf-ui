@@ -2,6 +2,8 @@
 import type { StackProps } from "@sulaf/registry/reka/components/stack";
 
 const props = withDefaults(defineProps<StackProps>(), {
+  // Vue turns an absent boolean into `false`, which would keep the stack closed.
+  expanded: undefined,
   side: "bottom",
   itemCount: 3,
   gap: 8,

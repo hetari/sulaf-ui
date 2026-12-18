@@ -32,10 +32,13 @@ const visible = computed(() => !props.autoHide || player.controlsVisible.value);
         'group-data-[variant=neutral]/player:inset-x-0 group-data-[variant=neutral]/player:bottom-0 group-data-[variant=neutral]/player:rounded-none group-data-[variant=neutral]/player:bg-linear-to-t group-data-[variant=neutral]/player:from-background/90 group-data-[variant=neutral]/player:to-transparent group-data-[variant=neutral]/player:px-3 group-data-[variant=neutral]/player:pt-10 group-data-[variant=neutral]/player:pb-2 group-data-[variant=neutral]/player:backdrop-blur-none',
         // minimal: no box, only a soft fade behind the controls
         'group-data-[variant=minimal]/player:inset-x-0 group-data-[variant=minimal]/player:bottom-0 group-data-[variant=minimal]/player:gap-0 group-data-[variant=minimal]/player:rounded-none group-data-[variant=minimal]/player:bg-linear-to-t group-data-[variant=minimal]/player:from-background/60 group-data-[variant=minimal]/player:to-transparent group-data-[variant=minimal]/player:px-2 group-data-[variant=minimal]/player:pt-8 group-data-[variant=minimal]/player:pb-1 group-data-[variant=minimal]/player:backdrop-blur-none',
-        'transition-[opacity,translate] duration-200 motion-reduce:transition-none',
+        !player.disableAnimation.value &&
+          'duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] not-data-[visible]:duration-150 motion-safe:transition-[opacity,translate] motion-reduce:transition-opacity',
         // Hidden controls stay in the tab order, and show again when focus enters.
-        'not-data-[visible]:pointer-events-none not-data-[visible]:translate-y-1 not-data-[visible]:opacity-0',
-        'focus-within:pointer-events-auto focus-within:translate-y-0 focus-within:opacity-100',
+        'not-data-[visible]:pointer-events-none not-data-[visible]:opacity-0',
+        'focus-within:pointer-events-auto focus-within:opacity-100',
+        !player.disableAnimation.value &&
+          'motion-safe:not-data-[visible]:not-focus-within:translate-y-1',
         props.class,
       )
     "

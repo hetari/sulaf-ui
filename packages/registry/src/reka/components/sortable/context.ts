@@ -7,6 +7,10 @@ export type SortableContext = {
   /** The ids of the items, in order. */
   ids: ComputedRef<UniqueIdentifier[]>;
   orientation: Ref<SortableOrientation>;
+  /** `false` with `disableAnimation`, or when the user asks for reduced motion. */
+  animated: ComputedRef<boolean>;
+  /** For CSS motion, which follows reduced motion on its own. */
+  disableAnimation: Ref<boolean | undefined>;
   /** The element of `SortableContent`. The dragged item stays inside it. */
   contentElement: ShallowRef<HTMLElement | null>;
 };

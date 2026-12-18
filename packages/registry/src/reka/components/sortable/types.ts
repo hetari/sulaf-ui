@@ -24,6 +24,8 @@ export type SortableProps<T = unknown> = {
   getItemValue?: (item: T) => UniqueIdentifier;
   /** Returns the name that screen readers say for an item. Defaults to its id. */
   getItemLabel?: (item: T) => string;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
 };
 
 export type SortableContentProps = PrimitiveProps & WithClass;

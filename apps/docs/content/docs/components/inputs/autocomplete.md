@@ -19,6 +19,7 @@ item: reka/autocomplete
 name: autocomplete/basic
 customize: true
 align: center
+replay: true
 ---
 
 ::
@@ -96,6 +97,7 @@ It takes all [Combobox root props and events](https://reka-ui.com/docs/component
 | `resetSearchTermOnSelect` | `boolean`            | `true`  | Resets the input text when the selection changes.          |
 | `resetModelValueOnClear`  | `boolean`            | `false` | Lets the clear button also remove the selection.           |
 | `disabled`                | `boolean`            | `false` | Turns off the input, the trigger and the items.            |
+| `disableAnimation`        | `boolean`            | `false` | Turns all animation off. Reduced motion is always obeyed.  |
 
 | Emit                | Payload           | Description                |
 | :------------------ | :---------------- | :------------------------- |
@@ -147,9 +149,9 @@ The buttons have the names `Clear` and `Toggle autocomplete options`. Set `aria-
 
 | Name                  | Shape                                       | Description                |
 | :-------------------- | :------------------------------------------ | :------------------------- |
-| `AutocompleteProps`   | `ComboboxRootProps` and `searchTerm`        | See **Autocomplete**.      |
+| `AutocompleteProps`   | Root props, `searchTerm`, animation flag    | See **Autocomplete**.      |
 | `AutocompleteEmits`   | `ComboboxRootEmits` and `update:searchTerm` | See **Autocomplete**.      |
-| `AutocompleteContext` | `{ searchTerm: Ref<string> }`               | State shared by the parts. |
+| `AutocompleteContext` | `searchTerm`, `disableAnimation` refs       | State shared by the parts. |
 
 ### Package exports
 
@@ -189,6 +191,7 @@ Add `multiple` and bind an array. The badges above the input show the selection.
 name: autocomplete/multiple
 customize: true
 align: center
+replay: true
 ---
 
 ::
@@ -203,6 +206,22 @@ Send `v-model:search-term` to your server. Add `ignore-filter`, so the list show
 name: autocomplete/async
 customize: true
 align: center
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the list opens and closes at once, the chevron flips without a turn, the check mark shows at once, and the loading spinner stands still.
+
+::component-preview
+---
+
+name: autocomplete/no-animation
+customize: true
+align: center
+replay: true
 ---
 
 ::

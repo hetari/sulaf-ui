@@ -10,6 +10,8 @@ export type ColorPickerRootProps = PopoverRootProps & {
   withAlpha?: boolean;
   /** Turn off the trigger and every control. */
   disabled?: boolean;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 };
 

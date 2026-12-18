@@ -31,7 +31,15 @@ const rootProps = reactiveOmit(props, "variant", "size");
         </ShowMoreContent>
         <ShowMoreButton :variant="props.variant" :size="props.size" class="mt-3">
           {{ open ? "Show less" : "Show more" }}
-          <ChevronDownIcon :class="open && 'rotate-180'" />
+          <ChevronDownIcon
+            :class="[
+              !props.disableAnimation && [
+                'motion-safe:transition-transform motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
+                open ? 'motion-safe:duration-240' : 'motion-safe:duration-160',
+              ],
+              open && 'rotate-180',
+            ]"
+          />
         </ShowMoreButton>
       </ShowMoreItem>
     </ShowMore>

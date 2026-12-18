@@ -3,6 +3,7 @@ import { MaximizeIcon, MinimizeIcon } from "@lucide/vue";
 
 import { injectMediaPlayerContext } from "./context";
 import MediaPlayerButton from "./MediaPlayerButton.vue";
+import MediaPlayerIconSwap from "./MediaPlayerIconSwap.vue";
 import type { MediaPlayerButtonProps } from "./types";
 
 const props = defineProps<MediaPlayerButtonProps>();
@@ -18,7 +19,9 @@ const player = injectMediaPlayerContext();
     :class="props.class"
     @click="player.toggleFullscreen()"
   >
-    <MinimizeIcon v-if="player.fullscreen.value" />
-    <MaximizeIcon v-else />
+    <MediaPlayerIconSwap :active="player.fullscreen.value">
+      <MaximizeIcon />
+      <template #active><MinimizeIcon /></template>
+    </MediaPlayerIconSwap>
   </MediaPlayerButton>
 </template>

@@ -28,10 +28,10 @@ export default defineItem({
 </Tour>`,
       dataAttributes: [
         { part: "TourSpotlight", name: "data-slot", values: "tour-spotlight" },
-        { part: "TourSpotlight", name: "data-state", values: "open" },
+        { part: "TourSpotlight", name: "data-state", values: "open | closed" },
         { part: "TourSpotlightRing", name: "data-slot", values: "tour-spotlight-ring" },
         { part: "TourStep", name: "data-slot", values: "tour-step" },
-        { part: "TourStep", name: "data-state", values: "open" },
+        { part: "TourStep", name: "data-state", values: "open | closed" },
         { part: "TourStep", name: "data-side", values: "top | right | bottom | left" },
         { part: "TourStep", name: "data-align", values: "start | center | end" },
         { part: "TourArrow", name: "data-slot", values: "tour-arrow" },

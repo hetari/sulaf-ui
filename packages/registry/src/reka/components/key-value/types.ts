@@ -31,6 +31,8 @@ export type KeyValueProps = PrimitiveProps &
     name?: string;
     /** Id of the form that owns the hidden input. */
     form?: string;
+    /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+    disableAnimation?: boolean;
   };
 
 export type KeyValueListProps = PrimitiveProps & WithClass;

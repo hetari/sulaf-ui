@@ -15,7 +15,7 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
     data-slot="editable-preview"
     :class="
       cn(
-        'flex h-9 w-full min-w-0 cursor-text items-center rounded-md border border-transparent px-3 py-1 text-base transition-colors hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 focus-visible:outline-none md:text-sm',
+        'flex h-9 w-full min-w-0 cursor-text items-center rounded-md border border-transparent px-3 py-1 text-base motion-safe:transition-colors hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 focus-visible:outline-none md:text-sm',
         'in-data-[disabled]:cursor-not-allowed in-data-[disabled]:opacity-50 in-data-[readonly]:cursor-default',
         'in-data-[empty]:text-muted-foreground',
         props.class,

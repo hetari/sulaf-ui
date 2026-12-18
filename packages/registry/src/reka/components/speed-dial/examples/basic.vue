@@ -31,6 +31,7 @@ const contentProps = reactivePick(props, "offset", "gap", "stagger");
       :activation-mode="props.activationMode"
       :delay="props.delay"
       :disabled="props.disabled"
+      :disable-animation="props.disableAnimation"
     >
       <SpeedDialContent v-bind="contentProps">
         <SpeedDialItem>
@@ -50,7 +51,13 @@ const contentProps = reactivePick(props, "offset", "gap", "stagger");
         </SpeedDialItem>
       </SpeedDialContent>
       <SpeedDialTrigger v-slot="{ open }" :variant="props.variant" aria-label="Actions">
-        <PlusIcon class="transition-transform duration-200" :class="open && 'rotate-45'" />
+        <PlusIcon
+          :class="[
+            !props.disableAnimation &&
+              'motion-safe:transition-[rotate] motion-safe:duration-[240ms] motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
+            open && 'rotate-45',
+          ]"
+        />
       </SpeedDialTrigger>
     </SpeedDial>
   </div>

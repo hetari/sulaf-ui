@@ -14,6 +14,8 @@ export interface SwapProps extends PrimitiveProps {
   /** How the two states change. */
   animation?: SwapAnimation;
   disabled?: boolean;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 }
 
@@ -31,4 +33,6 @@ export interface SwapOffProps extends PrimitiveProps {
 
 export type SwapRootContext = {
   swapped: boolean;
+  animation: SwapAnimation;
+  disableAnimation: boolean;
 };

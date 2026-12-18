@@ -21,9 +21,18 @@ const value = defineModel<CommandStackValue>({ default: () => ({}) });
 const pages = defineModel<string[]>("pages", { default: () => [DEFAULT_ROOT_PAGE] });
 const search = defineModel<string>("search", { default: "" });
 
-const forwarded = useForwardPropsEmits(reactiveOmit(props, "class", "showBreadcrumb"), emits);
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, "class", "showBreadcrumb", "disableAnimation"),
+  emits,
+);
 
-const context = useCommandStackState(pages, value, search, toRef(props, "showBreadcrumb"));
+const context = useCommandStackState(
+  pages,
+  value,
+  search,
+  toRef(props, "showBreadcrumb"),
+  toRef(props, "disableAnimation"),
+);
 provideCommandStackContext(context);
 
 const announcement = computed(() =>

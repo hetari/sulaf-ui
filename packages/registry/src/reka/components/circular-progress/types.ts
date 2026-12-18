@@ -11,6 +11,8 @@ export type CircularProgressProps = ProgressRootProps & {
   size?: number;
   /** Width of the ring in pixels. */
   thickness?: number;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 };
 

@@ -1,12 +1,23 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
+import { useTemplateRef, watch } from "vue";
 
 import { injectCommandStackContext } from "./context";
 import type { CommandStackBreadcrumbProps } from "./types";
 
 const props = defineProps<CommandStackBreadcrumbProps>();
 
-const { pages, pageData, showBreadcrumb } = injectCommandStackContext();
+const { pages, pageData, showBreadcrumb, enter } = injectCommandStackContext();
+
+// Only a page that was added to the trail slides in. The rest stays still.
+const list = useTemplateRef("list");
+watch(
+  () => pages.value.length,
+  (length, oldLength) => {
+    if (length > oldLength) enter(list.value?.lastElementChild, { x: 4 });
+  },
+  { flush: "post" },
+);
 </script>
 
 <template>
@@ -16,7 +27,7 @@ const { pages, pageData, showBreadcrumb } = injectCommandStackContext();
     data-slot="command-stack-breadcrumb"
     :class="cn('px-1 pt-1', props.class)"
   >
-    <ol class="flex flex-wrap items-center gap-1">
+    <ol ref="list" class="flex flex-wrap items-center gap-1">
       <li
         v-for="(page, index) in pages"
         :key="`${page}-${index}`"
