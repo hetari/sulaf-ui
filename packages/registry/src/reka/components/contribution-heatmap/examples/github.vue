@@ -55,7 +55,7 @@ const username = refDebounced(
           v-if="githubProfile"
           :src="githubProfile.avatar_url"
           alt=""
-          class="size-10 rounded-full border border-border"
+          class="size-10 rounded-full"
         />
         <div class="flex flex-col">
           <span class="text-sm font-semibold">
@@ -69,10 +69,10 @@ const username = refDebounced(
     </HeatmapHeader>
 
     <HeatmapContent v-slot="{ isLoading, isError }">
-      <p v-if="isLoading" role="status" class="p-8 text-center text-sm text-muted-foreground">
+      <p v-if="isLoading" role="status" class="p-8 text-center text-xs text-muted-foreground">
         Loading GitHub activity...
       </p>
-      <p v-else-if="isError" role="alert" class="p-8 text-center text-sm text-destructive">
+      <p v-else-if="isError" role="alert" class="p-8 text-center text-xs text-destructive">
         Could not load the GitHub activity of {{ username }}.
       </p>
       <HeatmapMain v-else>

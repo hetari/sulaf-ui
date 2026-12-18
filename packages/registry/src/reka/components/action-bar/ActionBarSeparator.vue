@@ -21,7 +21,7 @@ const { orientation } = useActionBar();
         'shrink-0 bg-border',
         orientation === 'vertical' ? 'h-px w-full' : 'h-6 w-px',
         // The selection is a row in both orientations, so its separator stays upright.
-        'in-data-[slot=action-bar-selection]:h-6 in-data-[slot=action-bar-selection]:w-px',
+        'in-data-[slot=action-bar-selection]:h-4 in-data-[slot=action-bar-selection]:w-px',
         props.class,
       )
     "

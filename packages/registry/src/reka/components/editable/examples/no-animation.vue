@@ -18,14 +18,14 @@ const props = withDefaults(defineProps<EditableProps>(), {
         <EditableInput aria-label="Title" />
       </EditableArea>
       <template v-if="isEditing">
-        <EditableSubmitTrigger variant="outline" size="icon-sm" aria-label="Save">
+        <EditableSubmitTrigger variant="ghost" size="icon-sm" aria-label="Save">
           <CheckIcon />
         </EditableSubmitTrigger>
-        <EditableCancelTrigger variant="outline" size="icon-sm" aria-label="Cancel">
+        <EditableCancelTrigger variant="ghost" size="icon-sm" aria-label="Cancel">
           <X />
         </EditableCancelTrigger>
       </template>
-      <EditableEditTrigger v-else variant="outline" size="icon-sm" aria-label="Edit">
+      <EditableEditTrigger v-else variant="ghost" size="icon-sm" aria-label="Edit">
         <PencilIcon />
       </EditableEditTrigger>
     </div>

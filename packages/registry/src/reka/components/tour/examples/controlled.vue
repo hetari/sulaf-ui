@@ -30,13 +30,13 @@ function start(index: number) {
       <p class="text-sm text-muted-foreground">Take a short tour of the main areas.</p>
     </div>
     <div class="grid w-full max-w-lg grid-cols-3 gap-3">
-      <div id="controlled-analytics" class="rounded-lg border bg-card p-4 text-center text-sm">
+      <div id="controlled-analytics" class="rounded-xl bg-muted/60 p-4 text-center text-sm">
         Analytics
       </div>
-      <div id="controlled-projects" class="rounded-lg border bg-card p-4 text-center text-sm">
+      <div id="controlled-projects" class="rounded-xl bg-muted/60 p-4 text-center text-sm">
         Projects
       </div>
-      <div id="controlled-team" class="rounded-lg border bg-card p-4 text-center text-sm">Team</div>
+      <div id="controlled-team" class="rounded-xl bg-muted/60 p-4 text-center text-sm">Team</div>
     </div>
     <div class="flex flex-wrap justify-center gap-2">
       <Button

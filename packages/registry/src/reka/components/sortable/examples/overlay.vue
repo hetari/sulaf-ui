@@ -14,13 +14,13 @@ const tasks = ref(["Design the layout", "Build the component", "Write the docs",
         v-for="task in tasks"
         :key="task"
         :value="task"
-        class="bg-card rounded-md border p-3 text-sm"
+        class="bg-muted rounded-xl p-2 text-sm"
       >
         {{ task }}
       </SortableItem>
     </SortableContent>
     <SortableOverlay v-slot="{ value }">
-      <div class="bg-card rounded-md border p-3 text-sm shadow-lg">{{ value }}</div>
+      <div class="bg-muted rounded-xl p-2 text-sm shadow-lg">{{ value }}</div>
     </SortableOverlay>
   </Sortable>
 </template>

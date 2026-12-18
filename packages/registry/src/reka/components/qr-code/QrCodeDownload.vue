@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<QrCodeDownloadProps>(), {
   filename: "qr-code",
   resolution: 1024,
   variant: "outline",
+  size: "sm",
 });
 const delegated = reactiveOmit(props, "format", "filename", "resolution");
 

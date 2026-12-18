@@ -15,7 +15,7 @@ const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);
 </script>
 
 <template>
-  <div data-slot="listbox-filter-wrapper" class="flex h-9 items-center gap-2 border-b px-3">
+  <div data-slot="listbox-filter-wrapper" class="flex h-11 items-center gap-3 px-4 pt-2">
     <SearchIcon class="size-4 shrink-0 opacity-50" aria-hidden="true" />
     <ListboxFilter
       v-slot="slotProps"

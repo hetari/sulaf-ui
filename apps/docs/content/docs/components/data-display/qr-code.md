@@ -105,7 +105,7 @@ The file keeps the colors on screen. It includes a logo only if the logo is an `
 | `filename`   | `string`                    | `"qr-code"` | File name without the extension.         |
 | `resolution` | `number`                    | `1024`      | Width and height of the file, in pixels. |
 | `variant`    | `ButtonVariants["variant"]` | `"outline"` | Button style.                            |
-| `size`       | `ButtonVariants["size"]`    | —           | Button size.                             |
+| `size`       | `ButtonVariants["size"]`    | `"sm"`      | Button size.                             |
 | `as`         | `AsTag \| Component`        | `"button"`  | Element or component to render.          |
 | `asChild`    | `boolean`                   | `false`     | Merges the button into its child.        |
 

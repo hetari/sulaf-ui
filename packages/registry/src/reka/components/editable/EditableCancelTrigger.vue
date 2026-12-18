@@ -8,7 +8,7 @@ import { TRIGGER_ENTER } from "./motion";
 import type { EditableCancelTriggerProps } from "./types";
 
 const props = withDefaults(defineProps<EditableCancelTriggerProps>(), {
-  variant: "outline",
+  variant: "ghost",
   size: "sm",
 });
 

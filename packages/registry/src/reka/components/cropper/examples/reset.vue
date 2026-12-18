@@ -38,8 +38,8 @@ const root = useTemplateRef("root");
       </CropperSelection>
       <Button
         size="sm"
-        variant="secondary"
-        class="absolute end-3 bottom-3"
+        variant="ghost"
+        class="bg-background/75 absolute end-3 bottom-3 backdrop-blur-md"
         @pointerdown.stop
         @click="cropper.reset()"
       >

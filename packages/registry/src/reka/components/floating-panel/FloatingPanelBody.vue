@@ -23,7 +23,7 @@ const { stage, disableAnimation } = useFloatingPanel();
       )
     "
   >
-    <div :class="cn('p-3 text-sm', props.class)">
+    <div :class="cn('px-4 pt-1 pb-4 text-sm', props.class)">
       <slot />
     </div>
   </ScrollArea>

@@ -70,7 +70,7 @@ const { cloned: color } = useCloned(() => toHex(props.defaultValue));
 <template>
   <div class="flex w-full max-w-xs flex-col gap-3">
     <div
-      class="rounded-lg border border-border px-4 py-6 text-center text-sm font-medium text-foreground shadow-xs"
+      class="rounded-2xl px-4 py-6 text-center text-sm font-medium text-foreground"
       :style="{ backgroundColor: color }"
     >
       Overlay tint

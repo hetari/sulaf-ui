@@ -46,7 +46,7 @@ const props = withDefaults(defineProps<DemoProps>(), {
     class="flex items-center gap-2"
   >
     <GitHubStarsLogo class="size-6 text-muted-foreground" />
-    <div class="flex items-center gap-1 rounded-lg bg-muted px-2 py-1">
+    <div class="flex items-center gap-1 rounded-full bg-muted/60 px-3 py-1">
       <GitHubStarsNumber
         :format="props.format"
         :locales="props.locales"

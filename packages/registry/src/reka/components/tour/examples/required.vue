@@ -14,8 +14,8 @@ const open = ref(false);
 <template>
   <div class="flex min-h-72 flex-col items-center justify-center gap-6">
     <div class="grid w-full max-w-lg grid-cols-2 gap-3">
-      <div id="required-terms" class="rounded-lg border bg-card p-4 text-center text-sm">Terms</div>
-      <div id="required-privacy" class="rounded-lg border bg-card p-4 text-center text-sm">
+      <div id="required-terms" class="rounded-xl bg-muted/60 p-4 text-center text-sm">Terms</div>
+      <div id="required-privacy" class="rounded-xl bg-muted/60 p-4 text-center text-sm">
         Privacy
       </div>
     </div>

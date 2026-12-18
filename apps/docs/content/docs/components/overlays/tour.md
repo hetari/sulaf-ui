@@ -155,7 +155,7 @@ One step. It is anchored to the target and teleported to `body`.
 | `alignOffset`       | `number`                                     | `Tour` `alignOffset` | Shift along the target, in px.                                     |
 | `collisionBoundary` | `Element \| null \| (Element \| null)[]`     | —                    | Elements that the step stays inside.                               |
 | `collisionPadding`  | `number \| Partial<Record<Side, number>>`    | `0`                  | Space to keep from the edge of the boundary, in px.                |
-| `arrowPadding`      | `number`                                     | `0`                  | Space between the arrow and the corner of the step, in px.         |
+| `arrowPadding`      | `number`                                     | `16`                 | Space between the arrow and the corner of the step, in px.         |
 | `sticky`            | `"partial" \| "always"`                      | `"partial"`          | `always` keeps the step on the target when it is shifted.          |
 | `hideWhenDetached`  | `boolean`                                    | `false`              | Hides the step when the target is out of view.                     |
 | `avoidCollisions`   | `boolean`                                    | `true`               | Moves and flips the step so it stays in view.                      |
@@ -197,13 +197,13 @@ Shows the number of the current step, such as `1 / 3`. The `default` slot gets `
 
 ### TourPrev, TourNext and TourSkip
 
-`variant` and `size` follow the [Button](https://www.shadcn-vue.com/docs/components/button) props.
+`variant` and `size` follow the [Button](https://www.shadcn-vue.com/docs/components/button) props. `size` is `"sm"` by default.
 
 | Part       | Default `variant` | What it does                                                                               |
 | :--------- | :---------------- | :----------------------------------------------------------------------------------------- |
 | `TourPrev` | `"outline"`       | Goes back one step. Disabled on the first step.                                            |
 | `TourNext` | `"default"`       | Goes on one step. On the last step it emits `complete` and closes. The slot gets `isLast`. |
-| `TourSkip` | `"outline"`       | Emits `skip` and closes. Disabled on a `required` step.                                    |
+| `TourSkip` | `"ghost"`         | Emits `skip` and closes. Disabled on a `required` step.                                    |
 
 Each has a default label (`Previous`, `Next` or `Finish`, `Skip`) and an icon. Use the `default` slot to change it.
 

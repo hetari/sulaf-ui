@@ -17,7 +17,7 @@ const root = useStackRootContext();
     v-bind="forwarded"
     data-slot="stack-item"
     :data-state="root.expanded ? 'expanded' : 'collapsed'"
-    :class="cn('rounded-lg border bg-card p-4 text-card-foreground shadow-sm', props.class)"
+    :class="cn('rounded-2xl border bg-card p-4 text-card-foreground', props.class)"
   >
     <slot />
   </Primitive>

@@ -32,7 +32,12 @@ const { cloned: value } = useCloned(() => (props.open ? "notes" : undefined), {
     </Button>
 
     <!-- `collapsible` is read only at start, so a change restarts the preview. -->
-    <ShowMore :key="String(props.collapsible)" v-bind="rootProps" v-model="value">
+    <ShowMore
+      :key="String(props.collapsible)"
+      v-bind="rootProps"
+      v-model="value"
+      class="w-full rounded-2xl bg-muted/40 p-4"
+    >
       <ShowMoreItem v-slot="{ open: expanded }" value="notes">
         <ShowMoreContent class="text-sm leading-6 text-muted-foreground">
           <p>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ChevronLeft, Search } from "@lucide/vue";
+import { Button } from "@sulaf/ui/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupButton } from "@sulaf/ui/components/ui/input-group";
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
@@ -41,17 +42,19 @@ watch(
     data-variant="line"
     class="mx-1 mt-1 mb-1 flex h-9 items-center gap-2 border-b px-2.5"
   >
-    <button
+    <Button
       v-if="isNested"
       type="button"
+      variant="ghost"
+      size="icon-xs"
       aria-label="Back"
       data-slot="command-stack-back"
-      class="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 -m-1 flex size-6 shrink-0 items-center justify-center rounded-md outline-hidden focus-visible:ring-2"
+      class="-m-1 text-muted-foreground"
       @pointerdown.prevent
       @click="popPage"
     >
       <ChevronLeft class="size-4 rtl:rotate-180" />
-    </button>
+    </Button>
     <Search v-else class="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
     <ListboxFilter
       v-bind="{ ...forwarded, ...$attrs }"

@@ -15,7 +15,7 @@ const player = injectMediaPlayerContext();
     :label="props.label ?? 'Loop'"
     :pressed="player.loop.value"
     :disabled="disabled || !player.store.value"
-    :class="[props.class, player.loop.value && 'bg-accent text-primary']"
+    :class="props.class"
     @click="player.toggleLoop()"
   >
     <!-- The arrows go half a turn around. The icon looks the same at both ends. -->

@@ -44,7 +44,8 @@ describe("SelectionToolbarItem copy", () => {
     await flushPromises();
     return {
       status: document.querySelector('[role="status"]')!.textContent,
-      check: document.querySelector('[data-slot="selection-toolbar-item"] svg')!,
+      // The wrapper of the icon carries the swap classes.
+      check: document.querySelector('[data-slot="selection-toolbar-item"] svg')!.parentElement!,
     };
   }
 

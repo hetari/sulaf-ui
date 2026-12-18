@@ -29,8 +29,8 @@ function onSubmit(event: Event) {
           <TimePickerPeriod />
         </TimePickerContent>
       </TimePicker>
-      <p v-if="error" role="alert" class="text-sm text-destructive">{{ error }}</p>
-      <p v-else class="text-sm text-muted-foreground">We open at 8:00.</p>
+      <p v-if="error" role="alert" class="text-xs text-destructive">{{ error }}</p>
+      <p v-else class="text-xs text-muted-foreground">We open at 8:00.</p>
     </div>
     <Button type="submit">Book</Button>
     <p v-if="submitted" class="text-xs text-muted-foreground">

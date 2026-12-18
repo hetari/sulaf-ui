@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<DataGridSkeletonGridProps>(), {
   <div
     aria-hidden="true"
     data-slot="data-grid-skeleton-grid"
-    :class="cn('w-full overflow-hidden rounded-md border', props.class)"
+    :class="cn('w-full overflow-hidden rounded-2xl border', props.class)"
   >
     <!-- The first row is the header. Rows are as tall as short rows of the grid. -->
     <div v-for="row in rowCount + 1" :key="row" class="flex h-9 border-b last:border-b-0">

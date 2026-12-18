@@ -31,7 +31,7 @@ useMutationObserver(selection, announce, { childList: true, characterData: true,
     data-slot="action-bar-selection"
     :class="
       cn(
-        'flex items-center justify-between gap-1.5 rounded-md border py-0.5 ps-2.5 pe-1 text-sm font-medium tabular-nums',
+        'flex items-center justify-between gap-1.5 rounded-full bg-muted/60 py-1 ps-3 pe-1 text-sm font-medium tabular-nums',
         props.class,
       )
     "

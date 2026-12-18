@@ -40,7 +40,7 @@ const getName = (id?: string | number) =>
   >
     <KanbanBoard class="w-full max-w-3xl flex-col items-stretch sm:flex-row sm:items-start">
       <KanbanColumn v-for="(tasks, column) in columns" :key="column" :value="String(column)">
-        <div class="flex items-center justify-between gap-2 px-1 text-sm font-medium">
+        <div class="flex items-center justify-between gap-2 px-2 text-sm font-medium">
           {{ titles[column] }}
           <KanbanColumnHandle class="text-muted-foreground">
             <GripVertical class="size-4" />
@@ -50,7 +50,7 @@ const getName = (id?: string | number) =>
           v-for="task in tasks"
           :key="task.id"
           :value="task.id"
-          class="bg-card flex items-center gap-2 rounded-md border p-2 text-sm"
+          class="bg-muted flex items-center gap-2 rounded-xl p-2 text-sm"
         >
           {{ task.name }}
         </KanbanItem>
@@ -59,11 +59,11 @@ const getName = (id?: string | number) =>
     <KanbanOverlay v-slot="{ value, type }">
       <div
         v-if="type === 'column'"
-        class="bg-muted flex h-full flex-col rounded-lg border p-3 text-sm font-medium shadow-lg"
+        class="bg-muted flex h-full flex-col rounded-2xl p-4 text-sm font-medium shadow-lg"
       >
         {{ titles[String(value)] }}
       </div>
-      <div v-else class="bg-card rounded-md border p-2 text-sm shadow-lg">
+      <div v-else class="bg-muted rounded-xl p-2 text-sm shadow-lg">
         {{ getName(value) }}
       </div>
     </KanbanOverlay>

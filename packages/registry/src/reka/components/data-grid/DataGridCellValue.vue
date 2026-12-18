@@ -87,12 +87,7 @@ function toggle() {
       )
     "
   >
-    <Badge
-      v-for="badge in badges"
-      :key="badge.key"
-      :variant="isFile ? 'outline' : 'secondary'"
-      class="max-w-full"
-    >
+    <Badge v-for="badge in badges" :key="badge.key" variant="secondary" class="max-w-full">
       <PaperclipIcon v-if="isFile" aria-hidden="true" />
       <component :is="badge.icon" v-else-if="badge.icon" aria-hidden="true" />
       <span class="truncate">{{ badge.label }}</span>

@@ -18,7 +18,7 @@ const results = computed(() =>
       <ListboxItem v-for="country in results" :key="country" :value="country">
         {{ country }}
       </ListboxItem>
-      <p v-if="!results.length" class="text-muted-foreground p-2 text-center text-sm">
+      <p v-if="!results.length" class="text-muted-foreground p-2 text-center text-xs">
         No country found.
       </p>
     </ListboxContent>

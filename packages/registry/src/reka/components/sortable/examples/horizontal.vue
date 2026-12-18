@@ -14,13 +14,13 @@ const tags = ref(["Vue", "Nuxt", "Reka UI", "Tailwind", "VueUse"]);
         v-for="tag in tags"
         :key="tag"
         :value="tag"
-        class="bg-secondary text-secondary-foreground rounded-full px-3 py-1 text-sm"
+        class="bg-muted/60 hover:bg-muted rounded-full px-3 py-1 text-sm"
       >
         {{ tag }}
       </SortableItem>
     </SortableContent>
     <SortableOverlay v-slot="{ value }">
-      <div class="bg-secondary text-secondary-foreground rounded-full px-3 py-1 text-sm shadow-lg">
+      <div class="bg-muted rounded-full px-3 py-1 text-sm shadow-lg">
         {{ value }}
       </div>
     </SortableOverlay>

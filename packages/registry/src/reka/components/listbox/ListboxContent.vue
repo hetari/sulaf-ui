@@ -20,7 +20,7 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
     <ListboxContent
       v-bind="{ ...forwarded, ...$attrs }"
       data-slot="listbox-content"
-      :class="cn('p-1', props.class)"
+      :class="cn('flex flex-col gap-1 p-2', props.class)"
     >
       <slot />
     </ListboxContent>

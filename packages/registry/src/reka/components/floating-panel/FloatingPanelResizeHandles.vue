@@ -36,7 +36,7 @@ const edges: { edge: FloatingPanelEdge; class: string; style: Record<string, str
     aria-label="Resize panel. Use the arrow keys."
     data-slot="floating-panel-resize-handle"
     data-edge="se"
-    class="absolute size-4 cursor-nwse-resize touch-none rounded-ss-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset pointer-coarse:size-8"
+    class="absolute size-4 cursor-nwse-resize touch-none rounded-tl-lg rounded-br-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset pointer-coarse:size-8"
     :style="{ bottom: '0', right: '0' }"
     @pointerdown.prevent="startDrag($event, 'se')"
     @pointermove="moveDrag"
@@ -45,8 +45,8 @@ const edges: { edge: FloatingPanelEdge; class: string; style: Record<string, str
   >
     <span
       aria-hidden="true"
-      class="absolute size-1.5 border-muted-foreground/60"
-      style="right: 3px; bottom: 3px; border-right-width: 2px; border-bottom-width: 2px"
+      class="absolute size-2 rounded-br-md border-muted-foreground/60"
+      style="right: 5px; bottom: 5px; border-right-width: 2px; border-bottom-width: 2px"
     />
   </button>
 </template>

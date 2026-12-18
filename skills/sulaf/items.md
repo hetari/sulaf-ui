@@ -4,18 +4,33 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 
 | Id | Kind | Description |
 | --- | --- | --- |
+| `hitbox` | styles | Tailwind utilities that grow the clickable area of a small control without moving anything. No component, no primitive library. |
 | `reka/action-bar` | components | A floating bar at the top or bottom of the viewport with actions for the selected items. |
 | `reka/angle-slider` | components | A circular slider to pick angles or ranges with mouse, touch or keyboard, in LTR and RTL. |
 | `reka/autocomplete` | components | Searchable single or multiple select with a filtered list, built on Reka UI Combobox and shadcn-vue. |
 | `reka/border-beam` | components | A conic beam clipped to the border ring. Set color, length, thickness, duration, and reveal modes. |
 | `reka/circular-progress` | components | A ring that shows how far a task is, or spins while the length is unknown. |
-| `reka/color-picker` | components | Accessible HSL color picker with popover, built from Reka UI color primitives and shadcn-vue Popover. |
+| `reka/color-picker` | components | Pick a color as a hex string, in a popover. Built from Reka UI color parts. |
 | `reka/command-stack` | components | A searchable command list with nested pages that works inline, in a popover, or in a dialog. |
 | `reka/compare-slider` | components | Compare two images or blocks with a draggable divider, horizontal or vertical, in LTR and RTL. |
 | `reka/contribution-heatmap` | components | GitHub-style activity calendar with month and weekday labels, tooltips, a legend, and keyboard navigation. |
 | `reka/cropper` | components | Crop an image or video with resize handles, zoom, rotation, flip and a fixed or free crop area. |
+| `reka/data-grid` | components | An editable data grid with virtual rows and columns, keyboard navigation, copy and paste, undo and search. |
+| `reka/data-grid-actions-column` | components | A column for the data grid with a menu of actions for each row. |
+| `reka/data-grid-filter-menu` | components | A menu that filters the data grid by text, number, date, option and checkbox columns. |
+| `reka/data-grid-keyboard-shortcuts` | components | A dialog with search that lists the keyboard shortcuts of the data grid. |
+| `reka/data-grid-row-height-menu` | components | A select that changes the height of the rows of the data grid. |
+| `reka/data-grid-rule-menu` | components | A menu with one rule for each data grid column. Add, remove and drag the rules. |
+| `reka/data-grid-select-column` | components | A checkbox column for the data grid, with select all and Shift to select many rows. |
+| `reka/data-grid-skeleton` | components | Placeholder parts that keep the place of the data grid while its rows load. |
+| `reka/data-grid-sort-menu` | components | A menu that sorts the data grid by several columns. Drag a sort to change its rank. |
+| `reka/data-grid-view-menu` | components | A menu with search that shows and hides the columns of the data grid. |
 | `reka/editable` | components | A text field that shows as plain text and switches to an input for inline edits. |
+| `reka/file-library` | components | Saved files for File Upload. Drag one back in and it is not uploaded again. |
+| `reka/file-upload` | components | A file upload with drag and drop, previews, and progress for each file. |
+| `reka/floating-panel` | components | A window over the page that the user can drag, resize, minimize and maximize. |
 | `reka/github-stars` | components | Animated GitHub star count with fill icon and count-up. |
+| `reka/kanban` | components | A drag and drop board that moves cards between columns and reorders the columns. |
 | `reka/key-value` | components | A list of key and value inputs with paste, validation and form support. |
 | `reka/listbox` | components | A keyboard-navigable list of options with single or multiple selection. |
 | `reka/marquee` | components | Content that scrolls in a loop, sideways or up and down. Set speed, gap, direction, and edge fade. |
@@ -23,6 +38,8 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `reka/masonry` | components | A responsive masonry layout that renders only the items near the window, with automatic columns and server fallback. |
 | `reka/media-player` | components | A video and audio player built on Video.js, with composable controls for files, HLS, YouTube and Vimeo. |
 | `reka/phone-input` | components | Phone number field with a searchable country list, formatting and validation, built on libphonenumber-js. |
+| `reka/qr-code` | components | A QR code with dot, square, rounded or diamond modules, a center logo and download. |
+| `reka/rating` | components | A star rating input with half values, keyboard support and an animated pop. |
 | `reka/selection-toolbar` | components | A floating toolbar that appears on text selection with formatting and utility actions. |
 | `reka/show-more` | components | Cuts long content to a set number of lines, with a button to show the rest, an optional fade and a height animation. |
 | `reka/sortable` | components | A drag and drop list that reorders items with the pointer or the keyboard. |

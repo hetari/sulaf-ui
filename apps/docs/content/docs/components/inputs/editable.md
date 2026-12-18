@@ -125,10 +125,10 @@ The input shown while editing. It has the default name `editable input`. Pass `a
 
 [Buttons](https://www.shadcn-vue.com/docs/components/button) that start editing, save, and cancel.
 
-| Prop      | Type               | Default                                                | Description          |
-| :-------- | :----------------- | :----------------------------------------------------- | :------------------- |
-| `variant` | `Button` `variant` | `ghost` (edit), `default` (submit), `outline` (cancel) | Style of the button. |
-| `size`    | `Button` `size`    | `"sm"`                                                 | Size of the button.  |
+| Prop      | Type               | Default                                              | Description          |
+| :-------- | :----------------- | :--------------------------------------------------- | :------------------- |
+| `variant` | `Button` `variant` | `ghost` (edit), `default` (submit), `ghost` (cancel) | Style of the button. |
+| `size`    | `Button` `size`    | `"sm"`                                               | Size of the button.  |
 
 | Data Attribute    | Value                 |
 | :---------------- | :-------------------- |

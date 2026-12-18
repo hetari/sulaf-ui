@@ -46,7 +46,7 @@ provideKanbanItemContext({ isDragging, disabled: toRef(props, "disabled"), handl
     :data-disabled="disabled ? '' : undefined"
     :class="
       cn(
-        'data-dragging:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50',
+        'data-dragging:opacity-40 data-disabled:pointer-events-none data-disabled:opacity-50',
         // dnd-kit sets `data-dnd-dragging` on the item only when no overlay moves in its place.
         'data-dragging:data-dnd-dragging:opacity-100 data-dragging:data-dnd-dragging:shadow-lg',
         !disableAnimation &&

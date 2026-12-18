@@ -7,7 +7,7 @@ import { useForwardProps } from "reka-ui";
 import { useTourContext } from "./context";
 import type { TourButtonProps } from "./types";
 
-const props = withDefaults(defineProps<TourButtonProps>(), {});
+const props = withDefaults(defineProps<TourButtonProps>(), { size: "sm" });
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
 
 const root = useTourContext();

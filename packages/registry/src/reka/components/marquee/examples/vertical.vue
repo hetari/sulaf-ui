@@ -20,7 +20,11 @@ const reviews = [
 
 <template>
   <Marquee v-bind="props" class="h-64 w-full max-w-xs">
-    <Card v-for="review in reviews" :key="review.name" class="w-full gap-1 p-4">
+    <Card
+      v-for="review in reviews"
+      :key="review.name"
+      class="w-full gap-1 rounded-xl border-0 bg-muted/60 p-4 shadow-none"
+    >
       <CardTitle class="text-sm">{{ review.name }}</CardTitle>
       <CardDescription class="text-xs">{{ review.text }}</CardDescription>
     </Card>

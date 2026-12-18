@@ -39,9 +39,9 @@ const props = withDefaults(defineProps<DemoProps>(), {
     :delay="props.delay"
     :disable-animation="props.disableAnimation"
     :as-child="props.asChild"
-    class="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2"
+    class="inline-flex items-center gap-2 rounded-full bg-muted/60 px-4 py-2"
   >
-    <span class="text-sm font-semibold">Star on GitHub</span>
+    <span class="text-sm font-medium">Star on GitHub</span>
     <GitHubStarsParticles
       :particles-color="props.particlesColor"
       :particles-size="props.particlesSize"

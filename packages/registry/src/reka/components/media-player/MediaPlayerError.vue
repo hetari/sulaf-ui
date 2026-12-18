@@ -28,7 +28,7 @@ const player = injectMediaPlayerContext();
       data-slot="media-player-error"
       :class="
         cn(
-          'bg-background/80 absolute inset-0 z-[5] flex flex-col items-center justify-center gap-3 p-6 text-center backdrop-blur-sm',
+          'bg-background/75 absolute inset-0 z-[5] flex flex-col items-center justify-center gap-3 p-6 text-center backdrop-blur-sm',
           props.class,
         )
       "

@@ -7,7 +7,7 @@ import { BookmarkIcon, CheckIcon } from "@lucide/vue";
     animation="fade"
     as="button"
     type="button"
-    class="whitespace-nowrap rounded-md border px-3 py-2 text-sm"
+    class="whitespace-nowrap rounded-full bg-muted/60 px-4 py-2 text-sm hover:bg-muted"
   >
     <SwapOn class="flex items-center gap-2 text-primary">
       <CheckIcon class="size-4" />

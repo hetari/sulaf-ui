@@ -25,9 +25,15 @@ const items = [
 </script>
 
 <template>
-  <ShowMore v-bind="rootProps" class="flex w-full max-w-md flex-col gap-6">
-    <ShowMoreItem v-for="item in items" v-slot="{ open }" :key="item.value" :value="item.value">
-      <h4 class="mb-2 font-semibold">{{ item.title }}</h4>
+  <ShowMore v-bind="rootProps" class="flex w-full max-w-md flex-col gap-2">
+    <ShowMoreItem
+      v-for="item in items"
+      v-slot="{ open }"
+      :key="item.value"
+      :value="item.value"
+      class="rounded-2xl bg-muted/40 p-4"
+    >
+      <h4 class="mb-2 text-sm font-medium">{{ item.title }}</h4>
       <ShowMoreContent class="text-sm leading-6 text-muted-foreground">
         <p>{{ item.content }}</p>
       </ShowMoreContent>

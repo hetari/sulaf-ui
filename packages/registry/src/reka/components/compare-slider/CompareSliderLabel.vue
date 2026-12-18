@@ -17,7 +17,7 @@ const side = injectCompareSliderSide();
     data-slot="compare-slider-label"
     :class="
       cn(
-        'absolute rounded-md bg-background/80 px-2 py-1 text-xs font-medium text-foreground backdrop-blur-sm',
+        'absolute rounded-full bg-background/75 px-2.5 py-1 text-xs font-medium text-foreground backdrop-blur-md',
         side === 'before' ? 'start-3 top-3' : vertical ? 'start-3 bottom-3' : 'end-3 top-3',
         props.class,
       )

@@ -32,8 +32,8 @@ function add() {
     </div>
     <Stack v-bind="props" class="w-full max-w-sm">
       <StackItem v-for="item in items" :key="item">
-        <h4 class="text-sm font-semibold">Notification {{ item }}</h4>
-        <p class="mt-2 text-sm text-muted-foreground">Your deployment was successful</p>
+        <h4 class="text-sm font-medium">Notification {{ item }}</h4>
+        <p class="mt-1 text-sm text-muted-foreground">Your deployment was successful</p>
       </StackItem>
     </Stack>
   </div>

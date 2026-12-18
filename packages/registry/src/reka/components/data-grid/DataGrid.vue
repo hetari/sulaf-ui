@@ -185,7 +185,7 @@ tryOnScopeDispose(() => {
     ref="root"
     data-slot="data-grid"
     :class="
-      cn('relative flex w-full flex-col overflow-hidden rounded-md border text-sm', props.class)
+      cn('relative flex w-full flex-col overflow-hidden rounded-2xl border text-sm', props.class)
     "
   >
     <DataGridSearch />
@@ -255,7 +255,7 @@ tryOnScopeDispose(() => {
           <div
             v-if="!rows.length"
             data-slot="data-grid-empty"
-            class="text-muted-foreground sticky start-0 flex h-24 items-center justify-center"
+            class="text-muted-foreground sticky start-0 flex h-24 items-center justify-center text-xs"
           >
             <slot name="empty">No results.</slot>
           </div>

@@ -20,16 +20,6 @@ const forwarded = useForwardProps(
 );
 const { selectedText, refresh, copied, showCopied, disableAnimation } = useSelectionToolbar();
 
-// Both icons stay mounted, so a swap can turn around.
-const swapClass = (shown: boolean) =>
-  cn(
-    !shown && "opacity-0",
-    !disableAnimation.value && [
-      "ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[opacity,scale,filter] motion-reduce:transition-opacity",
-      shown ? "duration-200" : "duration-140 motion-safe:scale-50 motion-safe:blur-[3px]",
-    ],
-  );
-
 async function onClick(event: MouseEvent) {
   emit("select", selectedText.value, event);
   if (props.command) await runSelectionCommand(props.command, selectedText.value);
@@ -62,8 +52,24 @@ async function onClick(event: MouseEvent) {
         v-if="props.command === 'copy' && !props.asChild"
         class="inline-grid place-items-center *:[grid-area:1/1]"
       >
-        <span :class="cn('inline-flex items-center gap-2', swapClass(!copied))"><slot /></span>
-        <Check :class="swapClass(copied)" aria-hidden="true" />
+        <!-- Both stay mounted, so a swap can turn around. -->
+        <span
+          v-for="(shown, name) in { label: !copied, check: copied }"
+          :key="name"
+          :class="
+            cn(
+              'inline-flex items-center gap-2',
+              !shown && 'opacity-0',
+              !disableAnimation && [
+                'ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[opacity,scale,filter] motion-reduce:transition-opacity',
+                shown ? 'duration-200' : 'duration-140 motion-safe:scale-50 motion-safe:blur-[3px]',
+              ],
+            )
+          "
+        >
+          <Check v-if="name === 'check'" aria-hidden="true" />
+          <slot v-else />
+        </span>
       </span>
       <slot v-else />
     </Button>

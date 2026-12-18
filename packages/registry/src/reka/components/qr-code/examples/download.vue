@@ -25,7 +25,7 @@ const props = withDefaults(defineProps<Props>(), {
   filename: "qr-code",
   resolution: 1024,
   variant: "outline",
-  buttonSize: "default",
+  buttonSize: "sm",
 });
 const shared = reactiveOmit(props, "value", "filename", "resolution", "variant", "buttonSize");
 

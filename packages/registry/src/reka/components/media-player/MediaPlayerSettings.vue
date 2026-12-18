@@ -51,7 +51,7 @@ const activeQuality = player.quality;
             size="icon-sm"
             :aria-label="label"
             data-slot="media-player-settings"
-            :class="cn('shrink-0 rounded-lg', props.class)"
+            :class="cn('shrink-0', props.class)"
           >
             <SettingsIcon
               :class="

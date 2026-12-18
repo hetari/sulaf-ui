@@ -108,12 +108,12 @@ const remove = (rule: TRule) => (rules.value = rules.value.filter((item) => item
         <ScrollArea
           class="flex max-h-80 flex-col *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1"
         >
-          <SortableContent class="flex flex-col gap-2 p-1">
+          <SortableContent class="flex flex-col gap-1">
             <SortableItem
               v-for="{ rule, column, options } in rows"
               :key="rule.id"
               :value="rule.id"
-              class="bg-popover flex flex-wrap items-center gap-2 rounded-md sm:flex-nowrap"
+              class="bg-popover flex flex-wrap items-center gap-2 rounded-xl p-1 sm:flex-nowrap"
             >
               <Select
                 :model-value="rule.id"
@@ -135,7 +135,7 @@ const remove = (rule: TRule) => (rules.value = rules.value.filter((item) => item
                 :update="(change: Partial<TRule>) => replace(rule, { ...rule, ...change })"
               />
               <Button
-                variant="outline"
+                variant="ghost"
                 size="icon-sm"
                 :aria-label="`Remove ${nameOf(rule)}`"
                 @click="remove(rule)"
@@ -154,8 +154,10 @@ const remove = (rule: TRule) => (rules.value = rules.value.filter((item) => item
       </Sortable>
 
       <div class="flex gap-2">
-        <Button size="sm" :disabled="!unused.length" @click="add"><Plus /> {{ addLabel }}</Button>
-        <Button v-if="rules.length" variant="outline" size="sm" @click="rules = []">Clear</Button>
+        <Button variant="outline" size="sm" :disabled="!unused.length" @click="add"
+          ><Plus /> {{ addLabel }}</Button
+        >
+        <Button v-if="rules.length" variant="ghost" size="sm" @click="rules = []">Clear</Button>
       </div>
     </PopoverContent>
   </Popover>

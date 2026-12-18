@@ -29,7 +29,7 @@ function add(message: string) {
         v-for="step in steps"
         :id="step.target.slice(1)"
         :key="step.target"
-        class="rounded-lg border bg-card p-4 text-center text-sm"
+        class="rounded-xl bg-muted/60 p-4 text-center text-sm"
       >
         {{ step.title }}
       </div>

@@ -35,7 +35,7 @@ player.lockControls(open);
             size="sm"
             :aria-label="props.label"
             data-slot="media-player-quality"
-            :class="cn('shrink-0 rounded-lg px-2 text-xs tabular-nums', props.class)"
+            :class="cn('shrink-0 px-2 text-xs tabular-nums', props.class)"
           >
             {{ player.qualityLabel.value }}
           </Button>

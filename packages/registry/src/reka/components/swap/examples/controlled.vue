@@ -11,7 +11,7 @@ const swapped = ref(false);
       v-model:swapped="swapped"
       animation="rotate"
       aria-label="Toggle theme"
-      class="size-10 rounded-md border"
+      class="size-10 rounded-full bg-muted/60 hover:bg-muted"
     >
       <SwapOn><MoonIcon class="size-5" /></SwapOn>
       <SwapOff><SunIcon class="size-5" /></SwapOff>

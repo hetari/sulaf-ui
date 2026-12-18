@@ -18,7 +18,9 @@ const selected = ref(false);
 </script>
 
 <template>
-  <label class="flex cursor-pointer items-center gap-3 rounded-lg border bg-card p-3 text-sm">
+  <label
+    class="flex cursor-pointer items-center gap-3 rounded-xl p-2 text-sm hover:bg-muted/60 has-data-[state=checked]:bg-muted"
+  >
     <Checkbox v-model="selected" @keydown.enter="selected = !selected" />
     Select Report.pdf
   </label>

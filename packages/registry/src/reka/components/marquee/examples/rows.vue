@@ -16,10 +16,10 @@ const second = ["Docs", "Demos", "Tests", "Registry", "Themes"];
 <template>
   <div class="flex w-full max-w-md flex-col gap-3">
     <Marquee v-bind="props">
-      <Badge v-for="item in first" :key="item" variant="outline">{{ item }}</Badge>
+      <Badge v-for="item in first" :key="item" variant="secondary">{{ item }}</Badge>
     </Marquee>
     <Marquee v-bind="props" reverse>
-      <Badge v-for="item in second" :key="item" variant="outline">{{ item }}</Badge>
+      <Badge v-for="item in second" :key="item" variant="secondary">{{ item }}</Badge>
     </Marquee>
   </div>
 </template>

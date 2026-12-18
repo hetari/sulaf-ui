@@ -38,9 +38,27 @@ const root = useTemplateRef("root");
       </CropperSelection>
       <CropperContext v-slot="{ cropper }">
         <div class="absolute end-3 bottom-3 flex gap-2" @pointerdown.stop>
-          <Button size="sm" variant="secondary" @click="cropper.zoomBy(-0.25)">-</Button>
-          <Button size="sm" variant="secondary" @click="cropper.zoomBy(0.25)">+</Button>
-          <Button size="sm" variant="secondary" @click="cropper.rotateBy(90)">Rotate</Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            class="bg-background/75 backdrop-blur-md"
+            @click="cropper.zoomBy(-0.25)"
+            >-</Button
+          >
+          <Button
+            size="sm"
+            variant="ghost"
+            class="bg-background/75 backdrop-blur-md"
+            @click="cropper.zoomBy(0.25)"
+            >+</Button
+          >
+          <Button
+            size="sm"
+            variant="ghost"
+            class="bg-background/75 backdrop-blur-md"
+            @click="cropper.rotateBy(90)"
+            >Rotate</Button
+          >
         </div>
       </CropperContext>
     </Cropper>

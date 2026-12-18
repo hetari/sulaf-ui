@@ -22,7 +22,7 @@ const { disableAnimation } = useAutocompleteContext();
     data-slot="autocomplete-trigger"
     :class="
       cn(
-        'group/autocomplete-trigger cursor-pointer rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'group/autocomplete-trigger cursor-pointer rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
         props.class,
       )
     "

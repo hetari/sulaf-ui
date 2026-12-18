@@ -22,7 +22,7 @@ const available = computed(() =>
     :label="props.label ?? 'Captions'"
     :pressed="player.subtitlesShowing.value"
     :disabled="disabled"
-    :class="[props.class, player.subtitlesShowing.value && 'text-primary']"
+    :class="props.class"
     @click="player.run((s) => s.toggleSubtitles())"
   >
     <CaptionsIcon />

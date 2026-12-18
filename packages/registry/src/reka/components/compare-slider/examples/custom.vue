@@ -22,7 +22,7 @@ const slider = reactiveOmit(props, "beforeLabel", "afterLabel");
 
 <template>
   <!-- The key restarts the preview, because `defaultValue` is read only at start. -->
-  <CompareSlider :key="props.defaultValue" v-bind="slider" class="max-w-lg border">
+  <CompareSlider :key="props.defaultValue" v-bind="slider" class="max-w-lg">
     <CompareSliderBefore class="flex items-center justify-center bg-muted">
       <p class="text-3xl font-bold text-muted-foreground">5 projects</p>
       <CompareSliderLabel>{{ props.beforeLabel }}</CompareSliderLabel>

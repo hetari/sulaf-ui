@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { Loader2, UploadIcon, X } from "@lucide/vue";
+import { Loader2, PaperclipIcon, UploadIcon, X } from "@lucide/vue";
 import { Button } from "@sulaf/ui/components/ui/button";
 import { ScrollArea } from "@sulaf/ui/components/ui/scroll-area";
+import { cn } from "@sulaf/ui/lib/utils";
 import { useDropZone, useFileDialog } from "@vueuse/core";
 import { computed, ref, useTemplateRef } from "vue";
 
@@ -13,7 +14,7 @@ import { getFiles, getLabel, getMeta, getPosition } from "./values";
 const props = defineProps<DataGridEditorProps>();
 const emit = defineEmits<DataGridEditorEmits>();
 
-const { grid } = useDataGridContext();
+const { grid, disableAnimation } = useDataGridContext();
 
 // The row can be gone by the time an upload ends, so keep where the cell was.
 const position = getPosition(props.cell);
@@ -96,17 +97,28 @@ async function remove(file: DataGridFile) {
     <div
       ref="dropArea"
       :data-over="isOverDropZone ? '' : undefined"
-      class="data-over:border-primary data-over:bg-accent rounded-md border border-dashed"
+      :data-invalid="error ? '' : undefined"
+      :class="
+        cn(
+          'bg-muted/60 hover:bg-muted data-over:border-ring data-over:bg-muted data-invalid:border-destructive rounded-2xl border border-transparent data-over:shadow-lg',
+          !disableAnimation &&
+            'motion-safe:transition-[background-color,border-color,box-shadow,scale] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:data-over:scale-[1.02]',
+        )
+      "
     >
       <Button
         variant="ghost"
-        class="text-muted-foreground h-20 w-full flex-col"
+        class="text-muted-foreground h-auto w-full flex-col rounded-[inherit] py-4 hover:bg-transparent dark:hover:bg-transparent"
         :aria-disabled="busy"
         @click="!busy && open({ accept: limits?.accept, multiple })"
       >
-        <!-- Shows that work goes on, so it spins without animation too. -->
-        <Loader2 v-if="busy" class="animate-spin" />
-        <UploadIcon v-else />
+        <span
+          class="bg-background dark:bg-accent flex size-11 items-center justify-center rounded-xl shadow-xs"
+        >
+          <!-- Shows that work goes on, so it spins without animation too. -->
+          <Loader2 v-if="busy" class="size-5 animate-spin" />
+          <UploadIcon v-else class="size-5" />
+        </span>
         {{ busy ? "Uploading..." : "Drop files, or choose" }}
       </Button>
     </div>
@@ -116,11 +128,18 @@ async function remove(file: DataGridFile) {
       class="flex max-h-40 flex-col *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1"
     >
       <ul class="flex flex-col gap-1">
-        <li v-for="file in files" :key="file.id" class="flex items-center gap-2 ps-1 text-sm">
-          <span class="min-w-0 flex-1 truncate">{{ file.name }}</span>
+        <li v-for="file in files" :key="file.id" class="flex items-center gap-3 rounded-xl p-2">
+          <span
+            class="bg-muted text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl"
+          >
+            <PaperclipIcon aria-hidden="true" class="size-5" />
+          </span>
+          <span class="min-w-0 flex-1 truncate text-sm font-medium" :title="file.name">
+            {{ file.name }}
+          </span>
           <Button
             variant="ghost"
-            size="icon-xs"
+            size="icon-sm"
             :aria-label="`Remove ${file.name}`"
             @click="remove(file)"
           >

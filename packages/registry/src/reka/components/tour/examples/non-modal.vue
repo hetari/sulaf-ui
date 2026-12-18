@@ -34,7 +34,7 @@ const steps = [
         :id="step.target.slice(1)"
         :key="step.target"
         type="button"
-        class="rounded-lg border bg-card p-4 text-sm outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
+        class="rounded-xl bg-muted/60 p-4 text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
         @click="clicks++"
       >
         {{ step.title }}

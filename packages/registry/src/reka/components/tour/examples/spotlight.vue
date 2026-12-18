@@ -32,8 +32,8 @@ const steps = [
 <template>
   <div class="flex min-h-72 flex-col items-center justify-center gap-6">
     <div class="grid w-full max-w-lg grid-cols-2 gap-3">
-      <div id="spotlight-a" class="rounded-lg border bg-card p-4 text-center text-sm">Glow</div>
-      <div id="spotlight-b" class="rounded-lg border bg-card p-4 text-center text-sm">Pulse</div>
+      <div id="spotlight-a" class="rounded-xl bg-muted/60 p-4 text-center text-sm">Glow</div>
+      <div id="spotlight-b" class="rounded-xl bg-muted/60 p-4 text-center text-sm">Pulse</div>
     </div>
     <Button @click="open = true">Start tour</Button>
     <Tour v-bind="props" v-model:open="open" v-model:value="current">

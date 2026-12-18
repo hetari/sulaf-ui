@@ -5,7 +5,6 @@ import {
   CommandStackEmpty,
   CommandStackGroup,
   CommandStackInput,
-  CommandStackItem,
   CommandStackList,
   CommandStackLoading,
   CommandStackPage,
@@ -84,9 +83,6 @@ const pmToDlxCommand: Record<string, string> = {
 };
 
 const packageManager = config.config.value.packageManager || "pnpm";
-
-const itemClass =
-  "h-9 border border-transparent px-3 font-medium data-[highlighted]:border-input data-[highlighted]:bg-input/50";
 
 // Sets the footer hint from the highlighted item. Only "click to copy" and blocks show a command.
 function onHighlight(event?: { value?: unknown }) {
@@ -181,11 +177,10 @@ onMounted(() => {
           <CommandStackEmpty class="py-12 text-center text-sm text-muted-foreground" />
           <CommandStackPage value="root">
             <CommandStackGroup v-if="searchResults.length > 0" heading="Search Results">
-              <CommandStackItem
+              <CommandMenuItem
                 v-for="result in searchResults"
                 :key="result.path"
                 :value="`${result.title} ${result.description || ''} ${result.path} ${result.excerpt || ''}`"
-                :class="itemClass"
                 @select="() => runCommand(() => router.push(result.path))"
               >
                 <ChevronRight />
@@ -200,29 +195,27 @@ onMounted(() => {
                     >{{ result.excerpt }}</span
                   >
                 </div>
-              </CommandStackItem>
+              </CommandMenuItem>
             </CommandStackGroup>
 
             <CommandStackGroup v-if="!searchQuery || searchQuery.length < 2" heading="Pages">
-              <CommandStackItem
+              <CommandMenuItem
                 v-for="item in links"
                 :key="item.href"
                 :value="`Navigation ${item.name}`"
-                :class="itemClass"
                 @select="() => runCommand(() => router.push(item.href))"
               >
                 <ChevronRight />
                 {{ item.name }}
-              </CommandStackItem>
+              </CommandMenuItem>
             </CommandStackGroup>
 
             <CommandStackGroup v-for="group in groups" :key="group.title" :heading="group.title">
-              <CommandStackItem
+              <CommandMenuItem
                 v-for="item in group.items"
                 :key="item.path"
                 :value="item.title?.toString() ? `${group.title} ${item.title}` : ''"
                 :keywords="item.type === 'component' ? ['component'] : undefined"
-                :class="itemClass"
                 @select="() => runCommand(() => openItem(item))"
               >
                 <div
@@ -231,31 +224,29 @@ onMounted(() => {
                 />
                 <ChevronRight v-else />
                 {{ item.title }}
-              </CommandStackItem>
+              </CommandMenuItem>
             </CommandStackGroup>
 
             <CommandStackGroup v-if="!searchQuery || searchQuery.length < 2" heading="Actions">
-              <CommandStackItem
+              <CommandMenuItem
                 value="click to copy"
                 :keywords="['copy', 'clipboard', 'click']"
-                :class="itemClass"
                 @select="() => runCommand(() => copy('click to copy'))"
               >
                 <Copy class="size-4" />
                 click to copy
-              </CommandStackItem>
+              </CommandMenuItem>
             </CommandStackGroup>
 
             <CommandStackGroup
               v-if="blocks?.length && (!searchQuery || searchQuery.length < 2)"
               heading="Blocks"
             >
-              <CommandStackItem
+              <CommandMenuItem
                 v-for="block in blocks"
                 :key="block.name"
                 :value="block.name"
                 :keywords="['block', block.description, ...block.categories]"
-                :class="itemClass"
                 @select="
                   () =>
                     runCommand(() => router.push(`/blocks/${block.categories[0]}#${block.name}`))
@@ -268,7 +259,7 @@ onMounted(() => {
                 >
                   {{ block.name }}
                 </span>
-              </CommandStackItem>
+              </CommandMenuItem>
             </CommandStackGroup>
           </CommandStackPage>
         </CommandStackList>

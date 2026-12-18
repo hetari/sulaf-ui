@@ -9,7 +9,7 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
 <template>
   <CardFooter
     data-slot="contribution-heatmap-footer"
-    :class="cn('flex items-center justify-between border-t', props.class)"
+    :class="cn('flex items-center justify-between', props.class)"
   >
     <slot />
   </CardFooter>

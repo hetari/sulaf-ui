@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Tooltip, TooltipContent, TooltipTrigger } from "@sulaf/ui/components/ui/tooltip";
-import { cn } from "cn";
 
 import type { ControlValue, PreviewControl } from "~/lib/preview-controls";
 import { PREVIEW_SLOT_TEXT_KEY, coerceControlInput } from "~/lib/preview-controls";
@@ -79,10 +78,6 @@ const hasSlider = computed(
 );
 
 const isSwitch = computed(() => typeof props.control.value === "boolean");
-
-/** Hide native stepper arrows on number fields in the customize panel. */
-const numberInputClass =
-  "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
 </script>
 
 <template>
@@ -127,17 +122,14 @@ const numberInputClass =
         :aria-label="fieldLabel"
         @update:model-value="onSlider"
       />
-      <Input
+      <PreviewNumberInput
         :id="inputId"
         :model-value="draft"
-        type="number"
-        inputmode="decimal"
-        autocomplete="off"
         :min="control.min"
         :max="control.max"
         :step="control.step"
         :aria-label="fieldLabel"
-        :class="cn('h-8 w-14 shrink-0 px-2', numberInputClass)"
+        class="h-8 w-14 shrink-0 px-2"
         @update:model-value="onNumberInput"
         @blur="onNumberBlur"
       />
@@ -154,16 +146,13 @@ const numberInputClass =
       </SelectContent>
     </Select>
 
-    <Input
+    <PreviewNumberInput
       v-else-if="typeof control.value === 'number'"
       :id="inputId"
       :model-value="draft"
-      type="number"
-      inputmode="decimal"
-      autocomplete="off"
       @update:model-value="onNumberInput"
       @blur="onNumberBlur"
-      :class="cn('h-8 w-full min-w-0', numberInputClass)"
+      class="h-8 w-full min-w-0"
     />
 
     <Input

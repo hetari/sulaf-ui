@@ -13,12 +13,12 @@ const open = ref(false);
 
 <template>
   <div class="flex flex-col items-center gap-6">
-    <div id="scroll-top" class="rounded-lg border bg-card p-4 text-center text-sm">
+    <div id="scroll-top" class="rounded-xl bg-muted/60 p-4 text-center text-sm">
       Top of the page
     </div>
     <Button @click="open = true">Start tour</Button>
     <div class="h-[110vh] w-px bg-border" aria-hidden="true" />
-    <div id="scroll-bottom" class="rounded-lg border bg-card p-4 text-center text-sm">
+    <div id="scroll-bottom" class="rounded-xl bg-muted/60 p-4 text-center text-sm">
       Far below the fold
     </div>
     <Tour v-bind="props" v-model:open="open">

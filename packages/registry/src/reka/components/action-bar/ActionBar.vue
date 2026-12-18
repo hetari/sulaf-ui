@@ -86,7 +86,7 @@ const position = computed(() => ({
         @focusin="onFocusin"
         :class="
           cn(
-            'fixed z-50 flex w-max max-w-[calc(100%-2rem)] gap-2 rounded-lg border bg-popover text-popover-foreground shadow-lg outline-none',
+            'fixed z-50 flex w-max max-w-[calc(100%-2rem)] gap-2 rounded-2xl border bg-popover text-popover-foreground shadow-lg outline-none',
             // A closing bar must not take clicks.
             'data-[state=closed]:pointer-events-none',
             !props.disableAnimation && [
@@ -100,8 +100,8 @@ const position = computed(() => ({
                 : 'origin-bottom motion-safe:starting:transform-[translateY(1rem)_scale(0.97)] motion-safe:data-[state=closed]:transform-[translateY(1rem)_scale(0.97)]',
             ],
             props.orientation === 'vertical'
-              ? 'flex-col items-stretch px-1.5 py-2'
-              : 'flex-row flex-wrap items-center px-2 py-1.5',
+              ? 'flex-col items-stretch p-2'
+              : 'flex-row flex-wrap items-center p-2',
             props.class,
           )
         "

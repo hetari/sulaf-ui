@@ -31,7 +31,9 @@ function onClick(event: MouseEvent) {
       data-slot="action-bar-close"
       :variant="props.variant"
       :size="props.size"
-      :class="cn('pointer-coarse:size-11', props.class)"
+      :class="
+        cn('pointer-coarse:size-11 in-data-[slot=action-bar-selection]:rounded-full', props.class)
+      "
       @click="onClick"
     >
       <slot><X /></slot>

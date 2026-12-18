@@ -14,26 +14,26 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const themes = [
-  { label: "Default", ring: "text-foreground", text: "text-foreground" },
-  { label: "Success", ring: "text-green-500", text: "text-green-300" },
-  { label: "Warning", ring: "text-amber-500", text: "text-amber-300" },
-  { label: "Destructive", ring: "text-destructive", text: "text-red-300" },
-  { label: "Purple", ring: "text-purple-500", text: "text-purple-300" },
-  { label: "Orange", ring: "text-orange-500", text: "text-orange-300" },
-  { label: "Blue", ring: "text-blue-500", text: "text-blue-300" },
-  { label: "Pink", ring: "text-pink-500", text: "text-pink-300" },
+  { label: "Default", color: "text-foreground" },
+  { label: "Primary", color: "text-primary" },
+  { label: "Muted", color: "text-muted-foreground" },
+  { label: "Destructive", color: "text-destructive" },
+  { label: "Chart 1", color: "text-chart-1" },
+  { label: "Chart 2", color: "text-chart-2" },
+  { label: "Chart 3", color: "text-chart-3" },
+  { label: "Chart 4", color: "text-chart-4" },
 ];
 </script>
 
 <template>
   <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
     <div v-for="theme in themes" :key="theme.label" class="flex flex-col items-center gap-2">
-      <CircularProgress v-bind="props" :class="theme.ring" :aria-label="theme.label">
+      <CircularProgress v-bind="props" :class="theme.color" :aria-label="theme.label">
         <CircularProgressIndicator>
           <CircularProgressTrack />
           <CircularProgressRange />
         </CircularProgressIndicator>
-        <CircularProgressValueText :class="theme.text" />
+        <CircularProgressValueText :class="theme.color" />
       </CircularProgress>
       <div class="text-sm font-medium">{{ theme.label }}</div>
       <div class="text-xs text-muted-foreground">{{ props.modelValue }}% complete</div>

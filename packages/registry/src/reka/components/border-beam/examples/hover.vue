@@ -17,7 +17,7 @@ const props = withDefaults(defineProps<BorderBeamProps>(), {
   <BorderBeam
     v-bind="props"
     :as="Card"
-    class="flex min-h-40 w-full max-w-sm flex-col items-center justify-center p-6 text-center"
+    class="flex min-h-40 w-full max-w-sm flex-col items-center justify-center p-6 text-center rounded-2xl border-0 bg-muted/40 shadow-none"
   >
     <CardTitle class="text-sm font-medium">Hover to reveal</CardTitle>
   </BorderBeam>

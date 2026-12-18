@@ -43,9 +43,8 @@ function onDblclick(event: MouseEvent) {
     data-slot="floating-panel-header"
     :class="
       cn(
-        'flex shrink-0 items-center gap-1 border-b py-1.5 ps-3 pe-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
+        'flex shrink-0 items-center gap-1 rounded-t-[inherit] py-2 ps-4 pe-2 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
         movable && 'cursor-grab touch-none select-none active:cursor-grabbing',
-        stage === 'minimized' && 'border-b-0',
         props.class,
       )
     "

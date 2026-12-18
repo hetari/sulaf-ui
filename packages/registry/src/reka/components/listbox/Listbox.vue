@@ -20,12 +20,7 @@ provideListboxContext({ disableAnimation: toRef(() => props.disableAnimation) })
     v-slot="slotProps"
     v-bind="forwarded"
     data-slot="listbox"
-    :class="
-      cn(
-        'bg-popover text-popover-foreground flex w-full flex-col overflow-hidden rounded-md border',
-        props.class,
-      )
-    "
+    :class="cn('bg-muted/40 flex w-full flex-col overflow-hidden rounded-2xl', props.class)"
   >
     <slot v-bind="slotProps" />
   </ListboxRoot>

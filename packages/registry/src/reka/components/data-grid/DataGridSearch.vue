@@ -46,7 +46,7 @@ const focusInput = ({ el }: VNode) => (el as HTMLElement).querySelector("input")
     data-slot="data-grid-search"
     :class="
       cn(
-        'bg-popover text-popover-foreground absolute end-3 top-11 z-40 flex max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-md border p-1 shadow-md',
+        'bg-popover text-popover-foreground absolute end-3 top-11 z-40 flex max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-2xl border p-1 shadow-lg',
         props.class,
       )
     "

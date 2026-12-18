@@ -53,12 +53,12 @@ function archive(event: MouseEvent) {
 </script>
 
 <template>
-  <div role="group" :aria-labelledby="titleId" class="flex w-full max-w-sm flex-col gap-2">
+  <div role="group" :aria-labelledby="titleId" class="flex w-full max-w-sm flex-col gap-1">
     <p :id="titleId" class="text-sm font-medium">Backups:</p>
     <label
       v-for="file in files"
       :key="file"
-      class="flex cursor-pointer items-center gap-3 rounded-lg border bg-card p-3 text-sm has-data-[state=checked]:bg-accent"
+      class="flex cursor-pointer items-center gap-3 rounded-xl p-2 text-sm hover:bg-muted/60 has-data-[state=checked]:bg-muted"
     >
       <Checkbox
         :model-value="selected.includes(file)"

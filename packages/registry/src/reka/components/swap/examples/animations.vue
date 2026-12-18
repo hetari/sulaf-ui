@@ -11,7 +11,7 @@ const animations: SwapAnimation[] = ["fade", "rotate", "flip", "scale"];
       <Swap
         :animation="animation"
         :aria-label="`Toggle theme, ${animation}`"
-        class="size-12 rounded-md border"
+        class="size-12 rounded-full bg-muted/60 hover:bg-muted"
       >
         <SwapOn><MoonIcon class="size-5" /></SwapOn>
         <SwapOff><SunIcon class="size-5" /></SwapOff>

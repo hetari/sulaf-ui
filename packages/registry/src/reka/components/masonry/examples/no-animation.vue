@@ -25,7 +25,7 @@ const items = computed(() =>
       <MasonryItem
         v-for="item in items"
         :key="item.id"
-        class="flex items-center justify-center rounded-lg border bg-card text-sm text-muted-foreground"
+        class="flex items-center justify-center rounded-xl bg-muted text-sm text-muted-foreground"
         :style="{ height: `${item.height}px` }"
       >
         {{ item.id }}

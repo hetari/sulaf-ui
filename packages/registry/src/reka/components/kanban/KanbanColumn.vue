@@ -58,7 +58,9 @@ provideKanbanColumnContext({
     :data-over="isOver ? '' : undefined"
     :class="
       cn(
-        'bg-muted/50 data-over:border-ring data-dragging:opacity-50 flex min-w-0 flex-1 flex-col gap-2 rounded-lg border p-2',
+        'bg-muted/40 data-over:border-ring flex min-w-0 flex-1 flex-col gap-2 rounded-2xl border border-transparent p-2',
+        // Without an overlay the column moves itself, so it stays at full and needs a solid fill.
+        'data-dragging:opacity-40 data-dragging:data-dnd-dragging:bg-muted data-dragging:data-dnd-dragging:opacity-100 data-dragging:data-dnd-dragging:shadow-lg',
         !disableAnimation &&
           'motion-safe:transition-[opacity,border-color] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
         props.class,

@@ -12,7 +12,7 @@ defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<TourStepProps>(), {
   avoidCollisions: true,
   collisionPadding: 0,
-  arrowPadding: 0,
+  arrowPadding: 16,
   sticky: "partial",
 });
 const emit = defineEmits<TourStepEmits>();

@@ -79,17 +79,19 @@ watch(open, () => (query.value = ""));
           <p
             v-if="!groups.length"
             role="status"
-            class="text-muted-foreground py-6 text-center text-sm"
+            class="text-muted-foreground py-6 text-center text-xs"
           >
             No shortcuts found.
           </p>
           <section v-for="group in groups" :key="group.title" class="flex flex-col gap-1">
             <h3 class="text-muted-foreground text-xs font-medium">{{ group.title }}</h3>
-            <dl>
+            <dl
+              class="bg-muted/40 **:data-[slot=kbd]:bg-background flex flex-col gap-1 rounded-2xl p-2"
+            >
               <div
                 v-for="shortcut in group.shortcuts"
                 :key="shortcut.description"
-                class="flex items-center justify-between gap-4 border-b py-2 text-sm last:border-b-0"
+                class="flex items-center justify-between gap-4 rounded-xl p-2 text-sm"
               >
                 <dt>{{ shortcut.description }}</dt>
                 <dd>

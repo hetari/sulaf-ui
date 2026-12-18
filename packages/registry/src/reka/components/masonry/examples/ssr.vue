@@ -15,7 +15,7 @@ const items = [120, 180, 96, 150, 210, 110].map((height, i) => ({ id: i + 1, hei
     <MasonryItem
       v-for="item in items"
       :key="item.id"
-      class="flex items-center justify-center rounded-lg border bg-card text-sm text-muted-foreground"
+      class="flex items-center justify-center rounded-xl bg-muted text-sm text-muted-foreground"
       :style="{ height: `${item.height}px` }"
     >
       {{ item.id }}
@@ -23,7 +23,12 @@ const items = [120, 180, 96, 150, 210, 110].map((height, i) => ({ id: i + 1, hei
     <!-- The server renders this, then the items replace it. -->
     <template #fallback>
       <div class="grid grid-cols-4 gap-3">
-        <Skeleton v-for="item in items" :key="item.id" :style="{ height: `${item.height}px` }" />
+        <Skeleton
+          v-for="item in items"
+          :key="item.id"
+          class="rounded-xl"
+          :style="{ height: `${item.height}px` }"
+        />
       </div>
     </template>
   </Masonry>

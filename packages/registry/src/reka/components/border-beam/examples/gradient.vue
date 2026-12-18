@@ -32,11 +32,11 @@ const glow = computed(() => ({
     <BorderBeam
       v-bind="props"
       :as="Card"
-      class="flex min-h-40 w-full flex-col items-center justify-center gap-1 p-6 text-center"
+      class="flex min-h-40 w-full flex-col items-center justify-center gap-1 p-6 text-center rounded-2xl border-0 bg-muted shadow-none"
     >
       <div
         aria-hidden="true"
-        class="absolute inset-0 -z-10 rounded-xl opacity-60 blur-xl"
+        class="absolute inset-0 -z-10 rounded-2xl opacity-60 blur-xl"
         :style="glow"
       />
       <CardTitle class="text-sm font-medium">Gradient glow</CardTitle>

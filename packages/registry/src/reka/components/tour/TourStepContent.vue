@@ -232,7 +232,7 @@ useEventListener(isClient ? document : undefined, "focusin", (originalEvent: Foc
         :style="glide"
         :class="
           cn(
-            'relative flex w-80 origin-center flex-col gap-4 rounded-lg border bg-popover p-2.5 text-popover-foreground shadow-md outline-none',
+            'relative flex w-80 origin-center flex-col gap-4 rounded-2xl border bg-popover p-3 text-popover-foreground shadow-lg outline-none',
             !root.disableAnimation.value && [
               !centered && FROM_TARGET[placedSide],
               'ease-[cubic-bezier(0.16,1,0.3,1)] data-[state=closed]:animate-out data-[state=closed]:duration-125 data-[state=closed]:fade-out-0 motion-safe:data-[state=closed]:zoom-out-95',

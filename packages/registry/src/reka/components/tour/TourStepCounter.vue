@@ -17,7 +17,7 @@ const root = useTourContext();
     v-bind="forwarded"
     data-slot="tour-step-counter"
     aria-live="polite"
-    :class="cn('text-sm text-muted-foreground', props.class)"
+    :class="cn('text-sm text-muted-foreground tabular-nums', props.class)"
   >
     <slot :current="root.value.value + 1" :total="root.total.value"
       >{{ root.value.value + 1 }} / {{ root.total.value }}</slot

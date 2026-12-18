@@ -83,7 +83,7 @@ provideSwapContext(reactive({ swapped, animation, disableAnimation }));
     :data-disabled="disabled ? '' : undefined"
     :class="
       cn(
-        'group/swap relative inline-flex cursor-pointer select-none items-center justify-center data-disabled:cursor-not-allowed data-disabled:opacity-50',
+        'group/swap relative inline-flex cursor-pointer select-none items-center justify-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:cursor-not-allowed data-disabled:opacity-50',
         animation === 'flip' && 'perspective-distant',
         props.class,
       )

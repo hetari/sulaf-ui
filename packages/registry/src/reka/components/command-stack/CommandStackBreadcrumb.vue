@@ -33,7 +33,7 @@ watch(
         :key="`${page}-${index}`"
         data-slot="command-stack-breadcrumb-item"
         :aria-current="index === pages.length - 1 ? 'page' : undefined"
-        class="bg-muted text-muted-foreground aria-[current=page]:text-foreground inline-flex h-5 items-center rounded-sm px-1.5 text-xs font-medium"
+        class="bg-muted/60 text-muted-foreground aria-[current=page]:text-foreground inline-flex h-5 items-center rounded-full px-2 text-xs font-medium"
       >
         {{ pageData.get(page)?.label ?? page }}
       </li>

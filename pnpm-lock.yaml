@@ -585,9 +585,6 @@ importers:
       '@tailwindcss/typography':
         specifier: 'catalog:'
         version: 0.5.20(tailwindcss@4.3.5)
-      shadcn-vue:
-        specifier: 'catalog:'
-        version: 2.9.0(@volar/typescript@2.4.30(typescript@5.9.3))(@vue/language-core@3.3.14)(esbuild@0.28.2)(eslint@10.13.0(jiti@2.7.0)(supports-color@10.2.2))(magicast@0.5.5)(supports-color@10.2.2)
       typescript:
         specifier: 'catalog:'
         version: 5.9.3

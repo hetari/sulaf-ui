@@ -6,11 +6,8 @@ import {
   type Color,
   ColorAreaArea,
   ColorAreaRoot,
-  ColorAreaThumb,
-  ColorFieldInput,
   ColorFieldRoot,
   ColorSliderRoot,
-  ColorSliderThumb,
   ColorSliderTrack,
   type PopoverContentEmits,
   convertToHsl,
@@ -18,7 +15,10 @@ import {
 } from "reka-ui";
 import { computed, shallowRef } from "vue";
 
+import ColorPickerFieldInput from "./ColorPickerFieldInput.vue";
+import ColorPickerLabel from "./ColorPickerLabel.vue";
 import ColorPickerSwatch from "./ColorPickerSwatch.vue";
+import ColorPickerThumb from "./ColorPickerThumb.vue";
 import { injectColorPickerContext } from "./context";
 import type { ColorPickerContentProps } from "./types";
 
@@ -60,13 +60,6 @@ function commitChannel(next: Color) {
   if (s === 0 && h !== convertToHsl(color.value).h) areaKey.value++;
   commitColor(next);
 }
-
-// The ring answers a press anywhere on the control, not only on the thumb itself.
-const thumbClass =
-  "block size-4 cursor-pointer rounded-full border-2 border-foreground bg-background shadow-md ring-ring/50 not-data-disabled:group-active/control:ring-3 motion-safe:transition-shadow focus-visible:outline-none focus-visible:ring-3";
-const labelClass = "text-[0.65rem] font-medium text-muted-foreground";
-const inputClass =
-  "h-8 w-full min-w-0 rounded-md border border-input bg-background px-2 text-xs text-foreground shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 </script>
 
 <template>
@@ -86,7 +79,7 @@ const inputClass =
   >
     <div class="flex flex-col gap-3">
       <div v-if="!props.hidePreview" class="flex items-center gap-2">
-        <ColorPickerSwatch :color="hex" class="size-8 rounded-md" />
+        <ColorPickerSwatch :color="hex" class="size-10 rounded-xl" />
         <code dir="ltr" class="truncate text-start text-xs text-muted-foreground">{{ hex }}</code>
       </div>
 
@@ -102,14 +95,14 @@ const inputClass =
         <ColorAreaArea
           data-slot="color-picker-area"
           :style="style"
-          class="relative h-36 w-full rounded-md"
+          class="relative h-36 w-full rounded-xl"
         >
-          <ColorAreaThumb :class="thumbClass" />
+          <ColorPickerThumb area />
         </ColorAreaArea>
       </ColorAreaRoot>
 
       <div v-for="channel in sliders" :key="channel" class="flex flex-col gap-1">
-        <span :class="cn(labelClass, 'capitalize')">{{ channel }}</span>
+        <ColorPickerLabel class="capitalize">{{ channel }}</ColorPickerLabel>
         <ColorSliderRoot
           v-bind="shared"
           :channel="channel"
@@ -120,19 +113,15 @@ const inputClass =
             :data-slot="`color-picker-${channel}-track`"
             class="relative h-2 flex-1 rounded-full"
           />
-          <ColorSliderThumb :class="thumbClass" />
+          <ColorPickerThumb />
         </ColorSliderRoot>
       </div>
 
       <div v-if="!props.hideFields" class="flex gap-1.5">
         <div class="flex min-w-0 flex-[2] flex-col gap-1">
-          <span :class="labelClass">Hex</span>
+          <ColorPickerLabel>Hex</ColorPickerLabel>
           <ColorFieldRoot :model-value="hex" :disabled="disabled" @update:model-value="commitHex">
-            <ColorFieldInput
-              dir="ltr"
-              :class="cn(inputClass, 'font-mono')"
-              aria-label="Hex color"
-            />
+            <ColorPickerFieldInput dir="ltr" class="font-mono" aria-label="Hex color" />
           </ColorFieldRoot>
         </div>
         <div
@@ -140,9 +129,9 @@ const inputClass =
           :key="field.channel"
           class="flex min-w-0 flex-1 flex-col gap-1"
         >
-          <span :class="cn(labelClass, 'text-center')">{{ field.label }}</span>
+          <ColorPickerLabel class="text-center">{{ field.label }}</ColorPickerLabel>
           <ColorFieldRoot v-bind="shared" :channel="field.channel" @update:color="commitChannel">
-            <ColorFieldInput :class="cn(inputClass, 'text-center')" :aria-label="field.name" />
+            <ColorPickerFieldInput class="text-center" :aria-label="field.name" />
           </ColorFieldRoot>
         </div>
       </div>

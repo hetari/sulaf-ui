@@ -93,7 +93,7 @@ async function onCommit(values: number[]) {
     <SliderThumb
       :aria-label="label"
       :aria-valuetext="`${formatTime(value)} of ${formatTime(duration)}`"
-      class="bg-primary ring-ring/50 block size-3 rounded-full shadow-sm outline-none hover:ring-4 focus-visible:ring-4 motion-safe:transition-[box-shadow]"
+      class="bg-primary ring-ring/50 block size-3 rounded-full shadow-sm outline-none hover:ring-3 focus-visible:ring-3 motion-safe:transition-[box-shadow]"
     />
     <span
       v-if="!isOutside && duration && dragging === null"

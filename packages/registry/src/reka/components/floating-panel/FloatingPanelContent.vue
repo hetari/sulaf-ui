@@ -88,7 +88,7 @@ function onEscape(event: KeyboardEvent) {
       }"
       :class="
         cn(
-          'fixed top-0 left-0 flex flex-col overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-lg outline-none', // rtl-ok
+          'fixed top-0 left-0 flex flex-col overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-lg outline-none', // rtl-ok
           'data-[stage=maximized]:rounded-none data-dragging:select-none',
           // A closing panel must not take clicks.
           'data-[state=closed]:pointer-events-none',

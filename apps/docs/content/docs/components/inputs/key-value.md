@@ -121,7 +121,7 @@ Paste `KEY=value`, `KEY: value` or tab separated lines into a key input to add o
 | Prop      | Type               | Default                           | Description          |
 | :-------- | :----------------- | :-------------------------------- | :------------------- |
 | `variant` | `Button` `variant` | `ghost` (remove), `outline` (add) | Style of the button. |
-| `size`    | `Button` `size`    | `icon` (remove), `sm` (add)       | Size of the button.  |
+| `size`    | `Button` `size`    | `icon-sm` (remove), `sm` (add)    | Size of the button.  |
 
 ### KeyValueError
 

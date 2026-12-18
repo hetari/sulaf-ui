@@ -62,7 +62,7 @@ provideCompareSliderContext({
     data-slot="compare-slider"
     :class="
       cn(
-        'relative block aspect-video w-full overflow-hidden rounded-lg select-none',
+        'relative block aspect-video w-full overflow-hidden rounded-2xl bg-muted select-none',
         'data-disabled:opacity-50 data-[orientation=horizontal]:touch-pan-y data-[orientation=vertical]:touch-pan-x',
         !disabled && (vertical ? 'cursor-ns-resize' : 'cursor-ew-resize'),
         props.class,

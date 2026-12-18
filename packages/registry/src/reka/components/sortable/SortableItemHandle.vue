@@ -38,7 +38,8 @@ tryOnScopeDispose(() => {
     :disabled="disabled"
     :class="
       cn(
-        'cursor-grab touch-none select-none data-dragging:cursor-grabbing disabled:pointer-events-none disabled:opacity-50',
+        'focus-visible:ring-ring/50 inline-flex shrink-0 cursor-grab touch-none items-center justify-center rounded-sm outline-none select-none focus-visible:ring-3 data-dragging:cursor-grabbing disabled:pointer-events-none disabled:opacity-50',
+        'pointer-coarse:min-h-11 pointer-coarse:min-w-11',
         props.class,
       )
     "

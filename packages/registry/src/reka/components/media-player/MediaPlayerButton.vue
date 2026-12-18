@@ -30,7 +30,7 @@ const player = injectMediaPlayerContext();
         :disabled="disabled"
         :aria-label="label"
         :aria-pressed="pressed"
-        :class="cn('shrink-0 rounded-lg', props.class)"
+        :class="cn('shrink-0 aria-pressed:bg-accent aria-pressed:text-primary', props.class)"
       >
         <slot />
       </Button>

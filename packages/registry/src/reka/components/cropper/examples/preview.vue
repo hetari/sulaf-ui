@@ -49,6 +49,6 @@ async function crop() {
       <Button size="sm" variant="outline" @click="crop">Crop image</Button>
       <Button size="sm" @click="cropper.save()">Save</Button>
     </div>
-    <img v-if="url" :src="url" alt="Cropped result" class="max-h-48 rounded-md border" />
+    <img v-if="url" :src="url" alt="Cropped result" class="max-h-48 rounded-2xl bg-muted" />
   </div>
 </template>

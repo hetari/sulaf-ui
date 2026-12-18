@@ -55,7 +55,7 @@ function onKeydown(event: KeyboardEvent) {
     aria-label="Select time"
     :class="
       cn(
-        'flex w-auto divide-x p-0',
+        'flex w-auto gap-1 p-1',
         context.disableAnimation
           ? 'animate-none!'
           : [

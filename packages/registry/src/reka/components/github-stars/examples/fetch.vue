@@ -44,7 +44,7 @@ const props = withDefaults(defineProps<DemoProps>(), {
     :delay="props.delay"
     :disable-animation="props.disableAnimation"
     :as-child="props.asChild"
-    class="inline-flex items-center gap-2 rounded-lg border bg-card px-3 py-2"
+    class="inline-flex items-center gap-2 rounded-full bg-muted/60 px-4 py-2"
   >
     <GitHubStarsNumber
       :format="props.format"

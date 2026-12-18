@@ -26,7 +26,7 @@ watch(
 </script>
 
 <template>
-  <CommandStack v-bind="props" v-model:pages="pages" class="w-80 rounded-lg border shadow-md">
+  <CommandStack v-bind="props" v-model:pages="pages" class="w-80 rounded-2xl border shadow-lg">
     <CommandStackBreadcrumb />
     <CommandStackInput placeholder="Search..." />
     <CommandStackList>
