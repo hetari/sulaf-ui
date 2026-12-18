@@ -14,7 +14,7 @@ function onSubmit(event: Event) {
 
 <template>
   <form class="flex w-full max-w-sm flex-col gap-3" @submit.prevent="onSubmit">
-    <div class="flex flex-col gap-1.5">
+    <div class="flex flex-col gap-2">
       <label for="card-number" class="text-sm font-medium">Card number</label>
       <MaskInput
         v-bind="props"
@@ -27,7 +27,7 @@ function onSubmit(event: Event) {
       />
     </div>
     <div class="grid grid-cols-2 gap-3">
-      <div class="flex flex-col gap-1.5">
+      <div class="flex flex-col gap-2">
         <label for="card-expiry" class="text-sm font-medium">Expiry</label>
         <MaskInput
           v-bind="props"
@@ -39,7 +39,7 @@ function onSubmit(event: Event) {
           placeholder="MM/YY"
         />
       </div>
-      <div class="flex flex-col gap-1.5">
+      <div class="flex flex-col gap-2">
         <label for="card-cvc" class="text-sm font-medium">CVC</label>
         <MaskInput
           v-bind="props"

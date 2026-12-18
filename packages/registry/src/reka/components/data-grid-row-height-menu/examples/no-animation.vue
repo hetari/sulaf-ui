@@ -17,7 +17,18 @@ type Person = {
   start: string;
 };
 
-const names = ["Ada Lovelace", "Alan Turing", "Omar Khayyam"];
+const names = [
+  "Ada Lovelace",
+  "Alan Turing",
+  "Omar Khayyam",
+  "Grace Hopper",
+  "Katherine Johnson",
+  "Edsger Dijkstra",
+  "Fatima al-Fihri",
+  "Donald Knuth",
+  "Barbara Liskov",
+  "Ibn al-Haytham",
+];
 const roles = ["engineer", "designer"];
 
 const data = ref<Person[]>(

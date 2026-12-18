@@ -11,8 +11,8 @@ const props = defineProps<KanbanOverlayProps>();
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
 const { animated, disableAnimation } = injectKanbanContext();
 
-// The copy lifts and tilts like a card in a hand, not the overlay: dnd-kit measures and moves
-// the overlay itself.
+// The lift and tilt go on the copy inside the overlay, because dnd-kit measures and moves the
+// overlay itself.
 const lift = [
   "motion-safe:*:transition-[scale,rotate] motion-safe:*:duration-200 motion-safe:*:ease-[cubic-bezier(0.16,1,0.3,1)]",
   "motion-safe:data-dnd-dragging:not-data-dnd-dropping:*:scale-[1.02]",

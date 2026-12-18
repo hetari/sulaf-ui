@@ -1,6 +1,6 @@
 ---
 title: Use GitHub
-description: Get a GitHub user's profile, contribution counts and repositories as reactive state, with loading and error flags.
+description: Get a GitHub user's profile, contribution counts and a repository as reactive state, with loading and error flags.
 new: true
 item: use-github
 ---

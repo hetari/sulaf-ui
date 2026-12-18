@@ -49,8 +49,7 @@ export interface GitHubStarsParticlesProps {
   particlesColor?: string | Color;
   /** Diameter in px. @preview min=0 max=5 step=1 */
   particlesSize?: number;
-  /** @preview min=0 max=10 step=1 */
-  /** Number of particles. */
+  /** Number of particles. @preview min=0 max=10 step=1 */
   particlesCount?: number;
   /** Travel distance in px. */
   particlesRadius?: number;

@@ -69,7 +69,7 @@ watch(open, () => (query.value = ""));
       <Input
         v-model="query"
         type="search"
-        placeholder="Search shortcuts..."
+        placeholder="Search shortcuts"
         aria-label="Search shortcuts"
       />
       <ScrollArea
@@ -81,7 +81,7 @@ watch(open, () => (query.value = ""));
             role="status"
             class="text-muted-foreground py-6 text-center text-xs"
           >
-            No shortcuts found.
+            No shortcuts found
           </p>
           <section v-for="group in groups" :key="group.title" class="flex flex-col gap-1">
             <h3 class="text-muted-foreground text-xs font-medium">{{ group.title }}</h3>

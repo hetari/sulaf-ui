@@ -63,7 +63,7 @@ const selected = shallowRef<HeatmapCellProp>();
       @click:cell="selected = $event"
     >
       <HeatmapHeader>
-        <span class="text-sm font-semibold">{{ props.title }}</span>
+        <span class="text-sm font-medium">{{ props.title }}</span>
       </HeatmapHeader>
 
       <HeatmapContent>

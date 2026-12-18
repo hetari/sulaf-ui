@@ -20,7 +20,7 @@ type DemoProps = HeatmapWeekdaysProps &
 const props = withDefaults(defineProps<DemoProps>(), {
   color: "primary",
   weeks: 52,
-  label: "Learn how we count contributions",
+  label: "Commits, pull requests, and issues",
   title: "Contribution activity",
 });
 
@@ -70,7 +70,7 @@ const startDate = computed(() => daysAgo((props.weeks - 1) * 7));
     :palette="palettes[props.color]"
   >
     <HeatmapHeader>
-      <span class="text-sm font-semibold">{{ props.title }}</span>
+      <span class="text-sm font-medium">{{ props.title }}</span>
     </HeatmapHeader>
 
     <HeatmapContent>

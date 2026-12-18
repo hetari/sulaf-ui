@@ -28,13 +28,20 @@ type Project = {
 const names = ["Atlas", "Beacon", "Comet", "Delta", "Ember", "Fjord", "Grove"];
 const statuses = ["todo", "active", "review", "done"];
 const tags = ["design", "web", "mobile", "data"];
+const notes = [
+  "Waiting on the final copy from marketing.",
+  "Move the review to next week.",
+  "Check the budget with finance before starting.",
+  "Two screens still need a mobile layout.",
+  "Ask the client which export formats they use.",
+];
 
 // Only the rows on screen are rendered, so 10,000 of them scroll well.
 const data = ref<Project[]>(
   Array.from({ length: 10_000 }, (_, i) => ({
     id: String(i + 1),
     name: `${names[i % names.length]} ${i + 1}`,
-    notes: "Talk to the team, then write down what they need.",
+    notes: notes[i % notes.length]!,
     status: statuses[(i * 3) % statuses.length]!,
     tags: [tags[i % tags.length]!, tags[(i + 1) % tags.length]!],
     budget: 1_000 + ((i * 370) % 9_000),

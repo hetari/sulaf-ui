@@ -9,7 +9,7 @@ const BUTTON = 'button, [role="button"], a[href]';
 
 /**
  * Keyboard shortcuts while focus is inside the player:
- * Space or K, arrows, J and L, M, F, C, and 0 to 9.
+ * Space or K, arrows, J and L, M, F, C, 0 to 9, Home and End.
  */
 export function useMediaHotkeys(
   player: MediaPlayerContext,

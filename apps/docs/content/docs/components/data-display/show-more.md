@@ -85,7 +85,7 @@ It takes all [Reka UI Accordion item props](https://reka-ui.com/docs/components/
 
 It takes the [Reka UI Accordion content props](https://reka-ui.com/docs/components/accordion#content) `as` and `asChild`, and `class`.
 
-The collapsed height is `threshold` lines of this element, so set the text size and line height here. Space between paragraphs and images also use this height. Screen readers read all of the content, also while it is collapsed.
+The collapsed height is `threshold` lines of this element, so set the text size and line height here. Space between paragraphs and images also counts toward this height. Screen readers read all of the content, also while it is collapsed.
 
 | Data Attribute       | Value                              |
 | :------------------- | :--------------------------------- |

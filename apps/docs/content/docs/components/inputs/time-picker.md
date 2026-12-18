@@ -27,7 +27,7 @@ replay: true
 
 ::
 
-`TimePicker` is a time field that you can type in, with a list to pick from. Each part of the time (hour, minute, AM or PM) is its own editable part. The clock button opens a list for each part.
+`TimePicker` is a time field that you can type in, with a list to pick from. You edit the hour, the minute, and AM or PM one at a time. The clock button opens a list for each of them.
 
 The field is a Reka UI [Time Field](https://reka-ui.com/docs/components/time-field). It follows the locale: the order of the parts, the digits, and a 12-hour or 24-hour cycle. The value is a plain `HH:mm` string, or `HH:mm:ss` with `showSeconds`.
 

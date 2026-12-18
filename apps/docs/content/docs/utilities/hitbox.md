@@ -21,7 +21,7 @@ customize: true
 
 `hitbox` makes the click and touch area of an element larger. The page looks the same, because the extra area is the element's own `::after` box. Use it on icon buttons, close buttons, checkboxes and links that are smaller than 44px.
 
-It is plain CSS: Tailwind `@utility` rules that the CLI adds to your stylesheet. There is no component and no primitive library, so it works on any element, with any base.
+It is plain CSS: Tailwind `@utility` rules that the CLI adds to your stylesheet. There is no component and no primitive library, so it works with any base, on any element that can have an `::after` box.
 
 ## Installation
 

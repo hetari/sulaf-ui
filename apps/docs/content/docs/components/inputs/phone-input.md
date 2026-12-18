@@ -168,7 +168,7 @@ An emoji flag. Some systems, such as Windows, show two letters in place of it.
 | `PhoneInputProps`              | Props of the root                                 | See **PhoneInput**.              |
 | `PhoneInputClearProps`         | `{ variant, size, class, as, asChild }`           | See **PhoneInputClear**.         |
 | `PhoneInputEmits`              | Events of the root                                | See **PhoneInput**.              |
-| `PhoneInputCountrySelectProps` | Popover props and `showCountryName`               | See **PhoneInputCountrySelect**. |
+| `PhoneInputCountrySelectProps` | Popover props, `showCountryName`, `showFlag`      | See **PhoneInputCountrySelect**. |
 | `PhoneInputFieldProps`         | `{ class, disabled }`                             | See **PhoneInputField**.         |
 | `PhoneFieldCountryFlagProps`   | `{ countryCode, alt, class }`                     | See **PhoneFieldCountryFlag**.   |
 | `PhoneInputVariant`            | `"default" \| "success" \| "warning" \| "danger"` | Variant names.                   |

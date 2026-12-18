@@ -30,9 +30,9 @@ export default defineItem({
         keys: [
           {
             key: "Enter / Space",
-            description: "Swaps the state when `activation-mode` is `click`.",
+            description: "Swaps the state, in both activation modes.",
           },
-          { key: "Tab", description: "Moves focus to the swap when `activation-mode` is `click`." },
+          { key: "Tab", description: "Moves focus to the swap." },
         ],
       },
     },

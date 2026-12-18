@@ -89,7 +89,7 @@ replay: true
 
 ### CTA (icon only)
 
-A "Star on GitHub" button with no visible count. The star still fills and bursts.
+A "Star on GitHub" pill with no visible count. The star still fills and bursts.
 
 ::component-preview
 ---

@@ -171,16 +171,6 @@ The root for a cropper that you create with `useCropper`. Pass the result as `va
 
 A video is recorded while it plays once, so saving takes as long as the video. The result has no sound. Keep the tab open until it ends.
 
-### Keyboard
-
-| Key                           | Action                                        |
-| :---------------------------- | :-------------------------------------------- |
-| Arrow keys                    | Moves the crop area or the focused handle.    |
-| Shift + Arrow keys            | Moves ten times as far.                       |
-| Arrow keys on a rotate handle | Rotates by 1 degree, or 15 with Shift.        |
-| + / -                         | Zooms in or out when the crop area has focus. |
-| Tab / Shift + Tab             | Moves between the crop area and the handles.  |
-
 #### Exported types
 
 | Name                       | Shape                                                                                                    | Description                      |

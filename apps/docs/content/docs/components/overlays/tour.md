@@ -8,7 +8,6 @@ links:
     Vue: https://floating-ui.com/docs/vue
   Reka UI:
     FocusScope: https://reka-ui.com/docs/utilities/focus-scope
-    DismissableLayer: https://reka-ui.com/docs/utilities/dismissable-layer
   shadcn-vue:
     Button: https://www.shadcn-vue.com/docs/components/button
 item: reka/tour
@@ -141,9 +140,7 @@ A ring around the target. It takes the same props as `TourSpotlight`. It is not 
 
 ### TourStep
 
-Built on [Floating UI](https://floating-ui.com/docs/vue), with Reka UI `FocusScope` and `DismissableLayer`.
-
-One step. It is anchored to the target and teleported to `body`.
+One step. It is anchored to the target with [Floating UI](https://floating-ui.com/docs/vue) and teleported to `body`. Reka UI `FocusScope` handles its focus.
 
 | Prop                | Type                                         | Default              | Description                                                        |
 | :------------------ | :------------------------------------------- | :------------------- | :----------------------------------------------------------------- |
@@ -205,7 +202,7 @@ Shows the number of the current step, such as `1 / 3`. The `default` slot gets `
 | `TourNext` | `"default"`       | Goes on one step. On the last step it emits `complete` and closes. The slot gets `isLast`. |
 | `TourSkip` | `"ghost"`         | Emits `skip` and closes. Disabled on a `required` step.                                    |
 
-Each has a default label (`Previous`, `Next` or `Finish`, `Skip`) and an icon. Use the `default` slot to change it.
+Each has a default label (`Previous`, `Next` or `Finish`, `Skip`). `TourPrev` and `TourNext` also show an arrow icon. Use the `default` slot to change the content.
 
 ### useTour
 
@@ -223,18 +220,18 @@ Call it in a component inside `Tour`, to build your own controls.
 
 #### Exported types
 
-| Name                     | Shape | Description                                     |
-| :----------------------- | :---- | :---------------------------------------------- |
-| `TourProps`              | —     | Props of `Tour`.                                |
-| `TourEmits`              | —     | Events of `Tour`.                               |
-| `TourStepProps`          | —     | Props of `TourStep`.                            |
-| `TourStepEmits`          | —     | Events of `TourStep`.                           |
-| `TourTarget`             | —     | What `target` accepts.                          |
-| `TourSpotlightProps`     | —     | Props of `TourSpotlight`.                       |
-| `TourSpotlightRingProps` | —     | Props of `TourSpotlightRing`.                   |
-| `TourArrowProps`         | —     | Props of `TourArrow`.                           |
-| `TourButtonProps`        | —     | Props of the three buttons and `TourClose`.     |
-| `TourPartProps`          | —     | Props of the plain parts and `TourStepCounter`. |
+| Name                     | Shape | Description                                                  |
+| :----------------------- | :---- | :----------------------------------------------------------- |
+| `TourProps`              | —     | Props of `Tour`.                                             |
+| `TourEmits`              | —     | Events of `Tour`.                                            |
+| `TourStepProps`          | —     | Props of `TourStep`.                                         |
+| `TourStepEmits`          | —     | Events of `TourStep`.                                        |
+| `TourTarget`             | —     | What `target` accepts.                                       |
+| `TourSpotlightProps`     | —     | Props of `TourSpotlight`.                                    |
+| `TourSpotlightRingProps` | —     | Props of `TourSpotlightRing`.                                |
+| `TourArrowProps`         | —     | Props of `TourArrow`.                                        |
+| `TourButtonProps`        | —     | Props of `TourPrev`, `TourNext` and `TourSkip`.              |
+| `TourPartProps`          | —     | Props of the plain parts, `TourClose` and `TourStepCounter`. |
 
 ### Package exports
 

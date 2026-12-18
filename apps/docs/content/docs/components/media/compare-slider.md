@@ -76,10 +76,10 @@ The root has a 16:9 ratio and the full width. Set another size with `class`.
 | `as`               | `AsTag \| Component`         | `"div"`        | Element or component to render.                                        |
 | `asChild`          | `boolean`                    | `false`        | Merges the root into its child.                                        |
 
-| Event               | Payload  | Description                                |
-| :------------------ | :------- | :----------------------------------------- |
-| `update:modelValue` | `number` | The position changed.                      |
-| `valueCommit`       | `number` | A drag ended, or a key changed a position. |
+| Event               | Payload  | Description                               |
+| :------------------ | :------- | :---------------------------------------- |
+| `update:modelValue` | `number` | The position changed.                     |
+| `valueCommit`       | `number` | A drag ended, or a key moved the divider. |
 
 The default slot gives `modelValue`.
 

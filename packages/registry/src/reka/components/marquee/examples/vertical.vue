@@ -10,23 +10,23 @@ const props = withDefaults(defineProps<MarqueeProps>(), {
   fade: true,
 });
 
-const reviews = [
-  { name: "Ana", text: "Easy to install." },
-  { name: "Omar", text: "Small and clear." },
-  { name: "Lina", text: "Works with RTL." },
-  { name: "Sam", text: "Smooth and calm." },
+const updates = [
+  { name: "Ana", text: "Uploaded cover.png" },
+  { name: "Omar", text: "Commented on the pricing page" },
+  { name: "Lina", text: "Renamed the October report" },
+  { name: "Sam", text: "Invited two people" },
 ];
 </script>
 
 <template>
   <Marquee v-bind="props" class="h-64 w-full max-w-xs">
     <Card
-      v-for="review in reviews"
-      :key="review.name"
+      v-for="update in updates"
+      :key="update.name"
       class="w-full gap-1 rounded-xl border-0 bg-muted/60 p-4 shadow-none"
     >
-      <CardTitle class="text-sm">{{ review.name }}</CardTitle>
-      <CardDescription class="text-xs">{{ review.text }}</CardDescription>
+      <CardTitle class="text-sm font-medium">{{ update.name }}</CardTitle>
+      <CardDescription class="text-xs">{{ update.text }}</CardDescription>
     </Card>
   </Marquee>
 </template>

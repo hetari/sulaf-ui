@@ -26,9 +26,9 @@ const themes = [
   { label: "Tint", range: "stroke-chart-2", thumb: "border-chart-2", text: "text-chart-2" },
   {
     label: "Heat",
-    range: "stroke-destructive",
-    thumb: "border-destructive",
-    text: "text-destructive",
+    range: "stroke-chart-3",
+    thumb: "border-chart-3",
+    text: "text-chart-3",
   },
 ];
 </script>

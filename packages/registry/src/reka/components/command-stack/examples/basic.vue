@@ -20,7 +20,7 @@ const teams = ["Design", "Engineering", "Product", "Customer Success"];
 </script>
 
 <template>
-  <CommandStack v-bind="props" class="w-full max-w-md rounded-2xl border shadow-lg">
+  <CommandStack v-bind="props" class="w-full max-w-md rounded-2xl border">
     <CommandStackBreadcrumb />
     <CommandStackInput placeholder="What do you need?" />
     <CommandStackList>

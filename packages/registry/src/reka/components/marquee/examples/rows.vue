@@ -9,7 +9,7 @@ const props = withDefaults(defineProps<MarqueeProps>(), {
   fade: true,
 });
 
-const first = ["Design", "Build", "Ship", "Learn", "Repeat"];
+const first = ["Buttons", "Forms", "Tables", "Charts", "Dialogs"];
 const second = ["Docs", "Demos", "Tests", "Registry", "Themes"];
 </script>
 

@@ -18,7 +18,7 @@ const props = withDefaults(defineProps<ActionBarProps>(), {
 
 const titleId = useId();
 
-const files = ["Backup A", "Backup B", "Backup C"];
+const files = ["Monday backup", "Tuesday backup", "Wednesday backup"];
 const selected = ref<string[]>([]);
 // Keeps the last count while the bar fades out.
 const count = useCached(
@@ -36,7 +36,7 @@ function toggle(file: string) {
 let submitted: string[] = [];
 const { start, isPending } = useTimeoutFn(
   () => {
-    toast(`Archived ${submitted.length} backups`);
+    toast(`Archived ${submitted.length} ${submitted.length === 1 ? "backup" : "backups"}`);
     selected.value = selected.value.filter((name) => !submitted.includes(name));
   },
   1500,
@@ -54,7 +54,7 @@ function archive(event: MouseEvent) {
 
 <template>
   <div role="group" :aria-labelledby="titleId" class="flex w-full max-w-sm flex-col gap-1">
-    <p :id="titleId" class="text-sm font-medium">Backups:</p>
+    <p :id="titleId" class="text-sm font-medium">Backups</p>
     <label
       v-for="file in files"
       :key="file"

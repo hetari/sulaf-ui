@@ -47,14 +47,16 @@ function copyNames() {
   toast("Names copied");
 }
 
+const counted = () => `${selected.value.length} ${selected.value.length === 1 ? "user" : "users"}`;
+
 function exportUsers() {
-  toast(`Exported ${selected.value.length} users`);
+  toast(`Exported ${counted()}`);
 }
 </script>
 
 <template>
   <div role="group" :aria-labelledby="titleId" class="flex w-full max-w-md flex-col gap-2">
-    <p :id="titleId" class="text-sm font-medium">Users:</p>
+    <p :id="titleId" class="text-sm font-medium">Users</p>
     <Table>
       <TableHeader>
         <TableRow>

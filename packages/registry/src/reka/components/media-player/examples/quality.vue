@@ -18,7 +18,7 @@ import { Button } from "@sulaf/ui/components/ui/button";
     <MediaPlayerLoading />
     <MediaPlayerError />
 
-    <!-- Live: the readout follows the player while you pick a level or the stream adapts. -->
+    <!-- The readout updates when you pick a level or the stream adapts. -->
     <MediaPlayerConsumer v-slot="{ player }">
       <div
         class="bg-background/75 absolute start-3 top-3 z-10 flex items-center gap-2 rounded-2xl p-1.5 text-xs backdrop-blur-md"

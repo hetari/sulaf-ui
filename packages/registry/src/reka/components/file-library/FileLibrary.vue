@@ -67,7 +67,7 @@ function onDragStart(event: DragEvent, entry: FileLibraryEntry) {
       </Button>
     </div>
     <p v-if="!library.files.value.length" class="text-xs text-muted-foreground">
-      <slot name="empty">Files you add show here.</slot>
+      <slot name="empty">Files you add show here</slot>
     </p>
     <TransitionGroup
       tag="ul"

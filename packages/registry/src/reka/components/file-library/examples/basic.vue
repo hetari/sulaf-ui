@@ -38,7 +38,7 @@ async function upload(file: File, { signal, onProgress }: FileUploadHandlerOptio
           browse
         </FileUploadTrigger>
       </p>
-      <p class="text-xs text-muted-foreground">Saved files are not uploaded again.</p>
+      <p class="text-xs text-muted-foreground">Saved files are not uploaded again</p>
     </FileUploadDropzone>
     <FileUploadPanel>
       <FileUploadList v-slot="{ items }">

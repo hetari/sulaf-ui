@@ -13,9 +13,9 @@ const props = withDefaults(defineProps<StackProps>(), {
 
 const expanded = ref(false);
 const items = [
-  { title: "Notification 1", body: "Your deployment was successful" },
-  { title: "Notification 2", body: "New message from John Doe" },
-  { title: "Notification 3", body: "Update available for your app" },
+  { title: "Deployment finished", body: "web-app is live in production" },
+  { title: "New comment", body: "Lina replied on the pricing draft" },
+  { title: "Update available", body: "Version 2.4.1 is ready to install" },
 ];
 </script>
 

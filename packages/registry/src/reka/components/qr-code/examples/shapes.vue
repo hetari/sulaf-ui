@@ -26,7 +26,9 @@ watch(
     </QrCode>
     <Tabs v-model="shape">
       <TabsList aria-label="Shape">
-        <TabsTrigger v-for="item in shapes" :key="item" :value="item">{{ item }}</TabsTrigger>
+        <TabsTrigger v-for="item in shapes" :key="item" :value="item" class="capitalize">
+          {{ item }}
+        </TabsTrigger>
       </TabsList>
     </Tabs>
   </div>

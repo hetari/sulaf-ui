@@ -13,7 +13,7 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
   <Primitive
     v-bind="forwarded"
     data-slot="tour-footer"
-    :class="cn('flex flex-col-reverse gap-1.5 sm:flex-row sm:justify-end', props.class)"
+    :class="cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', props.class)"
   >
     <slot />
   </Primitive>

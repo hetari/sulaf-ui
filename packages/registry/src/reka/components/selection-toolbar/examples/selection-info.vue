@@ -18,7 +18,7 @@ const words = () => text.value.split(" ").filter(Boolean).length;
     <p class="leading-relaxed text-muted-foreground">
       Select text to see how many words and characters you picked.
     </p>
-    <p class="text-xs tabular-nums">{{ words() }} words, {{ text.length }} characters</p>
+    <p class="text-xs tabular-nums">Words: {{ words() }}, characters: {{ text.length }}</p>
     <SelectionToolbar v-bind="props" @selection-change="text = $event">
       <SelectionToolbarItem command="copy" aria-label="Copy"><Copy /></SelectionToolbarItem>
     </SelectionToolbar>

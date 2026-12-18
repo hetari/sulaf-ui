@@ -46,7 +46,7 @@ provideSortableItemContext({ isDragging, disabled: toRef(props, "disabled"), han
         !disableAnimation &&
           'motion-safe:transition-[opacity,box-shadow] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
         !handleElement &&
-          'focus-visible:ring-ring/50 cursor-grab outline-none focus-visible:ring-[3px] data-dragging:cursor-grabbing',
+          'focus-visible:ring-ring/50 cursor-grab outline-none focus-visible:ring-3 data-dragging:cursor-grabbing',
         props.class,
       )
     "

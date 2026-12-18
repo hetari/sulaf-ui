@@ -131,7 +131,7 @@ Shows the error of one field of the row. It renders nothing when there is no err
 | :------ | :----------------- | :------------------- |
 | `field` | `"key" \| "value"` | The field to report. |
 
-A key is an error when it is empty and its value is not, when it repeats another key, or when `validateKey` returns a message.
+A key has an error when it is empty and its value is not, when it repeats another key, or when `validateKey` returns a message.
 
 ### Helpers
 

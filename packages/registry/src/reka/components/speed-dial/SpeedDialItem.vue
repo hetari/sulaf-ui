@@ -34,7 +34,7 @@ const motionFrom: Record<SpeedDialSide, string> = {
     :data-side="root.side"
     :class="
       cn(
-        'flex items-center gap-1.5 data-[state=closed]:invisible data-[state=closed]:scale-90 data-[state=closed]:opacity-0',
+        'flex items-center gap-2 data-[state=closed]:invisible data-[state=closed]:scale-90 data-[state=closed]:opacity-0',
         motionFrom[root.side],
         // Open: the closest action first. Closed: the farthest action first, with half the stagger.
         !root.disableAnimation && [

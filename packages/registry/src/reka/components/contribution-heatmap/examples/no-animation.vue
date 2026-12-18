@@ -44,7 +44,7 @@ const startDate = daysAgo(51 * 7);
     :disable-animation="props.disableAnimation"
   >
     <HeatmapHeader>
-      <span class="text-sm font-semibold">Contribution activity</span>
+      <span class="text-sm font-medium">Contribution activity</span>
     </HeatmapHeader>
 
     <HeatmapContent>

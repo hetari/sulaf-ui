@@ -13,13 +13,13 @@ const results = computed(() =>
 
 <template>
   <Listbox v-bind="props" class="max-w-xs">
-    <ListboxFilter v-model="search" placeholder="Search country..." aria-label="Search country" />
+    <ListboxFilter v-model="search" placeholder="Search country" aria-label="Search country" />
     <ListboxContent>
       <ListboxItem v-for="country in results" :key="country" :value="country">
         {{ country }}
       </ListboxItem>
       <p v-if="!results.length" class="text-muted-foreground p-2 text-center text-xs">
-        No country found.
+        No country found
       </p>
     </ListboxContent>
   </Listbox>

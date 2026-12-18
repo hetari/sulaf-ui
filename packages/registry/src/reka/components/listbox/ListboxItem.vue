@@ -27,7 +27,7 @@ const { disableAnimation } = useListboxContext();
   >
     <slot />
     <!-- Always mounted, so the mark can leave, and a row that a filter brings back does not replay it.
-         The tick is drawn the way a pen writes it, also in RTL. It leaves faster. -->
+         The tick is revealed left to right, as it is written, also in RTL. It leaves faster. -->
     <ListboxItemIndicator
       force-mount
       data-slot="listbox-item-indicator"

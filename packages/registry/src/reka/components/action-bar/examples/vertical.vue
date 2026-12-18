@@ -31,14 +31,17 @@ function toggle(file: string) {
     : [...selected.value, file];
 }
 
+const counted = () =>
+  `${selected.value.length} ${selected.value.length === 1 ? "video" : "videos"}`;
+
 function notify(action: string) {
-  toast(`${action} ${selected.value.length} videos`);
+  toast(`${action} ${counted()}`);
 }
 </script>
 
 <template>
   <div role="group" :aria-labelledby="titleId" class="flex w-full max-w-sm flex-col gap-1">
-    <p :id="titleId" class="text-sm font-medium">Videos:</p>
+    <p :id="titleId" class="text-sm font-medium">Videos</p>
     <label
       v-for="file in files"
       :key="file"

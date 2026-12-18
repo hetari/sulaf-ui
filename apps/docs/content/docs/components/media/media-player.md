@@ -45,7 +45,7 @@ Video.js ships several skins. `variant` gives the player the same three looks. S
 | Variant   | Look                                                                        |
 | :-------- | :-------------------------------------------------------------------------- |
 | `default` | A floating frosted bar, like the Video.js default skin.                     |
-| `neutral` | A flat bar along the bottom edge, on a soft fade. Easy to brand.            |
+| `neutral` | A flat bar along the bottom edge, on a soft fade.                           |
 | `minimal` | A bare progress bar with a few controls. Pair it with `MediaPlayerBigPlay`. |
 
 ::component-preview
@@ -224,7 +224,7 @@ The buttons are built on top of [Button](https://www.shadcn-vue.com/docs/compone
 | `MediaPlayerPip`        | Picture in picture. It shows only where the browser and the source support it.    |
 | `MediaPlayerFullscreen` | Turns fullscreen on and off.                                                      |
 | `MediaPlayerHotkey`     | Binds a key to an action. See Keyboard shortcuts.                                 |
-| `MediaPlayerConsumer`   | Gives the player to its slot, to build anything. See Do anything with Video.js.   |
+| `MediaPlayerConsumer`   | Gives the player to its slot, for your own UI. See Use Video.js directly.         |
 
 The buttons take `label` for the name and tooltip, and `disabled`. Every control takes `class`.
 
@@ -370,7 +370,7 @@ replay: true
 
 ## Guides
 
-Each guide matches a [Video.js guide](https://videojs.org/docs/framework/html/llms.txt). The player in each demo shows its state live, so you see a change the moment it happens, and playback keeps going.
+Each guide matches a [Video.js guide](https://videojs.org/docs/framework/html/llms.txt).
 
 ### Quality
 
@@ -437,9 +437,9 @@ replay: true
 
 Named actions: `togglePaused`, `toggleMuted`, `toggleFullscreen`, `toggleSubtitles`, `togglePictureInPicture`, `seekStep`, `volumeStep`, `seekToPercent`, `speedUp` and `speedDown`.
 
-### Do anything with Video.js
+### Use Video.js directly
 
-Every Video.js feature is open to you. `MediaPlayerConsumer` gives the player to its slot, and `injectMediaPlayerContext` does the same in a script. The player has live refs (`paused`, `currentTime`, `volume`, `playbackRate`, `textTracks`, `renditions` and more), the whole `state`, and the Video.js `store`. `player.run` calls any [store action](https://videojs.org/docs/framework/html/reference/api/player-store) and ignores a rejected `play()`.
+`MediaPlayerConsumer` gives the player to its slot, and `injectMediaPlayerContext` does the same in a script. The player has live refs (`paused`, `currentTime`, `volume`, `playbackRate`, `textTracks`, `renditions` and more), the whole `state`, and the Video.js `store`. `player.run` calls any [store action](https://videojs.org/docs/framework/html/reference/api/player-store) and ignores a rejected `play()`.
 
 ```vue
 <MediaPlayerConsumer v-slot="{ player }">

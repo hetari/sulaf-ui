@@ -17,6 +17,6 @@ watchEffect(() => (rating.value = props.defaultValue));
 <template>
   <div class="flex flex-col items-center gap-2">
     <Rating v-bind="props" v-model="rating" />
-    <p class="text-sm text-muted-foreground">Value: {{ rating }}</p>
+    <p class="text-sm text-muted-foreground tabular-nums">Value: {{ rating }}</p>
   </div>
 </template>

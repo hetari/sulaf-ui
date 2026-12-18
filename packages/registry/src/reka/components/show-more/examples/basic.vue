@@ -25,7 +25,7 @@ const rootProps = reactiveOmit(props, "variant", "size");
         <ShowMoreContent class="text-sm leading-6 text-muted-foreground">
           <p>
             Sulaf is a registry of Vue components that you copy into your project. The code is yours
-            after you install it, so you can change the styles, the markup and the behaviour. Each
+            after you install it, so you can change the styles, the markup and the behavior. Each
             item builds on Reka UI and shadcn-vue, and uses the colors of your theme.
           </p>
         </ShowMoreContent>

@@ -58,7 +58,7 @@ const username = refDebounced(
           class="size-10 rounded-full"
         />
         <div class="flex flex-col">
-          <span class="text-sm font-semibold">
+          <span class="text-sm font-medium">
             GitHub activity of {{ githubProfile?.name || username }}
           </span>
           <span class="text-xs text-muted-foreground">

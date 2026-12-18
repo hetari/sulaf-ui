@@ -39,26 +39,28 @@ function copyName(file: string) {
   return name;
 }
 
+const counted = () => `${selected.value.length} ${selected.value.length === 1 ? "file" : "files"}`;
+
 function duplicate() {
   files.value = files.value.flatMap((file) =>
     selected.value.includes(file) ? [file, copyName(file)] : [file],
   );
-  toast(`Duplicated ${selected.value.length} files`);
+  toast(`Duplicated ${counted()}`);
 }
 
 function archive() {
-  toast(`Archived ${selected.value.length} files`);
+  toast(`Archived ${counted()}`);
 }
 
 function remove() {
   files.value = files.value.filter((file) => !selected.value.includes(file));
-  toast(`Deleted ${selected.value.length} files`);
+  toast(`Deleted ${counted()}`);
 }
 </script>
 
 <template>
   <div role="group" :aria-labelledby="titleId" class="flex w-full max-w-sm flex-col gap-1">
-    <p :id="titleId" class="text-sm font-medium">Files:</p>
+    <p :id="titleId" class="text-sm font-medium">Files</p>
     <label
       v-for="file in files"
       :key="file"

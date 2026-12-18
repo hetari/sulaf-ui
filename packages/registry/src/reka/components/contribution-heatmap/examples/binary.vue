@@ -55,7 +55,7 @@ const data = Object.fromEntries(
     :thresholds="[0, 1]"
   >
     <HeatmapHeader>
-      <span class="text-sm font-semibold">{{ props.title }}</span>
+      <span class="text-sm font-medium">{{ props.title }}</span>
     </HeatmapHeader>
 
     <HeatmapContent>

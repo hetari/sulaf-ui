@@ -70,7 +70,7 @@ const thresholds = computed(() => [0, 1, props.medium, props.high, props.veryHig
     :thresholds="thresholds"
   >
     <HeatmapHeader>
-      <span class="text-sm font-semibold">{{ props.title }}</span>
+      <span class="text-sm font-medium">{{ props.title }}</span>
     </HeatmapHeader>
 
     <HeatmapContent>

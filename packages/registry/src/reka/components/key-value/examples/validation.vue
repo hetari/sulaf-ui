@@ -12,7 +12,10 @@ const props = withDefaults(defineProps<KeyValueProps>(), {
   validateValue: (value: string) => (value.length > 40 ? "Keep it under 40 characters" : undefined),
 });
 
-const pairs = ref([createKeyValuePair("api_key", "abc"), createKeyValuePair("API_KEY", "abc")]);
+const pairs = ref([
+  createKeyValuePair("log level", "debug"),
+  createKeyValuePair("API_REGION", "eu-west-1"),
+]);
 </script>
 
 <template>
