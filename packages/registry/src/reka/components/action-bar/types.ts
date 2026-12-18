@@ -46,6 +46,8 @@ export interface ActionBarGroupProps extends PrimitiveProps {
 }
 
 export interface ActionBarItemProps extends ToolbarButtonProps {
+  /** Skips the item in keyboard movement. */
+  disabled?: ToolbarButtonProps["disabled"];
   /** Style of the button. */
   variant?: ButtonVariants["variant"];
   /** Size of the button. */
@@ -59,6 +61,8 @@ export type ActionBarItemEmits = {
 };
 
 export interface ActionBarCloseProps extends ToolbarButtonProps {
+  /** Turns the button off. */
+  disabled?: ToolbarButtonProps["disabled"];
   /** Style of the button. */
   variant?: ButtonVariants["variant"];
   /** Size of the button. */

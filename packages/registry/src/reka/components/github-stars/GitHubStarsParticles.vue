@@ -16,6 +16,10 @@ const props = withDefaults(defineProps<GitHubStarsParticlesProps>(), {
   particlesHoldDelay: 0.05,
   particlesDelay: 0,
 });
+defineSlots<{
+  /** The element the dots burst around. */
+  default?: () => unknown;
+}>();
 
 const { isComplete, animated, starColor } = useGitHubStarsContext();
 

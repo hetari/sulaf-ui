@@ -12,6 +12,11 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
 
 const context = useTimePickerContext();
 
+defineSlots<{
+  /** Text of the label. */
+  default?: () => any;
+}>();
+
 // The field has no single input, so a click on the label focuses the first part instead.
 function onClick(event: MouseEvent) {
   if (context.disabled || context.readonly) return;

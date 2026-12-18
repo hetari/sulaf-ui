@@ -42,36 +42,16 @@ import { MaskInput } from "@/components/mask-input";
 
 ## API Reference
 
+::api-reference{item="reka/mask-input"}
+::
+
+## Notes
+
 ### MaskInput
 
 Built on top of [Input](https://www.shadcn-vue.com/docs/components/input).
 
 It also takes every attribute of an `<input>`, such as `name`.
-
-| Prop              | Type                            | Default      | Description                                                          |
-| :---------------- | :------------------------------ | :----------- | :------------------------------------------------------------------- |
-| `modelValue`      | `string`                        | —            | The masked text. Use `v-model`.                                      |
-| `defaultValue`    | `string`                        | —            | The start value when you do not use `v-model`.                       |
-| `mask`            | `MaskPatternKey \| MaskPattern` | —            | A preset name, or your own pattern.                                  |
-| `maskPlaceholder` | `string`                        | —            | A hint such as `(___) ___-____`. It shows while the input has focus. |
-| `currency`        | `string`                        | `"USD"`      | Currency code for the `currency` preset.                             |
-| `locale`          | `string`                        | `"en-US"`    | Number format for the `currency` preset.                             |
-| `validationMode`  | `ValidationMode`                | `"onChange"` | When the `validate` event fires.                                     |
-| `invalid`         | `boolean`                       | `false`      | Marks the input as invalid.                                          |
-| `withoutMask`     | `boolean`                       | `false`      | Turns the mask off.                                                  |
-| `placeholder`     | `string`                        | —            | Placeholder when the input has no focus.                             |
-| `inputmode`       | `string`                        | —            | Keyboard type. Each preset sets a default.                           |
-| `min`, `max`      | `number \| string`              | `0`, `100`   | Range for the `percentage` preset.                                   |
-| `maxlength`       | `number`                        | —            | Longest text. A pattern with `#` sets it from the pattern.           |
-| `disabled`        | `boolean`                       | `false`      | Blocks editing.                                                      |
-| `readonly`        | `boolean`                       | `false`      | Shows the value and blocks editing.                                  |
-| `required`        | `boolean`                       | `false`      | Marks the input as required in a form.                               |
-
-| Event               | Payload                              | Description                                          |
-| :------------------ | :----------------------------------- | :--------------------------------------------------- |
-| `update:modelValue` | `masked: string`                     | The text changed.                                    |
-| `valueChange`       | `masked: string, unmasked: string`   | The text changed. `unmasked` has no mask characters. |
-| `validate`          | `isValid: boolean, unmasked: string` | The value was checked. `validationMode` picks when.  |
 
 A form sends the masked text. Use `valueChange` for the unmasked text.
 
@@ -128,23 +108,6 @@ Pass an object as `mask`.
 | `pattern`   | `string`                                             | Each `#` is one character of the value. Every other character is the mask. |
 | `transform` | `(value: string, opts?: TransformOptions) => string` | Turns the text into the unmasked value. The default keeps digits.          |
 | `validate`  | `(value: string, opts?: ValidateOptions) => boolean` | Checks the unmasked value.                                                 |
-
-#### Exported types
-
-| Name               | Shape                                | Description                     |
-| :----------------- | :----------------------------------- | :------------------------------ |
-| `MaskInputProps`   | —                                    | Props of `MaskInput`.           |
-| `MaskInputEmits`   | —                                    | Events of `MaskInput`.          |
-| `MaskPatternKey`   | `"phone" \| "ssn" \| …`              | Names of the presets.           |
-| `MaskPattern`      | `{ pattern, transform?, validate? }` | A custom pattern.               |
-| `ValidationMode`   | `"onChange" \| "onBlur" \| …`        | When `validate` fires.          |
-| `TransformOptions` | `{ currency?, locale? }`             | Second argument of `transform`. |
-| `ValidateOptions`  | `{ min?, max? }`                     | Second argument of `validate`.  |
-
-### Package exports
-
-::package-exports{item="reka/mask-input"}
-::
 
 ## Examples
 

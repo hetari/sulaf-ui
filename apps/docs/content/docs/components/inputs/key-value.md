@@ -64,27 +64,14 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/key-value"}
+::
+
+## Notes
+
 ### KeyValue
 
 The root. Bind the pairs with `v-model`. Each pair is `{ id, key, value }`. Use `createKeyValuePair(key, value)` to make one.
-
-| Prop                 | Type                 | Default | Description                                                             |
-| :------------------- | :------------------- | :------ | :---------------------------------------------------------------------- |
-| `modelValue`         | `KeyValuePair[]`     | `[]`    | The pairs. Use `v-model`.                                               |
-| `maxItems`           | `number`             | —       | Most pairs in the list. The add button stops at this number.            |
-| `minItems`           | `number`             | `0`     | Fewest pairs in the list. The remove buttons stop at this number.       |
-| `allowDuplicateKeys` | `boolean`            | `false` | Allows two pairs with the same key.                                     |
-| `trim`               | `boolean`            | `true`  | Trims text when you leave a field and when you paste.                   |
-| `stripQuotes`        | `boolean`            | `true`  | Removes quotes around a pasted key or value.                            |
-| `validateKey`        | `KeyValueValidator`  | —       | Returns an error message for a key, or nothing if it is valid.          |
-| `validateValue`      | `KeyValueValidator`  | —       | Returns an error message for a value, or nothing if it is valid.        |
-| `disabled`           | `boolean`            | `false` | Blocks all changes.                                                     |
-| `readonly`           | `boolean`            | `false` | Shows the pairs and blocks changes.                                     |
-| `name`               | `string`             | —       | Name sent with the form. The value is a JSON array of `{ key, value }`. |
-| `form`               | `string`             | —       | Id of the form that owns the hidden input.                              |
-| `disableAnimation`   | `boolean`            | `false` | Turns all animation off. Reduced motion is followed even when `false`.  |
-| `as`                 | `AsTag \| Component` | `"div"` | Element or component to render.                                         |
-| `asChild`            | `boolean`            | `false` | Merges the root into its child.                                         |
 
 | Data Attribute    | Value                            |
 | :---------------- | :------------------------------- |
@@ -100,10 +87,6 @@ Holds the rows. Its slot gives `pairs`, so you can loop over them. With `asChild
 
 One row. Pass the `pair` it shows, and give it the pair `id` as `key`. Put the inputs, the remove button and the errors inside it.
 
-| Prop   | Type           | Description          |
-| :----- | :------------- | :------------------- |
-| `pair` | `KeyValuePair` | The pair of the row. |
-
 | Data Attribute   | Value                              |
 | :--------------- | :--------------------------------- |
 | `[data-invalid]` | Present when the pair has an error |
@@ -118,18 +101,9 @@ Paste `KEY=value`, `KEY: value` or tab separated lines into a key input to add o
 
 [Buttons](https://www.shadcn-vue.com/docs/components/button) that remove the pair of the row and add an empty pair. Pass your own content in the slot. After a pair is removed, focus moves to a neighbor row.
 
-| Prop      | Type               | Default                           | Description          |
-| :-------- | :----------------- | :-------------------------------- | :------------------- |
-| `variant` | `Button` `variant` | `ghost` (remove), `outline` (add) | Style of the button. |
-| `size`    | `Button` `size`    | `icon-sm` (remove), `sm` (add)    | Size of the button.  |
-
 ### KeyValueError
 
 Shows the error of one field of the row. It renders nothing when there is no error. The message is the default slot.
-
-| Prop    | Type               | Description          |
-| :------ | :----------------- | :------------------- |
-| `field` | `"key" \| "value"` | The field to report. |
 
 A key has an error when it is empty and its value is not, when it repeats another key, or when `validateKey` returns a message.
 
@@ -139,25 +113,6 @@ A key has an error when it is empty and its value is not, when it repeats anothe
 | :---------------------------------------- | :-------------------------------------------------------------------------------------------------- |
 | `createKeyValuePair(key?, value?)`        | Makes a pair with a new `id`.                                                                       |
 | `parsePairs(text, { trim, stripQuotes })` | Reads pasted text into `{ key, value }` objects. Use it to import pairs from a file or a text area. |
-
-#### Exported types
-
-| Name                  | Shape                                        | Description                                  |
-| :-------------------- | :------------------------------------------- | :------------------------------------------- |
-| `KeyValuePair`        | `{ id: string; key: string; value: string }` | One pair.                                    |
-| `KeyValueErrors`      | `{ key?: string; value?: string }`           | The errors of one pair.                      |
-| `KeyValueValidator`   | `(text, pair) => string \| undefined`        | Checks a key or a value.                     |
-| `KeyValueProps`       | —                                            | Props of `KeyValue`.                         |
-| `KeyValueListProps`   | —                                            | Props of `KeyValueList`.                     |
-| `KeyValueItemProps`   | —                                            | Props of `KeyValueItem`.                     |
-| `KeyValueInputProps`  | —                                            | Props of both input parts.                   |
-| `KeyValueButtonProps` | —                                            | Props of `KeyValueRemove` and `KeyValueAdd`. |
-| `KeyValueErrorProps`  | —                                            | Props of `KeyValueError`.                    |
-
-### Package exports
-
-::package-exports{item="reka/key-value"}
-::
 
 ## Accessibility
 

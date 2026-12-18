@@ -60,32 +60,12 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/listbox"}
+::
+
+## Notes
+
 ### Listbox
-
-| Prop                | Type                          | Default      | Description                                                   |
-| :------------------ | :---------------------------- | :----------- | :------------------------------------------------------------ |
-| `modelValue`        | `T \| T[]`                    | —            | The selected value, or values with `multiple`. Use `v-model`. |
-| `defaultValue`      | `T \| T[]`                    | —            | The start value when you do not use `v-model`.                |
-| `multiple`          | `boolean`                     | `false`      | Allows more than one selected item.                           |
-| `selectionBehavior` | `"toggle" \| "replace"`       | `"toggle"`   | `replace` selects only the item you pick.                     |
-| `orientation`       | `"vertical" \| "horizontal"`  | `"vertical"` | Sets which arrow keys move the highlight.                     |
-| `highlightOnHover`  | `boolean`                     | `false`      | Highlights the item under the pointer.                        |
-| `loop`              | `boolean`                     | `false`      | Moves from the last item back to the first, and the reverse.  |
-| `by`                | `string \| (a, b) => boolean` | —            | Compares object values.                                       |
-| `disabled`          | `boolean`                     | `false`      | Blocks all selection.                                         |
-| `name`              | `string`                      | —            | Name sent with the form.                                      |
-| `required`          | `boolean`                     | `false`      | Marks the list as required in a form.                         |
-| `dir`               | `"ltr" \| "rtl"`              | —            | Text direction. Reka `ConfigProvider` sets the default.       |
-| `as`                | `AsTag \| Component`          | `"div"`      | Element or component to render.                               |
-| `asChild`           | `boolean`                     | `false`      | Merges the root into its child.                               |
-| `disableAnimation`  | `boolean`                     | `false`      | Turns all animation off. Reduced motion is always obeyed.     |
-
-| Event               | Payload                       | Description                   |
-| :------------------ | :---------------------------- | :---------------------------- |
-| `update:modelValue` | `T \| T[]`                    | The selection changed.        |
-| `highlight`         | `{ ref, value } \| undefined` | The highlighted item changed. |
-| `entryFocus`        | `Event`                       | Focus moved into the list.    |
-| `leave`             | `Event`                       | The pointer left the list.    |
 
 | Data Attribute    | Value                 |
 | :---------------- | :-------------------- |
@@ -115,15 +95,6 @@ Group related items under a label.
 
 ### ListboxItem
 
-| Prop       | Type      | Description                |
-| :--------- | :-------- | :------------------------- |
-| `value`    | `T`       | The value of the item.     |
-| `disabled` | `boolean` | Blocks selecting the item. |
-
-| Event    | Payload | Description               |
-| :------- | :------ | :------------------------ |
-| `select` | `Event` | The user picked the item. |
-
 The item shows a check mark when it is selected.
 
 | Data Attribute       | Value                      |
@@ -131,25 +102,6 @@ The item shows a check mark when it is selected.
 | `[data-state]`       | `"checked" \| "unchecked"` |
 | `[data-highlighted]` | Present when highlighted   |
 | `[data-disabled]`    | Present when disabled      |
-
-#### Exported types
-
-| Name                     | Shape | Description                   |
-| :----------------------- | :---- | :---------------------------- |
-| `ListboxProps`           | —     | Props of `Listbox`.           |
-| `ListboxEmits`           | —     | Events of `Listbox`.          |
-| `ListboxContentProps`    | —     | Props of `ListboxContent`.    |
-| `ListboxFilterProps`     | —     | Props of `ListboxFilter`.     |
-| `ListboxFilterEmits`     | —     | Events of `ListboxFilter`.    |
-| `ListboxGroupProps`      | —     | Props of `ListboxGroup`.      |
-| `ListboxGroupLabelProps` | —     | Props of `ListboxGroupLabel`. |
-| `ListboxItemProps`       | —     | Props of `ListboxItem`.       |
-| `ListboxItemEmits`       | —     | Events of `ListboxItem`.      |
-
-### Package exports
-
-::package-exports{item="reka/listbox"}
-::
 
 ## Accessibility
 

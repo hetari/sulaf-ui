@@ -64,6 +64,11 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/action-bar"}
+::
+
+## Notes
+
 ### ActionBar
 
 The bar stays hidden until it is open. Bind `open` to your selection, and clear the selection on `update:open`:
@@ -71,26 +76,6 @@ The bar stays hidden until it is open. Bind `open` to your selection, and clear 
 ```vue
 <ActionBar :open="selected.length > 0" @update:open="selected = []">
 ```
-
-| Prop               | Type                             | Default        | Description                                                            |
-| :----------------- | :------------------------------- | :------------- | :--------------------------------------------------------------------- |
-| `open`             | `boolean`                        | —              | Shows the bar. Use `v-model:open`.                                     |
-| `side`             | `"top" \| "bottom"`              | `"bottom"`     | Edge of the viewport.                                                  |
-| `align`            | `"start" \| "center" \| "end"`   | `"center"`     | Position along that edge.                                              |
-| `sideOffset`       | `number`                         | `16`           | Gap to the edge, in pixels.                                            |
-| `alignOffset`      | `number`                         | `16`           | Gap from the start or end. Not used with `center`.                     |
-| `orientation`      | `"horizontal" \| "vertical"`     | `"horizontal"` | Direction of the items and arrow keys.                                 |
-| `loop`             | `boolean`                        | `true`         | Wraps arrow key focus from the last item to the first.                 |
-| `dir`              | `"ltr" \| "rtl"`                 | —              | Reading direction. Reka `ConfigProvider` sets the default.             |
-| `to`               | `string \| HTMLElement`          | `"body"`       | Portal target. Else `ConfigProvider` `teleportTo` sets it.             |
-| `disablePortal`    | `boolean`                        | `false`        | Renders the bar where you write it.                                    |
-| `disableAnimation` | `boolean`                        | `false`        | Turns all animation off. Reduced motion is followed even when `false`. |
-| `as`, `asChild`    | `string \| Component`, `boolean` | `"div"`        | Changes the element.                                                   |
-
-| Event           | Payload         | Description                                       |
-| :-------------- | :-------------- | :------------------------------------------------ |
-| `update:open`   | `boolean`       | An item, the close button, or `Escape` closed it. |
-| `escapeKeyDown` | `KeyboardEvent` | Call `preventDefault()` to keep the bar open.     |
 
 The toolbar is named "Actions". Set `aria-label` to change the name.
 
@@ -117,17 +102,6 @@ Groups related items. `as` and `asChild` change the element.
 
 A [Button](https://www.shadcn-vue.com/docs/components/button) that you move to with the arrow keys. It closes the bar after it runs.
 
-| Prop            | Type                             | Default       | Description                          |
-| :-------------- | :------------------------------- | :------------ | :----------------------------------- |
-| `variant`       | `Button` `variant`               | `"secondary"` | Style of the button.                 |
-| `size`          | `Button` `size`                  | `"sm"`        | Size of the button.                  |
-| `disabled`      | `boolean`                        | `false`       | Skips the item in keyboard movement. |
-| `as`, `asChild` | `string \| Component`, `boolean` | `"button"`    | Changes the element.                 |
-
-| Event    | Payload      | Description                                                  |
-| :------- | :----------- | :----------------------------------------------------------- |
-| `select` | `MouseEvent` | The user ran the item. Call `preventDefault()` to stay open. |
-
 | Data Attribute       | Value                        |
 | :------------------- | :--------------------------- |
 | `[data-orientation]` | `"horizontal" \| "vertical"` |
@@ -136,13 +110,6 @@ A [Button](https://www.shadcn-vue.com/docs/components/button) that you move to w
 ### ActionBarClose
 
 A [Button](https://www.shadcn-vue.com/docs/components/button) that closes the bar. It shows an X icon and is named "Close". Use the slot to change the icon.
-
-| Prop            | Type                             | Default     | Description           |
-| :-------------- | :------------------------------- | :---------- | :-------------------- |
-| `variant`       | `Button` `variant`               | `"ghost"`   | Style of the button.  |
-| `size`          | `Button` `size`                  | `"icon-xs"` | Size of the button.   |
-| `disabled`      | `boolean`                        | `false`     | Turns the button off. |
-| `as`, `asChild` | `string \| Component`, `boolean` | `"button"`  | Changes the element.  |
 
 | Data Attribute       | Value                        |
 | :------------------- | :--------------------------- |
@@ -160,27 +127,6 @@ A line between parts. It turns with `orientation`. Inside `ActionBarSelection`, 
 ### useActionBar
 
 Call it in a component inside `ActionBar`. It returns `orientation` as a ref, and `close()`.
-
-#### Exported types
-
-| Name                      | Shape                          | Description                    |
-| :------------------------ | :----------------------------- | :----------------------------- |
-| `ActionBarAlign`          | `"start" \| "center" \| "end"` | Value of `align`.              |
-| `ActionBarCloseProps`     | —                              | Props of `ActionBarClose`.     |
-| `ActionBarContext`        | `{ orientation, close }`       | Result of `useActionBar`.      |
-| `ActionBarEmits`          | —                              | Events of `ActionBar`.         |
-| `ActionBarGroupProps`     | —                              | Props of `ActionBarGroup`.     |
-| `ActionBarItemEmits`      | —                              | Events of `ActionBarItem`.     |
-| `ActionBarItemProps`      | —                              | Props of `ActionBarItem`.      |
-| `ActionBarProps`          | —                              | Props of `ActionBar`.          |
-| `ActionBarSelectionProps` | —                              | Props of `ActionBarSelection`. |
-| `ActionBarSeparatorProps` | —                              | Props of `ActionBarSeparator`. |
-| `ActionBarSide`           | `"top" \| "bottom"`            | Value of `side`.               |
-
-### Package exports
-
-::package-exports{item="reka/action-bar"}
-::
 
 ## Examples
 

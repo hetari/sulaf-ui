@@ -76,30 +76,16 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/contribution-heatmap"}
+::
+
+## Notes
+
 ### Heatmap
 
 Built on top of [Card](https://www.shadcn-vue.com/docs/components/card) and [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
 
 The root. It builds the days and shares them with its parts.
-
-| Prop               | Type                     | Default                                          | Description                                                                    |
-| :----------------- | :----------------------- | :----------------------------------------------- | :----------------------------------------------------------------------------- |
-| `data`             | `Record<string, number>` | `{}`                                             | Count for each date (`YYYY-MM-DD`).                                            |
-| `githubUsername`   | `string`                 | —                                                | GitHub user to get contributions for. It replaces `data`.                      |
-| `startDate`        | `Date`                   | 1 January, or one year ago with `githubUsername` | First day. The grid starts on the Sunday of that week.                         |
-| `endDate`          | `Date`                   | 31 December, or today with `githubUsername`      | Last day.                                                                      |
-| `thresholds`       | `number[]`               | `[0, 1, 3, 5, 7]`                                | Smallest count of each level, from level 0. Use ascending numbers.             |
-| `palette`          | `string[]`               | `bg-muted`, then `bg-primary` in four steps      | One class for each level. Extra levels use the last class.                     |
-| `disableAnimation` | `boolean`                | `false`                                          | Turns all animation off. Reduced motion is followed even when this is `false`. |
-| `class`            | `string`                 | —                                                | Classes on the card.                                                           |
-
-| Emit         | Payload           | Description                                      |
-| :----------- | :---------------- | :----------------------------------------------- |
-| `click:cell` | `HeatmapCellProp` | A day was clicked, or selected with Enter/Space. |
-
-| Slot      | Props                                  |
-| :-------- | :------------------------------------- |
-| `default` | `githubProfile: GitHubProfile \| null` |
 
 ### HeatmapHeader, HeatmapContent, HeatmapFooter
 
@@ -114,29 +100,11 @@ The header, the body, and the footer of the [Card](https://www.shadcn-vue.com/do
 
 `HeatmapMain` places the month names, the weekday names, and the grid. These parts take `class`, `as`, and `asChild`.
 
-| Prop      | Part              | Type      | Default | Description                                  |
-| :-------- | :---------------- | :-------- | :------ | :------------------------------------------- |
-| `showAll` | `HeatmapWeekdays` | `boolean` | `false` | Shows every weekday, not only Mon, Wed, Fri. |
-
 The `default` slot of `HeatmapGrid` gives `cells` and `cellGrid` (cells as `[row][col]`).
 
 ### HeatmapCell
 
 One day, with a [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
-
-| Prop    | Type              | Description          |
-| :------ | :---------------- | :------------------- |
-| `cell`  | `HeatmapCellProp` | The day to show.     |
-| `class` | `string`          | Classes on the cell. |
-
-| Emit    | Payload           | Description                       |
-| :------ | :---------------- | :-------------------------------- |
-| `click` | `HeatmapCellProp` | The cell was clicked or selected. |
-
-| Slot      | Props                   | Description             |
-| :-------- | :---------------------- | :---------------------- |
-| `default` | `cell: HeatmapCellProp` | Content of the cell.    |
-| `tooltip` | `cell: HeatmapCellProp` | Content of the tooltip. |
 
 | Data Attribute | Value                        |
 | :------------- | :--------------------------- |
@@ -151,35 +119,6 @@ One day, with a [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
 Built on top of [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
 
 A swatch for each level. It takes `class`, `as`, and `asChild`.
-
-| Prop    | Type     | Default | Description                                   |
-| :------ | :------- | :------ | :-------------------------------------------- |
-| `label` | `string` | —       | Text at the start. It hides on small screens. |
-
-| Slot      | Description                           |
-| :-------- | :------------------------------------ |
-| `before`  | Before the swatches. Default: "Less". |
-| `after`   | After the swatches. Default: "More".  |
-| `default` | At the end of the legend.             |
-
-#### Exported types
-
-| Name                     | Shape                                                                       | Description                     |
-| :----------------------- | :-------------------------------------------------------------------------- | :------------------------------ |
-| `HeatmapProps`           | Root props                                                                  | See **Heatmap**.                |
-| `HeatmapMotionProps`     | `{ disableAnimation? }`                                                     | See **Heatmap**.                |
-| `HeatmapEmits`           | `{ "click:cell" }`                                                          | Root events.                    |
-| `HeatmapCellProp`        | `{ key, row, col, date, dateLabel, weekdayLabel, contributions, level }`    | One day.                        |
-| `HeatmapCellProps`       | `{ cell }`                                                                  | See **HeatmapCell**.            |
-| `HeatmapLegendProps`     | `{ label? }`                                                                | See **HeatmapLegend**.          |
-| `HeatmapWeekdaysProps`   | `{ showAll? }`                                                              | See **HeatmapWeekdays**.        |
-| `HeatmapPartProps`       | `{ as?, asChild?, class? }`                                                 | Props of the one-element parts. |
-| `HeatmapDataRootContext` | `{ cells, totalContributions, isLoading, isError, thresholds, palette, … }` | State shared by the parts.      |
-
-### Package exports
-
-::package-exports{item="reka/contribution-heatmap"}
-::
 
 ## Examples
 

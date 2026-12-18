@@ -42,8 +42,10 @@ export type CommandStackPageProps = {
   selectionMode?: CommandStackSelectionMode;
 };
 
-export type CommandStackItemProps = ListboxItemProps &
+export type CommandStackItemProps = Omit<ListboxItemProps, "value"> &
   WithClass & {
+    /** Identifies the item. On a page with `selectionMode`, it is the checked value. */
+    value: ListboxItemProps["value"];
     /** Page to open when the item is selected. */
     page?: string;
     /** Extra words the search matches. They are not shown. */

@@ -40,7 +40,7 @@ export interface FloatingPanelProps extends Omit<DialogRootProps, "modal"> {
   size?: FloatingPanelSize;
   /** Start size. */
   defaultSize?: FloatingPanelSize;
-  /** Use with `v-model:stage`. */
+  /** Normal, minimized or maximized. Use `v-model:stage`. */
   stage?: FloatingPanelStage;
   /** Start stage. */
   defaultStage?: FloatingPanelStage;
@@ -50,7 +50,7 @@ export interface FloatingPanelProps extends Omit<DialogRootProps, "modal"> {
   maxSize?: FloatingPanelSize;
   /** Lets the header move the panel. */
   draggable?: boolean;
-  /** Shows the resize handles. */
+  /** Shows the resize handles, and lets a double click on the header maximize. */
   resizable?: boolean;
   /** Lets part of the panel leave the viewport. */
   allowOverflow?: boolean;

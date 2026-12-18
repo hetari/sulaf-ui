@@ -17,6 +17,7 @@ import type { SortableProps, UniqueIdentifier } from "./types";
 
 const props = withDefaults(defineProps<SortableProps<T>>(), { orientation: "vertical" });
 const emits = defineEmits<DragDropProviderEmits>();
+/** The items. Use `v-model`. */
 const model = defineModel<T[]>({ default: () => [] });
 
 const forwarded = useForwardPropsEmits(

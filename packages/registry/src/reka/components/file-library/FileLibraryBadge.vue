@@ -4,9 +4,16 @@ import type { HTMLAttributes } from "vue";
 
 import { injectFileUploadItemContext } from "../file-upload";
 
-const props = withDefaults(defineProps<{ label?: string; class?: HTMLAttributes["class"] }>(), {
-  label: "From saved files",
-});
+const props = withDefaults(
+  defineProps<{
+    /** The accessible name. */
+    label?: string;
+    class?: HTMLAttributes["class"];
+  }>(),
+  {
+    label: "From saved files",
+  },
+);
 
 const { state } = injectFileUploadItemContext();
 </script>

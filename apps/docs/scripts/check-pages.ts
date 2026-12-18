@@ -7,7 +7,7 @@
  * - a category with no items has a `soon: true` page (`pnpm docs:sync` adds it);
  * - a family folder sits in a category, has an `index.md` overview and two or more item pages;
  * - every `/docs/...` link in a page goes to a page that exists;
- * - prop tables match the source of the item, and every part and Sulaf prop is named on the page;
+ * - the API of an item comes from `::api-reference`, never from a table written by hand;
  * - every item stylesheet is imported by the docs stylesheet, so its demos render.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";

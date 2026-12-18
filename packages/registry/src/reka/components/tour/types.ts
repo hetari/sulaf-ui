@@ -31,7 +31,7 @@ export type TourProps = {
   defaultOpen?: boolean;
   /** Index of the current step. Use `v-model:value`. */
   value?: number;
-  /** Index of the step at start. */
+  /** Index of the step at start. The tour goes back to it on close. */
   defaultValue?: number;
   /** Blocks the page and keeps focus in the step. */
   modal?: boolean;
@@ -58,7 +58,9 @@ export type TourProps = {
 };
 
 export type TourEmits = PopoverContentEmits & {
+  /** The tour opened or closed. */
   "update:open": [open: boolean];
+  /** The current step changed. */
   "update:value": [value: number];
   /** The user finished the last step. */
   complete: [];

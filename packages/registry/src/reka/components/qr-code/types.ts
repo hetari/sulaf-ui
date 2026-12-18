@@ -10,7 +10,7 @@ export type QrCodeLevel = "L" | "M" | "Q" | "H";
 export type QrCodeFormat = "png" | "svg";
 
 export type QrCodeProps = PrimitiveProps & {
-  /** Text or URL to encode. */
+  /** Text or URL to encode. Nothing is drawn when it is empty. */
   value: string;
   /** Shape of the modules. The corner squares follow it. */
   shape?: QrCodeShape;

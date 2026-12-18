@@ -9,6 +9,14 @@ import type { HeatmapLegendProps, HeatmapPartProps } from "./types";
 import { getPaletteColor, getTooltipMotion } from "./utils";
 
 const props = defineProps<HeatmapPartProps & HeatmapLegendProps>();
+defineSlots<{
+  /** Before the swatches. Default: "Less". */
+  before?: () => unknown;
+  /** After the swatches. Default: "More". */
+  after?: () => unknown;
+  /** At the end of the legend. */
+  default?: () => unknown;
+}>();
 const forwarded = reactiveOmit(props, "class", "label");
 
 const { thresholds, palette, disableAnimation } = injectHeatmapContext();

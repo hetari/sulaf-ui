@@ -49,7 +49,7 @@ export type AngleSliderTrackProps = { class?: HTMLAttributes["class"] };
 export type AngleSliderRangeProps = { class?: HTMLAttributes["class"] };
 
 export type AngleSliderThumbProps = PrimitiveProps & {
-  /** Position of the thumb's value in `modelValue`. */
+  /** Position of the thumb's value. Set it when you have several thumbs. */
   index?: number;
   class?: HTMLAttributes["class"];
 };

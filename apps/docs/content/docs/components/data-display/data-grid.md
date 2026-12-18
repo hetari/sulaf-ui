@@ -173,6 +173,38 @@ const grid = useDataGrid({ data, columns, getRowId: (person) => person.id });
 
 ## API Reference
 
+::api-reference{item="reka/data-grid"}
+::
+
+::api-reference{item="reka/data-grid-select-column"}
+::
+
+::api-reference{item="reka/data-grid-actions-column"}
+::
+
+::api-reference{item="reka/data-grid-sort-menu"}
+::
+
+::api-reference{item="reka/data-grid-filter-menu"}
+::
+
+::api-reference{item="reka/data-grid-row-height-menu"}
+::
+
+::api-reference{item="reka/data-grid-view-menu"}
+::
+
+::api-reference{item="reka/data-grid-keyboard-shortcuts"}
+::
+
+::api-reference{item="reka/data-grid-skeleton"}
+::
+
+::api-reference{item="reka/data-grid-rule-menu"}
+::
+
+## Notes
+
 ### useDataGrid
 
 Call it in `setup`. It owns the edits, the history and the [TanStack table](https://tanstack.com/table/latest/docs/framework/vue/vue-table).
@@ -319,13 +351,6 @@ onBeforeUnmount(() => save());
 
 The grid itself. `aria-label` and other attributes go to the element with the `grid` role. The label is `Data grid` if you set none.
 
-| Prop               | Type               | Default | Description                                                                    |
-| :----------------- | :----------------- | :------ | :----------------------------------------------------------------------------- |
-| `grid`             | `DataGridInstance` | —       | What `useDataGrid` returns.                                                    |
-| `height`           | `number`           | `600`   | Largest height in px. The grid is shorter when it has few rows.                |
-| `stretchColumns`   | `boolean`          | `false` | Widens the columns to fill the grid.                                           |
-| `disableAnimation` | `boolean`          | `false` | Turns all animation off. Reduced motion is followed even when this is `false`. |
-
 The `empty` slot shows when there are no rows. The `add-row` slot is the text of the button that adds a row.
 
 With a pointer, people can do this:
@@ -378,15 +403,6 @@ A column with a menu button in each row. It takes `actions` and any column optio
 
 `DataGridSortMenu` sorts by more than one column, and the first sort counts most. `DataGridFilterMenu` shows only the rows that match every filter, and its rules follow the `variant` of each column. `DataGridViewMenu` shows and hides columns. Set `enableHiding: false` on a column to leave it out.
 
-| Prop               | Type                                     | Default    | Description                                                                    |
-| :----------------- | :--------------------------------------- | :--------- | :----------------------------------------------------------------------------- |
-| `grid`             | `DataGridInstance`                       | —          | What `useDataGrid` returns.                                                    |
-| `align`            | `"start" \| "center" \| "end"`           | `"end"`    | Alignment with the button.                                                     |
-| `side`             | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Side of the button.                                                            |
-| `sideOffset`       | `number`                                 | `4`        | Space to the button in px.                                                     |
-| `disabled`         | `boolean`                                | `false`    | Blocks the menu.                                                               |
-| `disableAnimation` | `boolean`                                | `false`    | Turns all animation off. Reduced motion is followed even when this is `false`. |
-
 The default slot replaces the button.
 
 The filter rules depend on the `variant`. A filter with no value yet keeps all rows.
@@ -404,25 +420,9 @@ The filter rules depend on the `variant`. A filter with no value yet keeps all r
 
 Sets the row height. Taller rows show more lines of text.
 
-| Prop               | Type                                         | Default    | Description                                                                    |
-| :----------------- | :------------------------------------------- | :--------- | :----------------------------------------------------------------------------- |
-| `grid`             | `DataGridInstance`                           | —          | What `useDataGrid` returns.                                                    |
-| `labels`           | `Partial<Record<DataGridRowHeight, string>>` | English    | Names of the heights.                                                          |
-| `align`            | `"start" \| "center" \| "end"`               | `"end"`    | Alignment with the button.                                                     |
-| `side`             | `"top" \| "right" \| "bottom" \| "left"`     | `"bottom"` | Side of the button.                                                            |
-| `sideOffset`       | `number`                                     | `0`        | Space to the button in px.                                                     |
-| `disabled`         | `boolean`                                    | `false`    | Blocks the menu.                                                               |
-| `disableAnimation` | `boolean`                                    | `false`    | Turns all animation off. Reduced motion is followed even when this is `false`. |
-
 ### DataGridKeyboardShortcuts
 
 A dialog that lists only the keys that work now. Use it once on a page, because it listens for `Ctrl` + `/`.
-
-| Prop               | Type               | Default | Description                                                                    |
-| :----------------- | :----------------- | :------ | :----------------------------------------------------------------------------- |
-| `grid`             | `DataGridInstance` | —       | What `useDataGrid` returns.                                                    |
-| `open`             | `boolean`          | `false` | Opens the dialog. Use `v-model:open`.                                          |
-| `disableAnimation` | `boolean`          | `false` | Turns all animation off. Reduced motion is followed even when this is `false`. |
 
 The default slot replaces the button.
 
@@ -447,28 +447,13 @@ import {
 </template>
 ```
 
-| Prop    | Type     | Default          | Description              |
-| :------ | :------- | :--------------- | :----------------------- |
-| `label` | `string` | `"Loading rows"` | What screen readers say. |
-
 ### DataGridSkeletonToolbar
 
 Bars for the buttons above the grid.
 
-| Prop               | Type      | Default | Description                                                            |
-| :----------------- | :-------- | :------ | :--------------------------------------------------------------------- |
-| `actionCount`      | `number`  | `4`     | Number of buttons.                                                     |
-| `disableAnimation` | `boolean` | `false` | Stops the pulse. Reduced motion is followed even when this is `false`. |
-
 ### DataGridSkeletonGrid
 
 Bars for the cells.
-
-| Prop               | Type      | Default | Description                                                            |
-| :----------------- | :-------- | :------ | :--------------------------------------------------------------------- |
-| `rowCount`         | `number`  | `8`     | Number of rows.                                                        |
-| `columnCount`      | `number`  | `5`     | Number of columns.                                                     |
-| `disableAnimation` | `boolean` | `false` | Stops the pulse. Reduced motion is followed even when this is `false`. |
 
 ### DataGridRuleMenu
 
@@ -493,74 +478,7 @@ import { DataGridRuleMenu } from "@/components/data-grid-rule-menu";
 </template>
 ```
 
-| Prop               | Type                                     | Default    | Description                                                                          |
-| :----------------- | :--------------------------------------- | :--------- | :----------------------------------------------------------------------------------- |
-| `modelValue`       | `TRule[]`                                | —          | The rules, in order. Use `v-model`.                                                  |
-| `columns`          | `DataGridColumn[]`                       | —          | The columns that can have a rule.                                                    |
-| `createRule`       | `(column, previous?) => TRule`           | —          | Returns a rule for a column. `previous` is there when the user picks another column. |
-| `label`            | `string`                                 | —          | Text of the button.                                                                  |
-| `title`            | `string`                                 | —          | Text above the rules.                                                                |
-| `emptyTitle`       | `string`                                 | —          | Text when there are no rules.                                                        |
-| `addLabel`         | `string`                                 | `"Add"`    | Text of the button that adds a rule.                                                 |
-| `align`            | `"start" \| "center" \| "end"`           | `"end"`    | Alignment with the button.                                                           |
-| `side`             | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Side of the button.                                                                  |
-| `sideOffset`       | `number`                                 | `4`        | Space to the button in px.                                                           |
-| `disabled`         | `boolean`                                | `false`    | Blocks the menu.                                                                     |
-| `disableAnimation` | `boolean`                                | `false`    | Turns all animation off. Reduced motion is followed even when this is `false`.       |
-
 The `rule` slot holds the controls of one rule, and gives `rule`, `column` and `update`. The `icon` slot is the icon of the button, and the default slot replaces the button.
-
-### Exported types
-
-| Name                             | Shape                                                       | Description                                                        |
-| :------------------------------- | :---------------------------------------------------------- | :----------------------------------------------------------------- |
-| `DataGridBaseProps`              | `DataGridStyleProps & { grid }`                             | Props of the grid and its menus.                                   |
-| `DataGridCellChange`             | `{ rowId, columnId, previousValue, newValue }`              | One change in `onDataChange`.                                      |
-| `DataGridCellPartProps`          | `{ cell }`                                                  | Props of a part that draws one cell.                               |
-| `DataGridCellPosition`           | `{ rowId, columnId }`                                       | A place in the grid.                                               |
-| `DataGridCellProps`              | `{ cell, rowIndex, columnIndex, class? }`                   | Props of `DataGridCell`.                                           |
-| `DataGridCellUpdate`             | `{ rowId, columnId, value }`                                | One change for `updateCells`.                                      |
-| `DataGridChangeDetails`          | `{ reason, changes, addedRows, removedRows }`               | The second argument of `onDataChange`.                             |
-| `DataGridChangeReason`           | A union of strings                                          | Why the rows changed.                                              |
-| `DataGridColumn`                 | A TanStack `Column`                                         | A column at run time.                                              |
-| `DataGridColumnDef`              | A TanStack `ColumnDef`                                      | A column that you define.                                          |
-| `DataGridColumnHeaderProps`      | `{ header, class? }`                                        | Props of `DataGridColumnHeader`.                                   |
-| `DataGridColumnMeta`             | See [Column meta](#column-meta)                             | The `meta` of a column.                                            |
-| `DataGridContext`                | `{ grid, animated, disableAnimation, ... }`                 | What `useDataGridContext` returns.                                 |
-| `DataGridCreateRowDetails`       | `{ reason, afterRowId? }`                                   | The argument of `createRow`.                                       |
-| `DataGridEditorEmits`            | `commit: [value, move?]`, `cancel: []`                      | Events of your own editor.                                         |
-| `DataGridEditorProps`            | `{ cell, value, text? }`                                    | Props of your own editor. `text` is the key that started the edit. |
-| `DataGridFeatures`               | `typeof dataGridFeatures`                                   | The TanStack features of the grid.                                 |
-| `DataGridFile`                   | `{ id, name, size, type, url? }`                            | One file of a `file` cell.                                         |
-| `DataGridFilterOperator`         | A union of strings                                          | A filter rule, such as `contains`.                                 |
-| `DataGridFilterValue`            | `{ operator, value?, endValue? }`                           | The value of one column filter.                                    |
-| `DataGridInstance`               | See [useDataGrid](#usedatagrid)                             | What `useDataGrid` returns.                                        |
-| `DataGridMenuProps`              | `DataGridBaseProps & { align, side, sideOffset, disabled }` | Props that the menus share.                                        |
-| `DataGridMessages`               | `typeof defaultMessages`                                    | The screen reader text.                                            |
-| `DataGridMove`                   | `"up" \| "down" \| "next" \| "previous"`                    | Where to go after an edit.                                         |
-| `DataGridOption`                 | `{ label, value, icon? }`                                   | One choice.                                                        |
-| `DataGridProps`                  | See [DataGrid](#datagrid)                                   | Props of `DataGrid`.                                               |
-| `DataGridRowHeight`              | `"short" \| "medium" \| "tall" \| "extra-tall"`             | The row height.                                                    |
-| `DataGridSearchState`            | `{ open, query, matches, index, next, previous }`           | The search of the grid.                                            |
-| `DataGridStyleProps`             | `{ class?, disableAnimation? }`                             | Props that all visual parts share.                                 |
-| `DataGridTable`                  | A TanStack `Table`                                          | The type of `grid.table`.                                          |
-| `DataGridTableCell`              | A TanStack `Cell`                                           | The `cell` of a cell part.                                         |
-| `DataGridTableHeader`            | A TanStack `Header`                                         | The `header` of a column header.                                   |
-| `DataGridVariant`                | A union of strings                                          | See [Variants](#variants).                                         |
-| `UseDataGridOptions`             | See [useDataGrid](#usedatagrid)                             | Options of `useDataGrid`.                                          |
-| `DataGridAction`                 | `{ label, onSelect, variant?, disabled?, separator? }`      | One action. `separator` draws a line above it.                     |
-| `DataGridActionContext`          | `{ row, rowId, grid }`                                      | What `actions` gets.                                               |
-| `GetDataGridActions`             | —                                                           | The type of `actions`.                                             |
-| `DataGridSortMenuProps`          | —                                                           | Props of `DataGridSortMenu`.                                       |
-| `DataGridFilterMenuProps`        | —                                                           | Props of `DataGridFilterMenu`.                                     |
-| `DataGridRowHeightMenuProps`     | —                                                           | Props of `DataGridRowHeightMenu`.                                  |
-| `DataGridViewMenuProps`          | —                                                           | Props of `DataGridViewMenu`.                                       |
-| `DataGridKeyboardShortcutsProps` | —                                                           | Props of `DataGridKeyboardShortcuts`.                              |
-| `DataGridSkeletonGridProps`      | —                                                           | Props of `DataGridSkeletonGrid`.                                   |
-| `DataGridSkeletonProps`          | —                                                           | Props of `DataGridSkeleton`.                                       |
-| `DataGridSkeletonToolbarProps`   | —                                                           | Props of `DataGridSkeletonToolbar`.                                |
-| `DataGridRule`                   | `{ id: string }`                                            | The least that a rule holds.                                       |
-| `DataGridRuleMenuProps`          | —                                                           | Props of `DataGridRuleMenu`.                                       |
 
 ### Helpers
 
@@ -579,38 +497,6 @@ The `rule` slot holds the controls of one rule, and gives `rule`, `column` and `
 | `popupMotion(disableAnimation)`        | The motion classes of the menus and dialogs, for your own popups.   |
 | `DataGridCell`, `DataGridColumnHeader` | The cell and header parts that `DataGrid` renders.                  |
 | `DataGridVariantIcon`                  | The icon of a variant.                                              |
-
-### Package exports
-
-::package-exports{item="reka/data-grid"}
-::
-
-::package-exports{item="reka/data-grid-select-column"}
-::
-
-::package-exports{item="reka/data-grid-actions-column"}
-::
-
-::package-exports{item="reka/data-grid-sort-menu"}
-::
-
-::package-exports{item="reka/data-grid-filter-menu"}
-::
-
-::package-exports{item="reka/data-grid-row-height-menu"}
-::
-
-::package-exports{item="reka/data-grid-view-menu"}
-::
-
-::package-exports{item="reka/data-grid-keyboard-shortcuts"}
-::
-
-::package-exports{item="reka/data-grid-skeleton"}
-::
-
-::package-exports{item="reka/data-grid-rule-menu"}
-::
 
 ## Accessibility
 

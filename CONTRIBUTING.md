@@ -180,7 +180,7 @@ components/
 - Every category in `categories.ts` has a folder. An empty one holds only an `index.md` with `soon: true`, which the sidebar shows as "Coming soon". `pnpm docs:sync` writes it. Remove `soon` when its first item lands.
 - Categories collapse in the sidebar. They start closed, and the category of the open page always opens.
 - Links to other pages use their full path, such as `/docs/components/inputs/mask-input`. A page that moves keeps its old flat URL as a redirect.
-- `::api-reference{item="<id>"}` writes the whole API of an item from its source, and `::package-exports{item="<id>"}` only the import list. Tables written by hand are fine too: the check compares them with the source.
+- `::api-reference{item="<id>"}` writes the whole API of an item from its source, and `::package-exports{item="<id>"}` only the import list. Every page needs `::api-reference`, and the check fails on a prop, event, slot, model or exposed table written by hand. Put descriptions in comments on the declaration.
 - An item stylesheet is `@import`ed in `apps/docs/app/assets/css/main.css`.
 
 `pnpm --filter @sulaf/docs check` enforces these rules. To add a category or a section, edit `categories.ts` and run `pnpm docs:sync`. Add one together with its first item, not before. There is no section for blocks yet: the first block adds `blocks: { title: "Blocks", types: ["registry:block"], categories: { forms: "Forms" } }`. The sync only adds files; it never changes or deletes one.

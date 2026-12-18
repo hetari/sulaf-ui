@@ -31,7 +31,7 @@ export interface BorderBeamProps extends Pick<PrimitiveProps, "as"> {
   color?: BorderBeamColor;
   /** Position of the first comet color, in percent of the turn. A higher value makes a longer comet. Spectrum ignores it. */
   length?: number;
-  /** Furthest comet stop (%) along the arc; defaults to `length + 6` per extra color. */
+  /** Position of the last comet color, in percent. Used with two or more colors. Defaults to `length + 6` per extra color, up to 100. */
   lengthEnd?: number;
   /** @preview min=1 max=5 */
   /** Ring thickness in pixels. */
@@ -46,7 +46,7 @@ export interface BorderBeamProps extends Pick<PrimitiveProps, "as"> {
   showOnTouch?: boolean;
   /** Gradient layout. If you omit it, three or more colors use spectrum, and fewer use comet. */
   colorMode?: BorderBeamColorMode;
-  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  /** Turns all animation off: the beam stands still, and the ring shows without a fade. Reduced motion is followed even when this is `false`. */
   disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 }

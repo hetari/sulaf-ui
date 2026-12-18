@@ -28,6 +28,7 @@ export interface StackProps extends PrimitiveProps {
 }
 
 export type StackEmits = {
+  /** The open state changed. */
   "update:expanded": [expanded: boolean];
 };
 

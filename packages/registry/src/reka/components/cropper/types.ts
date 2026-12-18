@@ -46,15 +46,21 @@ export type CropperOptions = {
   crop?: Rect;
   /** Crop area at start and after a reset. */
   initialCrop?: Rect;
+  /** Smallest crop area. */
   minWidth?: number;
+  /** Smallest crop area. */
   minHeight?: number;
+  /** Largest crop area. */
   maxWidth?: number;
+  /** Largest crop area. */
   maxHeight?: number;
   /** Controlled zoom. Use with `v-model:zoom`. */
   zoom?: number;
   /** Zoom at start. */
   defaultZoom?: number;
+  /** Zoom limits. */
   minZoom?: number;
+  /** Zoom limits. */
   maxZoom?: number;
   /** Zoom change for one step of the mouse wheel. */
   zoomStep?: number;

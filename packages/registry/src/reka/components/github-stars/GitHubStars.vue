@@ -10,6 +10,10 @@ const props = withDefaults(defineProps<GitHubStarsProps>(), {
   delay: 0,
   as: "div",
 });
+defineSlots<{
+  /** The parts, or your own layout. */
+  default?: () => unknown;
+}>();
 const forwarded = useForwardProps(
   reactiveOmit(props, "class", "username", "repo", "value", "delay", "disableAnimation"),
 );

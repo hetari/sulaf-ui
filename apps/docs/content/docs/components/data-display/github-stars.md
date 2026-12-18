@@ -132,40 +132,23 @@ replay: true
 
 ## API Reference
 
+::api-reference{item="reka/github-stars"}
+::
+
+## Notes
+
 ### GitHubStars
 
 The root. It shares the count with the parts inside it, and sets `aria-busy` while the count loads. If a fetch fails, the last count stays.
-
-| Prop               | Type      | Default | Description                                                                                       |
-| :----------------- | :-------- | :------ | :------------------------------------------------------------------------------------------------ |
-| `username`         | `string`  | —       | GitHub owner to fetch from.                                                                       |
-| `repo`             | `string`  | —       | Repository to fetch.                                                                              |
-| `value`            | `number`  | —       | Fixed star count. No fetch.                                                                       |
-| `delay`            | `number`  | `0`     | Seconds to wait before the count starts. A fetch always waits at least 0.5 s for input to settle. |
-| `disableAnimation` | `boolean` | `false` | Turns all animation off. Reduced motion is followed even when this is `false`.                    |
-| `as`               | `string`  | `"div"` | Element or component to render.                                                                   |
-| `asChild`          | `boolean` | `false` | Render the single child as the root.                                                              |
-| `class`            | `string`  | —       | Classes on the root.                                                                              |
-
-#### Slots
-
-| Slot      | Description                    |
-| :-------- | :----------------------------- |
-| `default` | The parts, or your own layout. |
 
 ### GitHubStarsNumber
 
 Counts from 0 to the star count with `NumberFlow`, in GitHub style (`3.2k`).
 
-| Prop      | Type                   | Default                                             | Description                  |
-| :-------- | :--------------------- | :-------------------------------------------------- | :--------------------------- |
-| `format`  | `Format`               | `{ notation: "compact", maximumFractionDigits: 1 }` | `Intl.NumberFormat` options. |
-| `locales` | `Intl.LocalesArgument` | `"en"`                                              | `Intl.NumberFormat` locales. |
-
 A screen reader hears the count, then "GitHub stars".
 
 ::callout{type="info" title="All NumberFlow props work here"}
-`GitHubStarsNumber` passes its attributes to [NumberFlow](https://number-flow.barvian.me/vue). It sets `value` for you, and changes the defaults of `format` and `locales` as the table shows. All other defaults come from NumberFlow.
+`GitHubStarsNumber` passes its attributes to [NumberFlow](https://number-flow.barvian.me/vue). It sets `value` for you, and changes the defaults of `format` and `locales`. All other defaults come from NumberFlow.
 
 To style it, use `class` with `::part(suffix)`, or the `--number-flow-mask-height` and `--number-flow-mask-width` variables. NumberFlow does not support scientific notation, non-Latin digits, or right-to-left locales.
 ::
@@ -174,51 +157,17 @@ To style it, use `class` with `::part(suffix)`, or the `--number-flow-mask-heigh
 
 A gray star that fills with color as the count goes up, then pops when the count ends. After that it stays full, also when the count changes.
 
-| Prop    | Type              | Default | Description                                                                                    |
-| :------ | :---------------- | :------ | :--------------------------------------------------------------------------------------------- |
-| `color` | `string \| Color` | —       | Color of the filled star: a CSS color string or a Reka UI `Color`. Omit to use the text color. |
-| `size`  | `number`          | `18`    | Width and height in px. You can also size it with `class`.                                     |
-| `class` | `string`          | —       | Classes for the icon.                                                                          |
-
 The star is hidden from screen readers, so keep the number or a text label near it.
 
 ### GitHubStarsParticles
 
 A burst of dots around its content, usually `GitHubStarsIcon`. The burst starts when the count ends. The dots use the `color` of the icon. If the icon has no `color`, they use the text color of this wrapper.
 
-| Prop                 | Type              | Default | Description                                                    |
-| :------------------- | :---------------- | :------ | :------------------------------------------------------------- |
-| `particlesColor`     | `string \| Color` | —       | Color of the particles. Omit to match the star.                |
-| `particlesSize`      | `number`          | `4`     | Particle diameter in px.                                       |
-| `particlesCount`     | `number`          | `6`     | Number of particles.                                           |
-| `particlesRadius`    | `number`          | `30`    | Travel radius in px.                                           |
-| `particlesSpread`    | `number`          | `360`   | Arc spread in degrees.                                         |
-| `particlesDuration`  | `number`          | `0.8`   | Seconds each particle flies.                                   |
-| `particlesHoldDelay` | `number`          | `0.05`  | Seconds between particles.                                     |
-| `particlesDelay`     | `number`          | `0`     | Seconds before the burst. The particles are hidden until then. |
-| `class`              | `string`          | —       | Classes for the wrapper.                                       |
-
 The dots are hidden from screen readers and do not block clicks. There is no burst with `disableAnimation`, or if the user asks for reduced motion. The count and the star then show their final state at once.
-
-#### Slots
-
-| Slot      | Description                        |
-| :-------- | :--------------------------------- |
-| `default` | The element the dots burst around. |
 
 ### GitHubStarsLogo
 
 The GitHub mark, named "GitHub" for screen readers. It has no props. Set its size and color with `class`, such as `class="size-4"`.
-
-#### Exported types
-
-| Name                        | Shape | Description                                |
-| :-------------------------- | :---- | :----------------------------------------- |
-| `GitHubStarsProps`          | —     | See **GitHubStars** table.                 |
-| `GitHubStarsNumberProps`    | —     | See **GitHubStarsNumber** table.           |
-| `GitHubStarsIconProps`      | —     | See **GitHubStarsIcon** table.             |
-| `GitHubStarsParticlesProps` | —     | See **GitHubStarsParticles** table.        |
-| `GitHubStarsContext`        | —     | What the root shares; see the table below. |
 
 #### GitHubStarsContext
 
@@ -239,8 +188,3 @@ Injected by `GitHubStars` (`useGitHubStarsContext`).
 | :----------------------- | :------------------------------------ | :------------------- | :------------------------------------------------------------------------------------- |
 | `useGitHubStarsProvider` | `options`: `MaybeRefOrGetter<object>` | `GitHubStarsContext` | Used by `GitHubStars`. Takes `username`, `repo`, `value`, `delay`, `disableAnimation`. |
 | `useGitHubStarsContext`  | —                                     | `GitHubStarsContext` | Inject context; throws outside `GitHubStars`.                                          |
-
-### Package exports
-
-::package-exports{item="reka/github-stars"}
-::

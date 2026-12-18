@@ -16,12 +16,14 @@ import {
   clampTime,
   formatTime,
   getIs12Hour,
+  laterTime,
   localizeSegment,
   overlapsRange,
   parseTime,
   steps,
   to12Hour,
   to24Hour,
+  toRange,
   withPart,
 } from "./utils";
 
@@ -195,6 +197,29 @@ describe("TimePicker", () => {
     expect(value.value).toBe("17:15");
   });
 
+  it("keeps the time when the picked item is clicked again", async () => {
+    const value = ref("09:15");
+    render(
+      `<TimePicker v-model="value" :hour-cycle="24" default-open>
+        <TimePickerInputGroup />
+        <TimePickerContent><TimePickerHour /></TimePickerContent>
+      </TimePicker>`,
+      () => ({ value }),
+    );
+    await flushPromises();
+    document.querySelector<HTMLElement>("[role=option][data-state=checked]")?.click();
+    await flushPromises();
+    expect(value.value).toBe("09:15");
+  });
+
+  it("moves focus to the field when the time is cleared", async () => {
+    const wrapper = render(
+      `<TimePicker default-value="09:15"><TimePickerInputGroup><TimePickerClear /></TimePickerInputGroup></TimePicker>`,
+    );
+    await wrapper.get("[data-slot=time-picker-clear]").trigger("click");
+    expect(document.activeElement?.getAttribute("data-slot")).toBe("time-picker-segment");
+  });
+
   it("disables list items outside min and max", async () => {
     const wrapper = render(
       `<TimePicker default-value="10:00" :hour-cycle="24" min="09:00" max="17:00" default-open>
@@ -272,5 +297,54 @@ describe("TimePicker", () => {
     const { content, scroll } = await changeOpenList("");
     expect(content.classList).toContain("motion-reduce:[--tw-enter-scale:1]!");
     expect(scroll).toMatchObject({ behavior: "auto" });
+  });
+});
+
+describe("TimePicker with range", () => {
+  it("reads both ends and picks the later limit", () => {
+    expect(toRange({ start: "09:00", end: "" }, true)).toEqual({ start: "09:00", end: "" });
+    expect(toRange("09:00", true)).toEqual({ start: "", end: "" });
+    expect(toRange("09:00", false)).toEqual({ start: "09:00", end: "" });
+    expect(laterTime("09:00", "10:00")).toBe("10:00");
+    expect(laterTime(undefined, "")).toBeUndefined();
+  });
+
+  const range = `<TimePicker v-model="value" range :hour-cycle="24" name="hours" default-open>
+    <TimePickerInputGroup><TimePickerClear /></TimePickerInputGroup>
+    <TimePickerContent><TimePickerHour /><TimePickerHour type="end" /></TimePickerContent>
+  </TimePicker>`;
+
+  it("shows both ends and submits them", async () => {
+    const value = ref({ start: "09:00", end: "17:30" });
+    const wrapper = render(range, () => ({ value }));
+    await flushPromises();
+    const text = (type: string) => wrapper.get(`[role=group][data-type=${type}]`).text();
+    expect(text("start")).toContain("09");
+    expect(text("end")).toContain("17");
+    const input = wrapper.get("input[name=hours]").element as HTMLInputElement;
+    expect(input.value).toBe("09:00:00 - 17:30:00");
+  });
+
+  it("sets one end from its list, and stops the end at the start", async () => {
+    const value = ref({ start: "09:00", end: "17:30" });
+    render(range, () => ({ value }));
+    await flushPromises();
+    const options = [
+      ...document.querySelectorAll<HTMLElement>(
+        "[data-slot=time-picker-hour][data-type=end] [role=option]",
+      ),
+    ];
+    const option = (hour: string) => options.find((item) => item.textContent?.trim() === hour);
+    expect(option("08")?.hasAttribute("data-disabled")).toBe(true);
+    option("20")?.click();
+    await flushPromises();
+    expect(value.value).toEqual({ start: "09:00", end: "20:30" });
+  });
+
+  it("clears both ends", async () => {
+    const value = ref({ start: "09:00", end: "17:30" });
+    const wrapper = render(range, () => ({ value }));
+    await wrapper.get("[data-slot=time-picker-clear]").trigger("click");
+    expect(value.value).toEqual({ start: "", end: "" });
   });
 });

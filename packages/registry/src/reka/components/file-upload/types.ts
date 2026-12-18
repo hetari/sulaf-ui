@@ -55,7 +55,7 @@ export type FileUploadProps = PrimitiveProps & {
   maxFiles?: number;
   /** The largest size of one file, in bytes. */
   maxSize?: number;
-  /** Lets the user add more than one file. */
+  /** Allows more than one file. If false, a new file replaces the old one. */
   multiple?: boolean;
   /** Blocks changes. */
   disabled?: boolean;

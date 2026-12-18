@@ -1,41 +1,45 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import type {
+  TimePickerProps,
+  TimePickerRangeValue,
+} from "@sulaf/registry/reka/components/time-picker";
 
-const start = ref("09:00");
-const end = ref("17:30");
-
-// The end cannot be before the start.
-const invalid = computed(() => Boolean(start.value && end.value && end.value < start.value));
+const props = withDefaults(defineProps<Omit<TimePickerProps<TimePickerRangeValue>, "range">>(), {
+  modelValue: undefined,
+  open: undefined,
+  defaultValue: () => ({ start: "09:00", end: "17:30" }),
+  defaultOpen: false,
+  openOnFocus: false,
+  inputGroupClickAction: "focus",
+  allowWrap: false,
+  hourStep: 1,
+  minuteStep: 5,
+  secondStep: 1,
+  showSeconds: false,
+});
 </script>
 
 <template>
-  <div class="flex w-full max-w-md flex-col gap-3">
-    <div class="grid gap-4 sm:grid-cols-2">
-      <TimePicker v-model="start" :max="end || undefined" :minute-step="5">
-        <TimePickerLabel>Start</TimePickerLabel>
-        <TimePickerInputGroup>
-          <TimePickerTrigger />
-        </TimePickerInputGroup>
-        <TimePickerContent>
-          <TimePickerHour />
-          <TimePickerMinute />
-          <TimePickerPeriod />
-        </TimePickerContent>
-      </TimePicker>
-      <TimePicker v-model="end" :min="start || undefined" :invalid="invalid" :minute-step="5">
-        <TimePickerLabel>End</TimePickerLabel>
-        <TimePickerInputGroup>
-          <TimePickerTrigger />
-        </TimePickerInputGroup>
-        <TimePickerContent>
-          <TimePickerHour />
-          <TimePickerMinute />
-          <TimePickerPeriod />
-        </TimePickerContent>
-      </TimePicker>
-    </div>
-    <p class="text-xs text-muted-foreground">
-      Each picker uses the other as its limit, so the list disables times that do not fit.
-    </p>
+  <div class="w-80 max-w-full">
+    <TimePicker v-bind="props" range>
+      <TimePickerLabel>Opening hours</TimePickerLabel>
+      <TimePickerInputGroup>
+        <TimePickerClear />
+        <TimePickerTrigger />
+      </TimePickerInputGroup>
+      <TimePickerContent class="flex-col gap-2 sm:flex-row sm:gap-4">
+        <div v-for="type in ['start', 'end'] as const" :key="type" class="flex flex-col">
+          <p class="px-2 pt-1 text-xs text-muted-foreground">
+            {{ type === "start" ? "Start" : "End" }}
+          </p>
+          <div class="flex gap-1">
+            <TimePickerHour :type="type" class="h-44" />
+            <TimePickerMinute :type="type" class="h-44" />
+            <TimePickerSecond v-if="props.showSeconds" :type="type" class="h-44" />
+            <TimePickerPeriod :type="type" class="h-44" />
+          </div>
+        </div>
+      </TimePickerContent>
+    </TimePicker>
   </div>
 </template>

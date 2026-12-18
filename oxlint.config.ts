@@ -21,7 +21,7 @@ export default defineConfig({
     "object-shorthand": ["error", "always"],
     "no-implicit-coercion": "warn",
     "no-throw-literal": "error",
-    "no-underscore-dangle": ["warn", { allow: ["_data"] }],
+    "no-underscore-dangle": ["warn", { allow: ["_data", "_id"] }],
     "typescript/require-await": "error",
 
     // --- TypeScript ---

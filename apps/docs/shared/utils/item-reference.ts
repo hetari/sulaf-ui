@@ -1,5 +1,5 @@
 import type { ItemApi, ItemReference } from "../../../../packages/registry/scripts/agent-schema";
-import { NAME_RE, REFERENCE_RE } from "../regexp/surface";
+import { REFERENCE_RE, TABLE_RULE_RE } from "../regexp/surface";
 
 /**
  * Replaces `::api-reference` and `::package-exports` with Markdown generated from the source. The
@@ -12,69 +12,41 @@ export function expandReferences(body: string, references: Record<string, ItemRe
   });
 }
 
+/** First header cells of the tables that `::api-reference` writes from the source. */
+const GENERATED_TABLES = new Set(["Prop", "Event", "Emit", "Slot", "Model", "Exposed"]);
+
 /**
- * Where a page disagrees with the source of its items: a table row for a prop that does not exist,
- * or a part or a Sulaf prop that the page never names.
+ * API that a page writes by hand: an item with no `::api-reference`, or a table that the block
+ * would write. Such a table does not change with the source.
  */
 export function referenceProblems(
   source: string,
   items: string[],
   apis: Record<string, ItemApi>,
 ): string[] {
-  const problems: string[] = [];
-  const components = items.flatMap((item) => apis[item]?.components ?? []);
   const generated = new Set<string>(
     Array.from(source.matchAll(REFERENCE_RE))
       .filter((match) => match[1] === "api-reference")
       .map((match) => match[2]!),
   );
+  const problems = items
+    .filter((item) => {
+      const api = apis[item];
+      return api && api.components.length + api.functions.length > 0 && !generated.has(item);
+    })
+    .map((item) => `add ::api-reference{item="${item}"} under "## API Reference"`);
 
-  // Every second piece is code: inline, or in a fence.
-  const named = new Set(
-    source
-      .split("`")
-      .filter((_, index) => index % 2 === 1)
-      .flatMap((text) => text.match(NAME_RE) ?? []),
-  );
-  const written = new Set(source.match(NAME_RE));
-  for (const item of items) {
-    if (generated.has(item)) continue;
-    for (const component of apis[item]?.components ?? []) {
-      if (!written.has(component.name)) {
-        problems.push(`${component.name} is exported by "${item}" but not documented`);
-        continue;
-      }
-      for (const prop of component.props) {
-        if (prop.own && !named.has(prop.name)) {
-          problems.push(`prop "${prop.name}" of ${component.name} is not documented`);
-        }
-      }
-    }
-  }
-
-  // Prop tables sit under a heading that names one or more parts.
-  let parts: typeof components = [];
-  let inProps = false;
-  for (const line of source.split("\n")) {
-    if (line.startsWith("#")) {
-      const names = new Set(line.match(NAME_RE));
-      parts = components.filter((component) => names.has(component.name));
-    }
-    if (!line.startsWith("|")) {
-      inProps = false;
-      continue;
-    }
-    const first = line.split("|")[1]!.trim();
-    if (first === "Prop") inProps = true;
-    if (!inProps || !parts.length) continue;
-    // One row can name two props, such as `min`, `max`.
-    const props = first.split("`").filter((_, index) => index % 2 === 1);
-    for (const prop of props) {
-      const exists =
-        prop === "class" || parts.some((part) => part.props.some(({ name }) => name === prop));
-      if (!exists) {
-        problems.push(`${parts.map(({ name }) => name).join(", ")} has no prop "${prop}"`);
-      }
+  let inCode = false;
+  const lines = source.split("\n");
+  for (const [index, line] of lines.entries()) {
+    if (line.startsWith("```")) inCode = !inCode;
+    // A header is the row above the `| --- |` row.
+    if (inCode || !line.startsWith("|") || !TABLE_RULE_RE.test(lines[index + 1] ?? "")) continue;
+    const head = line.split("|")[1]!.trim();
+    if (GENERATED_TABLES.has(head)) {
+      problems.push(
+        `line ${index + 1}: delete the "${head}" table; ::api-reference writes it from the source. Put descriptions in comments on the declaration`,
+      );
     }
   }
   return problems;

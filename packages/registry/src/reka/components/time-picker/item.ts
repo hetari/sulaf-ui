@@ -3,11 +3,15 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "time-picker",
   title: "Time Picker",
-  categories: ["inputs"],
+  categories: ["date-time"],
   description:
-    "A time field with inline editing and a list to pick from. It uses a 12-hour or 24-hour cycle, based on the locale.",
+    "A time or time range field with inline editing and a list to pick from. It uses a 12-hour or 24-hour cycle, based on the locale.",
   meta: {
     docs: {
+      whenToUse: [
+        "The user types or picks a time of day.",
+        "The user sets a start and an end time: add `range`.",
+      ],
       anatomy: `<TimePicker>
   <TimePickerLabel />
   <TimePickerInputGroup>
@@ -39,10 +43,21 @@ export default defineItem({
           name: "aria-invalid",
           values: "true when `invalid` is set",
         },
+        { part: "TimePickerInputGroup", name: "data-readonly", values: "present when read only" },
         { part: "Field part", name: "data-slot", values: "time-picker-segment" },
+        {
+          part: "Range field group and lists",
+          name: "data-type",
+          values: "start | end, with `range`",
+        },
         { part: "Field part", name: "data-placeholder", values: "present when the part is empty" },
         { part: "TimePickerTrigger", name: "data-slot", values: "time-picker-trigger" },
         { part: "TimePickerTrigger", name: "data-state", values: "open | closed" },
+        {
+          part: "TimePickerTrigger",
+          name: "data-invalid",
+          values: "present when `invalid` is set",
+        },
         { part: "TimePickerClear", name: "data-slot", values: "time-picker-clear" },
         { part: "TimePickerContent", name: "data-slot", values: "time-picker-content" },
         { part: "TimePickerContent", name: "data-state", values: "open | closed" },
@@ -83,6 +98,7 @@ export default defineItem({
             description:
               "On the clock button, opens the list. In a list, picks the highlighted item.",
           },
+          { key: "Home / End", description: "In a list, moves to the first or last item." },
           { key: "Backspace / Delete", description: "In a field part, clears it." },
           { key: "Escape", description: "Closes the list and returns focus to the button." },
         ],

@@ -25,6 +25,11 @@ The CLI writes `useIsMac.ts` and `index.ts` to `use-is-mac/` in your composables
 
 ## API
 
+::api-reference{item="use-is-mac"}
+::
+
+## Notes
+
 | Name         | Returns        | Description      |
 | :----------- | :------------- | :--------------- |
 | `useIsMac()` | `Ref<boolean>` | `true` on a Mac. |
@@ -32,9 +37,4 @@ The CLI writes `useIsMac.ts` and `index.ts` to `use-is-mac/` in your composables
 - In a component, the value is `false` on the server and until the component mounts. The server and client HTML match.
 - Outside a component, the composable reads the platform immediately. In an SSR app, call it in component `setup`. A first call in a Nuxt plugin can cause a hydration mismatch.
 
-### Package exports
-
 Import the composable by name. Nuxt does not auto-import this file, because it is in a subfolder.
-
-::package-exports{item="use-is-mac"}
-::

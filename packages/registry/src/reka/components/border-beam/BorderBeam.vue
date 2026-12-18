@@ -21,6 +21,10 @@ const props = withDefaults(defineProps<BorderBeamProps>(), {
   showOnTouch: false,
   disableAnimation: false,
 });
+defineSlots<{
+  /** Main content. The ring is drawn on top of it, and only the border area shows. */
+  default?: () => unknown;
+}>();
 
 // Every frame repaints, so the turn waits while it is off screen. The margin leaves room for a glow.
 const onScreen = useElementVisibility(useTemplateRef<HTMLElement>("ring"), {

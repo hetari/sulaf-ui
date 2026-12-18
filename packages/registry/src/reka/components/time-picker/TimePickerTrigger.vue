@@ -15,6 +15,11 @@ const props = withDefaults(defineProps<TimePickerTriggerProps>(), {
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
 
 const context = useTimePickerContext();
+
+defineSlots<{
+  /** Content of the button. A clock icon by default. */
+  default?: () => any;
+}>();
 </script>
 
 <template>

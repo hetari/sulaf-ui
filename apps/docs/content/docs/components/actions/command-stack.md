@@ -73,23 +73,16 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/command-stack"}
+::
+
+## Notes
+
 ### CommandStack
 
 Built on top of [Command](https://www.shadcn-vue.com/docs/components/command).
 
 The root. It takes the same props and events, except `modelValue`, `defaultValue` and `multiple`.
-
-| Prop               | Type      | Default | Description                                              |
-| :----------------- | :-------- | :------ | :------------------------------------------------------- |
-| `showBreadcrumb`   | `boolean` | `false` | Shows `CommandStackBreadcrumb`. It is hidden by default. |
-| `highlightOnHover` | `boolean` | `true`  | Highlights an item when the pointer is over it.          |
-| `disableAnimation` | `boolean` | `false` | Turns all animation off.                                 |
-
-| Model     | Type                | Default    | Description                                                     |
-| :-------- | :------------------ | :--------- | :-------------------------------------------------------------- |
-| `v-model` | `CommandStackValue` | `{}`       | The checked items of each page, by page `value`.                |
-| `pages`   | `string[]`          | `["root"]` | The open pages. The last one is on screen. Use `v-model:pages`. |
-| `search`  | `string`            | `""`       | The search text. Use `v-model:search`. A new page clears it.    |
 
 | Data Attribute    | Value                 |
 | :---------------- | :-------------------- |
@@ -104,11 +97,6 @@ Shows the open pages as a trail. It renders only when `CommandStack` has `show-b
 Built on top of [Input Group](https://www.shadcn-vue.com/docs/components/input-group).
 
 The search input. It shows a back button on a nested page, and a search icon on the first page.
-
-| Prop          | Type                  | Default     | Description                                             |
-| :------------ | :-------------------- | :---------- | :------------------------------------------------------ |
-| `variant`     | `"default" \| "line"` | `"default"` | `default` is a boxed input. `line` has a bottom border. |
-| `placeholder` | `string`              | —           | Used when the open page has no `placeholder`.           |
 
 | Data Attribute    | Value                 |
 | :---------------- | :-------------------- |
@@ -138,13 +126,6 @@ Show it while a page loads its items. Put your own content in the slot.
 
 One page of items. Its content renders only while the page is open.
 
-| Prop            | Type                     | Description                                      |
-| :-------------- | :----------------------- | :----------------------------------------------- |
-| `value`         | `string`                 | Id of the page. The first page is `root`.        |
-| `label`         | `string`                 | Name in the breadcrumb. It is read out on open.  |
-| `placeholder`   | `string`                 | Placeholder of the input while the page is open. |
-| `selectionMode` | `"single" \| "multiple"` | Lets the items of the page be checked.           |
-
 ### CommandStackGroup, CommandStackShortcut, CommandStackSeparator
 
 Thin wrappers of the [Command](https://www.shadcn-vue.com/docs/components/command) parts of the same name. `CommandStackGroup` takes a `heading`.
@@ -160,12 +141,6 @@ Thin wrappers of the [Command](https://www.shadcn-vue.com/docs/components/comman
 Built on top of [Command](https://www.shadcn-vue.com/docs/components/command).
 
 A row of a page. It takes the props and events of a Reka `ListboxItem`.
-
-| Prop       | Type       | Description                                                                   |
-| :--------- | :--------- | :---------------------------------------------------------------------------- |
-| `page`     | `string`   | Page to open on select. The item shows an arrow.                              |
-| `keywords` | `string[]` | Extra words the search matches. They are not shown.                           |
-| `value`    | `string`   | Identifies the item. On a page with `selectionMode`, it is the checked value. |
 
 On a page with `selectionMode`, selecting an item checks it. `single` keeps one checked item. `multiple` toggles each item.
 
@@ -198,24 +173,6 @@ const { pages, activePage, search, value, pushPage, popPage, setPages, setValue 
 | `popPage`    | `() => void`                         | Goes back one page.         |
 | `setPages`   | `(pages: string[]) => void`          | Replaces the open pages.    |
 | `setValue`   | `(value: CommandStackValue) => void` | Replaces the checked items. |
-
-#### Exported types
-
-| Name                          | Shape                      | Description                        |
-| :---------------------------- | :------------------------- | :--------------------------------- |
-| `CommandStackValue`           | `Record<string, string[]>` | The checked items of each page.    |
-| `CommandStackSelectionMode`   | `"single" \| "multiple"`   | How a page checks its items.       |
-| `CommandStackPageData`        | `{ label?; placeholder? }` | Text a page registers.             |
-| `CommandStackProps`           | —                          | Props of `CommandStack`.           |
-| `CommandStackBreadcrumbProps` | —                          | Props of `CommandStackBreadcrumb`. |
-| `CommandStackInputProps`      | —                          | Props of `CommandStackInput`.      |
-| `CommandStackPageProps`       | —                          | Props of `CommandStackPage`.       |
-| `CommandStackItemProps`       | —                          | Props of `CommandStackItem`.       |
-
-### Package exports
-
-::package-exports{item="reka/command-stack"}
-::
 
 ## Accessibility
 

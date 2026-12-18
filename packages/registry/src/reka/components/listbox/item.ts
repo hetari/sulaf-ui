@@ -8,7 +8,10 @@ export default defineItem({
   meta: {
     docs: {
       whenToUse: ["The options are always visible, such as a list of channels."],
-      avoid: ["A list in a popup: use the shadcn-vue Select, or autocomplete to search it."],
+      avoid: [
+        "A list in a popup: use the shadcn-vue Select, or autocomplete to search it.",
+        "Nested data, such as folders: use tree-view.",
+      ],
       anatomy: `<Listbox>
   <ListboxFilter />
   <ListboxContent>

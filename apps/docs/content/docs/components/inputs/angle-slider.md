@@ -56,33 +56,12 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/angle-slider"}
+::
+
+## Notes
+
 ### AngleSlider
-
-| Prop                    | Type                 | Default | Description                                                                    |
-| :---------------------- | :------------------- | :------ | :----------------------------------------------------------------------------- |
-| `modelValue`            | `number[]`           | —       | Controlled values, one for each thumb. Use with `v-model`.                     |
-| `defaultValue`          | `number[]`           | `[min]` | Initial values when uncontrolled.                                              |
-| `min`                   | `number`             | `0`     | Lowest value.                                                                  |
-| `max`                   | `number`             | `100`   | Highest value.                                                                 |
-| `step`                  | `number`             | `1`     | Size of one step.                                                              |
-| `minStepsBetweenThumbs` | `number`             | `0`     | Smallest gap between two thumbs, in steps.                                     |
-| `size`                  | `number`             | `60`    | Radius of the track in pixels.                                                 |
-| `thickness`             | `number`             | `8`     | Width of the track in pixels.                                                  |
-| `startAngle`            | `number`             | `-90`   | Angle of `min` in degrees. `0` is the right side and angles grow clockwise.    |
-| `endAngle`              | `number`             | `270`   | Angle of `max` in degrees.                                                     |
-| `disabled`              | `boolean`            | `false` | Turns off pointer and keyboard input.                                          |
-| `inverted`              | `boolean`            | `false` | Runs the values the other way around the dial.                                 |
-| `dir`                   | `'ltr' \| 'rtl'`     | —       | Reading direction. Defaults to the `ConfigProvider` direction.                 |
-| `name`                  | `string`             | —       | Name of the form field. Several thumbs submit as `name[]`.                     |
-| `form`                  | `string`             | —       | Id of the form that owns the field, when the slider is outside it.             |
-| `disableAnimation`      | `boolean`            | `false` | Turns all animation off. Reduced motion is followed even when this is `false`. |
-| `as`                    | `AsTag \| Component` | `"div"` | Element or component to render.                                                |
-| `asChild`               | `boolean`            | `false` | Merges the root into its child.                                                |
-
-| Event               | Payload    | Description                             |
-| :------------------ | :--------- | :-------------------------------------- |
-| `update:modelValue` | `number[]` | The values changed.                     |
-| `valueCommit`       | `number[]` | A drag ended, or a key changed a value. |
 
 The default slot gives `modelValue`.
 
@@ -108,11 +87,6 @@ The filled arc. With one thumb it starts at `min`. With more, it goes from the f
 
 ### AngleSliderThumb
 
-| Prop    | Type                 | Default  | Description                                                         |
-| :------ | :------------------- | :------- | :------------------------------------------------------------------ |
-| `index` | `number`             | `0`      | Position of the thumb's value. Set it when you have several thumbs. |
-| `as`    | `AsTag \| Component` | `"span"` | Element or component to render.                                     |
-
 Pass `aria-label` to name the value, such as `Rotation`.
 
 | Data Attribute    | Value                 |
@@ -121,28 +95,7 @@ Pass `aria-label` to name the value, such as `Rotation`.
 
 ### AngleSliderValue
 
-| Prop   | Type                 | Default | Description                     |
-| :----- | :------------------- | :------ | :------------------------------ |
-| `unit` | `string`             | `"°"`   | Text after each value.          |
-| `as`   | `AsTag \| Component` | `"div"` | Element or component to render. |
-
 The default slot gives `modelValue`, so you can format the text.
-
-#### Exported types
-
-| Name                    | Shape | Description                  |
-| :---------------------- | :---- | :--------------------------- |
-| `AngleSliderProps`      | —     | Props of `AngleSlider`.      |
-| `AngleSliderEmits`      | —     | Events of `AngleSlider`.     |
-| `AngleSliderTrackProps` | —     | Props of `AngleSliderTrack`. |
-| `AngleSliderRangeProps` | —     | Props of `AngleSliderRange`. |
-| `AngleSliderThumbProps` | —     | Props of `AngleSliderThumb`. |
-| `AngleSliderValueProps` | —     | Props of `AngleSliderValue`. |
-
-### Package exports
-
-::package-exports{item="reka/angle-slider"}
-::
 
 ## Examples
 

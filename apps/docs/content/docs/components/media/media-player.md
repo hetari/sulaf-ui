@@ -103,29 +103,16 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/media-player"}
+::
+
+## Notes
+
 ### MediaPlayer
 
 Built on top of [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
 
 The root. It has a 16:9 ratio and the full width. Set another size with `class`. It renders the Video.js `media-container` element, so fullscreen shows the controls too.
-
-| Prop               | Type                                  | Default             | Description                                                                    |
-| :----------------- | :------------------------------------ | :------------------ | :----------------------------------------------------------------------------- |
-| `label`            | `string`                              | `"Media player"`    | Name of the player for screen readers.                                         |
-| `variant`          | `'default' \| 'neutral' \| 'minimal'` | `"default"`         | The look of the player. See Skins.                                             |
-| `hotkeys`          | `boolean`                             | `true`              | Turns the built-in keyboard shortcuts on or off.                               |
-| `disableAnimation` | `boolean`                             | `false`             | Turns all animation off. Reduced motion is followed even when this is `false`. |
-| `dir`              | `'ltr' \| 'rtl'`                      | —                   | Reading direction. Defaults to the `ConfigProvider` value.                     |
-| `as`               | `AsTag \| Component`                  | `"media-container"` | Element or component to render.                                                |
-| `asChild`          | `boolean`                             | `false`             | Merges the root into its child.                                                |
-
-| Event              | Payload                             | Description                  |
-| :----------------- | :---------------------------------- | :--------------------------- |
-| `play`             | —                                   | Playback started.            |
-| `pause`            | —                                   | Playback paused.             |
-| `ended`            | —                                   | The media reached the end.   |
-| `error`            | `{ code: number; message: string }` | The media failed to play.    |
-| `fullscreenChange` | `boolean`                           | Fullscreen turned on or off. |
 
 A click on the picture plays or pauses. A double click turns fullscreen on or off.
 
@@ -138,20 +125,6 @@ A click on the picture plays or pauses. A double click turns fullscreen on or of
 ### MediaPlayerVideo
 
 The video. It picks the engine from `src`.
-
-| Prop          | Type                                      | Default | Description                                         |
-| :------------ | :---------------------------------------- | :------ | :-------------------------------------------------- |
-| `src`         | `string`                                  | —       | A file, HLS, YouTube or Vimeo address.              |
-| `source`      | `MediaPlayerSource`                       | —       | Engine options. See Engine options.                 |
-| `kind`        | `'file' \| 'hls' \| 'youtube' \| 'vimeo'` | —       | The kind of source. Read from `src` when not set.   |
-| `poster`      | `string`                                  | —       | Image shown before playback.                        |
-| `placeholder` | `string`                                  | —       | Small image shown behind the poster while it loads. |
-| `autoplay`    | `boolean`                                 | `false` | Starts playback on its own. Browsers need `muted`.  |
-| `loop`        | `boolean`                                 | `false` | Restarts at the end.                                |
-| `muted`       | `boolean`                                 | `false` | Starts without sound.                               |
-| `preload`     | `'none' \| 'metadata' \| 'auto'`          | —       | How much to load before playback.                   |
-| `crossorigin` | `'anonymous' \| 'use-credentials'`        | —       | CORS mode. Needed for captions from another origin. |
-| `playsinline` | `boolean`                                 | `true`  | Plays inline on iOS.                                |
 
 Any other attribute, property or event of the [Video.js media element](https://videojs.org/docs/framework/html/reference/components/video) goes to the element too, such as `controlslist`, `disablepictureinpicture`, `stream-type` or `@loadedmetadata`.
 
@@ -194,12 +167,6 @@ An audio file or HLS stream with no picture. It takes `src`, `source`, `autoplay
 ### MediaPlayerControls
 
 The bar that holds the controls.
-
-| Prop       | Type                 | Default | Description                                                       |
-| :--------- | :------------------- | :------ | :---------------------------------------------------------------- |
-| `autoHide` | `boolean`            | `true`  | Hides the bar while playing, after a short time without activity. |
-| `as`       | `AsTag \| Component` | `"div"` | Element or component to render.                                   |
-| `asChild`  | `boolean`            | `false` | Merges the bar into its child.                                    |
 
 | Data Attribute   | Value                      |
 | :--------------- | :------------------------- |
@@ -271,25 +238,6 @@ const player = injectMediaPlayerContext();
   </button>
 </template>
 ```
-
-#### Exported types
-
-| Name                       | Shape | Description                                  |
-| :------------------------- | :---- | :------------------------------------------- |
-| `MediaPlayerProps`         | —     | Props of `MediaPlayer`.                      |
-| `MediaPlayerEmits`         | —     | Events of `MediaPlayer`.                     |
-| `MediaPlayerVideoProps`    | —     | Props of `MediaPlayerVideo`.                 |
-| `MediaPlayerSource`        | —     | The structured `source` with engine options. |
-| `MediaPlayerAudioProps`    | —     | Props of `MediaPlayerAudio`.                 |
-| `MediaPlayerControlsProps` | —     | Props of `MediaPlayerControls`.              |
-| `MediaPlayerSourceKind`    | —     | The kinds of source.                         |
-| `MediaPlayerStore`         | —     | The Video.js store of the player.            |
-| `MediaPlayerState`         | —     | A frozen copy of the state of the store.     |
-
-### Package exports
-
-::package-exports{item="reka/media-player"}
-::
 
 ## Examples
 
@@ -428,12 +376,6 @@ replay: true
 ---
 
 ::
-
-| Prop     | Type                                    | Description                                                        |
-| :------- | :-------------------------------------- | :----------------------------------------------------------------- |
-| `keys`   | `string`                                | The key, such as `m`, `Space`, `ArrowRight` or `Shift+Arrow…`      |
-| `action` | `MediaPlayerAction \| (player) => void` | A named action, or a function that gets the player.                |
-| `value`  | `number`                                | The step or percent for `seekStep`, `volumeStep`, `seekToPercent`. |
 
 Named actions: `togglePaused`, `toggleMuted`, `toggleFullscreen`, `toggleSubtitles`, `togglePictureInPicture`, `seekStep`, `volumeStep`, `seekToPercent`, `speedUp` and `speedDown`.
 

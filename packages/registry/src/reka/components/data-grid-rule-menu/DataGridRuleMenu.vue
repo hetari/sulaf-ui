@@ -26,6 +26,7 @@ const props = withDefaults(defineProps<DataGridRuleMenuProps<TRule>>(), {
   sideOffset: 4,
   addLabel: "Add",
 });
+/** The rules, in order. Use `v-model`. */
 const rules = defineModel<TRule[]>({ required: true });
 defineSlots<{
   /** Replaces the button. */

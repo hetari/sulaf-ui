@@ -48,20 +48,12 @@ import { Marquee } from "@/components/marquee";
 
 ## API Reference
 
-### Marquee
+::api-reference{item="reka/marquee"}
+::
 
-| Prop               | Type                         | Default        | Description                                                                                                 |
-| :----------------- | :--------------------------- | :------------- | :---------------------------------------------------------------------------------------------------------- |
-| `orientation`      | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the loop. A vertical marquee needs a height, such as `h-64`.                                   |
-| `reverse`          | `boolean`                    | `false`        | Moves the other way: right or down.                                                                         |
-| `speed`            | `number`                     | `40`           | Speed in pixels per second.                                                                                 |
-| `gap`              | `number`                     | `16`           | Space between items, in pixels.                                                                             |
-| `pauseOnHover`     | `boolean`                    | `false`        | Slows to a stop while the pointer is over the root.                                                         |
-| `paused`           | `boolean`                    | `false`        | Slows the loop to a stop.                                                                                   |
-| `fade`             | `boolean`                    | `false`        | Fades both ends.                                                                                            |
-| `disableAnimation` | `boolean`                    | `false`        | Stops the loop. Reduced motion stops it even when this is `false`.                                          |
-| `class`            | `string`                     | —              | Classes on the root element, such as width, height, and radius.                                             |
-| `as`               | `AsTag \| Component`         | `"div"`        | Element or component to render. [`as-child`](https://reka-ui.com/docs/guides/composition) is not supported. |
+## Notes
+
+### Marquee
 
 | Data Attribute             | Value                           |
 | :------------------------- | :------------------------------ |
@@ -72,24 +64,6 @@ import { Marquee } from "@/components/marquee";
 | `[data-pause-on-hover]`    | Present when `pauseOnHover`     |
 | `[data-fade]`              | Present when the ends fade      |
 | `[data-disable-animation]` | Present when animation is off   |
-
-#### Slots
-
-| Slot      | Description                                                     |
-| :-------- | :-------------------------------------------------------------- |
-| `default` | The items. Marquee repeats this slot, so keep it free of state. |
-
-#### Exported types
-
-| Name                 | Shape                        | Description                              |
-| :------------------- | :--------------------------- | :--------------------------------------- |
-| `MarqueeOrientation` | `'horizontal' \| 'vertical'` | Direction of the loop (`orientation`).   |
-| `MarqueeProps`       | —                            | Root props; see **Marquee** table above. |
-
-### Package exports
-
-::package-exports{item="reka/marquee"}
-::
 
 ## Examples
 

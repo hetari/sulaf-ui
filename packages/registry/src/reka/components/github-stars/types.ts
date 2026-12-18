@@ -10,7 +10,7 @@ export interface GitHubStarsProps extends PrimitiveProps {
   repo?: string;
   /** Fixed star count. No fetch. */
   value?: number;
-  /** Seconds to wait before the count starts. @preview min=0 max=10 step=0.5 */
+  /** Seconds to wait before the count starts. A fetch always waits at least 0.5 s for input to settle. @preview min=0 max=10 step=0.5 */
   delay?: number;
   /** Turns all animation off. Reduced motion is followed even when this is `false`. */
   disableAnimation?: boolean;
@@ -37,7 +37,7 @@ export interface GitHubStarsNumberProps extends /* @vue-ignore */ NumberFlowProp
 }
 
 export interface GitHubStarsIconProps {
-  /** CSS color of the filled star. Omit to use the text color. */
+  /** Color of the filled star: a CSS color string or a Reka UI `Color`. Omit to use the text color. */
   color?: string | Color;
   /** Width and height in px. Omit for 18, or size it with `class`. @preview min=12 max=48 step=1 */
   size?: number;
@@ -59,7 +59,7 @@ export interface GitHubStarsParticlesProps {
   particlesDuration?: number;
   /** Seconds between sparks. @preview min=0 max=0.5 step=0.01 */
   particlesHoldDelay?: number;
-  /** Seconds to wait before the burst. @preview min=0 max=10 step=0.5 */
+  /** Seconds before the burst. The particles are hidden until then. @preview min=0 max=10 step=0.5 */
   particlesDelay?: number;
   class?: HTMLAttributes["class"];
 }

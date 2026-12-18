@@ -15,7 +15,7 @@ type WithClass = { class?: HTMLAttributes["class"] };
 export type SelectionToolbarProps = Omit<PopoverContentProps, "reference"> &
   Pick<ToolbarRootProps, "dir" | "loop"> &
   WithClass & {
-    /** Controls the toolbar. Use `v-model:open`. */
+    /** Shows the toolbar. Use `v-model:open`. Without it, the selection decides. */
     open?: boolean;
     /**
      * Limits selection detection to this element or component.
@@ -35,16 +35,15 @@ export type SelectionToolbarEmits = {
   selectionChange: [text: string];
 };
 
-export type SelectionToolbarItemProps = ToolbarButtonProps &
+export type SelectionToolbarItemProps = Omit<ToolbarButtonProps, "disabled"> &
   WithClass & {
+    /** Skips the item in keyboard movement. */
+    disabled?: ToolbarButtonProps["disabled"];
     /** Style of the button. */
     variant?: ButtonVariants["variant"];
     /** Size of the button. */
     size?: ButtonVariants["size"];
-    /**
-     * Runs a built-in action on the selection. Outside an editable area, it wraps the text in a tag.
-     * `link` asks for a URL and wraps the selection in an `<a>`.
-     */
+    /** Runs a built-in action on the selection. In an editable area it uses the browser editing commands. In plain text it wraps the selection in `<strong>`, `<em>`, `<u>`, `<s>` or `<a>`, and a second click removes it. `link` asks for a URL. `copy` shows a check mark when the copy worked, and tells screen readers. */
     command?: SelectionCommand;
   };
 

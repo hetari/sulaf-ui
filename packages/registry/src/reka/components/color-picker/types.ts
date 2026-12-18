@@ -22,7 +22,7 @@ export type ColorPickerTriggerProps = {
    * `swatch`: compact square control.
    */
   variant?: "default" | "swatch";
-  /** Accessible name. The current hex is added to it. */
+  /** Accessible name. The hex is added. `swatch` uses `"Pick color"` if you give none. */
   ariaLabel?: string;
 };
 
@@ -39,4 +39,11 @@ export type ColorPickerContentProps = Omit<PopoverContentProps, "sticky"> & {
   hidePreview?: boolean;
   /** Hide the hex and H/S/L fields. */
   hideFields?: boolean;
+};
+
+export type ColorPickerEmits = {
+  /** The color changed. */
+  "update:modelValue": [value: string | undefined];
+  /** The popover opened or closed. */
+  "update:open": [open: boolean];
 };

@@ -84,9 +84,13 @@ export interface PhoneInputProps {
 }
 
 export type PhoneInputEmits = {
+  /** The number changed. */
   "update:modelValue": [payload: string | undefined];
+  /** The country changed. */
   "update:country": [payload: CountryCode];
+  /** The user or a typed number picked a country. */
   countryChange: [payload: CountryCode];
+  /** The user cleared the field. */
   clear: [];
 };
 

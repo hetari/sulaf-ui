@@ -21,6 +21,7 @@ export const SECTIONS = {
     types: ["registry:ui", "registry:component"],
     categories: {
       inputs: "Inputs",
+      "date-time": "Date & Time",
       actions: "Actions",
       overlays: "Overlays",
       "data-display": "Data Display",

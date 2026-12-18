@@ -20,8 +20,14 @@ type TriggerProps = WithClass & {
   size?: ButtonVariants["size"];
 };
 
-export type EditableProps = EditableRootProps &
+export type EditableProps = Omit<EditableRootProps, "activationMode" | "submitMode" | "id"> &
   WithClass & {
+    /** What starts editing. `none` leaves it to `EditableEditTrigger`. */
+    activationMode?: EditableRootProps["activationMode"];
+    /** What saves the change. `none` leaves it to `EditableSubmitTrigger`. */
+    submitMode?: EditableRootProps["submitMode"];
+    /** Id of the root. Point a `<label for>` at it. */
+    id?: EditableRootProps["id"];
     /** Turns all animation off. Reduced motion is followed even when this is `false`. */
     disableAnimation?: boolean;
   };

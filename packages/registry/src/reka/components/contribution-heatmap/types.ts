@@ -34,6 +34,11 @@ export type HeatmapCellProps = {
   cell: HeatmapCellProp;
 };
 
+export type HeatmapCellEmits = {
+  /** The cell was clicked or selected. */
+  click: [cell: HeatmapCellProp];
+};
+
 export type HeatmapLegendProps = {
   /** Text at the start of the legend. */
   label?: string;

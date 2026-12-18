@@ -15,6 +15,10 @@ const props = withDefaults(defineProps<RatingProps>(), {
   itemLabel: (value: number, length: number) => `${value} of ${length}`,
 });
 const emits = defineEmits<RatingEmits>();
+defineSlots<{
+  /** The icon at this position. A star by default. */
+  icon?: (props: { item: number }) => unknown;
+}>();
 
 const forwarded = useForwardPropsEmits(
   reactiveOmit(props, "itemLabel", "disableAnimation", "class"),

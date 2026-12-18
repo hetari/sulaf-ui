@@ -127,39 +127,20 @@ replay: true
 
 ## API Reference
 
+::api-reference{item="reka/color-picker"}
+::
+
+## Notes
+
 ### ColorPicker
 
 Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
 
 It takes all [Reka UI root props](https://reka-ui.com/docs/components/popover#root), such as `open`, `defaultOpen`, and `modal`.
 
-| Prop               | Type      | Default     | Description                                                               |
-| :----------------- | :-------- | :---------- | :------------------------------------------------------------------------ |
-| `modelValue`       | `string`  | —           | The hex color. `v-model`.                                                 |
-| `defaultValue`     | `string`  | `"#000000"` | First color without `v-model`, or if `modelValue` is not valid at start.  |
-| `withAlpha`        | `boolean` | `false`     | Adds the alpha slider. The hex has 8 digits when the color is not opaque. |
-| `disabled`         | `boolean` | `false`     | Turns off the trigger and every control.                                  |
-| `disableAnimation` | `boolean` | `false`     | Turns all animation off. Reduced motion is followed either way.           |
-| `class`            | `string`  | —           | Classes on the wrapper.                                                   |
-
-| Emit                | Payload   | Description                   |
-| :------------------ | :-------- | :---------------------------- |
-| `update:modelValue` | `string`  | The color changed.            |
-| `update:open`       | `boolean` | The popover opened or closed. |
-
-| Slot      | Props                         |
-| :-------- | :---------------------------- |
-| `default` | `hex: string`, `color: Color` |
-
 ### ColorPickerTrigger
 
 Built on top of [Button](https://www.shadcn-vue.com/docs/components/button) and [Popover](https://www.shadcn-vue.com/docs/components/popover).
-
-| Prop        | Type                    | Default     | Description                                                                       |
-| :---------- | :---------------------- | :---------- | :-------------------------------------------------------------------------------- |
-| `variant`   | `"default" \| "swatch"` | `"default"` | `swatch` is a square button without the hex text.                                 |
-| `ariaLabel` | `string`                | —           | Accessible name. The hex is added. `swatch` uses `"Pick color"` if you give none. |
-| `class`     | `string`                | —           | Classes on the button.                                                            |
 
 | Data Attribute | Value                |
 | :------------- | :------------------- |
@@ -171,14 +152,6 @@ Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
 
 It takes all [Reka UI content props and events](https://reka-ui.com/docs/components/popover#content), such as `side` and `collisionPadding`. The one exception is `sticky`.
 
-| Prop          | Type                           | Default   | Description                   |
-| :------------ | :----------------------------- | :-------- | :---------------------------- |
-| `align`       | `"start" \| "center" \| "end"` | `"start"` | Alignment to the trigger.     |
-| `sideOffset`  | `number`                       | `8`       | Distance from the trigger.    |
-| `hidePreview` | `boolean`                      | `false`   | Hides the swatch and hex row. |
-| `hideFields`  | `boolean`                      | `false`   | Hides the hex and HSL boxes.  |
-| `class`       | `string`                       | —         | Classes on the panel.         |
-
 | Data Attribute | Value                                    |
 | :------------- | :--------------------------------------- |
 | `[data-state]` | `"open" \| "closed"`                     |
@@ -187,32 +160,12 @@ It takes all [Reka UI content props and events](https://reka-ui.com/docs/compone
 
 ### ColorPickerSwatch
 
-| Prop    | Type              | Description      |
-| :------ | :---------------- | :--------------- |
-| `color` | `string \| Color` | Color to show.   |
-| `class` | `string`          | Size and radius. |
-
 It also takes the [Reka UI Color Swatch](https://reka-ui.com/docs/components/color-swatch) props, such as `label`.
 
 | Data Attribute          | Value                          |
 | :---------------------- | :----------------------------- |
 | `[data-color-contrast]` | `"light" \| "dark"`            |
 | `[data-no-color]`       | Present when there is no color |
-
-#### Exported types
-
-| Name                      | Shape                                                                           | Description                 |
-| :------------------------ | :------------------------------------------------------------------------------ | :-------------------------- |
-| `ColorPickerRootProps`    | `PopoverRootProps` and color props                                              | See **ColorPicker**.        |
-| `ColorPickerTriggerProps` | `{ variant, ariaLabel, class }`                                                 | See **ColorPickerTrigger**. |
-| `ColorPickerContentProps` | `PopoverContentProps` and panel props                                           | See **ColorPickerContent**. |
-| `ColorPickerSwatchProps`  | `ColorSwatchProps` and `class`                                                  | See **ColorPickerSwatch**.  |
-| `ColorPickerContext`      | `{ color, hex, withAlpha, disabled, disableAnimation, commitColor, commitHex }` | State shared by the parts.  |
-
-### Package exports
-
-::package-exports{item="reka/color-picker"}
-::
 
 ## Accepted colors
 

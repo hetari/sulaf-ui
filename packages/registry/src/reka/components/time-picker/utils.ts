@@ -1,6 +1,12 @@
 import { Time } from "@internationalized/date";
 
-import type { TimePickerHourCycle, TimePickerPeriodValue, TimePickerValue } from "./types";
+import type {
+  TimePickerHourCycle,
+  TimePickerModelValue,
+  TimePickerPeriodValue,
+  TimePickerRangeValue,
+  TimePickerValue,
+} from "./types";
 
 export type TimeParts = { hour: number; minute: number; second: number };
 
@@ -78,6 +84,20 @@ export function overlapsRange(
 export function isInRange(time: TimeParts, min?: TimePickerValue, max?: TimePickerValue) {
   const seconds = toSeconds(time);
   return overlapsRange(seconds, seconds, min, max);
+}
+
+/** Reads a model value as two ends. A value of the wrong shape is empty. */
+export function toRange(value: TimePickerModelValue, range: boolean): TimePickerRangeValue {
+  if (typeof value === "string") return { start: range ? "" : value, end: "" };
+  return range ? { start: value.start ?? "", end: value.end ?? "" } : { start: "", end: "" };
+}
+
+/** The later of two times. A text that is not a time does not count. */
+export function laterTime(a?: TimePickerValue, b?: TimePickerValue): TimePickerValue | undefined {
+  const first = parseTime(a);
+  const second = parseTime(b);
+  if (!first) return second ? b : undefined;
+  return second && toSeconds(second) > toSeconds(first) ? b : a;
 }
 
 /** `0, step, 2 * step, ...` below `limit`. */

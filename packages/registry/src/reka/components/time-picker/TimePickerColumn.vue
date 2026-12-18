@@ -50,11 +50,13 @@ watch(
 </script>
 
 <template>
+  <!-- `replace`: a second click on the picked item must not remove the time. -->
   <ListboxRoot
     :ref="forwardRef"
     v-bind="forwarded"
     :model-value="props.modelValue"
     highlight-on-hover
+    selection-behavior="replace"
     loop
     data-slot="time-picker-column"
     @update:model-value="emits('update:modelValue', $event as number | string)"

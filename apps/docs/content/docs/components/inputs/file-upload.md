@@ -122,35 +122,15 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/file-upload"}
+::
+
+::api-reference{item="reka/file-library"}
+::
+
+## Notes
+
 ### FileUpload
-
-| Prop               | Type                                   | Default      | Description                                                           |
-| :----------------- | :------------------------------------- | :----------- | :-------------------------------------------------------------------- |
-| `modelValue`       | `File[]`                               | `[]`         | The chosen files. Use `v-model`.                                      |
-| `accept`           | `string`                               | —            | File types to allow, such as `image/*,.pdf`.                          |
-| `multiple`         | `boolean`                              | `false`      | Allows more than one file. If false, a new file replaces the old one. |
-| `maxFiles`         | `number`                               | `Infinity`   | The most files the list can hold.                                     |
-| `maxSize`          | `number`                               | `Infinity`   | The largest size of one file, in bytes.                               |
-| `validate`         | `(file: File) => string \| undefined`  | —            | Return a message to reject a file.                                    |
-| `upload`           | `FileUploadHandler`                    | —            | Sends one file. It runs for each new file.                            |
-| `disabled`         | `boolean`                              | `false`      | Blocks changes.                                                       |
-| `required`         | `boolean`                              | `false`      | A form needs a file before it sends.                                  |
-| `name`             | `string`                               | —            | Name sent with a form.                                                |
-| `getAnnouncement`  | `(change: FileUploadChange) => string` | English text | The text for screen readers. Change it to translate.                  |
-| `disableAnimation` | `boolean`                              | `false`      | Turns all animation off. Reduced motion is followed even if false.    |
-| `as`               | `AsTag \| Component`                   | `"div"`      | Element or component to render.                                       |
-| `asChild`          | `boolean`                              | `false`      | Merges the root into its child.                                       |
-
-| Event               | Payload                 | Description                                               |
-| :------------------ | :---------------------- | :-------------------------------------------------------- |
-| `update:modelValue` | `File[]`                | The list changed.                                         |
-| `reject`            | `FileUploadRejection[]` | Some files were not allowed.                              |
-| `success`           | `File, unknown`         | An upload worked. The second value is what `upload` gave. |
-| `error`             | `File, unknown`         | An upload failed.                                         |
-
-| Slot      | Props                 | Description |
-| :-------- | :-------------------- | :---------- |
-| `default` | `files`, `rejections` | The parts.  |
 
 The component also exposes `open()`, `add(files)`, `remove(file)`, `clear()`, and `retry(file)` through a template ref.
 
@@ -178,11 +158,6 @@ A [Button](https://www.shadcn-vue.com/docs/components/button) that opens the fil
 
 A box around `FileUploadList`. It shows the file count and a "Clear all" button, and its height follows the list. With a panel, the dropzone and the list sit on one surface. It takes `as`, `asChild`, and `class`.
 
-| Slot      | Props   | Description                               |
-| :-------- | :------ | :---------------------------------------- |
-| `default` | `files` | The list.                                 |
-| `header`  | `files` | Replaces the file count and clear button. |
-
 ### FileUploadList
 
 The animated list of files. It takes `class`, and its slot gives `items`, an array of `{ file, key }`.
@@ -190,12 +165,6 @@ The animated list of files. It takes `class`, and its slot gives `items`, an arr
 ### FileUploadItem
 
 One row. Its slot gives `file` and `state`.
-
-| Prop      | Type                 | Default  | Description                    |
-| :-------- | :------------------- | :------- | :----------------------------- |
-| `file`    | `File`               | Required | The file of this row.          |
-| `as`      | `AsTag \| Component` | `"li"`   | Element to render.             |
-| `asChild` | `boolean`            | `false`  | Merges the row into its child. |
 
 | Data Attribute  | Value                                           |
 | :-------------- | :---------------------------------------------- |
@@ -227,19 +196,6 @@ Built on top of [Progress](https://www.shadcn-vue.com/docs/components/progress).
 
 An add-on that shows the saved files as chips. Drag a chip to the dropzone, or click it. The file is not uploaded again.
 
-| Prop         | Type     | Default     | Description                                |
-| :----------- | :------- | :---------- | :----------------------------------------- |
-| `storageKey` | `string` | `"default"` | Files with the same key share one library. |
-| `duration`   | `number` | `604800000` | How long a file stays, in ms (7 days).     |
-| `class`      | `string` | None        | Classes of the library.                    |
-
-| Slot    | Props   | Description                              |
-| :------ | :------ | :--------------------------------------- |
-| `badge` | `entry` | A mark after the size. Empty by default. |
-| `title` | None    | The heading.                             |
-| `empty` | None    | The text with no saved files.            |
-| `clear` | None    | The text of the delete all button.       |
-
 | Data Attribute    | Value                           |
 | :---------------- | :------------------------------ |
 | `[data-dragging]` | Present on a chip that you drag |
@@ -256,44 +212,9 @@ The `disableAnimation` prop of `FileUpload` also applies to the library.
 
 A mark in a row that came from saved files. It shows the Sulaf logo. Use its slot for your own logo.
 
-| Prop    | Type     | Default              | Description          |
-| :------ | :------- | :------------------- | :------------------- |
-| `label` | `string` | `"From saved files"` | The accessible name. |
-| `class` | `string` | None                 | Sets the color.      |
-
 ### CSS Variables
 
 The install adds `--success` for light and dark themes. It colors the "Uploaded" text.
-
-### Exported types
-
-| Name                       | Shape                                                    | Description                      |
-| :------------------------- | :------------------------------------------------------- | :------------------------------- |
-| `FileUploadProps`          | Props above                                              | Props of `FileUpload`.           |
-| `FileUploadEmits`          | Events above                                             | Events of `FileUpload`.          |
-| `FileUploadHandler`        | `(file, options) => Promise<unknown>`                    | The `upload` prop.               |
-| `FileUploadHandlerOptions` | `{ signal, onProgress }`                                 | `onProgress` takes `0` to `100`. |
-| `FileUploadChange`         | `{ added, removed, rejected }`                           | Counts for `getAnnouncement`.    |
-| `FileUploadContext`        | Root state and actions                                   | From the root context.           |
-| `FileUploadItemContext`    | `{ file, state }`                                        | From the row context.            |
-| `FileUploadState`          | `{ status, progress, error?, result?, saved? }`          | The upload of one file.          |
-| `FileUploadStatus`         | `"idle" \| "uploading" \| "success" \| "error"`          | Status of an upload.             |
-| `FileUploadRejection`      | `{ file, reason, message? }`                             | A file that was not allowed.     |
-| `FileUploadRejectReason`   | `"type" \| "size" \| "count" \| "duplicate" \| "custom"` | Why it was not allowed.          |
-| `FileUploadSavedFile`      | `{ file, uploaded, result? }`                            | A file from a library.           |
-| `FileUploadButtonProps`    | Button props                                             | Props of the button parts.       |
-| `FileUploadItemProps`      | `file`, `as`, `asChild`, `class`                         | Props of `FileUploadItem`.       |
-| `FileUploadPartProps`      | `as`, `asChild`, `class`                                 | Props of the plain parts.        |
-| `FileLibraryProps`         | Props above                                              | Props of `FileLibrary`.          |
-| `FileLibraryEntry`         | `{ id, file, uploaded, result?, savedAt, expiresAt }`    | A saved file.                    |
-
-### Package exports
-
-::package-exports{item="reka/file-upload"}
-::
-
-::package-exports{item="reka/file-library"}
-::
 
 ## Examples
 

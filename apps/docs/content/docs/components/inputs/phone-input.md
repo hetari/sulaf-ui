@@ -63,34 +63,14 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/phone-input"}
+::
+
+## Notes
+
 ### PhoneInput
 
 Built on top of [Input Group](https://www.shadcn-vue.com/docs/components/input-group).
-
-| Prop                | Type                                              | Default          | Description                                                         |
-| :------------------ | :------------------------------------------------ | :--------------- | :------------------------------------------------------------------ |
-| `modelValue`        | `string`                                          | —                | The text in the field. `v-model`.                                   |
-| `country`           | `CountryCode`                                     | `defaultCountry` | The selected country. `v-model:country`.                            |
-| `defaultCountry`    | `CountryCode`                                     | `"YE"`           | The country to start with when `country` is empty.                  |
-| `countries`         | `CountryOption[]`                                 | All countries    | Countries in the list. See [Allowed countries](#allowed-countries). |
-| `format`            | `"international" \| "national" \| "e164"`         | `"national"`     | How the field writes the number. See [Formats](#formats).           |
-| `variant`           | `"default" \| "success" \| "warning" \| "danger"` | `"default"`      | Colors of the field.                                                |
-| `autoDetectCountry` | `boolean`                                         | `true`           | Selects the country of a number with a calling code.                |
-| `locale`            | `string`                                          | Browser language | Language of the country names.                                      |
-| `placeholder`       | `string`                                          | `"Phone number"` | Placeholder of the field.                                           |
-| `name`              | `string`                                          | `"phone"`        | Name of the input, for forms.                                       |
-| `autocomplete`      | `string`                                          | `"tel"`          | Autocomplete hint of the input.                                     |
-| `required`          | `boolean`                                         | `false`          | Marks the input as required.                                        |
-| `disabled`          | `boolean`                                         | `false`          | Turns off every part.                                               |
-| `disableAnimation`  | `boolean`                                         | `false`          | Turns all animation off.                                            |
-| `class`             | `string`                                          | —                | Classes on the wrapper.                                             |
-
-| Emit                | Payload               | Description                                  |
-| :------------------ | :-------------------- | :------------------------------------------- |
-| `update:modelValue` | `string \| undefined` | The number changed.                          |
-| `update:country`    | `CountryCode`         | The country changed.                         |
-| `countryChange`     | `CountryCode`         | The user or a typed number picked a country. |
-| `clear`             | —                     | The user cleared the field.                  |
 
 `v-model` holds the text in the field, such as `(415) 555-2671`. To get the E.164 number, call `parsePhone(phone, country)?.number`. A native form submit also sends the text in the field.
 
@@ -110,11 +90,6 @@ The default slot takes the parts.
 
 A `tel` input. It takes all input attributes and events.
 
-| Prop       | Type      | Default | Description              |
-| :--------- | :-------- | :------ | :----------------------- |
-| `disabled` | `boolean` | `false` | Disables the field only. |
-| `class`    | `string`  | —       | Classes on the input.    |
-
 The field sets `aria-invalid` when `variant` is `danger`. Set `aria-invalid` yourself to change that.
 
 It has the same `data-country`, `data-validation-state`, `data-valid` and `data-invalid` attributes as `PhoneInput`.
@@ -124,13 +99,6 @@ It has the same `data-country`, `data-validation-state`, `data-valid` and `data-
 Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover), [Command](https://www.shadcn-vue.com/docs/components/command), [Button](https://www.shadcn-vue.com/docs/components/button) and [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
 
 It takes all [Reka UI root](https://reka-ui.com/docs/components/popover#root) and [content](https://reka-ui.com/docs/components/popover#content) props and events, except `sticky`. Other attributes go to the button.
-
-| Prop              | Type      | Default   | Description                                |
-| :---------------- | :-------- | :-------- | :----------------------------------------- |
-| `showCountryName` | `boolean` | `false`   | Shows names on the button and in the list. |
-| `showFlag`        | `boolean` | `true`    | Shows flags on the button and in the list. |
-| `align`           | `string`  | `"start"` | Alignment of the list.                     |
-| `class`           | `string`  | —         | Classes on the button.                     |
 
 | Data Attribute | Value                |
 | :------------- | :------------------- |
@@ -146,12 +114,6 @@ Shows when the field has a value. It takes the `InputGroupButton` props `variant
 
 An emoji flag. Some systems, such as Windows, show two letters in place of it.
 
-| Prop          | Type          | Default | Description                                     |
-| :------------ | :------------ | :------ | :---------------------------------------------- |
-| `countryCode` | `CountryCode` | —       | Country of the flag.                            |
-| `alt`         | `string`      | —       | Name of the flag. Without it, it is decoration. |
-| `class`       | `string`      | —       | Classes on the flag.                            |
-
 ### Functions
 
 | Function                  | Signature                                    | Description                                   |
@@ -161,30 +123,7 @@ An emoji flag. Some systems, such as Windows, show two letters in place of it.
 | `parsePhone`              | `(value, country) => PhoneNumber \| null`    | Parses a number. `.number` is the E.164 form. |
 | `buildCountryOptions`     | `(locale?) => CountryOption[]`               | All countries with name and calling code.     |
 
-#### Exported types
-
-| Name                           | Shape                                             | Description                      |
-| :----------------------------- | :------------------------------------------------ | :------------------------------- |
-| `PhoneInputProps`              | Props of the root                                 | See **PhoneInput**.              |
-| `PhoneInputClearProps`         | `{ variant, size, class, as, asChild }`           | See **PhoneInputClear**.         |
-| `PhoneInputEmits`              | Events of the root                                | See **PhoneInput**.              |
-| `PhoneInputCountrySelectProps` | Popover props, `showCountryName`, `showFlag`      | See **PhoneInputCountrySelect**. |
-| `PhoneInputFieldProps`         | `{ class, disabled }`                             | See **PhoneInputField**.         |
-| `PhoneFieldCountryFlagProps`   | `{ countryCode, alt, class }`                     | See **PhoneFieldCountryFlag**.   |
-| `PhoneInputVariant`            | `"default" \| "success" \| "warning" \| "danger"` | Variant names.                   |
-| `PhoneFormat`                  | `"international" \| "national" \| "e164"`         | Format names.                    |
-| `CountryOption`                | `{ code, label, callingCode }`                    | One country in the list.         |
-| `CountryCode`                  | From `libphonenumber-js`                          | Two-letter country code.         |
-| `PhoneValidationError`         | `"TOO_SHORT" \| "TOO_LONG" \| ...`                | Why a number is not valid.       |
-| `PhoneValidationResult`        | `{ success: true } \| { success: false, error }`  | Result of `validatePhoneNumber`. |
-| `PhoneValidationState`         | `"empty" \| "valid" \| PhoneValidationError`      | State of a number.               |
-
-### Package exports
-
 The `phoneInput…Variants` names are the class variants of the parts.
-
-::package-exports{item="reka/phone-input"}
-::
 
 ## Examples
 

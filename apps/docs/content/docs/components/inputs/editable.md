@@ -61,34 +61,12 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/editable"}
+::
+
+## Notes
+
 ### Editable
-
-| Prop                | Type                                          | Default           | Description                                                            |
-| :------------------ | :-------------------------------------------- | :---------------- | :--------------------------------------------------------------------- |
-| `modelValue`        | `string \| null`                              | —                 | The value. Use `v-model`.                                              |
-| `defaultValue`      | `string`                                      | —                 | The start value when you do not use `v-model`.                         |
-| `placeholder`       | `string \| { edit: string; preview: string }` | `"Enter text..."` | Text shown when the value is empty.                                    |
-| `activationMode`    | `"focus" \| "dblclick" \| "none"`             | `"focus"`         | What starts editing. `none` leaves it to `EditableEditTrigger`.        |
-| `submitMode`        | `"blur" \| "enter" \| "both" \| "none"`       | `"blur"`          | What saves the change. `none` leaves it to `EditableSubmitTrigger`.    |
-| `startWithEditMode` | `boolean`                                     | —                 | Starts in edit mode.                                                   |
-| `autoResize`        | `boolean`                                     | `false`           | Grows the input with its text.                                         |
-| `selectOnFocus`     | `boolean`                                     | `false`           | Selects the text when editing starts.                                  |
-| `maxLength`         | `number`                                      | —                 | Longest text the input accepts.                                        |
-| `disabled`          | `boolean`                                     | `false`           | Blocks editing.                                                        |
-| `readonly`          | `boolean`                                     | —                 | Shows the value and blocks editing.                                    |
-| `required`          | `boolean`                                     | `false`           | Marks the input as required in a form.                                 |
-| `name`              | `string`                                      | —                 | Name sent with the form.                                               |
-| `id`                | `string`                                      | —                 | Id of the root. Point a `<label for>` at it.                           |
-| `dir`               | `"ltr" \| "rtl"`                              | —                 | Text direction. Reka `ConfigProvider` sets the default.                |
-| `as`                | `AsTag \| Component`                          | `"div"`           | Element or component to render.                                        |
-| `asChild`           | `boolean`                                     | `false`           | Merges the root into its child.                                        |
-| `disableAnimation`  | `boolean`                                     | `false`           | Turns all animation off. Reduced motion is followed even when `false`. |
-
-| Event               | Payload                          | Description               |
-| :------------------ | :------------------------------- | :------------------------ |
-| `update:modelValue` | `string`                         | The value changed.        |
-| `submit`            | `string \| null`                 | The user saved the value. |
-| `update:state`      | `"edit" \| "submit" \| "cancel"` | The field changed state.  |
 
 The default slot gives `isEditing`, `isEmpty`, `modelValue`, `edit`, `submit` and `cancel`.
 
@@ -125,32 +103,9 @@ The input shown while editing. It has the default name `editable input`. Pass `a
 
 [Buttons](https://www.shadcn-vue.com/docs/components/button) that start editing, save, and cancel.
 
-| Prop      | Type               | Default                                              | Description          |
-| :-------- | :----------------- | :--------------------------------------------------- | :------------------- |
-| `variant` | `Button` `variant` | `ghost` (edit), `default` (submit), `ghost` (cancel) | Style of the button. |
-| `size`    | `Button` `size`    | `"sm"`                                               | Size of the button.  |
-
 | Data Attribute    | Value                 |
 | :---------------- | :-------------------- |
 | `[data-disabled]` | Present when disabled |
-
-### Exported types
-
-| Name                         | Shape | Description                       |
-| :--------------------------- | :---- | :-------------------------------- |
-| `EditableProps`              | —     | Props of `Editable`.              |
-| `EditableEmits`              | —     | Events of `Editable`.             |
-| `EditableAreaProps`          | —     | Props of `EditableArea`.          |
-| `EditablePreviewProps`       | —     | Props of `EditablePreview`.       |
-| `EditableInputProps`         | —     | Props of `EditableInput`.         |
-| `EditableEditTriggerProps`   | —     | Props of `EditableEditTrigger`.   |
-| `EditableSubmitTriggerProps` | —     | Props of `EditableSubmitTrigger`. |
-| `EditableCancelTriggerProps` | —     | Props of `EditableCancelTrigger`. |
-
-### Package exports
-
-::package-exports{item="reka/editable"}
-::
 
 ## Examples
 

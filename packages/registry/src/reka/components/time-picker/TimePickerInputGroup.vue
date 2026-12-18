@@ -2,22 +2,51 @@
 import { PopoverAnchor } from "@sulaf/ui/components/ui/popover";
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
-import { TimeFieldInput, TimeFieldRoot, useForwardProps } from "reka-ui";
-import type { TimeValue } from "reka-ui";
+import {
+  TimeFieldInput,
+  TimeFieldRoot,
+  TimeRangeFieldInput,
+  TimeRangeFieldRoot,
+  useForwardPropsEmits,
+} from "reka-ui";
+import type { SegmentPart, TimeRangeFieldRootProps, TimeValue } from "reka-ui";
 import { computed } from "vue";
+import type { Component } from "vue";
 
 import { useTimePickerContext } from "./context";
-import type { TimePickerInputGroupProps } from "./types";
+import type {
+  TimePickerInputGroupEmits,
+  TimePickerInputGroupProps,
+  TimePickerRangeType,
+} from "./types";
 import { focusFirstPart, fromTime, localizeSegment, toTime } from "./utils";
 
 defineOptions({ inheritAttrs: false });
 
 const props = defineProps<TimePickerInputGroupProps>();
-const forwarded = useForwardProps(reactiveOmit(props, "class"));
+const emits = defineEmits<TimePickerInputGroupEmits>();
+const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);
 
 const context = useTimePickerContext();
 
-const time = computed(() => toTime(context.value));
+defineSlots<{
+  /** Buttons at the end of the field. */
+  default?: () => any;
+}>();
+
+// Typed as any component: the two fields have different value types, so their union cannot.
+const fieldRoot = computed<Component>(() => (context.range ? TimeRangeFieldRoot : TimeFieldRoot));
+const fieldInput = computed<Component>(() =>
+  context.range ? TimeRangeFieldInput : TimeFieldInput,
+);
+const fieldValue = computed(() =>
+  context.range
+    ? {
+        start: toTime(context.values.start) ?? undefined,
+        end: toTime(context.values.end) ?? undefined,
+      }
+    : toTime(context.value),
+);
 const minValue = computed(() => toTime(context.min) ?? undefined);
 const maxValue = computed(() => toTime(context.max) ?? undefined);
 const step = computed(() => ({
@@ -29,8 +58,25 @@ const step = computed(() => ({
 // Reka reads the hour cycle only once, so a new cycle needs a new field.
 const fieldKey = computed(() => `${context.hourCycle}-${context.showSeconds}-${context.locale}`);
 
-function onUpdate(next: TimeValue | null | undefined) {
-  context.setValue(fromTime(next, context.showSeconds));
+type TimeRange = NonNullable<TimeRangeFieldRootProps["modelValue"]>;
+
+function onUpdate(next: TimeValue | TimeRange | null | undefined) {
+  if (next && "start" in next) {
+    context.setRange({
+      start: fromTime(next.start, context.showSeconds),
+      end: fromTime(next.end, context.showSeconds),
+    });
+  } else {
+    context.setValue(fromTime(next, context.showSeconds));
+  }
+}
+
+type Segments = { part: SegmentPart; value: string }[];
+
+// A range field has one list of parts for each end.
+function toGroups(segments: Segments | Record<TimePickerRangeType, Segments>) {
+  if (Array.isArray(segments)) return [{ type: undefined, segments }];
+  return (["start", "end"] as const).map((type) => ({ type, segments: segments[type] }));
 }
 
 function onFocusin(event: FocusEvent) {
@@ -52,15 +98,18 @@ function onClick(event: MouseEvent) {
 
 <template>
   <PopoverAnchor as="div" data-slot="time-picker-anchor">
-    <TimeFieldRoot
+    <!-- Reka has one field for a time, and one for a range. Both take the same setup. -->
+    <component
+      :is="fieldRoot"
       :key="fieldKey"
       v-bind="{ ...$attrs, ...forwarded }"
       v-slot="{ segments }"
       data-slot="time-picker-input-group"
-      :model-value="time"
+      :model-value="fieldValue"
       :hour-cycle="context.hourCycle"
       :granularity="context.showSeconds ? 'second' : 'minute'"
       :step="step"
+      :allow-wrap="context.range ? context.allowWrap : undefined"
       :min-value="minValue"
       :max-value="maxValue"
       :locale="context.locale"
@@ -85,23 +134,37 @@ function onClick(event: MouseEvent) {
       @focusin="onFocusin"
       @click="onClick"
     >
-      <TimeFieldInput
-        v-for="(segment, index) in segments"
-        :key="`${segment.part}-${index}`"
-        :part="segment.part"
-        data-slot="time-picker-segment"
-        :class="
-          cn(
-            'rounded-sm px-0.5 tabular-nums caret-transparent outline-hidden select-none',
-            'focus:bg-accent focus:text-accent-foreground data-placeholder:text-muted-foreground',
-          )
-        "
-      >
-        {{ localizeSegment(segment.part, segment.value, context.locale) }}
-      </TimeFieldInput>
+      <template v-for="group in toGroups(segments)" :key="group.type ?? 'time'">
+        <span
+          v-if="group.type === 'end'"
+          aria-hidden="true"
+          data-slot="time-picker-separator"
+          class="text-muted-foreground px-1.5"
+        >
+          –
+        </span>
+        <div
+          :role="group.type && 'group'"
+          :aria-label="group.type && (group.type === 'start' ? 'Start time' : 'End time')"
+          :data-type="group.type"
+          class="flex items-center"
+        >
+          <component
+            :is="fieldInput"
+            v-for="(segment, index) in group.segments"
+            :key="`${segment.part}-${index}`"
+            :part="segment.part"
+            :type="group.type"
+            data-slot="time-picker-segment"
+            class="data-placeholder:text-muted-foreground focus:bg-primary focus:text-primary-foreground focus:data-placeholder:text-primary-foreground rounded-sm px-0.5 tabular-nums caret-transparent outline-hidden select-none"
+          >
+            {{ localizeSegment(segment.part, segment.value, context.locale) }}
+          </component>
+        </div>
+      </template>
       <div data-slot="time-picker-actions" class="ms-auto flex items-center gap-0.5">
         <slot />
       </div>
-    </TimeFieldRoot>
+    </component>
   </PopoverAnchor>
 </template>

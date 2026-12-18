@@ -17,6 +17,11 @@ const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);
 const context = useTimePickerContext();
 const dir = useDirection();
 
+defineSlots<{
+  /** The lists, in the order to show them. */
+  default?: () => any;
+}>();
+
 // When the list opened by focus, focus stays in the field, so the user can keep typing.
 function keepFocus(event: Event) {
   if (context.openedViaFocus) event.preventDefault();

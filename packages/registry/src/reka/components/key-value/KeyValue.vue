@@ -14,6 +14,7 @@ const props = withDefaults(defineProps<KeyValueProps>(), {
   minItems: 0,
 });
 
+/** The pairs. Use `v-model`. */
 const model = defineModel<KeyValuePair[]>({ default: () => [] });
 
 const { forwardRef, currentElement } = useForwardExpose();

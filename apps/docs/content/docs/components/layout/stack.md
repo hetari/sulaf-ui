@@ -44,27 +44,14 @@ import { Stack, StackItem } from "@/components/stack";
 
 ## API Reference
 
+::api-reference{item="reka/stack"}
+::
+
+## Notes
+
 ### Stack
 
 It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primitive) `as` and `asChild`. Each child of `Stack` is one item in the pile. A child can be any element, so `StackItem` is optional.
-
-| Prop                | Type                | Default    | Description                                                               |
-| :------------------ | :------------------ | :--------- | :------------------------------------------------------------------------ |
-| `expanded`          | `boolean`           | —          | Open state. Use with `v-model:expanded`.                                  |
-| `defaultExpanded`   | `boolean`           | `false`    | Open state at start.                                                      |
-| `side`              | `"top" \| "bottom"` | `"bottom"` | The side the hidden items peek out from.                                  |
-| `itemCount`         | `number`            | `3`        | How many items show when collapsed.                                       |
-| `expandedItemCount` | `number`            | all        | How many items show when expanded.                                        |
-| `gap`               | `number`            | `8`        | Space between the items when expanded, px.                                |
-| `scale`             | `number`            | `0.05`     | How much smaller each item behind the first one gets.                     |
-| `offset`            | `number`            | `10`       | How far each item behind the first one moves when collapsed, px.          |
-| `expandOnHover`     | `boolean`           | `false`    | Expand when a mouse or focus is inside. Otherwise use `v-model:expanded`. |
-| `disableAnimation`  | `boolean`           | `false`    | Turns all animation off. Reduced motion is followed even when `false`.    |
-| `class`             | `string`            | —          | Classes on the root.                                                      |
-
-| Emit              | Payload   | Description             |
-| :---------------- | :-------- | :---------------------- |
-| `update:expanded` | `boolean` | The open state changed. |
 
 The stack stays open while a mouse button is held down inside it. Items that are not shown are hidden from keyboard and screen reader users. With reduced motion, the items only fade.
 
@@ -86,21 +73,6 @@ A card with a border and padding. It takes `as`, `asChild`, and `class`. Use you
 | Function              | Returns            | Description                    |
 | :-------------------- | :----------------- | :----------------------------- |
 | `useStackRootContext` | `StackRootContext` | Call it in a child of `Stack`. |
-
-#### Exported types
-
-| Name               | Shape                                                                                                              | Description                    |
-| :----------------- | :----------------------------------------------------------------------------------------------------------------- | :----------------------------- |
-| `StackProps`       | `PrimitiveProps` and the props above                                                                               | See **Stack**.                 |
-| `StackEmits`       | `{ "update:expanded" }`                                                                                            | See **Stack**.                 |
-| `StackSide`        | `"top" \| "bottom"`                                                                                                | Value of `side`.               |
-| `StackItemProps`   | `{ as, asChild, class }`                                                                                           | See **StackItem**.             |
-| `StackRootContext` | `{ side, itemCount, expandedItemCount, gap, scale, offset, expanded, disableAnimation, animated, sizes, setSize }` | State shared by all the parts. |
-
-### Package exports
-
-::package-exports{item="reka/stack"}
-::
 
 ## Examples
 

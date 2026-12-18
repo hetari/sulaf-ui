@@ -13,7 +13,7 @@ export type KeyValueValidator = (text: string, pair: KeyValuePair) => string | u
 
 export type KeyValueProps = PrimitiveProps &
   WithClass & {
-    /** Most pairs the list can hold. */
+    /** Most pairs in the list. The add button stops at this number. */
     maxItems?: number;
     /** Fewest pairs the list keeps. The remove buttons stop at this number. */
     minItems?: number;
@@ -40,9 +40,17 @@ export type KeyValueProps = PrimitiveProps &
   };
 
 export type KeyValueListProps = PrimitiveProps & WithClass;
-export type KeyValueItemProps = PrimitiveProps & WithClass & { pair: KeyValuePair };
+export type KeyValueItemProps = PrimitiveProps &
+  WithClass & {
+    /** The pair of the row. */
+    pair: KeyValuePair;
+  };
 export type KeyValueInputProps = WithClass;
-export type KeyValueErrorProps = PrimitiveProps & WithClass & { field: "key" | "value" };
+export type KeyValueErrorProps = PrimitiveProps &
+  WithClass & {
+    /** The field to report. */
+    field: "key" | "value";
+  };
 export type KeyValueButtonProps = PrimitiveProps &
   WithClass & {
     /** Style of the button. */

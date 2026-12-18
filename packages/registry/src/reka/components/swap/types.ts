@@ -21,6 +21,7 @@ export interface SwapProps extends PrimitiveProps {
 }
 
 export type SwapEmits = {
+  /** The swapped state changed. */
   "update:swapped": [swapped: boolean];
 };
 

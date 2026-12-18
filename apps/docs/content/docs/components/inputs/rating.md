@@ -43,52 +43,18 @@ import { Rating } from "@/components/rating";
 
 ## API Reference
 
+::api-reference{item="reka/rating"}
+::
+
+## Notes
+
 ### Rating
-
-| Prop               | Type                                        | Default          | Description                                                             |
-| :----------------- | :------------------------------------------ | :--------------- | :---------------------------------------------------------------------- |
-| `modelValue`       | `number`                                    | —                | The rating. Use `v-model`.                                              |
-| `defaultValue`     | `number`                                    | —                | The start rating when you do not use `v-model`.                         |
-| `length`           | `number`                                    | `5`              | How many icons to show.                                                 |
-| `step`             | `1 \| 0.5 \| 0.25 \| 0.1`                   | `1`              | The smallest part of an icon that the user can pick.                    |
-| `hoverable`        | `boolean`                                   | `true`           | Previews the rating under the pointer.                                  |
-| `clearable`        | `boolean`                                   | `false`          | Picking the current value again sets it to `0`.                         |
-| `disabled`         | `boolean`                                   | `false`          | Blocks changes.                                                         |
-| `required`         | `boolean`                                   | `false`          | With `name`, the form does not send until there is a value. `0` counts. |
-| `name`             | `string`                                    | —                | Name sent with a form.                                                  |
-| `orientation`      | `"horizontal" \| "vertical"`                | `"horizontal"`   | Which arrow keys move the value. The layout does not change.            |
-| `loop`             | `boolean`                                   | `true`           | Lets arrow keys go from the last step to the first, and back.           |
-| `dir`              | `"ltr" \| "rtl"`                            | —                | Text direction.                                                         |
-| `itemLabel`        | `(value: number, length: number) => string` | `"3 of 5"` style | Accessible name of each step. Change it to translate the text.          |
-| `disableAnimation` | `boolean`                                   | `false`          | Turns all animation off. Reduced motion is followed even when `false`.  |
-| `class`            | `string`                                    | —                | Classes on the root. Set the size and color here.                       |
-| `as`               | `AsTag \| Component`                        | `"div"`          | Element or component to render.                                         |
-
-| Event               | Payload  | Description         |
-| :------------------ | :------- | :------------------ |
-| `update:modelValue` | `number` | The rating changed. |
-
-| Slot   | Props          | Description                                   |
-| :----- | :------------- | :-------------------------------------------- |
-| `icon` | `item: number` | The icon at this position. A star by default. |
 
 | Data Attribute       | Value                        |
 | :------------------- | :--------------------------- |
 | `[data-state]`       | `"active"` on filled steps   |
 | `[data-disabled]`    | Present when disabled        |
 | `[data-orientation]` | `"horizontal" \| "vertical"` |
-
-### Exported types
-
-| Name          | Shape                     | Description         |
-| :------------ | :------------------------ | :------------------ |
-| `RatingProps` | Props above               | Props of `Rating`.  |
-| `RatingEmits` | `{ "update:modelValue" }` | Events of `Rating`. |
-
-### Package exports
-
-::package-exports{item="reka/rating"}
-::
 
 ## Examples
 

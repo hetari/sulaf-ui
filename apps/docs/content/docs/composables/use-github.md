@@ -25,6 +25,11 @@ The CLI writes the files to `use-github/` in your composables directory (default
 
 ## API
 
+::api-reference{item="use-github"}
+::
+
+## Notes
+
 ```ts
 useGithub(options);
 ```
@@ -59,19 +64,4 @@ useGithub(options);
 - The counts come from [github-contributions-api](https://github.com/grubersjoe/github-contributions-api), a free service that is not part of GitHub. Set `contributionsEndpoint` to use your own server.
 - A custom contributions endpoint returns JSON with the shape of `GitHubContributionsResponse`.
 
-#### Exported types
-
-| Name                          | Shape                                                                | Description                                     |
-| :---------------------------- | :------------------------------------------------------------------- | :---------------------------------------------- |
-| `GitHubProfile`               | `{ login, name, avatar_url, bio, followers, … }`                     | The GitHub user object, with the common fields. |
-| `GitHubRepo`                  | `{ full_name, description, stargazers_count, … }`                    | The GitHub repository, with the common fields.  |
-| `GitHubContributionDay`       | `{ date, count?, contributionCount?, level?, … }`                    | One day of contributions.                       |
-| `GitHubContributionsResponse` | `{ contributions, total?, totalContributions? }`                     | `contributions` is a list of days or of weeks.  |
-| `UseGithubOptions`            | `{ username?, repo?, year?, contributionsEndpoint?, repoEndpoint? }` | The argument.                                   |
-
-### Package exports
-
 Import the composable by name. Nuxt does not auto-import this file, because it is in a subfolder.
-
-::package-exports{item="use-github"}
-::

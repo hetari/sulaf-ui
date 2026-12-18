@@ -4,14 +4,18 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { type HTMLAttributes, computed, useTemplateRef } from "vue";
 
 import { injectHeatmapContext } from "./context";
-import type { HeatmapCellProp, HeatmapCellProps } from "./types";
+import type { HeatmapCellEmits, HeatmapCellProp, HeatmapCellProps } from "./types";
 import { formatContributions, getPaletteColor, getTooltipMotion } from "./utils";
 
 defineOptions({ inheritAttrs: false });
 
 const props = defineProps<HeatmapCellProps & { class?: HTMLAttributes["class"] }>();
-const emits = defineEmits<{
-  click: [cell: HeatmapCellProp];
+const emits = defineEmits<HeatmapCellEmits>();
+defineSlots<{
+  /** Content of the cell. */
+  default?: (props: { cell: HeatmapCellProp }) => unknown;
+  /** Content of the tooltip. */
+  tooltip?: (props: { cell: HeatmapCellProp }) => unknown;
 }>();
 
 const { id, onCellClick, palette, disableAnimation, tabStop, setTabStop, tooltip } =

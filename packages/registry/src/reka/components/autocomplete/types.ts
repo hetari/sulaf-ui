@@ -8,5 +8,6 @@ export type AutocompleteProps = ComboboxRootProps & {
 };
 
 export type AutocompleteEmits = ComboboxRootEmits & {
+  /** The input text changed. */
   "update:searchTerm": [searchTerm: string];
 };

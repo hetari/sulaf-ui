@@ -64,23 +64,16 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/kanban"}
+::
+
+## Notes
+
 ### Kanban
 
 The root. It has no element of its own. Bind the columns with `v-model`. The key order is the column order, so do not use numbers as column ids. Column ids and item ids must all differ.
 
 A card updates the model as soon as it moves over a new place. A column updates it when you drop it. `Escape` restores the model from before the drag.
-
-| Prop               | Type                                 | Default | Description                                                                    |
-| :----------------- | :----------------------------------- | :------ | :----------------------------------------------------------------------------- |
-| `modelValue`       | `Record<string, T[]>`                | `{}`    | The columns and their items. Use `v-model`.                                    |
-| `getItemValue`     | `(item: T) => string \| number`      | —       | Returns the id of an item. Required when the items are objects.                |
-| `getItemLabel`     | `(item: T) => string`                | id      | Returns the name that screen readers say for an item.                          |
-| `getColumnLabel`   | `(column: string) => string`         | id      | Returns the name of a column that screen readers say.                          |
-| `modifiers`        | `Modifier[]`                         | —       | Limits how things move.                                                        |
-| `plugins`          | `Plugin[] \| (defaults) => Plugin[]` | —       | Replaces the plugins, including the screen reader text.                        |
-| `sensors`          | `Sensor[] \| (defaults) => Sensor[]` | —       | Pointer and keyboard sensors by default.                                       |
-| `manager`          | `DragDropManager`                    | —       | Your own dnd-kit manager.                                                      |
-| `disableAnimation` | `boolean`                            | `false` | Turns all animation off. Reduced motion is followed even when this is `false`. |
 
 It emits the dnd-kit events `beforeDragStart`, `dragStart`, `dragMove`, `dragOver`, `dragEnd` and `collision`. The default slot gives `columns`.
 
@@ -88,21 +81,9 @@ It emits the dnd-kit events `beforeDragStart`, `dragStart`, `dragMove`, `dragOve
 
 Lays out the columns in a row.
 
-| Prop      | Type                 | Default | Description                     |
-| :-------- | :------------------- | :------ | :------------------------------ |
-| `as`      | `AsTag \| Component` | `"div"` | Element or component to render. |
-| `asChild` | `boolean`            | `false` | Merges the part into its child. |
-
 ### KanbanColumn
 
 One column. It holds the cards, and you can drop a card in it when it is empty.
-
-| Prop       | Type                 | Default | Description                                                   |
-| :--------- | :------------------- | :------ | :------------------------------------------------------------ |
-| `value`    | `string`             | —       | The key of the column in the model.                           |
-| `disabled` | `boolean`            | `false` | Blocks dragging the column. Cards can still be dropped in it. |
-| `as`       | `AsTag \| Component` | `"div"` | Element or component to render.                               |
-| `asChild`  | `boolean`            | `false` | Merges the part into its child.                               |
 
 The default slot gives `isDragging`.
 
@@ -116,12 +97,6 @@ The default slot gives `isDragging`.
 
 A button that drags the column. Without it, the column does not move. Its label is `Drag to move the column`. Pass an `aria-label` with the column name, so each handle has a different name.
 
-| Prop       | Type                 | Default                  | Description                      |
-| :--------- | :------------------- | :----------------------- | :------------------------------- |
-| `disabled` | `boolean`            | `disabled` of the column | Blocks dragging from the handle. |
-| `as`       | `AsTag \| Component` | `"button"`               | Element or component to render.  |
-| `asChild`  | `boolean`            | `false`                  | Merges the part into its child.  |
-
 | Data Attribute    | Value                                |
 | :---------------- | :----------------------------------- |
 | `[data-dragging]` | Present when its column is dragged.  |
@@ -130,13 +105,6 @@ A button that drags the column. Without it, the column does not move. Its label 
 ### KanbanItem
 
 One card. Put it inside `KanbanColumn`, and use the same id as `key` and `value`.
-
-| Prop       | Type                 | Default | Description                     |
-| :--------- | :------------------- | :------ | :------------------------------ |
-| `value`    | `string \| number`   | —       | The id of the item.             |
-| `disabled` | `boolean`            | `false` | Blocks dragging and dropping.   |
-| `as`       | `AsTag \| Component` | `"div"` | Element or component to render. |
-| `asChild`  | `boolean`            | `false` | Merges the part into its child. |
 
 Without a `KanbanItemHandle`, you drag the whole card, and screen readers read the card as one button. The default slot gives `isDragging`.
 
@@ -149,12 +117,6 @@ Without a `KanbanItemHandle`, you drag the whole card, and screen readers read t
 
 A button that drags the card. Its label is `Drag to move the card`. Pass an `aria-label` with the card name, so each handle has a different name.
 
-| Prop       | Type                 | Default                | Description                      |
-| :--------- | :------------------- | :--------------------- | :------------------------------- |
-| `disabled` | `boolean`            | `disabled` of the item | Blocks dragging from the handle. |
-| `as`       | `AsTag \| Component` | `"button"`             | Element or component to render.  |
-| `asChild`  | `boolean`            | `false`                | Merges the part into its child.  |
-
 | Data Attribute    | Value                                |
 | :---------------- | :----------------------------------- |
 | `[data-dragging]` | Present when its card is dragged.    |
@@ -163,32 +125,6 @@ A button that drags the card. Its label is `Drag to move the card`. Pass an `ari
 ### KanbanOverlay
 
 Shows a copy of the card or column while you drag it. Put it inside `Kanban`, once. Without it, the card or column itself moves. The default slot gives the `value` and the `type` of what is dragged. Render plain elements in it, not `KanbanItem` or `KanbanColumn`.
-
-| Prop            | Type                    | Default | Description                                      |
-| :-------------- | :---------------------- | :------ | :----------------------------------------------- |
-| `tag`           | `string`                | `"div"` | Element of the overlay.                          |
-| `disabled`      | `boolean`               | `false` | Turns the overlay off.                           |
-| `dropAnimation` | `DropAnimation \| null` | —       | Changes the drop animation. `null` turns it off. |
-
-#### Exported types
-
-| Name                      | Shape                 | Description                    |
-| :------------------------ | :-------------------- | :----------------------------- |
-| `KanbanBoardProps`        | —                     | Props of `KanbanBoard`.        |
-| `KanbanColumnHandleProps` | —                     | Props of `KanbanColumnHandle`. |
-| `KanbanColumnProps`       | —                     | Props of `KanbanColumn`.       |
-| `KanbanDragType`          | `"column" \| "item"`  | What is dragged.               |
-| `KanbanItemHandleProps`   | —                     | Props of `KanbanItemHandle`.   |
-| `KanbanItemProps`         | —                     | Props of `KanbanItem`.         |
-| `KanbanOverlayProps`      | —                     | Props of `KanbanOverlay`.      |
-| `KanbanProps`             | —                     | Props of `Kanban`.             |
-| `KanbanValue`             | `Record<string, T[]>` | The columns and their items.   |
-| `UniqueIdentifier`        | `string \| number`    | The id of an item.             |
-
-### Package exports
-
-::package-exports{item="reka/kanban"}
-::
 
 ## Accessibility
 

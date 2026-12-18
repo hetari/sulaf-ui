@@ -58,28 +58,14 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/compare-slider"}
+::
+
+## Notes
+
 ### CompareSlider
 
 The root has a 16:9 ratio and the full width. Set another size with `class`.
-
-| Prop               | Type                         | Default        | Description                                                            |
-| :----------------- | :--------------------------- | :------------- | :--------------------------------------------------------------------- |
-| `modelValue`       | `number`                     | —              | Position of the divider, from 0 to 100. Use with `v-model`.            |
-| `defaultValue`     | `number`                     | `50`           | Initial position when uncontrolled.                                    |
-| `orientation`      | `'horizontal' \| 'vertical'` | `"horizontal"` | Side by side, or one above the other.                                  |
-| `step`             | `number`                     | `1`            | Size of one step. Use a small value such as `0.1` for smooth drag.     |
-| `disabled`         | `boolean`                    | `false`        | Turns off pointer and keyboard input.                                  |
-| `dir`              | `'ltr' \| 'rtl'`             | —              | Reading direction. Defaults to the `ConfigProvider` direction.         |
-| `disableAnimation` | `boolean`                    | `false`        | Turns all animation off. Reduced motion is followed even when `false`. |
-| `name`             | `string`                     | —              | Name of the form field.                                                |
-| `required`         | `boolean`                    | `false`        | Marks the form field as required.                                      |
-| `as`               | `AsTag \| Component`         | `"div"`        | Element or component to render.                                        |
-| `asChild`          | `boolean`                    | `false`        | Merges the root into its child.                                        |
-
-| Event               | Payload  | Description                               |
-| :------------------ | :------- | :---------------------------------------- |
-| `update:modelValue` | `number` | The position changed.                     |
-| `valueCommit`       | `number` | A drag ended, or a key moved the divider. |
 
 The default slot gives `modelValue`.
 
@@ -91,11 +77,6 @@ The default slot gives `modelValue`.
 ### CompareSliderBefore and CompareSliderAfter
 
 The two layers. An `img` directly inside fills the layer. "Before" is on the start side, or on top in a vertical slider.
-
-| Prop      | Type                 | Default | Description                      |
-| :-------- | :------------------- | :------ | :------------------------------- |
-| `as`      | `AsTag \| Component` | `"div"` | Element or component to render.  |
-| `asChild` | `boolean`            | `false` | Merges the layer into its child. |
 
 ### CompareSliderHandle
 
@@ -109,22 +90,6 @@ The divider line and its grip. Use the default slot to draw your own grip, and `
 ### CompareSliderLabel
 
 A tag in the corner of its layer. Put it inside `CompareSliderBefore` or `CompareSliderAfter`. The default slot replaces the text "Before" or "After". It takes `as` and `asChild`.
-
-#### Exported types
-
-| Name                       | Shape | Description                     |
-| :------------------------- | :---- | :------------------------------ |
-| `CompareSliderProps`       | —     | Props of `CompareSlider`.       |
-| `CompareSliderEmits`       | —     | Events of `CompareSlider`.      |
-| `CompareSliderBeforeProps` | —     | Props of `CompareSliderBefore`. |
-| `CompareSliderAfterProps`  | —     | Props of `CompareSliderAfter`.  |
-| `CompareSliderHandleProps` | —     | Props of `CompareSliderHandle`. |
-| `CompareSliderLabelProps`  | —     | Props of `CompareSliderLabel`.  |
-
-### Package exports
-
-::package-exports{item="reka/compare-slider"}
-::
 
 ## Examples
 

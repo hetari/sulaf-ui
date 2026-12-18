@@ -54,30 +54,16 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/selection-toolbar"}
+::
+
+## Notes
+
 ### SelectionToolbar
 
 Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
 
-It takes every prop of Reka `PopoverContent`, except `reference`. Common ones are listed here.
-
-| Prop               | Type                                     | Default     | Description                                                                |
-| :----------------- | :--------------------------------------- | :---------- | :------------------------------------------------------------------------- |
-| `open`             | `boolean`                                | —           | Shows the toolbar. Use `v-model:open`. Without it, the selection decides.  |
-| `container`        | `HTMLElement \| Component \| null`       | —           | Only text inside it opens the toolbar. Leave it out to watch the document. |
-| `focusShortcut`    | `string \| false`                        | `"Alt+F10"` | Keys that move focus to the toolbar, such as `"Control+Shift+F8"`.         |
-| `side`             | `"top" \| "right" \| "bottom" \| "left"` | `"top"`     | Side of the selection.                                                     |
-| `sideOffset`       | `number`                                 | `8`         | Gap to the selection, in pixels.                                           |
-| `align`            | `"start" \| "center" \| "end"`           | `"center"`  | Alignment to the selection.                                                |
-| `avoidCollisions`  | `boolean`                                | `true`      | Moves the toolbar to stay in view.                                         |
-| `hideWhenDetached` | `boolean`                                | `false`     | Hides the toolbar when the selection scrolls out of view.                  |
-| `loop`             | `boolean`                                | `true`      | Wraps arrow key focus from the last item to the first.                     |
-| `dir`              | `"ltr" \| "rtl"`                         | —           | Reading direction. Reka `ConfigProvider` sets the default.                 |
-| `disableAnimation` | `boolean`                                | `false`     | Turns all animation off. Reduced motion is followed even when `false`.     |
-
-| Event             | Payload   | Description                                                 |
-| :---------------- | :-------- | :---------------------------------------------------------- |
-| `update:open`     | `boolean` | The toolbar opened or closed.                               |
-| `selectionChange` | `string`  | The trimmed selected text. Empty when the selection clears. |
+It takes every prop of Reka `PopoverContent`, except `reference`.
 
 The default slot gives `selectedText`.
 
@@ -92,17 +78,6 @@ The toolbar sets the CSS variables `--reka-popover-content-available-width`, `--
 ### SelectionToolbarItem
 
 A [Button](https://www.shadcn-vue.com/docs/components/button) that is one stop of the toolbar. Name every icon-only item with `aria-label`.
-
-| Prop       | Type               | Default     | Description                                                                                                                                                                                                                                                                                                           |
-| :--------- | :----------------- | :---------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `variant`  | `Button` `variant` | `"ghost"`   | Style of the button.                                                                                                                                                                                                                                                                                                  |
-| `size`     | `Button` `size`    | `"icon-sm"` | Size of the button.                                                                                                                                                                                                                                                                                                   |
-| `command`  | `SelectionCommand` | —           | Runs a built-in action on the selection. In an editable area it uses the browser editing commands. In plain text it wraps the selection in `<strong>`, `<em>`, `<u>`, `<s>` or `<a>`, and a second click removes it. `link` asks for a URL. `copy` shows a check mark when the copy worked, and tells screen readers. |
-| `disabled` | `boolean`          | `false`     | Skips the item in keyboard movement.                                                                                                                                                                                                                                                                                  |
-
-| Event    | Payload                | Description                                                  |
-| :------- | :--------------------- | :----------------------------------------------------------- |
-| `select` | `string`, `MouseEvent` | The user ran the item. The first value is the selected text. |
 
 | Data Attribute       | Value                    |
 | :------------------- | :----------------------- |
@@ -120,22 +95,6 @@ A vertical line between groups of items.
 ### useSelectionToolbar
 
 Call it in a part inside `SelectionToolbar`. It returns `selectedText`, `open` and `copied` as refs, and `refresh()`. Call `refresh()` after an action changes the text, so the toolbar moves with it. `SelectionToolbarItem` does this for you.
-
-#### Exported types
-
-| Name                             | Shape                                                                      | Description                           |
-| :------------------------------- | :------------------------------------------------------------------------- | :------------------------------------ |
-| `SelectionCommand`               | `"bold" \| "italic" \| "underline" \| "strikethrough" \| "link" \| "copy"` | Values of `command`.                  |
-| `SelectionToolbarProps`          | —                                                                          | Props of `SelectionToolbar`.          |
-| `SelectionToolbarEmits`          | —                                                                          | Events of `SelectionToolbar`.         |
-| `SelectionToolbarItemProps`      | —                                                                          | Props of `SelectionToolbarItem`.      |
-| `SelectionToolbarItemEmits`      | —                                                                          | Events of `SelectionToolbarItem`.     |
-| `SelectionToolbarSeparatorProps` | —                                                                          | Props of `SelectionToolbarSeparator`. |
-
-### Package exports
-
-::package-exports{item="reka/selection-toolbar"}
-::
 
 ## Examples
 

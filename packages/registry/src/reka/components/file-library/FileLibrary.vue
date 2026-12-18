@@ -14,6 +14,16 @@ const props = withDefaults(defineProps<FileLibraryProps>(), {
   storageKey: "default",
   duration: 7 * 24 * 60 * 60 * 1000,
 });
+defineSlots<{
+  /** A mark after the size. Empty by default. */
+  badge?: (props: { entry: FileLibraryEntry }) => unknown;
+  /** The heading. */
+  title?: () => unknown;
+  /** The text with no saved files. */
+  empty?: () => unknown;
+  /** The text of the delete all button. */
+  clear?: () => unknown;
+}>();
 
 const { files, states, uploads, disabled, animated, dragged, addSaved } = injectFileUploadContext();
 const library = useFileLibrary(

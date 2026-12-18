@@ -20,6 +20,7 @@ import type { KanbanProps, KanbanValue, UniqueIdentifier } from "./types";
 
 const props = defineProps<KanbanProps<T>>();
 const emits = defineEmits<DragDropProviderEmits>();
+/** The columns and their items. Use `v-model`. */
 const model = defineModel<KanbanValue<T>>({ default: () => ({}) });
 
 const forwarded = useForwardPropsEmits(

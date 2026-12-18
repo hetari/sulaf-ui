@@ -46,26 +46,14 @@ import { Swap, SwapOff, SwapOn } from "@/components/swap";
 
 ## API Reference
 
+::api-reference{item="reka/swap"}
+::
+
+## Notes
+
 ### Swap
 
 It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primitive) `as` and `asChild`.
-
-| Prop               | Type                                      | Default   | Description                                           |
-| :----------------- | :---------------------------------------- | :-------- | :---------------------------------------------------- |
-| `swapped`          | `boolean`                                 | —         | Swapped state. Use with `v-model:swapped`.            |
-| `defaultSwapped`   | `boolean`                                 | `false`   | Swapped state at start.                               |
-| `activationMode`   | `"click" \| "hover"`                      | `"click"` | Swap on click, or while the pointer is over the root. |
-| `animation`        | `"fade" \| "rotate" \| "flip" \| "scale"` | `"fade"`  | How the two parts change.                             |
-| `disabled`         | `boolean`                                 | `false`   | Stops the swap from changing.                         |
-| `disableAnimation` | `boolean`                                 | `false`   | Turns all animation off.                              |
-
-| Emit             | Payload   | Description                |
-| :--------------- | :-------- | :------------------------- |
-| `update:swapped` | `boolean` | The swapped state changed. |
-
-| Slot      | Props              |
-| :-------- | :----------------- |
-| `default` | `swapped: boolean` |
 
 The root is a `button` with `aria-pressed`. Give it an `aria-label` when it holds only an icon. Hover works for a mouse only. A tap, `Enter` and `Space` swap it in both modes.
 
@@ -90,23 +78,6 @@ The hidden part is `absolute`, invisible, and inert. Add `flex` and `gap-*` on a
 | Function         | Returns           | Description                   |
 | :--------------- | :---------------- | :---------------------------- |
 | `useSwapContext` | `SwapRootContext` | Call it in a child of `Swap`. |
-
-#### Exported types
-
-| Name                 | Shape                                      | Description                    |
-| :------------------- | :----------------------------------------- | :----------------------------- |
-| `SwapProps`          | `PrimitiveProps` and the props above       | See **Swap**.                  |
-| `SwapEmits`          | `{ "update:swapped" }`                     | See **Swap**.                  |
-| `SwapActivationMode` | `"click" \| "hover"`                       | Value of `activationMode`.     |
-| `SwapAnimation`      | `"fade" \| "rotate" \| "flip" \| "scale"`  | Value of `animation`.          |
-| `SwapOnProps`        | `{ as, asChild, class }`                   | See **SwapOn and SwapOff**.    |
-| `SwapOffProps`       | `{ as, asChild, class }`                   | See **SwapOn and SwapOff**.    |
-| `SwapRootContext`    | `{ swapped, animation, disableAnimation }` | State shared by all the parts. |
-
-### Package exports
-
-::package-exports{item="reka/swap"}
-::
 
 ## Examples
 

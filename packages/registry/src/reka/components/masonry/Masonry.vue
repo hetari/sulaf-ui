@@ -20,6 +20,12 @@ const props = withDefaults(defineProps<MasonryProps>(), {
   maxColumnCount: undefined,
   defaultWidth: undefined,
 });
+defineSlots<{
+  /** The `MasonryItem` parts. They must be direct children. */
+  default?: () => unknown;
+  /** What the server renders. The items replace it when the page loads. */
+  fallback?: () => unknown;
+}>();
 
 const primitive = useTemplateRef("primitive");
 const root = computed(() => unrefElement(primitive) as HTMLElement | undefined);

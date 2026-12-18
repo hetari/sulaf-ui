@@ -7,5 +7,6 @@ export type {
   ColorPickerRootProps,
   ColorPickerSwatchProps,
   ColorPickerTriggerProps,
+  ColorPickerEmits,
 } from "./types";
 export type { ColorPickerContext } from "./context";

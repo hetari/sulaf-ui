@@ -38,6 +38,10 @@ const props = withDefaults(defineProps<FileUploadProps>(), {
 });
 const emit = defineEmits<FileUploadEmits>();
 const model = defineModel<File[]>({ default: () => [] });
+defineSlots<{
+  /** The parts. */
+  default?: (props: { files: File[]; rejections: FileUploadRejection[] }) => unknown;
+}>();
 
 const rejections = shallowRef<FileUploadRejection[]>([]);
 const { states, retry, remember } = useFileUpload(model, {

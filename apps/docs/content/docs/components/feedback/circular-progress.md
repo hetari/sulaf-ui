@@ -59,24 +59,12 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/circular-progress"}
+::
+
+## Notes
+
 ### CircularProgress
-
-| Prop               | Type                                                                       | Default | Description                                                                    |
-| :----------------- | :------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------- |
-| `modelValue`       | `number \| null`                                                           | —       | Value from `0` to `max`. `null` is indeterminate.                              |
-| `max`              | `number`                                                                   | `100`   | Value of a finished task.                                                      |
-| `size`             | `number`                                                                   | `48`    | Width and height in pixels.                                                    |
-| `thickness`        | `number`                                                                   | `4`     | Width of the ring in pixels.                                                   |
-| `disableAnimation` | `boolean`                                                                  | `false` | Turns all animation off. Reduced motion is followed even when this is `false`. |
-| `getValueLabel`    | `(value: number \| null \| undefined, max: number) => string \| undefined` | Percent | Makes the accessible name. `aria-label` replaces it.                           |
-| `getValueText`     | `(value: number \| null \| undefined, max: number) => string \| undefined` | Percent | Makes `aria-valuetext`.                                                        |
-| `as`               | `AsTag \| Component`                                                       | `"div"` | Element or component to render.                                                |
-| `asChild`          | `boolean`                                                                  | `false` | Merges the root into its child.                                                |
-
-| Event               | Payload          | Description                                |
-| :------------------ | :--------------- | :----------------------------------------- |
-| `update:modelValue` | `number \| null` | Reka replaced a value that is not valid.   |
-| `update:max`        | `number`         | Reka replaced a maximum that is not valid. |
 
 A value below `0` or above `max` is clamped to that range. A `max` that is not valid logs an error and becomes `100`. A value that is not a number logs an error and becomes indeterminate. The default slot gives `modelValue`. Pass `aria-label` to name the task, such as `Upload`.
 
@@ -96,35 +84,9 @@ The arc for the value. It uses the text color. It starts at the top and turns th
 
 `CircularProgress`, `CircularProgressIndicator`, `CircularProgressTrack` and `CircularProgressRange` in one tag. It takes every prop of `CircularProgress`. Its default slot goes inside the ring, so put `CircularProgressValueText` there.
 
-| Prop         | Type                      | Default | Description                               |
-| :----------- | :------------------------ | :------ | :---------------------------------------- |
-| `trackClass` | `HTMLAttributes["class"]` | —       | Classes for the ring behind the value.    |
-| `rangeClass` | `HTMLAttributes["class"]` | —       | Classes for the arc that shows the value. |
-
 ### CircularProgressValueText
 
 The text in the middle. It shows the percent, and nothing while indeterminate. The default slot gives `percentage`, from `0` to `100`.
-
-| Prop | Type                 | Default  | Description                     |
-| :--- | :------------------- | :------- | :------------------------------ |
-| `as` | `AsTag \| Component` | `"span"` | Element or component to render. |
-
-#### Exported types
-
-| Name                             | Shape | Description                           |
-| :------------------------------- | :---- | :------------------------------------ |
-| `CircularProgressProps`          | —     | Props of `CircularProgress`.          |
-| `CircularProgressEmits`          | —     | Events of `CircularProgress`.         |
-| `CircularProgressCombinedProps`  | —     | Props of `CircularProgressCombined`.  |
-| `CircularProgressIndicatorProps` | —     | Props of `CircularProgressIndicator`. |
-| `CircularProgressTrackProps`     | —     | Props of `CircularProgressTrack`.     |
-| `CircularProgressRangeProps`     | —     | Props of `CircularProgressRange`.     |
-| `CircularProgressValueTextProps` | —     | Props of `CircularProgressValueText`. |
-
-### Package exports
-
-::package-exports{item="reka/circular-progress"}
-::
 
 ## Examples
 

@@ -72,35 +72,14 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/floating-panel"}
+::
+
+## Notes
+
 ### FloatingPanel
 
 It takes `open`, `defaultOpen` and `unmountOnHide` from Reka `DialogRoot`. The default slot gets `open` and `close()`.
-
-| Prop               | Type                 | Default                       | Description                                                                        |
-| :----------------- | :------------------- | :---------------------------- | :--------------------------------------------------------------------------------- |
-| `open`             | `boolean`            | —                             | Shows the panel. Use `v-model:open`.                                               |
-| `defaultOpen`      | `boolean`            | `false`                       | Opens the panel at start.                                                          |
-| `persist`          | `string`             | —                             | A unique key that keeps the panel [across pages](#floatingpaneloutlet). Read once. |
-| `position`         | `FloatingPanelPoint` | —                             | Distance from the top left of the viewport, in px. Use `v-model:position`.         |
-| `defaultPosition`  | `FloatingPanelPoint` | center                        | Start position.                                                                    |
-| `size`             | `FloatingPanelSize`  | —                             | Width and height, in px. Use `v-model:size`.                                       |
-| `defaultSize`      | `FloatingPanelSize`  | `{ width: 400, height: 300 }` | Start size.                                                                        |
-| `stage`            | `FloatingPanelStage` | —                             | Normal, minimized or maximized. Use `v-model:stage`.                               |
-| `defaultStage`     | `FloatingPanelStage` | `"default"`                   | Start stage.                                                                       |
-| `minSize`          | `FloatingPanelSize`  | `{ width: 240, height: 160 }` | Smallest size.                                                                     |
-| `maxSize`          | `FloatingPanelSize`  | viewport                      | Largest size.                                                                      |
-| `draggable`        | `boolean`            | `true`                        | Lets the header move the panel.                                                    |
-| `resizable`        | `boolean`            | `true`                        | Shows the resize handles, and lets a double click on the header maximize.          |
-| `allowOverflow`    | `boolean`            | `false`                       | Lets part of the panel leave the viewport.                                         |
-| `closeOnEscape`    | `boolean`            | `true`                        | Closes on `Escape` while focus is in the panel.                                    |
-| `disableAnimation` | `boolean`            | `false`                       | Turns all animation off. Reduced motion is followed even when `false`.             |
-
-| Event             | Payload              |
-| :---------------- | :------------------- |
-| `update:open`     | `boolean`            |
-| `update:position` | `FloatingPanelPoint` |
-| `update:size`     | `FloatingPanelSize`  |
-| `update:stage`    | `FloatingPanelStage` |
 
 ### FloatingPanelTrigger
 
@@ -164,22 +143,6 @@ Know these limits:
 ### useFloatingPanel
 
 Call it in a part inside `FloatingPanel`. It returns `stage`, `setStage()`, `rect` and `dragging`.
-
-#### Exported types
-
-| Name                 | Shape                                                      | Description                  |
-| :------------------- | :--------------------------------------------------------- | :--------------------------- |
-| `FloatingPanelPoint` | `{ x: number; y: number }`                                 | A position.                  |
-| `FloatingPanelSize`  | `{ width: number; height: number }`                        | A size.                      |
-| `FloatingPanelRect`  | `FloatingPanelPoint & FloatingPanelSize`                   | Position and size.           |
-| `FloatingPanelStage` | `"default" \| "minimized" \| "maximized"`                  | Window state.                |
-| `FloatingPanelState` | `{ open?; position?; size?; stage? }`                      | The values with a `v-model`. |
-| `FloatingPanelEdge`  | `"n" \| "e" \| "s" \| "w" \| "ne" \| "se" \| "sw" \| "nw"` | Side of a resize handle.     |
-
-### Package exports
-
-::package-exports{item="reka/floating-panel"}
-::
 
 ## Examples
 

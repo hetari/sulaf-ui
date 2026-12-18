@@ -80,51 +80,20 @@ Add one `TourStep` for each step, in the order you want. `Tour` draws nothing it
 
 ## API Reference
 
+::api-reference{item="reka/tour"}
+::
+
+## Notes
+
 ### Tour
 
 `Tour` keeps the state. It has no element, so it takes no `class`.
 
-| Prop               | Type                                     | Default                     | Description                                                       |
-| :----------------- | :--------------------------------------- | :-------------------------- | :---------------------------------------------------------------- |
-| `open`             | `boolean`                                | —                           | Open state. Use with `v-model:open`.                              |
-| `defaultOpen`      | `boolean`                                | `false`                     | Open state at start.                                              |
-| `value`            | `number`                                 | —                           | Index of the current step. Use with `v-model:value`.              |
-| `defaultValue`     | `number`                                 | `0`                         | Index of the step at start. The tour goes back to it on close.    |
-| `modal`            | `boolean`                                | `true`                      | Blocks the page and keeps focus in the step.                      |
-| `dismissible`      | `boolean`                                | `true`                      | A click outside the step closes the tour.                         |
-| `spotlightPadding` | `number`                                 | `4`                         | Space around the highlighted element, in px.                      |
-| `autoScroll`       | `boolean`                                | `true`                      | Scrolls the target into view when the step changes.               |
-| `side`             | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"`                  | Default side of a step.                                           |
-| `sideOffset`       | `number`                                 | `16`                        | Default distance from the target, in px.                          |
-| `align`            | `"start" \| "center" \| "end"`           | `"center"`                  | Default alignment of a step.                                      |
-| `alignOffset`      | `number`                                 | `0`                         | Default shift along the target, in px.                            |
-| `scrollBehavior`   | `ScrollBehavior`                         | —                           | How the page scrolls. Smooth by default, instant with motion off. |
-| `scrollOffset`     | `{ top?, bottom?, left?, right? }`       | `{ top: 100, bottom: 100 }` | Room to keep around the target when the page scrolls.             |
-| `disableAnimation` | `boolean`                                | `false`                     | Turns all animation off. Reduced motion is always followed.       |
-
 The layer, the ring and the step fade in and out. The highlight and the step glide from one target to the next. With reduced motion, only the fades stay: nothing moves or scales, and the page scrolls at once.
-
-| Emit                                                                     | Payload   | Description                                                      |
-| :----------------------------------------------------------------------- | :-------- | :--------------------------------------------------------------- |
-| `update:open`                                                            | `boolean` | The tour opened or closed.                                       |
-| `update:value`                                                           | `number`  | The current step changed.                                        |
-| `complete`                                                               | —         | The user pressed `TourNext` on the last step.                    |
-| `skip`                                                                   | —         | The user pressed `TourSkip`.                                     |
-| `escapeKeyDown`, `pointerDownOutside`, `focusOutside`, `interactOutside` | Event     | Events of the step. Call `preventDefault()` to stop the dismiss. |
-| `openAutoFocus`, `closeAutoFocus`                                        | `Event`   | Focus moves into the step, or leaves it.                         |
-
-| Slot      | Props                                                            |
-| :-------- | :--------------------------------------------------------------- |
-| `default` | `open: boolean`, `value: number` (current step), `total: number` |
 
 ### TourSpotlight
 
 The dark layer over the page. It has a hole where the target is. A click on the layer is a click outside the step. It lets clicks through when `modal` is `false`. It takes `as` and `asChild`.
-
-| Prop    | Type                    | Default  | Description                  |
-| :------ | :---------------------- | :------- | :--------------------------- |
-| `to`    | `string \| HTMLElement` | `"body"` | Where to teleport the layer. |
-| `class` | `string`                | —        | Classes on the layer.        |
 
 | Data Attribute | Value                |
 | :------------- | :------------------- |
@@ -141,28 +110,6 @@ A ring around the target. It takes the same props as `TourSpotlight`. It is not 
 ### TourStep
 
 One step. It is anchored to the target with [Floating UI](https://floating-ui.com/docs/vue) and teleported to `body`. Reka UI `FocusScope` handles its focus.
-
-| Prop                | Type                                         | Default              | Description                                                        |
-| :------------------ | :------------------------------------------- | :------------------- | :----------------------------------------------------------------- |
-| `target`            | `string \| HTMLElement \| Component \| null` | —                    | A CSS selector, or an element. Leave it out to center the step.    |
-| `required`          | `boolean`                                    | `false`              | The step cannot be skipped or dismissed. Only `TourNext` moves on. |
-| `side`              | `"top" \| "right" \| "bottom" \| "left"`     | `Tour` `side`        | Side of the target.                                                |
-| `sideOffset`        | `number`                                     | `Tour` `sideOffset`  | Distance from the target, in px.                                   |
-| `align`             | `"start" \| "center" \| "end"`               | `Tour` `align`       | Alignment on the target.                                           |
-| `alignOffset`       | `number`                                     | `Tour` `alignOffset` | Shift along the target, in px.                                     |
-| `collisionBoundary` | `Element \| null \| (Element \| null)[]`     | —                    | Elements that the step stays inside.                               |
-| `collisionPadding`  | `number \| Partial<Record<Side, number>>`    | `0`                  | Space to keep from the edge of the boundary, in px.                |
-| `arrowPadding`      | `number`                                     | `16`                 | Space between the arrow and the corner of the step, in px.         |
-| `sticky`            | `"partial" \| "always"`                      | `"partial"`          | `always` keeps the step on the target when it is shifted.          |
-| `hideWhenDetached`  | `boolean`                                    | `false`              | Hides the step when the target is out of view.                     |
-| `avoidCollisions`   | `boolean`                                    | `true`               | Moves and flips the step so it stays in view.                      |
-| `to`                | `string \| HTMLElement`                      | `"body"`             | Where to teleport the step.                                        |
-| `class`             | `string`                                     | —                    | Classes on the step.                                               |
-
-| Emit    | Payload | Description                       |
-| :------ | :------ | :-------------------------------- |
-| `enter` | —       | The step became the current step. |
-| `leave` | —       | The step is no longer current.    |
 
 A selector is looked up again when the page changes, so a target that renders late still works. If nothing matches, the step is centered. Steps run in the order of the template.
 
@@ -217,26 +164,6 @@ Call it in a component inside `Tour`, to build your own controls.
 | `next`, `prev`      | `() => void`              | Move one step.                            |
 | `goTo`              | `(index: number) => void` | Go to a step.                             |
 | `close`, `skip`     | `() => void`              | Close the tour. `skip` also emits `skip`. |
-
-#### Exported types
-
-| Name                     | Shape | Description                                                  |
-| :----------------------- | :---- | :----------------------------------------------------------- |
-| `TourProps`              | —     | Props of `Tour`.                                             |
-| `TourEmits`              | —     | Events of `Tour`.                                            |
-| `TourStepProps`          | —     | Props of `TourStep`.                                         |
-| `TourStepEmits`          | —     | Events of `TourStep`.                                        |
-| `TourTarget`             | —     | What `target` accepts.                                       |
-| `TourSpotlightProps`     | —     | Props of `TourSpotlight`.                                    |
-| `TourSpotlightRingProps` | —     | Props of `TourSpotlightRing`.                                |
-| `TourArrowProps`         | —     | Props of `TourArrow`.                                        |
-| `TourButtonProps`        | —     | Props of `TourPrev`, `TourNext` and `TourSkip`.              |
-| `TourPartProps`          | —     | Props of the plain parts, `TourClose` and `TourStepCounter`. |
-
-### Package exports
-
-::package-exports{item="reka/tour"}
-::
 
 ## Examples
 

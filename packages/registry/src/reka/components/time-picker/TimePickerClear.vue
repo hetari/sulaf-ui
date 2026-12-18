@@ -6,6 +6,7 @@ import { useForwardProps } from "reka-ui";
 
 import { useTimePickerContext } from "./context";
 import type { TimePickerClearProps } from "./types";
+import { focusFirstPart } from "./utils";
 
 const props = withDefaults(defineProps<TimePickerClearProps>(), {
   variant: "ghost",
@@ -14,6 +15,17 @@ const props = withDefaults(defineProps<TimePickerClearProps>(), {
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
 
 const context = useTimePickerContext();
+
+defineSlots<{
+  /** Content of the button. An X icon by default. */
+  default?: () => any;
+}>();
+
+// The button goes away with the value, so focus moves to the field first.
+function onClick(event: MouseEvent) {
+  focusFirstPart((event.currentTarget as HTMLElement).closest("[data-time-picker]"));
+  context.clear();
+}
 </script>
 
 <template>
@@ -26,13 +38,13 @@ const context = useTimePickerContext();
     leave-to-class="opacity-0 motion-safe:scale-90"
   >
     <Button
-      v-if="context.value && !context.disabled && !context.readonly"
+      v-if="(context.values.start || context.values.end) && !context.disabled && !context.readonly"
       v-bind="forwarded"
       type="button"
       aria-label="Clear time"
       data-slot="time-picker-clear"
       :class="props.class"
-      @click="context.setValue('')"
+      @click="onClick"
     >
       <slot><XIcon /></slot>
     </Button>

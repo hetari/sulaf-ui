@@ -23,6 +23,7 @@ export interface SpeedDialProps extends PrimitiveProps {
 }
 
 export type SpeedDialEmits = {
+  /** The open state changed. */
   "update:open": [open: boolean];
 };
 

@@ -49,31 +49,20 @@ import { ShowMore, ShowMoreItem, ShowMoreContent, ShowMoreButton } from "@/compo
 
 ## API Reference
 
+::api-reference{item="reka/show-more"}
+::
+
+## Notes
+
 ### ShowMore
 
 It takes all [Reka UI Accordion root props](https://reka-ui.com/docs/components/accordion#root), such as `type`, `modelValue`, `defaultValue`, and `disabled`. `unmountOnHide` has no effect, because the content is always rendered.
-
-| Prop               | Type      | Default | Description                                                |
-| :----------------- | :-------- | :------ | :--------------------------------------------------------- |
-| `collapsible`      | `boolean` | `true`  | Lets people close the open item when `type` is `"single"`. |
-| `threshold`        | `number`  | `3`     | Lines to show while collapsed.                             |
-| `fade`             | `boolean` | `false` | Fades out the bottom of collapsed content.                 |
-| `disableAnimation` | `boolean` | `false` | Turns all animation off.                                   |
-| `class`            | `string`  | —       | Classes on the root.                                       |
-
-| Emit                | Payload                           | Description             |
-| :------------------ | :-------------------------------- | :---------------------- |
-| `update:modelValue` | `string \| string[] \| undefined` | The open items changed. |
 
 The height change does not animate if the user turns off motion, even when `disableAnimation` is `false`. If focus moves to a link in the hidden part, the item opens.
 
 ### ShowMoreItem
 
 It takes all [Reka UI Accordion item props](https://reka-ui.com/docs/components/accordion#item). `value` is required.
-
-| Slot      | Props                                   |
-| :-------- | :-------------------------------------- |
-| `default` | `open: boolean`, `isTruncated: boolean` |
 
 | Data Attribute       | Value                              |
 | :------------------- | :--------------------------------- |
@@ -99,12 +88,6 @@ Built on top of [Button](https://www.shadcn-vue.com/docs/components/button).
 
 It renders only if the content is too long. It shows after the browser measures the content, so it is not in the server HTML.
 
-| Prop      | Type             | Default     | Description            |
-| :-------- | :--------------- | :---------- | :--------------------- |
-| `variant` | Button `variant` | `"default"` | Button style.          |
-| `size`    | Button `size`    | `"default"` | Button size.           |
-| `class`   | `string`         | —           | Classes on the button. |
-
 | Data Attribute       | Value                              |
 | :------------------- | :--------------------------------- |
 | `[data-state]`       | `"open" \| "closed"`               |
@@ -117,23 +100,6 @@ It renders only if the content is too long. It shows after the browser measures 
 | :----------------------- | :-------------------- | :-------------------------------- |
 | `useShowMoreRootContext` | `ShowMoreRootContext` | Call it in a child of `ShowMore`. |
 | `useShowMoreItemContext` | `ShowMoreItemContext` | Call it in a child of an item.    |
-
-#### Exported types
-
-| Name                   | Shape                                    | Description                    |
-| :--------------------- | :--------------------------------------- | :----------------------------- |
-| `ShowMoreProps`        | `AccordionRootProps` and the props above | See **ShowMore**.              |
-| `ShowMoreEmits`        | `AccordionRootEmits`                     | See **ShowMore**.              |
-| `ShowMoreItemProps`    | `AccordionItemProps` and `class`         | See **ShowMoreItem**.          |
-| `ShowMoreContentProps` | `{ as, asChild, class }`                 | See **ShowMoreContent**.       |
-| `ShowMoreButtonProps`  | `{ variant, size, as, asChild, class }`  | See **ShowMoreButton**.        |
-| `ShowMoreRootContext`  | `{ threshold, fade, disableAnimation }`  | State shared by all the parts. |
-| `ShowMoreItemContext`  | `{ isTruncated }`                        | State of one item.             |
-
-### Package exports
-
-::package-exports{item="reka/show-more"}
-::
 
 ## Examples
 

@@ -33,8 +33,29 @@ export function readApis(items: LoadedItem[]): Map<string, ItemApi> {
   const types = program.getTypeChecker();
 
   /** An alias such as `Direction` tells the reader nothing, so write its values: `"ltr" | "rtl"`. */
-  const typeOf = (text: string, type: ts.Type) => {
-    const clean = cleanType(text);
+  const typeOf = (text: string, type: ts.Type): string => {
+    // A generic name such as `T` tells the reader nothing, so write what it may be.
+    const parts = (type.isUnion() ? type.types : [type]).filter(
+      (part) => !(part.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null)),
+    );
+    const nullable = type.isUnion() && type.types.some((part) => part.flags & ts.TypeFlags.Null);
+    const isGeneric = (part: ts.Type) =>
+      (part.isIntersection() ? part.types : [part]).some(
+        (inner) => inner.flags & ts.TypeFlags.TypeParameter,
+      );
+    // `Range & boolean` is a union of generic parts, so look at each one.
+    const constraints = parts.every(isGeneric)
+      ? parts.map((part) => types.getBaseConstraintOfType(part))
+      : [];
+    if (constraints.length && constraints.every((constraint) => constraint !== undefined)) {
+      const names = new Set(
+        constraints.map((constraint) => typeOf(types.typeToString(constraint!), constraint!)),
+      );
+      const resolved = names.has("true") && names.has("false") ? "boolean" : [...names].join(" | ");
+      return nullable ? `${resolved} | null` : resolved;
+    }
+
+    const clean = cleanType(text).replaceAll("<Range>", "");
     if (clean.includes('"') || !type.isUnion()) return clean;
     const values = type.types.filter((part) => !(part.flags & ts.TypeFlags.Undefined));
     return values.length > 1 && values.every((part) => part.isLiteral())
@@ -44,13 +65,18 @@ export function readApis(items: LoadedItem[]): Map<string, ItemApi> {
 
   /** The comments in a `<Component>Emits` type. The extractor does not give them for events. */
   const eventDocs = (emits?: ts.Symbol) => {
-    if (!emits) return () => "";
+    if (!emits) return () => ({ description: "", payload: undefined });
     const symbol = emits.flags & ts.SymbolFlags.Alias ? types.getAliasedSymbol(emits) : emits;
     const type = types.getDeclaredTypeOfSymbol(symbol);
-    return (event: string) =>
-      oneLine(
-        ts.displayPartsToString(type.getProperty(event)?.getDocumentationComment(types) ?? []),
-      );
+    return (event: string) => {
+      const property = type.getProperty(event);
+      return {
+        description: oneLine(
+          ts.displayPartsToString(property?.getDocumentationComment(types) ?? []),
+        ),
+        payload: property && types.typeToString(types.getTypeOfSymbol(property)),
+      };
+    };
   };
 
   const component = (name: string, file: string, emits?: ts.Symbol): ComponentApi => {
@@ -79,11 +105,16 @@ export function readApis(items: LoadedItem[]): Map<string, ItemApi> {
         })
         // What you must pass, then what Sulaf adds, then what the primitive has.
         .sort((a, b) => Number(b.required) - Number(a.required) || Number(b.own) - Number(a.own)),
-      events: meta.events.map((event) => ({
-        name: event.name,
-        type: cleanPayload(event.type),
-        description: oneLine(event.description) || eventDoc(event.name),
-      })),
+      events: meta.events.map((event) => {
+        const declared = eventDoc(event.name);
+        // The extractor loses the payload of a `defineModel` event.
+        const payload = event.type === "unknown[]" ? (declared.payload ?? event.type) : event.type;
+        return {
+          name: event.name,
+          type: cleanPayload(payload),
+          description: oneLine(event.description) || declared.description,
+        };
+      }),
       slots: meta.slots.map(member),
       exposed: meta.exposed.map(member),
       acceptsClass: readFileSync(file, "utf8").includes("props.class"),

@@ -78,52 +78,22 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/autocomplete"}
+::
+
+## Notes
+
 Each part takes a `class`. Each part with a Reka UI part also takes all its props and events.
 
 ### Autocomplete
 
-It takes all [Combobox root props and events](https://reka-ui.com/docs/components/combobox#root). These are the ones you use most.
-
-| Prop                      | Type                 | Default | Description                                                |
-| :------------------------ | :------------------- | :------ | :--------------------------------------------------------- |
-| `modelValue`              | `AcceptableValue`    | —       | The selected item, or an array with `multiple`. `v-model`. |
-| `searchTerm`              | `string`             | `""`    | Text in the input. `v-model:search-term`.                  |
-| `multiple`                | `boolean`            | `false` | Lets the user select more than one item.                   |
-| `by`                      | `string \| function` | —       | Compares object values, such as `by="id"`.                 |
-| `ignoreFilter`            | `boolean`            | `false` | Shows all items. Use it when you filter the list yourself. |
-| `openOnFocus`             | `boolean`            | `false` | Opens the list when the input gets focus.                  |
-| `openOnClick`             | `boolean`            | `false` | Opens the list when the user clicks the input.             |
-| `resetSearchTermOnBlur`   | `boolean`            | `true`  | Resets the input text when the list closes.                |
-| `resetSearchTermOnSelect` | `boolean`            | `true`  | Resets the input text when the selection changes.          |
-| `resetModelValueOnClear`  | `boolean`            | `false` | Lets the clear button also remove the selection.           |
-| `disabled`                | `boolean`            | `false` | Turns off the input, the trigger and the items.            |
-| `disableAnimation`        | `boolean`            | `false` | Turns all animation off. Reduced motion is always obeyed.  |
-
-| Emit                | Payload           | Description                |
-| :------------------ | :---------------- | :------------------------- |
-| `update:modelValue` | `AcceptableValue` | The selection changed.     |
-| `update:searchTerm` | `string`          | The input text changed.    |
-| `update:open`       | `boolean`         | The list opened or closed. |
-
-| Slot      | Props                                  |
-| :-------- | :------------------------------------- |
-| `default` | `open: boolean`, `modelValue: unknown` |
+It takes all [Combobox root props and events](https://reka-ui.com/docs/components/combobox#root).
 
 ### AutocompleteInput
-
-| Prop           | Type                     | Default | Description                               |
-| :------------- | :----------------------- | :------ | :---------------------------------------- |
-| `displayValue` | `(value: any) => string` | —       | Text in the input for the selected value. |
 
 Set `displayValue` when the value is an object, or when it is not the text of the item. Without it, an object leaves the input empty.
 
 ### AutocompleteItem
-
-| Prop        | Type              | Default      | Description                                                  |
-| :---------- | :---------------- | :----------- | :----------------------------------------------------------- |
-| `value`     | `AcceptableValue` | Required     | The value that `v-model` gets. It cannot be `""`.            |
-| `textValue` | `string`          | Text of item | The text that the filter searches. The filter skips `value`. |
-| `disabled`  | `boolean`         | `false`      | Turns off the item.                                          |
 
 It emits `select`. Call `event.preventDefault()` to stop the selection.
 
@@ -144,19 +114,6 @@ It emits `select`. Call `event.preventDefault()` to stop the selection.
 `AutocompleteContent` does not take `sticky`.
 
 The buttons have the names `Clear` and `Toggle autocomplete options`. Set `aria-label` to change a name, for example to translate it.
-
-#### Exported types
-
-| Name                  | Shape                                       | Description                |
-| :-------------------- | :------------------------------------------ | :------------------------- |
-| `AutocompleteProps`   | Root props, `searchTerm`, animation flag    | See **Autocomplete**.      |
-| `AutocompleteEmits`   | `ComboboxRootEmits` and `update:searchTerm` | See **Autocomplete**.      |
-| `AutocompleteContext` | `searchTerm`, `disableAnimation` refs       | State shared by the parts. |
-
-### Package exports
-
-::package-exports{item="reka/autocomplete"}
-::
 
 ## Examples
 

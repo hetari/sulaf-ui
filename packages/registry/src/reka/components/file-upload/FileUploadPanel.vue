@@ -11,6 +11,12 @@ import type { FileUploadPartProps } from "./types";
 
 const props = defineProps<FileUploadPartProps>();
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
+defineSlots<{
+  /** The list. */
+  default?: (props: { files: File[] }) => unknown;
+  /** Replaces the file count and clear button. */
+  header?: (props: { files: File[] }) => unknown;
+}>();
 
 const { files, animated } = injectFileUploadContext();
 

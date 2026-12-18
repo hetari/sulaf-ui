@@ -64,41 +64,14 @@ import {
 
 ## API Reference
 
+::api-reference{item="reka/cropper"}
+::
+
+## Notes
+
 ### Cropper
 
 The root has a 16:9 ratio and the full width. Set another size with `class`. Crop areas are in pixels of the cropper.
-
-| Prop                    | Type                      | Default          | Description                                                  |
-| :---------------------- | :------------------------ | :--------------- | :----------------------------------------------------------- |
-| `aspectRatio`           | `number`                  | —                | Width divided by height. Free when not set.                  |
-| `cropShape`             | `'rectangle' \| 'circle'` | `"rectangle"`    | A circle always has a ratio of 1.                            |
-| `fixedCropArea`         | `boolean`                 | `false`          | The image moves and the crop area stays still.               |
-| `fit`                   | `'contain' \| 'cover'`    | `"contain"`      | How the image fills the cropper at a zoom of 1.              |
-| `crop`                  | `Rect`                    | —                | Controlled crop area. Use with `v-model:crop`.               |
-| `initialCrop`           | `Rect`                    | 80% of the image | Crop area at start and after a reset.                        |
-| `minWidth`, `minHeight` | `number`                  | `40`             | Smallest crop area.                                          |
-| `maxWidth`, `maxHeight` | `number`                  | `Infinity`       | Largest crop area.                                           |
-| `zoom`                  | `number`                  | —                | Controlled zoom. Use with `v-model:zoom`.                    |
-| `defaultZoom`           | `number`                  | `1`              | Zoom at start.                                               |
-| `minZoom`, `maxZoom`    | `number`                  | `1`, `5`         | Zoom limits.                                                 |
-| `zoomStep`              | `number`                  | `0.1`            | Zoom change for one step of the mouse wheel.                 |
-| `rotation`              | `number`                  | —                | Controlled rotation in degrees. Use with `v-model:rotation`. |
-| `defaultRotation`       | `number`                  | `0`              | Rotation at start.                                           |
-| `flip`                  | `Flip`                    | —                | Controlled flip. Use with `v-model:flip`.                    |
-| `defaultFlip`           | `Flip`                    | both `false`     | Flip at start.                                               |
-| `nudgeStep`             | `number`                  | `1`              | Pixels that an arrow key moves.                              |
-| `disabled`              | `boolean`                 | `false`          | Turns off all input.                                         |
-| `disableAnimation`      | `boolean`                 | `false`          | Turns off all animation.                                     |
-| `as`                    | `AsTag \| Component`      | `"div"`          | Element or component to render.                              |
-| `asChild`               | `boolean`                 | `false`          | Merges the root into its child.                              |
-
-| Event             | Payload    | Description                                      |
-| :---------------- | :--------- | :----------------------------------------------- |
-| `update:crop`     | `Rect`     | The crop area changed.                           |
-| `update:zoom`     | `number`   | The zoom changed.                                |
-| `update:rotation` | `number`   | The rotation changed.                            |
-| `update:flip`     | `Flip`     | The flip changed.                                |
-| `cropComplete`    | `CropData` | The result changed. Fires once the changes stop. |
 
 The default slot gives `cropper`.
 
@@ -106,21 +79,11 @@ The default slot gives `cropper`.
 
 The image or video to crop. Every cropper needs one. A flip, a quarter turn and a reset animate, unless the user asks for reduced motion. It accepts every `img` or `video` attribute. A file from another site needs `crossorigin="anonymous"`, or saving fails.
 
-| Prop  | Type                 | Default  | Description                |
-| :---- | :------------------- | :------- | :------------------------- |
-| `src` | `string`             | required | URL of the image or video. |
-| `as`  | `AsTag \| Component` | `"img"`  | Use `"video"` for a video. |
-
 ### CropperSelection
 
 The crop area. It moves with a drag or with the arrow keys. Put the grid and the handles inside it.
 
 ### CropperHandle
-
-| Prop        | Type             | Default  | Description                                            |
-| :---------- | :--------------- | :------- | :----------------------------------------------------- |
-| `position`  | `HandlePosition` | required | Side or corner that the handle resizes.                |
-| `rotatable` | `boolean`        | `true`   | A drag just outside a corner handle rotates the image. |
 
 It also accepts `as` and `asChild`. Handles are hidden when `fixedCropArea` is on.
 
@@ -128,17 +91,7 @@ It also accepts `as` and `asChild`. Handles are hidden when `fixedCropArea` is o
 
 An invisible area just outside a corner. A drag rotates the image around the center of the crop area. Hold Shift to snap to 15 degrees. Corner handles include it, so add it yourself only when `fixedCropArea` hides them or you want your own.
 
-| Prop       | Type             | Default  | Description                   |
-| :--------- | :--------------- | :------- | :---------------------------- |
-| `position` | `CornerPosition` | required | Corner that the area sits on. |
-
 It also accepts `as` and `asChild`. In code, use `rotateBy` or `v-model:rotation`.
-
-### CropperGrid
-
-| Prop   | Type                         | Default        | Description                 |
-| :----- | :--------------------------- | :------------- | :-------------------------- |
-| `axis` | `'horizontal' \| 'vertical'` | `"horizontal"` | Direction of the two lines. |
 
 ### CropperContext
 
@@ -170,36 +123,6 @@ The root for a cropper that you create with `useCropper`. Pass the result as `va
 | `saving`                                                  | A video is being recorded.                                   |
 
 A video is recorded while it plays once, so saving takes as long as the video. The result has no sound. Keep the tab open until it ends.
-
-#### Exported types
-
-| Name                       | Shape                                                                                                    | Description                      |
-| :------------------------- | :------------------------------------------------------------------------------------------------------- | :------------------------------- |
-| `CornerPosition`           | `'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'`                                           | A corner.                        |
-| `CropData`                 | `Rect & { rotation, flip }`                                                                              | The result of a crop.            |
-| `CroppedImageOptions`      | `{ type?, quality? }`                                                                                    | Format of `getCroppedImage`.     |
-| `CroppedVideoOptions`      | `{ type?, fps? }`                                                                                        | Format of `getCroppedVideo`.     |
-| `CropperEmits`             | —                                                                                                        | Events of `Cropper`.             |
-| `CropperGridProps`         | —                                                                                                        | Props of `CropperGrid`.          |
-| `CropperHandleProps`       | —                                                                                                        | Props of `CropperHandle`.        |
-| `CropperFileProps`         | —                                                                                                        | Props of `CropperFile`.          |
-| `CropperListeners`         | —                                                                                                        | Second argument of `useCropper`. |
-| `CropperOptions`           | —                                                                                                        | First argument of `useCropper`.  |
-| `CropperProps`             | —                                                                                                        | Props of `Cropper`.              |
-| `CropperRotateHandleProps` | —                                                                                                        | Props of `CropperRotateHandle`.  |
-| `CropperRootProviderProps` | —                                                                                                        | Props of `CropperRootProvider`.  |
-| `CropperSelectionProps`    | —                                                                                                        | Props of `CropperSelection`.     |
-| `Flip`                     | `{ horizontal, vertical }`                                                                               | Flip state.                      |
-| `HandlePosition`           | `'top' \| 'bottom' \| 'left' \| 'right' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | Side or corner.                  |
-| `Point`                    | `{ x, y }`                                                                                               | A point in pixels.               |
-| `Rect`                     | `Point & Size`                                                                                           | A box in pixels.                 |
-| `Size`                     | `{ width, height }`                                                                                      | A size in pixels.                |
-| `UseCropperReturn`         | —                                                                                                        | Result of `useCropper`.          |
-
-### Package exports
-
-::package-exports{item="reka/cropper"}
-::
 
 ## Examples
 

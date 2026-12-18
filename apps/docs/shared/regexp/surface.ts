@@ -81,3 +81,10 @@ export const REFERENCE_RE = createRegExp(
 
 /** A word, such as a prop name. */
 export const NAME_RE = createRegExp(oneOrMore(anyOf(letter, digit, "_", "$")), [global]);
+
+/** The row under a Markdown table header, such as `| :--- | --- |`. */
+export const TABLE_RULE_RE = createRegExp(
+  exactly("|", oneOrMore(anyOf("|", ":", "-", " ")))
+    .at.lineStart()
+    .at.lineEnd(),
+);

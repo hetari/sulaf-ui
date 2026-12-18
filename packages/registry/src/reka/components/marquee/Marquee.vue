@@ -13,6 +13,10 @@ const props = withDefaults(defineProps<MarqueeProps>(), {
   speed: 40,
   gap: 16,
 });
+defineSlots<{
+  /** The items. Marquee repeats this slot, so keep it free of state. */
+  default?: () => unknown;
+}>();
 
 const root = useTemplateRef("root");
 const rootEl = computed(() => unrefElement(root) as HTMLElement | null | undefined);
