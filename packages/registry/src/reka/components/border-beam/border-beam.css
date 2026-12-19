@@ -54,20 +54,30 @@
   }
 
   /* `:focus-visible` and not `:focus-within`: a mouse click must not leave the ring on. */
-  [data-slot="border-beam"][data-reveal-on="hover"]:hover,
   [data-slot="border-beam"][data-reveal-on="press"]:active,
   [data-slot="border-beam"][data-reveal-on]:focus-visible,
   [data-slot="border-beam"][data-reveal-on]:has(:focus-visible) {
     animation-play-state: running;
   }
 
-  [data-slot="border-beam"][data-reveal-on="hover"]:hover > [data-slot="border-beam-ring"],
   [data-slot="border-beam"][data-reveal-on="press"]:active > [data-slot="border-beam-ring"],
   [data-slot="border-beam"][data-reveal-on]:focus-visible > [data-slot="border-beam-ring"],
   [data-slot="border-beam"][data-reveal-on]:has(:focus-visible) > [data-slot="border-beam-ring"] {
     /* Shows in 200ms and leaves faster. */
     --border-beam-fade: 200ms;
     opacity: 1;
+  }
+
+  /* A tap must not leave the ring on. */
+  @media (hover: hover) {
+    [data-slot="border-beam"][data-reveal-on="hover"]:hover {
+      animation-play-state: running;
+    }
+
+    [data-slot="border-beam"][data-reveal-on="hover"]:hover > [data-slot="border-beam-ring"] {
+      --border-beam-fade: 200ms;
+      opacity: 1;
+    }
   }
 
   @media (hover: none) {

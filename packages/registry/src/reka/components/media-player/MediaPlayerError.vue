@@ -11,6 +11,12 @@ import type { MediaPlayerOverlayProps } from "./types";
 const props = withDefaults(defineProps<MediaPlayerOverlayProps>(), { as: "div" });
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
 const player = injectMediaPlayerContext();
+
+// The overlay goes away with the focus in it, so the player takes the focus.
+function onRetry() {
+  player.container.value?.focus({ preventScroll: true });
+  player.retry();
+}
 </script>
 
 <template>
@@ -36,7 +42,7 @@ const player = injectMediaPlayerContext();
       <slot :error="player.error.value" :retry="player.retry">
         <AlertCircle class="text-destructive size-8" />
         <p class="text-sm">{{ player.error.value.message || "This media cannot be played." }}</p>
-        <Button variant="outline" size="sm" @click="player.retry">Try again</Button>
+        <Button variant="outline" size="sm" @click="onRetry">Try again</Button>
       </slot>
     </Primitive>
   </Transition>

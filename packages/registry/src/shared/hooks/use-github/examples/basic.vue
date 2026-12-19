@@ -65,12 +65,25 @@ const {
       Could not load {{ username }}. Check the name, or try again later.
     </p>
 
-    <div v-else-if="!profile" aria-busy="true" class="flex items-center gap-4">
-      <Skeleton class="size-16 rounded-full" />
-      <div class="flex flex-col gap-2">
-        <Skeleton class="h-4 w-32" />
-        <Skeleton class="h-4 w-20" />
+    <!-- The skeleton has the shape of the profile, so nothing below it moves. -->
+    <div v-else-if="!profile" aria-busy="true" class="flex flex-col gap-4">
+      <div class="flex items-center gap-4">
+        <Skeleton class="size-16 rounded-full motion-reduce:animate-none" />
+        <div class="flex flex-col gap-2">
+          <Skeleton class="h-4 w-32 motion-reduce:animate-none" />
+          <Skeleton class="h-4 w-20 motion-reduce:animate-none" />
+        </div>
       </div>
+
+      <Skeleton class="h-5 w-3/4 motion-reduce:animate-none" />
+      <Separator />
+
+      <dl class="grid grid-cols-3 gap-2 text-sm">
+        <div v-for="label in ['Followers', 'Repos', 'Contributions']" :key="label">
+          <dt class="text-muted-foreground">{{ label }}</dt>
+          <dd><Skeleton class="h-5 w-12 motion-reduce:animate-none" /></dd>
+        </div>
+      </dl>
     </div>
 
     <div v-else class="flex flex-col gap-4">
@@ -105,7 +118,10 @@ const {
           <dt class="text-muted-foreground">Contributions</dt>
           <dd class="font-medium tabular-nums">
             <span v-if="isContributionsError">Not available</span>
-            <Skeleton v-else-if="isLoadingContributions" class="h-4 w-12" />
+            <Skeleton
+              v-else-if="isLoadingContributions"
+              class="h-5 w-12 motion-reduce:animate-none"
+            />
             <span v-else>{{ totalContributions }}</span>
           </dd>
         </div>
@@ -121,8 +137,9 @@ const {
     </p>
 
     <div v-else-if="!repo" aria-busy="true" class="flex flex-col gap-2">
-      <Skeleton class="h-4 w-32" />
-      <Skeleton class="h-4 w-48" />
+      <Skeleton class="h-5 w-32 motion-reduce:animate-none" />
+      <Skeleton class="h-5 w-full motion-reduce:animate-none" />
+      <Skeleton class="h-5 w-28 motion-reduce:animate-none" />
     </div>
 
     <div v-else class="flex flex-col gap-2 text-sm">

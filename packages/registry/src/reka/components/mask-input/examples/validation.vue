@@ -25,6 +25,9 @@ function onValidate(isValid: boolean, unmasked: string) {
       :aria-describedby="invalid ? errorId : undefined"
       @validate="onValidate"
     />
-    <p v-if="invalid" :id="errorId" class="text-xs text-destructive">Enter a real date.</p>
+    <!-- The line is always there, so the error does not move the field. -->
+    <p :id="errorId" class="min-h-4 text-xs text-destructive">
+      {{ invalid ? "Enter a real date." : "" }}
+    </p>
   </div>
 </template>

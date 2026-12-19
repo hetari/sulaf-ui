@@ -83,7 +83,7 @@ function archive(event: MouseEvent) {
         >
           <Spinner v-if="isPending" />
           <ArchiveIcon v-else />
-          {{ isPending ? "Archiving" : "Archive" }}
+          Archive
         </ActionBarItem>
       </ActionBarGroup>
     </ActionBar>

@@ -149,7 +149,7 @@ replay: true
 
 ### No animation
 
-With `disableAnimation`, the list opens and closes at once, the chevron flips without a turn, the check mark shows at once, and the loading spinner stands still.
+With `disableAnimation`, the list opens and closes at once, the chevron flips without a turn, the check mark and the loader show at once, the popup takes its new height without a glide, and the loading spinner stands still.
 
 ::component-preview
 ---

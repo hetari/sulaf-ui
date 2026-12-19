@@ -69,7 +69,11 @@ const createFilter = (column: DataGridColumn): Filter => ({
         <SelectTrigger size="sm" :aria-label="`Rule of ${getLabel(column)}`" class="w-36">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent :class="popupMotion(disableAnimation)">
+        <SelectContent
+          :class="
+            cn('origin-(--reka-select-content-transform-origin)', popupMotion(disableAnimation))
+          "
+        >
           <SelectItem
             v-for="operator in getFilterOperators(getVariant(column))"
             :key="operator.value"

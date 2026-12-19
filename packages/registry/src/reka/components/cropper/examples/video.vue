@@ -34,7 +34,13 @@ const root = useTemplateRef("root");
         />
       </CropperSelection>
     </Cropper>
-    <Button size="sm" :disabled="root?.cropper.saving" @click="root?.cropper.save()">
+    <!-- `disabled` would drop focus. `save` already ignores a second click. -->
+    <Button
+      size="sm"
+      :aria-disabled="root?.cropper.saving"
+      class="aria-disabled:opacity-50"
+      @click="root?.cropper.save()"
+    >
       {{ root?.cropper.saving ? "Saving…" : "Save" }}
     </Button>
   </div>

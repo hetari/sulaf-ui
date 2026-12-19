@@ -112,22 +112,24 @@ describe("ActionBar", () => {
       ).toEqual([]);
     });
 
-    // CSS does the reduced motion check, so all motion must sit behind `motion-safe:`.
-    it("animates only when motion is safe", async () => {
-      const motion = (await classes(false)).filter((name) =>
-        ["animate-", "transition-", "starting:", "state=closed]:transform-"].some((part) =>
-          name.includes(part),
-        ),
+    // CSS does the reduced motion check, so all movement must sit behind `motion-safe:`.
+    it("moves only when motion is safe, and always fades", async () => {
+      const names = await classes(false);
+      const movement = names.filter((name) => name.includes("transform"));
+      expect(movement).toHaveLength(3);
+      expect(movement.every((name) => name.startsWith("motion-safe:"))).toBe(true);
+      expect(names).toEqual(
+        expect.arrayContaining([
+          "transition-opacity",
+          "starting:opacity-0",
+          "data-[state=closed]:opacity-0",
+        ]),
       );
-      expect(motion).toHaveLength(5);
-      expect(motion.every((name) => name.startsWith("motion-safe:"))).toBe(true);
     });
 
     // Without keyframes, `Presence` removes the bar before the exit shows.
     it("times the exit for Presence", async () => {
-      expect(await classes(false)).toContain(
-        "motion-safe:data-[state=closed]:animate-[exit_150ms_step-end]",
-      );
+      expect(await classes(false)).toContain("data-[state=closed]:animate-[exit_150ms_step-end]");
     });
   });
 

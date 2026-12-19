@@ -22,15 +22,19 @@ const props = withDefaults(defineProps<SpeedDialProps>(), {
       <SpeedDialContent>
         <SpeedDialItem>
           <SpeedDialLabel>Share</SpeedDialLabel>
-          <SpeedDialAction @select="toast('Shared')"><Share2Icon /></SpeedDialAction>
+          <SpeedDialAction @select="toast('Shared', { id: 'share' })"
+            ><Share2Icon
+          /></SpeedDialAction>
         </SpeedDialItem>
         <SpeedDialItem>
           <SpeedDialLabel>Copy link</SpeedDialLabel>
-          <SpeedDialAction @select="toast('Link copied')"><CopyIcon /></SpeedDialAction>
+          <SpeedDialAction @select="toast('Link copied', { id: 'copy' })"
+            ><CopyIcon
+          /></SpeedDialAction>
         </SpeedDialItem>
         <SpeedDialItem>
           <SpeedDialLabel>Like</SpeedDialLabel>
-          <SpeedDialAction @select="toast('Liked')"><HeartIcon /></SpeedDialAction>
+          <SpeedDialAction @select="toast('Liked', { id: 'like' })"><HeartIcon /></SpeedDialAction>
         </SpeedDialItem>
       </SpeedDialContent>
       <SpeedDialTrigger v-slot="{ open }" aria-label="Actions">

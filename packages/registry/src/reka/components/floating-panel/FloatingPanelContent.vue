@@ -94,11 +94,12 @@ function onEscape(event: KeyboardEvent) {
           'data-[state=closed]:pointer-events-none',
           !disableAnimation && [
             // Transitions, not keyframes: a panel that reopens while it leaves turns around.
-            'motion-safe:transition-[opacity,scale] motion-safe:duration-220 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
-            'motion-safe:starting:scale-[0.97] motion-safe:starting:opacity-0',
-            'motion-safe:data-[state=closed]:scale-[0.97] motion-safe:data-[state=closed]:opacity-0 motion-safe:data-[state=closed]:duration-150',
+            // With reduced motion only the fade stays.
+            'transition-opacity duration-220 ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[opacity,scale]',
+            'starting:opacity-0 motion-safe:starting:scale-[0.97]',
+            'data-[state=closed]:opacity-0 data-[state=closed]:duration-150 motion-safe:data-[state=closed]:scale-[0.97]',
             // `Presence` waits only for keyframes. `step-end` holds these still, so they only time the exit.
-            'motion-safe:data-[state=closed]:animate-[exit_150ms_step-end] motion-safe:data-[state=closed]:fade-out-0',
+            'data-[state=closed]:animate-[exit_150ms_step-end] data-[state=closed]:fade-out-0',
             // Width and height animate here because a scale would stretch the text, and this is rare.
             gliding &&
               'motion-safe:transition-[opacity,scale,translate,width,height,border-radius] motion-safe:duration-240 motion-safe:ease-[cubic-bezier(0.77,0,0.175,1)]',

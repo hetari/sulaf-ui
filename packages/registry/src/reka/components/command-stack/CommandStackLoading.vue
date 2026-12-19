@@ -4,6 +4,7 @@ import { reactiveOmit, tryOnScopeDispose } from "@vueuse/core";
 import type { PrimitiveProps } from "reka-ui";
 import { Primitive, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
+import { onMounted, useTemplateRef } from "vue";
 
 import { injectCommandStackContext } from "./context";
 
@@ -11,12 +12,16 @@ const props = defineProps<PrimitiveProps & { class?: HTMLAttributes["class"] }>(
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
 
 // While this part is on screen, `CommandStackEmpty` stays hidden.
-const { registerLoading } = injectCommandStackContext();
+const { registerLoading, enter } = injectCommandStackContext();
 tryOnScopeDispose(registerLoading());
+
+const root = useTemplateRef<{ $el: Element }>("root");
+onMounted(() => enter(root.value?.$el));
 </script>
 
 <template>
   <Primitive
+    ref="root"
     v-bind="forwarded"
     role="status"
     data-slot="command-stack-loading"

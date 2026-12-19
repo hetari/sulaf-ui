@@ -31,7 +31,8 @@ export function useFileUpload(files: Readonly<Ref<File[]>>, options: Options) {
       const result = await upload(file, {
         signal,
         onProgress: (progress) => {
-          if (!signal.aborted) state.progress = Math.min(Math.max(progress, 0), 100);
+          // The bar never goes back, such as when a later phase counts from zero again.
+          if (!signal.aborted) state.progress = Math.min(Math.max(progress, state.progress), 100);
         },
       });
       if (signal.aborted) return;

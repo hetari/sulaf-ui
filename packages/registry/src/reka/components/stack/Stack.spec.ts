@@ -45,7 +45,7 @@ describe("Stack", () => {
     const names = classes(wrapper).filter((name) => name.includes("transition"));
     expect(new Set(names)).toEqual(
       new Set([
-        "motion-safe:transition-[translate,scale,opacity]",
+        "motion-safe:transition-[translate,scale,opacity,clip-path]",
         "motion-reduce:transition-opacity",
       ]),
     );

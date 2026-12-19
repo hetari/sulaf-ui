@@ -74,6 +74,7 @@ export function useCommandStackState(
     value,
     pageData,
     isLoading,
+    disableAnimation,
     enter: useCommandStackMotion(disableAnimation),
     pushPage,
     popPage,

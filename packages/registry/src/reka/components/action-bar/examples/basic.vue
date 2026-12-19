@@ -52,9 +52,25 @@ function archive() {
   toast(`Archived ${counted()}`);
 }
 
+// Delete at once and offer the way back, so there is nothing to confirm.
 function remove() {
-  files.value = files.value.filter((file) => !selected.value.includes(file));
-  toast(`Deleted ${counted()}`);
+  const removed = selected.value;
+  const before = files.value;
+  files.value = before.filter((file) => !removed.includes(file));
+  toast(`Deleted ${counted()}`, {
+    duration: 6000,
+    action: {
+      label: "Undo",
+      // Keeps the old order, and any file added since.
+      onClick: () => {
+        const added = files.value.filter((file) => !before.includes(file));
+        files.value = [
+          ...before.filter((file) => removed.includes(file) || files.value.includes(file)),
+          ...added,
+        ];
+      },
+    },
+  });
 }
 </script>
 

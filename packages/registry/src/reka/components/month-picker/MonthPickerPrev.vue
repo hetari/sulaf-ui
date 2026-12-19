@@ -33,7 +33,7 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
     :class="
       cn(
         buttonVariants({ variant: 'outline' }),
-        'size-7 bg-transparent p-0 opacity-50 transition-[color,opacity] hover:opacity-100 focus-visible:opacity-100 aria-disabled:cursor-default aria-disabled:opacity-25 aria-disabled:hover:opacity-25 pointer-coarse:size-11',
+        'size-7 bg-transparent p-0 opacity-50 transition-[color,opacity] hover:opacity-100 focus-visible:opacity-100 aria-disabled:pointer-events-none aria-disabled:opacity-25 pointer-coarse:size-11',
         props.class,
       )
     "

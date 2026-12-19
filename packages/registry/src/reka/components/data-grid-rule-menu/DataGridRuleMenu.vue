@@ -124,7 +124,14 @@ const remove = (rule: TRule) => (rules.value = rules.value.filter((item) => item
                 <SelectTrigger size="sm" aria-label="Column" class="w-32 grow">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent :class="popupMotion(disableAnimation)">
+                <SelectContent
+                  :class="
+                    cn(
+                      'origin-(--reka-select-content-transform-origin)',
+                      popupMotion(disableAnimation),
+                    )
+                  "
+                >
                   <SelectItem v-for="option in options" :key="option.id" :value="option.id">
                     {{ getLabel(option) }}
                   </SelectItem>

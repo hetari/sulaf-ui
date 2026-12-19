@@ -42,6 +42,7 @@ const root = useTemplateRef("root");
             size="sm"
             variant="ghost"
             class="bg-background/75 backdrop-blur-md"
+            aria-label="Zoom out"
             @click="cropper.zoomBy(-0.25)"
             >-</Button
           >
@@ -49,6 +50,7 @@ const root = useTemplateRef("root");
             size="sm"
             variant="ghost"
             class="bg-background/75 backdrop-blur-md"
+            aria-label="Zoom in"
             @click="cropper.zoomBy(0.25)"
             >+</Button
           >

@@ -4,6 +4,7 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import { ListboxContent, useForwardProps } from "reka-ui";
 
+import ListboxRows from "./ListboxRows";
 import type { ListboxContentProps } from "./types";
 
 // Attributes such as `aria-label` belong on the listbox, not on the scroll area.
@@ -20,9 +21,9 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
     <ListboxContent
       v-bind="{ ...forwarded, ...$attrs }"
       data-slot="listbox-content"
-      :class="cn('flex flex-col gap-1 p-2', props.class)"
+      :class="cn('relative flex flex-col gap-1 p-2', props.class)"
     >
-      <slot />
+      <ListboxRows resize><slot /></ListboxRows>
     </ListboxContent>
   </ScrollArea>
 </template>

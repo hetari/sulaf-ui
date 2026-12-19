@@ -7,6 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@sulaf/ui/components/ui/select";
+import { cn } from "@sulaf/ui/lib/utils";
 import type { ColumnSort } from "@tanstack/vue-table";
 import { reactiveOmit } from "@vueuse/core";
 import { computed } from "vue";
@@ -55,7 +56,11 @@ const maxSorts = computed(() => {
         <SelectTrigger size="sm" :aria-label="`Direction of ${getLabel(column)}`" class="w-24">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent :class="popupMotion(disableAnimation)">
+        <SelectContent
+          :class="
+            cn('origin-(--reka-select-content-transform-origin)', popupMotion(disableAnimation))
+          "
+        >
           <SelectItem value="asc">Asc</SelectItem>
           <SelectItem value="desc">Desc</SelectItem>
         </SelectContent>

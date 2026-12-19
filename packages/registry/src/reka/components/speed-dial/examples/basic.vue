@@ -35,17 +35,17 @@ const contentProps = reactivePick(props, "offset", "gap", "stagger");
     >
       <SpeedDialContent v-bind="contentProps">
         <SpeedDialItem>
-          <SpeedDialAction aria-label="Share" @select="toast('Shared')"
+          <SpeedDialAction aria-label="Share" @select="toast('Shared', { id: 'share' })"
             ><Share2Icon
           /></SpeedDialAction>
         </SpeedDialItem>
         <SpeedDialItem>
-          <SpeedDialAction aria-label="Copy link" @select="toast('Link copied')"
+          <SpeedDialAction aria-label="Copy link" @select="toast('Link copied', { id: 'copy' })"
             ><CopyIcon
           /></SpeedDialAction>
         </SpeedDialItem>
         <SpeedDialItem>
-          <SpeedDialAction aria-label="Like" @select="toast('Liked')"
+          <SpeedDialAction aria-label="Like" @select="toast('Liked', { id: 'like' })"
             ><HeartIcon
           /></SpeedDialAction>
         </SpeedDialItem>

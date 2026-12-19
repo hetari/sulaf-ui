@@ -42,11 +42,16 @@ function onDragEnd() {
       type="button"
       variant="ghost"
       :draggable="!disabled && !added"
-      :disabled="disabled || added"
-      :aria-label="`Add ${entry.file.name}, ${formatBytes(entry.file.size)}`"
+      :disabled="disabled"
+      :aria-disabled="added || undefined"
+      :aria-label="
+        added
+          ? `${entry.file.name}, ${formatBytes(entry.file.size)}, added`
+          : `Add ${entry.file.name}, ${formatBytes(entry.file.size)}`
+      "
       :title="entry.file.name"
-      class="max-w-full cursor-grab rounded-full select-none [-webkit-touch-callout:none] bg-muted/60 ps-3 pe-9 in-data-dragging:opacity-40 hover:bg-muted active:cursor-grabbing has-[>svg]:ps-3 has-[>svg]:pe-9 motion-reduce:transition-none dark:hover:bg-muted"
-      @click="emit('add')"
+      class="max-w-full cursor-grab rounded-full select-none [-webkit-touch-callout:none] bg-muted/60 ps-3 pe-9 in-data-dragging:opacity-40 hover:bg-muted active:cursor-grabbing has-[>svg]:ps-3 has-[>svg]:pe-9 motion-reduce:transition-none dark:hover:bg-muted aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:bg-muted/60 aria-disabled:active:cursor-default dark:aria-disabled:hover:bg-muted/60"
+      @click="!added && emit('add')"
       @dragstart="onDragStart"
       @dragend="onDragEnd"
     >
@@ -70,6 +75,7 @@ function onDragEnd() {
       type="button"
       variant="ghost"
       size="icon-xs"
+      data-slot="file-library-delete"
       class="absolute inset-y-0 inset-e-1.5 my-auto rounded-full text-muted-foreground"
       :disabled="disabled"
       :aria-label="`Delete ${entry.file.name} from saved files`"

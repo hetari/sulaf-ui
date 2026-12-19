@@ -27,7 +27,12 @@ const mod = computed(() => (isMac.value ? "⌘" : "Ctrl"));
     </ContextMenuTrigger>
     <ContextMenuContent
       data-slot="data-grid-context-menu"
-      :class="cn('min-w-48', popupMotion(disableAnimation))"
+      :class="
+        cn(
+          'min-w-48 origin-(--reka-context-menu-content-transform-origin)',
+          popupMotion(disableAnimation),
+        )
+      "
       @close-auto-focus.prevent="grid.focus()"
     >
       <ContextMenuItem @select="grid.copy()">

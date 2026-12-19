@@ -2,7 +2,7 @@
 import { Button } from "@sulaf/ui/components/ui/button";
 import { cn } from "@sulaf/ui/lib/utils";
 import { watchImmediate } from "@vueuse/core";
-import { computed, toRaw } from "vue";
+import { computed, nextTick, toRaw, useTemplateRef } from "vue";
 
 import { getFileKey, injectFileUploadContext } from "../file-upload";
 import FileLibraryItem from "./FileLibraryItem.vue";
@@ -47,6 +47,29 @@ watchImmediate(ready, (list, previous) => {
 
 const chosen = computed(() => new Set(files.value.map(getFileKey)));
 
+// The button leaves with the focus on it, so move the focus to the next control.
+const section = useTemplateRef("section");
+async function forget(ids?: string[]) {
+  const buttons = () =>
+    Array.from(
+      section.value?.querySelectorAll<HTMLElement>("[data-slot=file-library-delete]") ?? [],
+    ).filter((element) => !element.closest("[inert]"));
+  const index = buttons().indexOf(document.activeElement as HTMLElement);
+  const focused = section.value?.contains(document.activeElement);
+
+  await library.forget(ids);
+  await nextTick();
+  if (!focused) return;
+
+  const rest = buttons();
+  const next =
+    rest[Math.min(Math.max(index, 0), rest.length - 1)] ??
+    section.value
+      ?.closest("[data-slot=file-upload]")
+      ?.querySelector<HTMLElement>("[data-slot=file-upload-trigger]");
+  next?.focus();
+}
+
 function onDragStart(event: DragEvent, entry: FileLibraryEntry) {
   dragged.value = entry;
   // Firefox starts a drag only when it carries data.
@@ -56,6 +79,7 @@ function onDragStart(event: DragEvent, entry: FileLibraryEntry) {
 
 <template>
   <section
+    ref="section"
     data-slot="file-library"
     aria-label="Saved files"
     :class="cn('flex flex-col items-center gap-2 p-3', props.class)"
@@ -71,12 +95,16 @@ function onDragStart(event: DragEvent, entry: FileLibraryEntry) {
         size="xs"
         class="text-muted-foreground"
         :disabled="disabled"
-        @click="library.forget()"
+        @click="forget()"
       >
         <slot name="clear">Delete all</slot>
       </Button>
     </div>
-    <p v-if="!library.files.value.length" class="text-xs text-muted-foreground">
+    <!-- The line keeps its space while the saved files load, and shows only if there are none. -->
+    <p
+      v-if="!library.files.value.length"
+      :class="cn('text-xs text-muted-foreground', !library.loaded.value && 'invisible')"
+    >
       <slot name="empty">Files you add show here</slot>
     </p>
     <TransitionGroup
@@ -94,7 +122,7 @@ function onDragStart(event: DragEvent, entry: FileLibraryEntry) {
         :added="chosen.has(getFileKey(entry.file))"
         :disabled="disabled"
         @add="addSaved(entry)"
-        @forget="library.forget([entry.id])"
+        @forget="forget([entry.id])"
         @dragstart="onDragStart($event, entry)"
         @dragend="dragged = null"
       >

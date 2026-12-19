@@ -57,6 +57,8 @@ const username = refDebounced(
           alt=""
           class="size-10 rounded-full"
         />
+        <!-- Holds the place of the avatar, so the text does not move. -->
+        <span v-else aria-hidden="true" class="size-10 shrink-0 rounded-full bg-muted" />
         <div class="flex flex-col">
           <span class="text-sm font-medium">
             GitHub activity of {{ githubProfile?.name || username }}
@@ -69,13 +71,15 @@ const username = refDebounced(
     </HeatmapHeader>
 
     <HeatmapContent v-slot="{ isLoading, isError }">
-      <p v-if="isLoading" role="status" class="p-8 text-center text-xs text-muted-foreground">
-        Loading GitHub activity...
-      </p>
-      <p v-else-if="isError" role="alert" class="p-8 text-center text-xs text-destructive">
+      <p v-if="isError" role="alert" class="p-8 text-center text-xs text-destructive">
         Could not load the GitHub activity of {{ username }}.
       </p>
-      <HeatmapMain v-else>
+      <!-- While it loads, the empty grid holds the final shape. -->
+      <HeatmapMain
+        v-else
+        :inert="isLoading || undefined"
+        :class="isLoading && !props.disableAnimation && 'motion-safe:animate-pulse'"
+      >
         <HeatmapMonths />
         <HeatmapWeekdays :show-all="props.showAll" />
         <HeatmapGrid v-slot="{ cellGrid }">
@@ -84,6 +88,7 @@ const username = refDebounced(
           </HeatmapRow>
         </HeatmapGrid>
       </HeatmapMain>
+      <p v-if="isLoading" role="status" class="sr-only">Loading GitHub activity...</p>
     </HeatmapContent>
 
     <HeatmapFooter>

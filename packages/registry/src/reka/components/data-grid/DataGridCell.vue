@@ -182,7 +182,12 @@ function onMouseenter(event: MouseEvent) {
           <span aria-hidden="true" class="pointer-events-none absolute inset-0" />
         </TooltipTrigger>
         <TooltipContent
-          :class="cn('max-w-80 wrap-break-word whitespace-pre-wrap', popupMotion(disableAnimation))"
+          :class="
+            cn(
+              'max-w-80 origin-(--reka-tooltip-content-transform-origin) wrap-break-word whitespace-pre-wrap',
+              popupMotion(disableAnimation),
+            )
+          "
         >
           {{ tip }}
         </TooltipContent>

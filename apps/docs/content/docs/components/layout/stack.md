@@ -53,7 +53,7 @@ import { Stack, StackItem } from "@/components/stack";
 
 It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primitive) `as` and `asChild`. Each child of `Stack` is one item in the pile. A child can be any element, so `StackItem` is optional.
 
-The stack stays open while a mouse button is held down inside it. Items that are not shown are hidden from keyboard and screen reader users. With reduced motion, the items only fade.
+The stack stays open while a mouse button is held down inside it. On touch, with `expandOnHover`, a tap opens it and a tap outside closes it. A collapsed item taller than the first one is cut to the same height. Items that are not shown are hidden from keyboard and screen reader users. With reduced motion, the items only fade.
 
 | Data Attribute | Value                       |
 | :------------- | :-------------------------- |

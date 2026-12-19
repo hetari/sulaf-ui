@@ -22,7 +22,9 @@ const { disableAnimation } = useAutocompleteContext();
     data-slot="autocomplete-trigger"
     :class="
       cn(
-        'group/autocomplete-trigger cursor-pointer rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+        'group/autocomplete-trigger relative cursor-pointer rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+        // A 24px target around the 16px icon.
+        'after:absolute after:-inset-1 disabled:pointer-events-none disabled:opacity-50',
         props.class,
       )
     "

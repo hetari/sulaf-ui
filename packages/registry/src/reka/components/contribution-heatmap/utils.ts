@@ -87,12 +87,12 @@ export function formatContributions(count: number): string {
 }
 
 /**
- * Classes for the animation that the shadcn-vue tooltip already has. With reduced motion only
- * the fade stays.
+ * Classes for the animation that the shadcn-vue tooltip already has. It grows from its trigger
+ * and leaves faster. With reduced motion only the fade stays.
  */
 export function getTooltipMotion(animated: boolean) {
   return animated
-    ? "motion-reduce:[--tw-enter-scale:1]! motion-reduce:[--tw-exit-scale:1]! motion-reduce:[--tw-enter-translate-x:0]! motion-reduce:[--tw-enter-translate-y:0]!"
+    ? "origin-(--reka-tooltip-content-transform-origin) data-[state=closed]:animation-duration-100 motion-reduce:[--tw-enter-scale:1]! motion-reduce:[--tw-exit-scale:1]! motion-reduce:[--tw-enter-translate-x:0]! motion-reduce:[--tw-enter-translate-y:0]!"
     : "animate-none!";
 }
 

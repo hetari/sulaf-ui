@@ -25,6 +25,9 @@ function openLink(event: MouseEvent) {
       ref="editor"
       contenteditable="true"
       spellcheck="false"
+      role="textbox"
+      aria-multiline="true"
+      aria-label="Editable text"
       class="rounded-xl bg-muted/40 p-4 text-sm leading-relaxed outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&_a]:cursor-pointer [&_a]:text-primary [&_a]:underline"
       @click="openLink"
     >

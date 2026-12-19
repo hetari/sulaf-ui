@@ -33,7 +33,7 @@ const { prevDisabled, page } = useMiniCalendarContext();
     data-slot="mini-calendar-prev"
     :class="
       cn(
-        'aria-disabled:cursor-default aria-disabled:opacity-25 pointer-coarse:size-11',
+        'aria-disabled:pointer-events-none aria-disabled:opacity-25 pointer-coarse:size-11',
         props.class,
       )
     "

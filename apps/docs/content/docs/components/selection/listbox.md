@@ -151,7 +151,7 @@ replay: true
 
 ### Filter
 
-Bind `ListboxFilter` with `v-model` and filter your own list.
+Bind `ListboxFilter` with `v-model` and filter your own list. The items that stay glide to their new places, so give each one a stable `key`, not its index.
 
 ::component-preview
 ---

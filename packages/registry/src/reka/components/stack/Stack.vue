@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import { reactiveOmit, tryOnMounted, useEventListener, useFocusWithin } from "@vueuse/core";
+import {
+  onClickOutside,
+  reactiveOmit,
+  tryOnMounted,
+  useEventListener,
+  useFocusWithin,
+} from "@vueuse/core";
 import { Primitive, useForwardExpose, useForwardProps } from "reka-ui";
 import { computed, reactive, ref, toRef, watch } from "vue";
 
@@ -14,9 +20,9 @@ const props = withDefaults(defineProps<StackProps>(), {
   defaultExpanded: false,
   side: "bottom",
   itemCount: 3,
-  gap: 8,
+  gap: 10,
   scale: 0.05,
-  offset: 10,
+  offset: 14,
   expandOnHover: false,
   disableAnimation: false,
   as: "div",
@@ -47,8 +53,11 @@ const expanded = computed(() => props.expanded ?? uncontrolled.value);
 
 // With `expandOnHover`, the stack is open while the pointer or focus is inside,
 // or while a mouse button is held down in it, such as in a drag.
+// Touch has no hover: a tap opens the stack, and a tap outside closes it.
 const hovered = ref(false);
 const pressed = ref(false);
+const tapped = ref(false);
+onClickOutside(currentElement, () => (tapped.value = false));
 const { focused } = useFocusWithin(currentElement);
 
 function setExpanded(value: boolean) {
@@ -58,7 +67,7 @@ function setExpanded(value: boolean) {
 }
 
 watch(
-  () => hovered.value || pressed.value || focused.value,
+  () => hovered.value || pressed.value || tapped.value || focused.value,
   (active) => {
     if (props.expandOnHover) setExpanded(active);
   },
@@ -70,6 +79,11 @@ function onPointerEnter(event: PointerEvent) {
 
 function onPointerDown(event: PointerEvent) {
   pressed.value = event.pointerType === "mouse";
+}
+
+// A scroll that starts in the stack cancels the pointer, so it never counts as a tap.
+function onPointerUp(event: PointerEvent) {
+  if (event.pointerType !== "mouse") tapped.value = true;
 }
 
 // A native drag cancels the pointer when it starts, so `dragend` ends the press, not `pointercancel`.
@@ -117,6 +131,7 @@ const state = computed(() => (expanded.value ? "expanded" : "collapsed"));
     @pointerenter="onPointerEnter"
     @pointerleave="hovered = false"
     @pointerdown="onPointerDown"
+    @pointerup="onPointerUp"
   >
     <StackItems><slot /></StackItems>
   </Primitive>

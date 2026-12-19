@@ -26,7 +26,7 @@ const { file, state } = injectFileUploadItemContext();
     data-slot="file-upload-item-progress"
     :class="
       cn(
-        'col-span-2 my-1 h-1 bg-foreground/10 rtl:rotate-180',
+        'col-span-2 h-1 bg-foreground/10 rtl:rotate-180',
         disableAnimation
           ? '**:data-[slot=progress-indicator]:transition-none'
           : '**:data-[slot=progress-indicator]:motion-reduce:transition-none',

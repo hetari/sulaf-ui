@@ -13,7 +13,7 @@ export interface MarqueeProps extends Pick<PrimitiveProps, "as"> {
   speed?: number;
   /** Space between items, in pixels. @preview min=0 max=64 */
   gap?: number;
-  /** Slows to a stop while the pointer is over the root. */
+  /** Slows to a stop while the pointer is over the root, or focus is inside it. */
   pauseOnHover?: boolean;
   /** Slows the loop to a stop. */
   paused?: boolean;

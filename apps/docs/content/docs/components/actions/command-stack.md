@@ -236,7 +236,7 @@ replay: true
 
 ### No animation
 
-With `disableAnimation`, a new page, loaded items and check marks appear at once.
+With `disableAnimation`, a new page, loaded items and check marks appear at once, and the list takes its new height without a glide.
 
 ::component-preview
 ---

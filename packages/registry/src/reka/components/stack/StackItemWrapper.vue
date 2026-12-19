@@ -26,6 +26,15 @@ const translate = computed(() => {
   for (let i = 1; i <= props.index; i++) heights += root.sizes[i] ?? 0;
   return props.index * root.gap + heights;
 });
+// Collapsed, an item taller than the front one is cut to its height, so only the edge peeks out.
+// The other sides stay open, for shadows, focus rings and the gap filler.
+const clipPath = computed(() => {
+  const excess = (root.sizes[props.index] ?? 0) - (root.sizes[0] ?? 0);
+  const cut = !root.expanded && excess > 0 ? `${excess}px` : "-100vmax";
+  return root.side === "bottom"
+    ? `inset(${cut} -100vmax -100vmax -100vmax)`
+    : `inset(-100vmax -100vmax ${cut} -100vmax)`;
+});
 const itemScale = computed(() => (root.expanded ? 1 : 1 - props.index * root.scale));
 const opacity = computed(() => {
   if (!visible.value) return 0;
@@ -45,8 +54,9 @@ const opacity = computed(() => {
       cn(
         'inset-s-0 w-full',
         root.animated && [
-          'ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[translate,scale,opacity] motion-reduce:transition-opacity',
-          root.expanded ? 'duration-300' : 'duration-200',
+          // A critically damped spring: no overshoot.
+          'ease-[linear(0,.015_2%,.053_4%,.106_6%,.169_8%,.235_10%,.303_12%,.402_15%,.493_18%,.601_22%,.691_26%,.763_30%,.832_35%,.883_40%,.919_45%,.945_50%,.975_60%,.989_70%,.996_80%,1)]',
+          'duration-[440ms] motion-safe:transition-[translate,scale,opacity,clip-path] motion-reduce:transition-opacity motion-reduce:duration-150',
         ],
         'z-(--stack-z) translate-y-[calc(var(--stack-translate)+var(--stack-shift,0px))] scale-(--stack-scale) opacity-(--stack-opacity)',
         front ? 'relative' : 'absolute',
@@ -64,6 +74,7 @@ const opacity = computed(() => {
       '--stack-gap': `${root.gap}px`,
       // Steps of two leave room for an item that leaves, above the one that takes its place.
       '--stack-z': index * -2,
+      clipPath,
     }"
   >
     <slot />

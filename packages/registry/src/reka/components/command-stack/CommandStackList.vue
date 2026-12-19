@@ -9,11 +9,12 @@ import type { HTMLAttributes } from "vue";
 import { useTemplateRef, watch } from "vue";
 
 import { injectCommandStackContext } from "./context";
+import { useSmoothHeight } from "./useCommandStackMotion";
 
 const props = defineProps<ListboxContentProps & { class?: HTMLAttributes["class"] }>();
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
 
-const { pages, activePage, isLoading, enter } = injectCommandStackContext();
+const { pages, activePage, isLoading, disableAnimation, enter } = injectCommandStackContext();
 const scrollArea = useTemplateRef<{ $el: HTMLElement }>("scrollArea");
 
 function getViewport() {
@@ -33,13 +34,28 @@ watch(
   { flush: "post" },
 );
 
-// Loaded items fade in where the loader was.
+// Loaded items fade in together where the loader was, and the list glides to their height.
+let loaded = false;
 watch(
   isLoading,
   (loading) => {
-    if (!loading) enter(getViewport());
+    if (loading) return;
+    loaded = true;
+    enter(getViewport());
   },
   { flush: "post" },
+);
+
+// Only after a load: a page change and the search are keyboard actions, so they stay instant.
+const list = useTemplateRef<{ $el: HTMLElement }>("list");
+useSmoothHeight(
+  () => list.value?.$el,
+  () => scrollArea.value?.$el,
+  () => {
+    const wanted = loaded && !disableAnimation.value;
+    loaded = false;
+    return wanted;
+  },
 );
 </script>
 
@@ -53,7 +69,12 @@ watch(
       )
     "
   >
-    <CommandList v-bind="forwarded" data-slot="command-stack-list" class="max-h-none p-1">
+    <CommandList
+      ref="list"
+      v-bind="forwarded"
+      data-slot="command-stack-list"
+      class="max-h-none p-1"
+    >
       <slot />
     </CommandList>
   </ScrollArea>

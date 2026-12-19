@@ -36,7 +36,8 @@
 
 /* `data-slowing` holds the pause back while the loop slows to a stop. */
 [data-slot="marquee"][data-paused]:not([data-slowing]) > [data-slot="marquee-track"],
-[data-slot="marquee"][data-pause-on-hover]:hover:not([data-slowing]) > [data-slot="marquee-track"] {
+[data-slot="marquee"][data-pause-on-hover]:is(:hover, :focus-within):not([data-slowing])
+  > [data-slot="marquee-track"] {
   animation-play-state: paused;
 }
 

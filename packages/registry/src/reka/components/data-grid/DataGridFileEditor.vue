@@ -4,7 +4,7 @@ import { Button } from "@sulaf/ui/components/ui/button";
 import { ScrollArea } from "@sulaf/ui/components/ui/scroll-area";
 import { cn } from "@sulaf/ui/lib/utils";
 import { useDropZone, useFileDialog } from "@vueuse/core";
-import { computed, ref, useTemplateRef } from "vue";
+import { computed, ref, shallowReactive, useTemplateRef } from "vue";
 
 import { useDataGridContext } from "./context";
 import DataGridPopoverEditor from "./DataGridPopoverEditor.vue";
@@ -76,13 +76,20 @@ async function add(added: File[]) {
   }
 }
 
+/** Files whose delete has not finished. */
+const removing = shallowReactive(new Set<string>());
+
 async function remove(file: DataGridFile) {
+  if (removing.has(file.id)) return;
+  removing.add(file.id);
   error.value = "";
   try {
     await grid.deleteFiles?.({ ...position, fileIds: [file.id] });
     grid.editCell({ ...position, value: files.value.filter(({ id }) => id !== file.id) });
   } catch {
     error.value = "The file was not deleted. Try again.";
+  } finally {
+    removing.delete(file.id);
   }
 }
 </script>
@@ -140,10 +147,13 @@ async function remove(file: DataGridFile) {
           <Button
             variant="ghost"
             size="icon-sm"
+            class="aria-disabled:opacity-50"
             :aria-label="`Remove ${file.name}`"
+            :aria-disabled="removing.has(file.id) || undefined"
             @click="remove(file)"
           >
-            <X />
+            <Loader2 v-if="removing.has(file.id)" class="animate-spin" />
+            <X v-else />
           </Button>
         </li>
       </ul>

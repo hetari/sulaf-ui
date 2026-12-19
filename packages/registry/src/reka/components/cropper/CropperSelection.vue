@@ -27,6 +27,8 @@ const animated = injectCropperAnimation();
     :class="
       cn(
         'absolute border border-primary ring-[100vmax] ring-background/70 outline-none focus-visible:border-ring',
+        // The ring above is the dimming, so focus is an outline, drawn inside so it is not clipped.
+        'focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ring/50 focus-visible:outline-solid',
         cropper.settings.cropShape === 'circle' && 'rounded-full',
         !cropper.settings.fixedCropArea && !cropper.settings.disabled && 'cursor-move',
         animated() && cropper.gliding && ['motion-safe:transition-[left,top,width,height]', GLIDE],

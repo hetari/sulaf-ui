@@ -15,7 +15,14 @@ const context = useAutocompleteContext(null);
   <div
     role="status"
     data-slot="autocomplete-loading"
-    :class="cn('flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground', props.class)"
+    :class="
+      cn(
+        'flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground',
+        !context?.disableAnimation.value &&
+          'transition-opacity duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] starting:opacity-0',
+        props.class,
+      )
+    "
   >
     <Spinner
       aria-hidden="true"

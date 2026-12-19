@@ -55,7 +55,12 @@ function pick(value: DateValue | DateValue[] | undefined) {
   if (value && !Array.isArray(value)) emit("update:modelValue", value);
 }
 
-const popup = computed(() => cn("max-h-60", popupMotion(disableAnimation.value)));
+const popup = computed(() =>
+  cn(
+    "max-h-60 origin-(--reka-select-content-transform-origin)",
+    popupMotion(disableAnimation.value),
+  ),
+);
 const step = cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "rtl:rotate-180");
 </script>
 

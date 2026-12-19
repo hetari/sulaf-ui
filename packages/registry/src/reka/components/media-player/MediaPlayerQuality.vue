@@ -33,7 +33,7 @@ player.lockControls(open);
             type="button"
             variant="ghost"
             size="sm"
-            :aria-label="props.label"
+            :aria-label="`${props.label}: ${player.qualityLabel.value}`"
             data-slot="media-player-quality"
             :class="cn('shrink-0 px-2 text-xs tabular-nums', props.class)"
           >
@@ -45,7 +45,12 @@ player.lockControls(open);
         v-if="!open"
         side="top"
         :side-offset="8"
-        :class="popupMotion(player.disableAnimation.value)"
+        :class="
+          cn(
+            'origin-(--reka-tooltip-content-transform-origin)',
+            popupMotion(player.disableAnimation.value),
+          )
+        "
       >
         {{ props.label }}
       </TooltipContent>

@@ -14,6 +14,7 @@ const searchTerm = defineModel<string>("searchTerm", { default: "" });
 provideAutocompleteContext({
   searchTerm,
   disableAnimation: toRef(() => props.disableAnimation),
+  ignoreFilter: toRef(() => Boolean(props.ignoreFilter)),
 });
 
 const forwarded = useForwardPropsEmits(

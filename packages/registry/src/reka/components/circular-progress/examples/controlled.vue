@@ -31,6 +31,7 @@ const { isActive, pause, resume } = useIntervalFn(
 const { isPending, start: connect } = useTimeoutFn(resume, 1400, { immediate: false });
 
 function start() {
+  if (isPending.value || isActive.value) return;
   value.value = null;
   connect();
 }
@@ -49,8 +50,15 @@ function start() {
       </CircularProgressIndicator>
       <CircularProgressValueText class="text-lg" />
     </CircularProgress>
-    <Button size="sm" variant="outline" :disabled="isPending || isActive" @click="start"
-      >Start upload</Button
+    <!-- `disabled` would drop focus, so the button only says it is disabled. -->
+    <Button
+      size="sm"
+      variant="outline"
+      :aria-disabled="isPending || isActive"
+      class="aria-disabled:opacity-50"
+      @click="start"
     >
+      Start upload
+    </Button>
   </div>
 </template>

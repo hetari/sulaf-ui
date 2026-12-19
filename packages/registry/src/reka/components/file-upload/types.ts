@@ -28,7 +28,7 @@ export type FileUploadRejection = {
 export type FileUploadHandlerOptions = {
   /** Aborts when the file is removed, or when the component goes away. */
   signal: AbortSignal;
-  /** Reports the progress, from `0` to `100`. */
+  /** Reports the progress, from `0` to `100`. A value below the last one is ignored. */
   onProgress: (progress: number) => void;
 };
 

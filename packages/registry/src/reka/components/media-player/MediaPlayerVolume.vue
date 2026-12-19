@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Volume2Icon, VolumeOffIcon } from "@lucide/vue";
-import { Slider } from "@sulaf/ui/components/ui/slider";
 import { cn } from "@sulaf/ui/lib/utils";
+import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from "reka-ui";
 import { computed } from "vue";
 
 import { injectMediaPlayerContext } from "./context";
@@ -51,15 +51,23 @@ function onUpdate(values: number[] | undefined) {
         )
       "
     >
-      <Slider
+      <!-- Reka parts, not `Slider`: the name must sit on the thumb, which has the role. -->
+      <SliderRoot
         :model-value="[level]"
         :max="100"
         :step="1"
         :disabled="disabled || player.volumeAvailability.value === 'unavailable'"
-        aria-label="Volume"
-        class="mx-2 w-20"
+        class="relative mx-2 flex h-6 w-20 touch-none items-center select-none data-[disabled]:opacity-50"
         @update:model-value="onUpdate"
-      />
+      >
+        <SliderTrack class="relative h-1.5 grow overflow-hidden rounded-full bg-muted">
+          <SliderRange class="absolute h-full bg-primary" />
+        </SliderTrack>
+        <SliderThumb
+          aria-label="Volume"
+          class="block size-4 shrink-0 rounded-full border border-primary bg-white shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden"
+        />
+      </SliderRoot>
     </div>
   </div>
 </template>

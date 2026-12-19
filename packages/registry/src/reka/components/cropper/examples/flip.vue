@@ -47,11 +47,17 @@ const root = useTemplateRef("root");
         <Button
           variant="outline"
           size="sm"
+          :aria-pressed="flip.horizontal"
           @click="flip = { ...flip, horizontal: !flip.horizontal }"
         >
           Flip horizontally
         </Button>
-        <Button variant="outline" size="sm" @click="flip = { ...flip, vertical: !flip.vertical }">
+        <Button
+          variant="outline"
+          size="sm"
+          :aria-pressed="flip.vertical"
+          @click="flip = { ...flip, vertical: !flip.vertical }"
+        >
           Flip vertically
         </Button>
       </div>

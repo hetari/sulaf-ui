@@ -18,7 +18,7 @@ const root = useTourContext();
     v-bind="forwarded"
     type="button"
     data-slot="tour-next"
-    aria-label="Next step"
+    :aria-label="root.isLast.value ? 'Finish tour' : 'Next step'"
     :class="props.class"
     @click="root.next()"
   >

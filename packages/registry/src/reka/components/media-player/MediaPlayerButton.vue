@@ -35,7 +35,16 @@ const player = injectMediaPlayerContext();
         <slot />
       </Button>
     </TooltipTrigger>
-    <TooltipContent side="top" :side-offset="8" :class="popupMotion(player.disableAnimation.value)">
+    <TooltipContent
+      side="top"
+      :side-offset="8"
+      :class="
+        cn(
+          'origin-(--reka-tooltip-content-transform-origin)',
+          popupMotion(player.disableAnimation.value),
+        )
+      "
+    >
       {{ label }}
     </TooltipContent>
   </Tooltip>

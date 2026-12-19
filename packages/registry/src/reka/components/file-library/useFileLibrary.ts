@@ -13,6 +13,8 @@ const getStore = () => (store ??= createStore("sulaf-file-library", "files"));
 /** Keeps files in IndexedDB until they expire. */
 export function useFileLibrary(key: MaybeRefOrGetter<string>, duration: MaybeRefOrGetter<number>) {
   const files = shallowRef<FileLibraryEntry[]>([]);
+  /** True after the first read, so an empty list is known to be empty. */
+  const loaded = shallowRef(false);
 
   // Private windows and a full disk make IndexedDB fail. Uploading still has to work.
   async function run(task: () => Promise<unknown>) {
@@ -37,6 +39,7 @@ export function useFileLibrary(key: MaybeRefOrGetter<string>, duration: MaybeRef
         .filter((value) => value.expiresAt > now && value.id.startsWith(prefix))
         .sort((a, b) => b.savedAt - a.savedAt);
     });
+    loaded.value = true;
   }
 
   async function save(file: File, uploaded: boolean, result?: unknown) {
@@ -65,5 +68,5 @@ export function useFileLibrary(key: MaybeRefOrGetter<string>, duration: MaybeRef
   // Drops files that expire while the page is open.
   useIntervalFn(refresh, 30_000);
 
-  return { files, save, forget, refresh };
+  return { files, loaded, save, forget, refresh };
 }

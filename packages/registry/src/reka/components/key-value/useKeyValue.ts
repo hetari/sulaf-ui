@@ -66,6 +66,10 @@ export function useKeyValue(
     model.value = next;
     // The focused button is about to leave the page, so move focus to a neighbor row.
     if (next.length) focus(Math.min(index, next.length - 1), "key");
+    else
+      nextTick(() =>
+        root.value?.querySelector<HTMLElement>('[data-slot="key-value-add"]')?.focus(),
+      );
   }
 
   function update(id: string, patch: Partial<Pick<KeyValuePair, "key" | "value">>) {

@@ -68,7 +68,12 @@ const activeQuality = player.quality;
         v-if="!open"
         side="top"
         :side-offset="8"
-        :class="popupMotion(player.disableAnimation.value)"
+        :class="
+          cn(
+            'origin-(--reka-tooltip-content-transform-origin)',
+            popupMotion(player.disableAnimation.value),
+          )
+        "
       >
         {{ label }}
       </TooltipContent>

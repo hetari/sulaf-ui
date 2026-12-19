@@ -6,9 +6,9 @@ const props = withDefaults(defineProps<StackProps>(), {
   expanded: undefined,
   side: "bottom",
   itemCount: 3,
-  gap: 8,
+  gap: 10,
   scale: 0.05,
-  offset: 10,
+  offset: 14,
   expandOnHover: true,
 });
 

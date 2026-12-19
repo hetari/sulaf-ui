@@ -34,7 +34,7 @@ const mismatch = computed(() => confirmation.value !== "" && confirmation.value 
       :aria-invalid="mismatch"
       aria-describedby="password-mismatch"
     />
-    <p id="password-mismatch" aria-live="polite" class="text-xs text-destructive empty:sr-only">
+    <p id="password-mismatch" aria-live="polite" class="min-h-4 text-xs text-destructive">
       {{ mismatch ? "The passwords do not match" : "" }}
     </p>
   </div>

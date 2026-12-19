@@ -15,6 +15,7 @@ export type CommandStackContext = {
   value: Ref<CommandStackValue>;
   pageData: Map<string, CommandStackPageData>;
   isLoading: ComputedRef<boolean>;
+  disableAnimation: Readonly<Ref<boolean | undefined>>;
   /** Plays the entrance of an element. Does nothing with `disableAnimation`. */
   enter: (element: Element | null | undefined, options?: CommandStackEnterOptions) => void;
   pushPage: (page: string) => void;

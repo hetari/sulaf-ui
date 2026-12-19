@@ -8,8 +8,10 @@ import {
   useForwardPropsEmits,
 } from "reka-ui";
 import type { HTMLAttributes } from "vue";
+import { useTemplateRef } from "vue";
 
 import { useAutocompleteContext } from "./context";
+import { useSmoothHeight } from "./motion";
 
 // `sticky` is left out: with it, `vue-tsc` in a Nuxt app types the component's props as `never`.
 const props = withDefaults(
@@ -24,7 +26,16 @@ const emits = defineEmits<ComboboxContentEmits>();
 
 const forwarded = useForwardPropsEmits(reactiveOmit(props, "class"), emits);
 
-const { disableAnimation } = useAutocompleteContext();
+const { disableAnimation, ignoreFilter } = useAutocompleteContext();
+
+// Only when the server filters: a client-side filter changes the height on each key press.
+const outer = useTemplateRef("outer");
+const inner = useTemplateRef("inner");
+useSmoothHeight(
+  inner,
+  () => outer.value,
+  () => !disableAnimation.value && ignoreFilter.value,
+);
 </script>
 
 <template>
@@ -47,6 +58,10 @@ const { disableAnimation } = useAutocompleteContext();
       )
     "
   >
-    <slot />
+    <div ref="outer" class="overflow-clip">
+      <div ref="inner" class="flow-root">
+        <slot />
+      </div>
+    </div>
   </ComboboxList>
 </template>

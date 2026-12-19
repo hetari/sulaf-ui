@@ -11,6 +11,14 @@ const props = withDefaults(defineProps<MediaPlayerBigPlayProps>(), { label: "Pla
 const player = injectMediaPlayerContext();
 
 const visible = computed(() => player.paused.value && !player.waiting.value && !player.error.value);
+
+// The button hides with the focus on it, so the player takes the focus and keeps its keys.
+function onClick(event: MouseEvent) {
+  if (document.activeElement === event.currentTarget) {
+    player.container.value?.focus({ preventScroll: true });
+  }
+  player.togglePlay();
+}
 </script>
 
 <template>
@@ -42,7 +50,7 @@ const visible = computed(() => player.paused.value && !player.waiting.value && !
             props.class,
           )
         "
-        @click.stop="player.togglePlay()"
+        @click.stop="onClick"
       >
         <PlayIcon class="fill-current" />
       </Button>

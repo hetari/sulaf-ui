@@ -8,6 +8,12 @@ const props = withDefaults(defineProps<MasonryProps>(), {
 });
 
 const items = [120, 180, 96, 150, 210, 110].map((height, i) => ({ id: i + 1, height }));
+// The items in each column at `defaultWidth`, so nothing moves when they replace the skeletons.
+const columns = [
+  [items[0]!, items[4]!],
+  [items[1]!, items[5]!],
+  [items[2]!, items[3]!],
+];
 </script>
 
 <template>
@@ -22,13 +28,15 @@ const items = [120, 180, 96, 150, 210, 110].map((height, i) => ({ id: i + 1, hei
     </MasonryItem>
     <!-- The server renders this, then the items replace it. -->
     <template #fallback>
-      <div class="grid grid-cols-4 gap-3">
-        <Skeleton
-          v-for="item in items"
-          :key="item.id"
-          class="rounded-xl"
-          :style="{ height: `${item.height}px` }"
-        />
+      <div aria-hidden="true" class="flex items-start gap-3">
+        <div v-for="(column, index) in columns" :key="index" class="flex flex-1 flex-col gap-3">
+          <Skeleton
+            v-for="item in column"
+            :key="item.id"
+            class="rounded-xl"
+            :style="{ height: `${item.height}px` }"
+          />
+        </div>
       </div>
     </template>
   </Masonry>

@@ -4,7 +4,8 @@ import { defineComponent, ref } from "vue";
 
 import { CommandStack, CommandStackList, CommandStackPage } from ".";
 
-const animate = vi.fn();
+const { animate } = vi.hoisted(() => ({ animate: vi.fn(() => Promise.resolve()) }));
+vi.mock("motion-v", () => ({ animate }));
 
 async function openPage(disableAnimation: boolean) {
   const pages = ref(["root"]);
@@ -38,11 +39,10 @@ beforeEach(() => {
     },
   );
   HTMLElement.prototype.scrollTo = vi.fn();
-  HTMLElement.prototype.animate = animate;
 });
 
 afterEach(() => {
-  animate.mockReset();
+  animate.mockClear();
   vi.unstubAllGlobals();
   document.body.innerHTML = "";
 });
@@ -55,11 +55,19 @@ describe("CommandStack animation", () => {
 
   it("slides a deeper page from the end and an earlier one from the start", async () => {
     const pages = await openPage(false);
-    expect(animate.mock.lastCall?.[0].transform[0]).toContain("translateX(8px)");
+    expect(animate.mock.lastCall).toMatchObject([
+      {},
+      { transform: ["translateX(8px) scale(1)", expect.any(String)] },
+      {},
+    ]);
 
     pages.value = ["root"];
     await flushPromises();
-    expect(animate.mock.lastCall?.[0].transform[0]).toContain("translateX(-8px)");
+    expect(animate.mock.lastCall).toMatchObject([
+      {},
+      { transform: ["translateX(-8px) scale(1)", expect.any(String)] },
+      {},
+    ]);
   });
 
   it("only fades a new page with reduced motion", async () => {
@@ -69,6 +77,6 @@ describe("CommandStack animation", () => {
       removeEventListener() {},
     }));
     await openPage(false);
-    expect(animate).toHaveBeenCalledWith({ opacity: [0, 1] }, expect.anything());
+    expect(animate).toHaveBeenCalledWith(expect.anything(), { opacity: [0, 1] }, expect.anything());
   });
 });

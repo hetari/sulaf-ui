@@ -64,7 +64,7 @@ if (props.storageKey) {
       :align="align"
       :side="side"
       :side-offset="sideOffset"
-      :class="popupMotion(disableAnimation)"
+      :class="cn('origin-(--reka-select-content-transform-origin)', popupMotion(disableAnimation))"
     >
       <SelectItem v-for="(name, value) in names" :key="value" :value="value">
         {{ name }}

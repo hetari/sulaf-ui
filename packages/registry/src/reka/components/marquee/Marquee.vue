@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import { unrefElement, useElementHover, useElementSize } from "@vueuse/core";
+import { unrefElement, useElementHover, useElementSize, useFocusWithin } from "@vueuse/core";
 import { Primitive } from "reka-ui";
 import { computed, useTemplateRef } from "vue";
 
@@ -45,9 +45,11 @@ const style = computed(() => ({
 }));
 
 const hovered = useElementHover(rootEl);
+// Keyboard users stop the loop too, so a focused link does not move away.
+const { focused } = useFocusWithin(rootEl);
 const { slowing } = useMarqueePlayback({
   root: rootEl,
-  stopped: () => props.paused || (props.pauseOnHover && hovered.value),
+  stopped: () => props.paused || (props.pauseOnHover && (hovered.value || focused.value)),
   duration,
   repeat,
 });

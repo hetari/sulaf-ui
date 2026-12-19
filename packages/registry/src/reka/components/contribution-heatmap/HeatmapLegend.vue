@@ -46,11 +46,12 @@ const { thresholds, palette, disableAnimation } = injectHeatmapContext();
             <span
               data-slot="contribution-heatmap-legend-item"
               role="img"
+              tabindex="0"
               :aria-label="`${min}+ contributions`"
               :data-level="level"
               :class="
                 cn(
-                  'size-3 rounded-[3px] border border-border/50 sm:size-3.5',
+                  'size-3 rounded-[3px] border border-border/50 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-3.5',
                   getPaletteColor(palette, level),
                 )
               "

@@ -177,6 +177,18 @@ function getSkeletonClass(rowNumber: number, columnIndex: number) {
   return cn("h-3", BAR_WIDTHS[(rowNumber + columnIndex) % BAR_WIDTHS.length]);
 }
 
+// `createRow` can be async, so a second click must not add a second row.
+const adding = ref(false);
+async function addRow() {
+  if (adding.value) return;
+  adding.value = true;
+  try {
+    await grid.createRow();
+  } finally {
+    adding.value = false;
+  }
+}
+
 const getCellId = (rowIndex: number, columnIndex: number) => `${id}-${rowIndex}-${columnIndex}`;
 
 /** The element id of a cell, when it is rendered. */
@@ -311,7 +323,16 @@ tryOnScopeDispose(() => {
       <span class="text-destructive">
         <slot name="error" :error="error">{{ error }}</slot>
       </span>
-      <Button variant="outline" size="sm" :disabled="loading" @click="emit('retry')">Retry</Button>
+      <!-- Not `disabled`, which would drop focus while the rows load. -->
+      <Button
+        variant="outline"
+        size="sm"
+        class="aria-disabled:opacity-50"
+        :aria-disabled="loading || undefined"
+        @click="!loading && emit('retry')"
+      >
+        Retry
+      </Button>
     </div>
 
     <DataGridContextMenu>
@@ -333,7 +354,14 @@ tryOnScopeDispose(() => {
           :aria-activedescendant="activeCell"
           tabindex="0"
           data-slot="data-grid-viewport"
-          class="group/grid min-h-0 w-full flex-1 overscroll-x-contain outline-none select-none"
+          :class="
+            cn(
+              'group/grid min-h-0 w-full flex-1 overscroll-x-contain outline-none select-none',
+              // With no rows there is no active cell to show where focus is.
+              !rows.length &&
+                'focus-visible:outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid',
+            )
+          "
           @keydown="grid.handleKeydown"
           @focus="onFocus"
         >
@@ -443,8 +471,9 @@ tryOnScopeDispose(() => {
     <div v-if="grid.canAddRows" data-slot="data-grid-footer" class="border-t">
       <Button
         variant="ghost"
-        class="text-muted-foreground h-9 w-full justify-start rounded-none focus-visible:ring-inset"
-        @click="grid.createRow()"
+        class="text-muted-foreground h-9 w-full justify-start rounded-none focus-visible:ring-inset aria-disabled:opacity-50"
+        :aria-disabled="adding || undefined"
+        @click="addRow"
       >
         <Plus />
         <slot name="add-row">Add row</slot>

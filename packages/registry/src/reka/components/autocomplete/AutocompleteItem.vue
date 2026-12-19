@@ -22,7 +22,12 @@ const { disableAnimation } = useAutocompleteContext();
 </script>
 
 <template>
-  <ComboboxItem v-bind="forwarded" data-slot="autocomplete-item" :class="cn(props.class)">
+  <ComboboxItem
+    ref="item"
+    v-bind="forwarded"
+    data-slot="autocomplete-item"
+    :class="cn(props.class)"
+  >
     <slot />
 
     <!-- Always mounted, so the tick is drawn on a click but not again when the filter adds the item. -->

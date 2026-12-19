@@ -14,7 +14,10 @@ const image = shallowRef("");
       @draw-end="image = $event"
       @update:model-value="!$event.length && (image = '')"
     />
-    <img v-if="image" :src="image" alt="Your signature" class="w-full rounded-xl bg-white" />
-    <p v-else class="text-xs text-muted-foreground">The image shows here after a stroke.</p>
+    <!-- Same height as the pad, so the first stroke does not move it under the pen. -->
+    <img v-if="image" :src="image" alt="Your signature" class="h-48 w-full rounded-xl bg-white" />
+    <p v-else class="flex h-48 items-center justify-center text-xs text-muted-foreground">
+      The image shows here after a stroke.
+    </p>
   </div>
 </template>

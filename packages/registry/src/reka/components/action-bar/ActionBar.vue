@@ -91,10 +91,11 @@ const position = computed(() => ({
             'data-[state=closed]:pointer-events-none',
             !props.disableAnimation && [
               // Transitions, not keyframes: a bar that reopens while it leaves turns around in place.
-              'motion-safe:transition-[opacity,transform] motion-safe:duration-[150ms,240ms] motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
-              'motion-safe:starting:opacity-0 motion-safe:data-[state=closed]:opacity-0 motion-safe:data-[state=closed]:duration-150',
+              // With reduced motion only the fade stays.
+              'transition-opacity duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[opacity,transform] motion-safe:duration-[150ms,240ms]',
+              'starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-150',
               // `Presence` waits only for keyframes. `step-end` holds these still, so they only time the exit.
-              'motion-safe:data-[state=closed]:animate-[exit_150ms_step-end] motion-safe:data-[state=closed]:fade-out-0',
+              'data-[state=closed]:animate-[exit_150ms_step-end] data-[state=closed]:fade-out-0',
               props.side === 'top'
                 ? 'origin-top motion-safe:starting:transform-[translateY(-1rem)_scale(0.97)] motion-safe:data-[state=closed]:transform-[translateY(-1rem)_scale(0.97)]'
                 : 'origin-bottom motion-safe:starting:transform-[translateY(1rem)_scale(0.97)] motion-safe:data-[state=closed]:transform-[translateY(1rem)_scale(0.97)]',

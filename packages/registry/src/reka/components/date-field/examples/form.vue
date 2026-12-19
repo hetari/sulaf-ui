@@ -30,9 +30,12 @@ function onSubmit(event: Event) {
         :range="false"
         aria-labelledby="date-field-form"
         :aria-invalid="error ? true : undefined"
+        :aria-describedby="error ? 'date-field-form-error' : undefined"
         @update:model-value="error = ''"
       />
-      <p v-if="error" role="alert" class="text-xs text-destructive">{{ error }}</p>
+      <p v-if="error" id="date-field-form-error" role="alert" class="text-xs text-destructive">
+        {{ error }}
+      </p>
     </div>
     <Button type="submit">Book</Button>
     <p v-if="submitted" class="text-xs text-muted-foreground">

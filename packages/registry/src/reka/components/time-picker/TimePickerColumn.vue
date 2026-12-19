@@ -73,7 +73,7 @@ watch(
           :value="item.value"
           :disabled="item.disabled"
           data-slot="time-picker-column-item"
-          class="data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground flex h-8 w-full cursor-default items-center justify-center rounded-sm text-sm tabular-nums outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50"
+          class="data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground flex h-8 w-full cursor-default items-center justify-center rounded-sm text-sm tabular-nums outline-hidden select-none focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50"
         >
           {{ item.label }}
         </ListboxItem>
