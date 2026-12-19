@@ -14,6 +14,8 @@ export const getShortcuts = (grid: DataGridInstance, mod: string): DataGridShort
       { keys: [mod, "End"], description: "Last cell of the grid" },
       { keys: ["PgUp"], description: "Up one page" },
       { keys: ["PgDn"], description: "Down one page" },
+      { keys: ["←", "→"], description: "Move between column headers" },
+      { keys: ["Enter"], description: "Open the menu of a column header" },
     ],
   },
   {
@@ -36,7 +38,12 @@ export const getShortcuts = (grid: DataGridInstance, mod: string): DataGridShort
         : [
             { keys: ["Enter"], description: "Edit, or save and move down" },
             { keys: ["F2"], description: "Edit" },
+            { keys: ["Space"], description: "Edit, or toggle a checkbox" },
+            { keys: ["Any character"], description: "Replace the value" },
             { keys: ["Tab"], description: "Save and move to the next cell" },
+            { keys: ["Shift", "Tab"], description: "Save and move to the previous cell" },
+            { keys: ["Shift", "Enter"], description: "Save and move up" },
+            { keys: [mod, "Enter"], description: "Save long text and move down" },
             { keys: ["Esc"], description: "Cancel the edit" },
             { keys: ["Del"], description: "Clear the cells" },
             { keys: [mod, "X"], description: "Cut" },
@@ -58,6 +65,7 @@ export const getShortcuts = (grid: DataGridInstance, mod: string): DataGridShort
             { keys: [mod, "F"], description: "Find in the grid" },
             { keys: ["Enter"], description: "Next match" },
             { keys: ["Shift", "Enter"], description: "Previous match" },
+            { keys: ["Esc"], description: "Close the search" },
           ]
         : []),
       { keys: [mod, "/"], description: "Show these shortcuts" },

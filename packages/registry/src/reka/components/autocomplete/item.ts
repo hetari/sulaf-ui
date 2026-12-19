@@ -3,7 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "autocomplete",
   title: "Autocomplete",
-  categories: ["inputs"],
+  categories: ["selection"],
   description:
     "Searchable single or multiple select with a filtered list, built on Reka UI Combobox and shadcn-vue.",
   meta: {

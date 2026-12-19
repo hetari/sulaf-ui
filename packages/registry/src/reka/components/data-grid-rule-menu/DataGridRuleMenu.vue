@@ -25,6 +25,7 @@ const props = withDefaults(defineProps<DataGridRuleMenuProps<TRule>>(), {
   align: "end",
   sideOffset: 4,
   addLabel: "Add",
+  maxRules: Infinity,
 });
 /** The rules, in order. Use `v-model`. */
 const rules = defineModel<TRule[]>({ required: true });
@@ -155,7 +156,11 @@ const remove = (rule: TRule) => (rules.value = rules.value.filter((item) => item
       </Sortable>
 
       <div class="flex gap-2">
-        <Button variant="outline" size="sm" :disabled="!unused.length" @click="add"
+        <Button
+          variant="outline"
+          size="sm"
+          :disabled="!unused.length || rules.length >= maxRules"
+          @click="add"
           ><Plus /> {{ addLabel }}</Button
         >
         <Button v-if="rules.length" variant="ghost" size="sm" @click="rules = []">Clear</Button>

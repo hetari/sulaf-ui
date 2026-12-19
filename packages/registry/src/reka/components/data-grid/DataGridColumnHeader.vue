@@ -27,6 +27,8 @@ const column = computed(() => props.header.column);
 const label = computed(() => getLabel(column.value));
 const sorted = computed(() => column.value.getIsSorted());
 const pinned = computed(() => column.value.getIsPinned());
+// Numbers end-align, so their header does too.
+const numeric = computed(() => getVariant(column.value) === "number");
 
 const SORTS = { asc: "Sort ascending", desc: "Sort descending" } as const;
 const SIDES = { start: "Pin to start", end: "Pin to end" } as const;
@@ -34,6 +36,20 @@ const SIDES = { start: "Pin to start", end: "Pin to end" } as const;
 function sort(direction: keyof typeof SORTS) {
   if (sorted.value === direction) column.value.clearSorting();
   else column.value.toggleSorting(direction === "desc", false);
+}
+
+/** `Shift` and an arrow key on the header resize the column, for people with no pointer. */
+function onKeydown(event: KeyboardEvent) {
+  if (!event.shiftKey || !column.value.getCanResize()) return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  const grows = event.key === (grid.dir === "rtl" ? "ArrowLeft" : "ArrowRight");
+  const { minSize = 0, maxSize = Infinity } = column.value.columnDef;
+  const size = column.value.getSize() + (grows ? 8 : -8);
+  grid.table.setColumnSizing((sizing) => ({
+    ...sizing,
+    [column.value.id]: Math.min(maxSize, Math.max(minSize, size)),
+  }));
 }
 
 const pin = (side: keyof typeof SIDES) => column.value.pin(pinned.value === side ? false : side);
@@ -55,7 +71,7 @@ function onCloseAutoFocus(event: Event) {
     :class="
       cn(
         'bg-background relative flex shrink-0 items-center border-e',
-        pinned && 'sticky z-10',
+        pinned && 'sticky z-20',
         props.class,
       )
     "
@@ -68,6 +84,10 @@ function onCloseAutoFocus(event: Event) {
       <DropdownMenu v-else>
         <RovingFocusItem as-child :tab-stop-id="column.id">
           <DropdownMenuTrigger
+            :aria-keyshortcuts="
+              column.getCanResize() ? 'Shift+ArrowLeft Shift+ArrowRight' : undefined
+            "
+            @keydown="onKeydown"
             class="hover:bg-accent/50 data-[state=open]:bg-accent focus-visible:ring-ring flex size-full min-w-0 items-center gap-2 px-2 font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset [&_svg]:size-3.5 [&_svg]:shrink-0"
           >
             <span class="text-muted-foreground flex">
@@ -78,19 +98,33 @@ function onCloseAutoFocus(event: Event) {
               />
               <DataGridVariantIcon v-else :variant="getVariant(column)" />
             </span>
-            <span data-fit class="truncate"><FlexRender :header="header" /></span>
-            <ArrowUpIcon
-              v-if="sorted"
+            <span data-fit :class="cn('truncate', numeric && 'order-last ms-auto')"
+              ><FlexRender :header="header"
+            /></span>
+            <!-- It fades in and out, and turns for the other direction. -->
+            <Transition
+              :css="!disableAnimation"
+              enter-active-class="motion-safe:transition-[opacity,rotate] motion-safe:duration-160"
+              enter-from-class="opacity-0"
+              leave-active-class="motion-safe:transition-opacity motion-safe:duration-160"
+              leave-to-class="opacity-0"
+            >
+              <ArrowUpIcon
+                v-if="sorted"
+                aria-hidden="true"
+                :class="
+                  cn(
+                    sorted === 'desc' && 'rotate-180',
+                    !disableAnimation &&
+                      'motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.77,0,0.175,1)]',
+                  )
+                "
+              />
+            </Transition>
+            <ChevronDown
               aria-hidden="true"
-              :class="
-                cn(
-                  sorted === 'desc' && 'rotate-180',
-                  !disableAnimation &&
-                    'motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.77,0,0.175,1)]',
-                )
-              "
+              :class="cn('text-muted-foreground', !numeric && 'ms-auto')"
             />
-            <ChevronDown aria-hidden="true" class="text-muted-foreground ms-auto" />
           </DropdownMenuTrigger>
         </RovingFocusItem>
         <DropdownMenuContent
@@ -134,13 +168,14 @@ function onCloseAutoFocus(event: Event) {
       </DropdownMenu>
     </slot>
 
-    <!-- For the pointer only. "Fit to content" in the menu works from the keyboard. -->
+    <!-- For the pointer only. The keyboard has Shift + arrow keys and "Fit to content". While you
+    drag, its line runs down the whole grid. -->
     <div
       v-if="column.getCanResize()"
       aria-hidden="true"
       :data-resizing="column.getIsResizing() ? '' : undefined"
       :title="`Resize ${label}`"
-      class="hover:after:bg-ring data-resizing:after:bg-primary absolute inset-y-0 -end-1.5 z-10 w-3 cursor-col-resize touch-none after:absolute after:inset-y-0 after:start-1 after:w-0.5"
+      class="hover:after:bg-ring data-resizing:after:bg-primary absolute data-resizing:after:bottom-auto data-resizing:after:h-(--grid-height,100%) inset-y-0 -end-1.5 z-10 w-3 cursor-col-resize touch-none after:absolute after:inset-y-0 after:start-1 after:w-0.5"
       @mousedown="header.getResizeHandler()($event)"
       @touchstart.passive="header.getResizeHandler()($event)"
       @dblclick="fitColumn(column.id)"

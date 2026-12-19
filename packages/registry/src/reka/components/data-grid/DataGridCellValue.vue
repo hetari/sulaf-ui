@@ -8,7 +8,7 @@ import { computed } from "vue";
 import type { Component } from "vue";
 
 import { useDataGridContext } from "./context";
-import type { DataGridCellPartProps } from "./types";
+import type { DataGridCellPartProps, DataGridTone } from "./types";
 import {
   formatValue,
   getChosen,
@@ -34,15 +34,32 @@ const isSwitch = computed(
 
 const isFile = computed(() => meta.value.variant === "file");
 
+type Pill = { key: string; label: string; icon?: Component; tone?: DataGridTone };
+
 /** The files, or the chosen options. A value with no option shows as it is. */
-const badges = computed<{ key: string; label: string; icon?: Component }[]>(() => {
+const badges = computed<Pill[]>(() => {
   if (isFile.value) return getFiles(value.value).map(({ id, name }) => ({ key: id, label: name }));
   const options = getOptions(meta.value);
   return getChosen(value.value).map((item) => {
     const option = options.find((entry) => entry.value === item);
-    return { key: item, label: option?.label ?? item, icon: option?.icon };
+    return { key: item, label: option?.label ?? item, icon: option?.icon, tone: option?.tone };
   });
 });
+
+const isList = computed(
+  () => isFile.value || meta.value.variant === "select" || meta.value.variant === "multi-select",
+);
+const isBlank = computed(() => (isList.value ? !badges.value.length : !text.value));
+
+const TONES: Record<DataGridTone, string> = {
+  primary: "[--tone:var(--primary)]",
+  destructive: "[--tone:var(--destructive)]",
+  "chart-1": "[--tone:var(--chart-1)]",
+  "chart-2": "[--tone:var(--chart-2)]",
+  "chart-3": "[--tone:var(--chart-3)]",
+  "chart-4": "[--tone:var(--chart-4)]",
+  "chart-5": "[--tone:var(--chart-5)]",
+};
 
 // From the value itself: `formatValue` can show other text, such as "Website".
 const href = computed(() =>
@@ -77,8 +94,17 @@ function toggle() {
     />
   </div>
 
+  <span
+    v-else-if="isBlank"
+    data-fit
+    :class="cn('text-muted-foreground', meta.variant === 'number' && 'w-full text-end')"
+  >
+    <span aria-hidden="true">—</span>
+    <span class="sr-only">No value</span>
+  </span>
+
   <div
-    v-else-if="isFile || meta.variant === 'select' || meta.variant === 'multi-select'"
+    v-else-if="isList"
     data-fit
     :class="
       cn(
@@ -87,9 +113,27 @@ function toggle() {
       )
     "
   >
-    <Badge v-for="badge in badges" :key="badge.key" variant="secondary" class="max-w-full">
+    <Badge
+      v-for="badge in badges"
+      :key="badge.key"
+      variant="secondary"
+      :class="
+        cn(
+          'max-w-full',
+          badge.tone && [
+            TONES[badge.tone],
+            'bg-(--tone)/12 text-[color-mix(in_oklab,var(--tone)_60%,var(--foreground))]',
+          ],
+        )
+      "
+    >
       <PaperclipIcon v-if="isFile" aria-hidden="true" />
       <component :is="badge.icon" v-else-if="badge.icon" aria-hidden="true" />
+      <span
+        v-else-if="badge.tone"
+        aria-hidden="true"
+        class="size-1.5 shrink-0 rounded-full bg-(--tone)"
+      />
       <span class="truncate">{{ badge.label }}</span>
     </Badge>
   </div>

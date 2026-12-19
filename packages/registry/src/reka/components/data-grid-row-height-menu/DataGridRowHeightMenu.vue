@@ -8,7 +8,8 @@ import {
   SelectValue,
 } from "@sulaf/ui/components/ui/select";
 import { cn } from "@sulaf/ui/lib/utils";
-import { computed } from "vue";
+import { useLocalStorage } from "@vueuse/core";
+import { computed, watch } from "vue";
 
 import { popupMotion } from "../data-grid";
 import type { DataGridRowHeight } from "../data-grid";
@@ -33,6 +34,18 @@ const height = computed({
     grid.rowHeight = value;
   },
 });
+
+if (props.storageKey) {
+  // Read after mount, so the server and the first client render agree.
+  const saved = useLocalStorage<string>(props.storageKey, "", {
+    initOnMounted: true,
+    writeDefaults: false,
+  });
+  watch(saved, (value) => {
+    if (Object.hasOwn(names.value, value)) height.value = value as DataGridRowHeight;
+  });
+  watch(height, (value) => (saved.value = value));
+}
 </script>
 
 <template>

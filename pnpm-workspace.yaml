@@ -30,6 +30,7 @@ catalog:
   oxlint: ^1.93.0
   oxlint-tsgolint: ^7.0.2009
   pathe: ^2.0.3
+  perfect-freehand: ^1.2.2
   "@number-flow/vue": ^0.5.2
   qrcode: ^1.5.4
   "@types/qrcode": ^1.5.6

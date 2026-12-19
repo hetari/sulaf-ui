@@ -1,5 +1,6 @@
 import type { RowData } from "@tanstack/vue-table";
 import { shallowRef } from "vue";
+import type { ShallowRef } from "vue";
 
 import { parseTsv, toTsv } from "./clipboard";
 import type {
@@ -33,6 +34,9 @@ type ClipboardOptions<TData extends RowData> = {
   onBlocked: () => void;
 };
 
+/** The keys of the cells of the last copy, by table. Each cell reads it to flash. */
+export const copiedCells = new WeakMap<DataGridTable, ShallowRef<ReadonlySet<string>>>();
+
 /** Copy, cut and paste for the selected cells, in the format that spreadsheets use. */
 export function useDataGridClipboard<TData extends RowData>(options: ClipboardOptions<TData>) {
   const { table, store, createRow, canEdit, canPaste } = options;
@@ -40,6 +44,9 @@ export function useDataGridClipboard<TData extends RowData>(options: ClipboardOp
   const cutCells = shallowRef<readonly DataGridCellPosition[]>([]);
   let cutText = "";
   const request = shallowRef<DataGridPasteRequest | null>(null);
+  // A new set for each copy, so the same cells flash again.
+  const copied = shallowRef<ReadonlySet<string>>(new Set());
+  copiedCells.set(table, copied);
 
   /** The selected cells that hold data, one list for each row. */
   function selectedRows() {
@@ -70,6 +77,7 @@ export function useDataGridClipboard<TData extends RowData>(options: ClipboardOp
     const cells = selectedCells();
     cutCells.value = cut ? cells.filter(({ column }) => canEdit(column)).map(getPosition) : [];
     cutText = cut ? copyText() : "";
+    copied.value = new Set(cells.map((cell) => toCellKey(getPosition(cell))));
     // A cut of read only cells is only a copy.
     if (cells.length) options.onCopied(cells.length, cutCells.value.length > 0);
   }

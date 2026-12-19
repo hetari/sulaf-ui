@@ -3,7 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "listbox",
   title: "Listbox",
-  categories: ["inputs"],
+  categories: ["selection"],
   description: "A keyboard-navigable list of options with single or multiple selection.",
   meta: {
     docs: {

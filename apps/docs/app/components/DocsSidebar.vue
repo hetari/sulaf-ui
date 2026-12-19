@@ -53,12 +53,12 @@ watch(
             class="size-4 shrink-0 text-muted-foreground"
           />
           {{ group.title }}
-          <span v-if="group.soon" class="ms-auto text-xs font-normal text-muted-foreground/70">
+          <span v-if="group.soon" class="ms-auto text-xs font-normal text-muted-foreground">
             Soon
           </span>
           <span
             v-else-if="group.count"
-            class="ms-auto text-xs font-normal text-muted-foreground/70 tabular-nums"
+            class="ms-auto text-xs font-normal text-muted-foreground tabular-nums"
           >
             {{ group.count }}
           </span>
@@ -76,14 +76,13 @@ watch(
             <CollapsibleTrigger
               :class="[
                 'flex h-7 w-full items-center gap-2 rounded-md px-2 text-start text-[0.8rem] text-muted-foreground outline-none transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring group-data-[state=open]/category:text-foreground',
-                category.soon && 'text-muted-foreground/60',
               ]"
             >
               <ChevronDown
-                class="size-3.5 shrink-0 -rotate-90 text-muted-foreground/70 transition-transform group-data-[state=open]/category:rotate-0 rtl:rotate-90 rtl:group-data-[state=open]/category:rotate-0"
+                class="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[state=open]/category:rotate-0 rtl:rotate-90 rtl:group-data-[state=open]/category:rotate-0"
               />
               {{ category.title }}
-              <span class="ms-auto text-xs text-muted-foreground/60 tabular-nums">
+              <span class="ms-auto text-xs text-muted-foreground tabular-nums">
                 {{ category.soon ? "Soon" : category.entries.length }}
               </span>
             </CollapsibleTrigger>

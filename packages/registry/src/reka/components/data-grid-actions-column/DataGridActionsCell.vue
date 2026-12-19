@@ -8,6 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@sulaf/ui/components/ui/dropdown-menu";
+import { cn } from "@sulaf/ui/lib/utils";
 
 import { popupMotion, useDataGridContext } from "../data-grid";
 import type { DataGridActionsCellProps } from "./types";
@@ -28,7 +29,18 @@ const getActions = () =>
           variant="ghost"
           size="icon-sm"
           tabindex="-1"
-          :aria-label="`Actions for row ${cell.row.getDisplayIndex() + 1}`"
+          :aria-label="`Actions for ${rowLabel?.(cell.row.original) ?? `row ${cell.row.getDisplayIndex() + 1}`}`"
+          :class="
+            cn(
+              // Only a mouse waits for hover. Touch always shows the button.
+              '[@media(hover:hover)_and_(pointer:fine)]:opacity-0',
+              'group-hover/row:opacity-100 group-focus-within/row:opacity-100 group-data-[state=selected]/row:opacity-100',
+              // The grid keeps DOM focus, so the active cell stands in for focus within the row.
+              'group-focus/grid:group-has-data-focused/row:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100',
+              'transition-[opacity,color,background-color,box-shadow] duration-[120ms] motion-reduce:transition-none',
+              disableAnimation && 'transition-none',
+            )
+          "
         >
           <MoreHorizontal />
         </Button>

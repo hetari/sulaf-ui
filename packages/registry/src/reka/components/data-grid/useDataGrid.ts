@@ -218,11 +218,11 @@ export function useDataGrid<TData extends RowData>(
   watch(
     () => table.atoms.sorting.get(),
     (sorting) => {
-      const names = sorting.flatMap(({ id }) => {
+      const sorts = sorting.flatMap(({ id, desc }) => {
         const column = table.getColumn(id);
-        return column ? [getLabel(column)] : [];
+        return column ? [{ label: getLabel(column), desc }] : [];
       });
-      say(messages.value.sorted(names.join(", ")));
+      say(messages.value.sorted(sorts.map(({ label }) => label).join(", "), sorts));
     },
   );
 

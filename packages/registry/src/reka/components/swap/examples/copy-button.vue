@@ -7,7 +7,7 @@ const { copy, copied } = useClipboard({ source: command, copiedDuring: 2000 });
 </script>
 
 <template>
-  <div class="flex items-center gap-2 rounded-2xl bg-muted/40 py-1.5 ps-4 pe-1.5">
+  <div class="flex items-center gap-2 rounded-xl bg-muted/40 py-1.5 ps-4 pe-1.5">
     <code class="text-sm">{{ command }}</code>
     <!-- `copied` goes back to false after two seconds, and the icon swaps back with it. -->
     <Swap

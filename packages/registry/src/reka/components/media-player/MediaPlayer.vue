@@ -91,7 +91,7 @@ useEventListener(container, "dblclick", (event) => {
           :data-controls-hidden="player.controlsVisible.value ? undefined : ''"
           :class="
             cn(
-              'group/player bg-muted text-foreground focus-visible:ring-ring/50 relative isolate flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl outline-none select-none focus-visible:ring-3',
+              'group/player bg-muted text-foreground focus-visible:ring-ring/50 relative isolate flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl outline-none select-none focus-visible:ring-3',
               'data-[fullscreen]:rounded-none data-[controls-hidden]:cursor-none',
               props.class,
             )

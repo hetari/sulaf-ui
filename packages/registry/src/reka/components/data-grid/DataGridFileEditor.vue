@@ -100,7 +100,7 @@ async function remove(file: DataGridFile) {
       :data-invalid="error ? '' : undefined"
       :class="
         cn(
-          'bg-muted/60 hover:bg-muted data-over:border-ring data-over:bg-muted data-invalid:border-destructive rounded-2xl border border-transparent data-over:shadow-lg',
+          'bg-muted/60 hover:bg-muted data-over:border-ring data-over:bg-muted data-invalid:border-destructive rounded-xl border border-transparent data-over:shadow-lg',
           !disableAnimation &&
             'motion-safe:transition-[background-color,border-color,box-shadow,scale] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:data-over:scale-[1.02]',
         )

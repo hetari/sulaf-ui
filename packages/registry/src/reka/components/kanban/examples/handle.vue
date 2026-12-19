@@ -64,7 +64,7 @@ const getName = (id?: string | number) =>
     <KanbanOverlay v-slot="{ value, type }">
       <div
         v-if="type === 'column'"
-        class="bg-muted flex h-full flex-col rounded-2xl p-4 text-sm font-medium shadow-lg"
+        class="bg-muted flex h-full flex-col rounded-xl p-4 text-sm font-medium shadow-lg"
       >
         {{ titles[String(value)] }}
       </div>

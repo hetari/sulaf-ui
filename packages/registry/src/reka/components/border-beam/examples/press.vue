@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<BorderBeamProps>(), {
     :as="Button"
     type="button"
     variant="ghost"
-    class="flex h-auto min-h-40 w-full max-w-sm select-none rounded-2xl bg-muted/60 p-6 hover:bg-muted dark:hover:bg-muted"
+    class="flex h-auto min-h-40 w-full max-w-sm select-none rounded-xl bg-muted/60 p-6 hover:bg-muted dark:hover:bg-muted"
   >
     <span class="text-sm font-medium">Press to reveal</span>
   </BorderBeam>

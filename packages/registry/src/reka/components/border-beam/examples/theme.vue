@@ -21,7 +21,7 @@ const props = withDefaults(defineProps<BorderBeamProps>(), {
   <BorderBeam
     v-bind="props"
     :as="Card"
-    class="flex min-h-40 w-full max-w-sm flex-col items-center justify-center gap-1 p-6 text-center rounded-2xl border-0 bg-muted/40 shadow-none"
+    class="flex min-h-40 w-full max-w-sm flex-col items-center justify-center gap-1 p-6 text-center rounded-xl border-0 bg-muted/40 shadow-none"
   >
     <CardTitle class="text-sm font-medium">Spectrum per theme</CardTitle>
     <CardDescription class="text-xs">Toggle site color mode</CardDescription>

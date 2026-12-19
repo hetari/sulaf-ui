@@ -3,7 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "angle-slider",
   title: "Angle Slider",
-  categories: ["inputs"],
+  categories: ["controls"],
   description:
     "A circular slider to pick angles or ranges with mouse, touch or keyboard, in LTR and RTL.",
   meta: {

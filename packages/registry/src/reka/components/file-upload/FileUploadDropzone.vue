@@ -44,7 +44,7 @@ function onClick(event: MouseEvent) {
     :data-disabled="disabled ? '' : undefined"
     :class="
       cn(
-        'group/dropzone relative flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border border-transparent bg-muted/60 px-6 py-10 text-center',
+        'group/dropzone relative flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-transparent bg-muted/60 px-6 py-10 text-center',
         // An icon placed straight in the zone gets a small tile.
         '[&>svg]:mb-2 [&>svg]:size-11 [&>svg]:rounded-xl [&>svg]:bg-background [&>svg]:p-3 [&>svg]:text-muted-foreground [&>svg]:shadow-xs dark:[&>svg]:bg-accent',
         'hover:bg-muted data-dragging:border-ring data-dragging:bg-muted data-dragging:shadow-lg data-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50',

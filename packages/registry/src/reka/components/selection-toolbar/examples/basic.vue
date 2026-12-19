@@ -25,7 +25,7 @@ function openLink(event: MouseEvent) {
       ref="editor"
       contenteditable="true"
       spellcheck="false"
-      class="rounded-2xl bg-muted/40 p-4 text-sm leading-relaxed outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&_a]:cursor-pointer [&_a]:text-primary [&_a]:underline"
+      class="rounded-xl bg-muted/40 p-4 text-sm leading-relaxed outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&_a]:cursor-pointer [&_a]:text-primary [&_a]:underline"
       @click="openLink"
     >
       Select any part of this text to open the toolbar. Then click Bold, Italic, Underline or Link

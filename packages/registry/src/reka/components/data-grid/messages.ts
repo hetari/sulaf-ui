@@ -14,7 +14,14 @@ export const defaultMessages = {
   rowsDeleted: (count: number) => `${rows(count)} deleted`,
   undone: () => "Undone",
   redone: () => "Redone",
-  sorted: (columns: string) => (columns ? `Sorted by ${columns}` : "Sorting cleared"),
+  /** `columns` holds the names. `sorts` adds the direction of each one. */
+  sorted: (columns: string, sorts: readonly { label: string; desc: boolean }[] = []) => {
+    if (!columns) return "Sorting cleared";
+    const directions = sorts.map(
+      ({ label, desc }) => `${label}, ${desc ? "descending" : "ascending"}`,
+    );
+    return `Sorted by ${directions.join(", then ") || columns}`;
+  },
 };
 
 export type DataGridMessages = typeof defaultMessages;

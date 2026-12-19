@@ -18,7 +18,7 @@ const rootProps = reactiveOmit(props, "variant", "size");
 </script>
 
 <template>
-  <div class="w-full max-w-md rounded-2xl bg-muted/40 p-4">
+  <div class="w-full max-w-md rounded-xl bg-muted/40 p-4">
     <!-- `collapsible` is read only at start, so a change restarts the preview. -->
     <ShowMore :key="String(props.collapsible)" v-bind="rootProps">
       <ShowMoreItem v-slot="{ open }" value="about">

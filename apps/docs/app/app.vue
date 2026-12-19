@@ -63,6 +63,7 @@ const colorMode = useColorMode();
     </ConfigProvider>
 
     <ClientOnly>
+      <StarPrompt />
       <Toaster
         class="pointer-events-auto"
         :theme="(colorMode.preference as 'light' | 'dark' | 'system') || 'system'"

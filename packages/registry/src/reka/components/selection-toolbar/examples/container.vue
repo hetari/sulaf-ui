@@ -14,7 +14,7 @@ const article = ref<HTMLElement | null>(null);
 <template>
   <div class="flex max-w-md flex-col gap-4 text-sm">
     <p class="text-muted-foreground">The toolbar ignores text outside the card below.</p>
-    <article ref="article" class="rounded-2xl bg-muted/40 p-4 leading-relaxed">
+    <article ref="article" class="rounded-xl bg-muted/40 p-4 leading-relaxed">
       This text is not editable. Select a few words here and click Bold, Italic or Underline. Click
       the same tool again to remove it.
     </article>

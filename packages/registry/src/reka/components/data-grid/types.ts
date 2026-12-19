@@ -32,7 +32,22 @@ export type DataGridTableHeader = Header<DataGridFeatures, AnyRow, AnyRow>;
 
 export type DataGridRowHeight = "short" | "medium" | "tall" | "extra-tall";
 
-export type DataGridOption = { label: string; value: string; icon?: Component };
+export type DataGridTone =
+  | "primary"
+  | "destructive"
+  | "chart-1"
+  | "chart-2"
+  | "chart-3"
+  | "chart-4"
+  | "chart-5";
+
+export type DataGridOption = {
+  label: string;
+  value: string;
+  icon?: Component;
+  /** Tints the pill of the option, with a dot when it has no icon. */
+  tone?: DataGridTone;
+};
 
 export type DataGridFile = { id: string; name: string; size: number; type: string; url?: string };
 
@@ -275,6 +290,10 @@ export type DataGridProps<TData extends RowData = AnyRow> = DataGridBaseProps<TD
   height?: number;
   /** Widens the columns to fill the grid. */
   stretchColumns?: boolean;
+  /** Shows skeleton rows with no rows yet, and keeps the rows with a line under the header after. */
+  loading?: boolean;
+  /** Why the rows did not load. It shows with a Retry button, and the rows stay. */
+  error?: string;
 };
 
 /** Props of every part that draws or edits one cell. */

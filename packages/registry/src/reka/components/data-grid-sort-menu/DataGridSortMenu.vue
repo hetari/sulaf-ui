@@ -25,6 +25,11 @@ const sorting = computed({
 const columns = computed(() =>
   props.grid.table.getAllLeafColumns().filter((column) => hasData(column) && column.getCanSort()),
 );
+// A table that turned multi-sort off must not get a second sort from this menu.
+const maxSorts = computed(() => {
+  const { enableMultiSort, maxMultiSortColCount } = props.grid.table.options;
+  return enableMultiSort === false ? 1 : maxMultiSortColCount;
+});
 </script>
 
 <template>
@@ -32,6 +37,7 @@ const columns = computed(() =>
     v-bind="forwarded"
     v-model="sorting"
     :columns="columns"
+    :max-rules="maxSorts"
     :create-rule="(column, previous) => ({ id: column.id, desc: previous?.desc ?? false })"
     label="Sort"
     title="Sort by"

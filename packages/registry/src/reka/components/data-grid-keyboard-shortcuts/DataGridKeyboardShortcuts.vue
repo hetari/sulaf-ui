@@ -76,17 +76,17 @@ watch(open, () => (query.value = ""));
         class="flex max-h-96 flex-col *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1"
       >
         <div class="flex flex-col gap-6 pe-3">
+          <!-- Always in the DOM, so screen readers hear the text when it arrives. -->
           <p
-            v-if="!groups.length"
             role="status"
-            class="text-muted-foreground py-6 text-center text-xs"
+            :class="groups.length ? 'sr-only' : 'text-muted-foreground py-6 text-center text-xs'"
           >
-            No shortcuts found
+            {{ groups.length ? "" : "No shortcuts found" }}
           </p>
           <section v-for="group in groups" :key="group.title" class="flex flex-col gap-1">
             <h3 class="text-muted-foreground text-xs font-medium">{{ group.title }}</h3>
             <dl
-              class="bg-muted/40 **:data-[slot=kbd]:bg-background flex flex-col gap-1 rounded-2xl p-2"
+              class="bg-muted/40 **:data-[slot=kbd]:bg-background flex flex-col gap-1 rounded-xl p-2"
             >
               <div
                 v-for="shortcut in group.shortcuts"

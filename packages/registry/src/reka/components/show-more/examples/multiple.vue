@@ -31,7 +31,7 @@ const items = [
       v-slot="{ open }"
       :key="item.value"
       :value="item.value"
-      class="rounded-2xl bg-muted/40 p-4"
+      class="rounded-xl bg-muted/40 p-4"
     >
       <h4 class="mb-2 text-sm font-medium">{{ item.title }}</h4>
       <ShowMoreContent class="text-sm leading-6 text-muted-foreground">

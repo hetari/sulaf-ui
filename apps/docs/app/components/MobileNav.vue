@@ -80,7 +80,7 @@ const groups = await useNavGroups();
             <div class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <LucideIcon v-if="group.icon" :name="group.icon" class="size-4 shrink-0" />
               {{ group.title }}
-              <span v-if="group.count" class="text-muted-foreground/70 tabular-nums">
+              <span v-if="group.count" class="text-muted-foreground tabular-nums">
                 {{ group.count }}
               </span>
               <NavBadge :item="group" class="uppercase" />
@@ -95,7 +95,7 @@ const groups = await useNavGroups();
             >
               <p
                 v-if="list.title"
-                class="mt-2 flex items-center gap-2 text-xs font-medium text-muted-foreground/80"
+                class="mt-2 flex items-center gap-2 text-xs font-medium text-muted-foreground"
               >
                 {{ list.title }}
                 <NavBadge v-if="list.soon" :item="list" />

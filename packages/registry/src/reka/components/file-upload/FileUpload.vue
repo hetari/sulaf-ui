@@ -168,7 +168,7 @@ defineExpose({ open: () => dialog.open(), add, remove, clear, retry });
       cn(
         'flex w-full flex-col gap-2',
         // A panel joins the dropzone, and both sit on one surface.
-        'has-data-[slot=file-upload-panel]:gap-0 has-data-[slot=file-upload-panel]:rounded-2xl has-data-[slot=file-upload-panel]:bg-muted/40',
+        'has-data-[slot=file-upload-panel]:gap-0 has-data-[slot=file-upload-panel]:rounded-xl has-data-[slot=file-upload-panel]:bg-muted/40',
         props.class,
       )
     "

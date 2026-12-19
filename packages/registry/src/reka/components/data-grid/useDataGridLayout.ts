@@ -45,7 +45,7 @@ export function useDataGridLayout(
   { height, stretch }: LayoutOptions,
 ) {
   const { table } = grid;
-  const { width } = useElementSize(viewport);
+  const { width, height: viewportHeight } = useElementSize(viewport);
 
   const rows = computed(() => table.getRowsInDisplayOrder());
   const columns = computed<DataGridColumn[]>(() => getDisplayColumns(table));
@@ -64,6 +64,13 @@ export function useDataGridLayout(
 
   /** The width of the columns from `from` up to, but not with, `to`. */
   const widthOf = (from: number, to?: number) => sum(sizes.value.slice(from, to));
+
+  /** What the pinned columns cover on each side, and all the columns together, in px. */
+  const edges = computed(() => ({
+    start: widthOf(0, centerFrom.value),
+    end: widthOf(centerTo.value),
+    total: sum(sizes.value),
+  }));
 
   const rowVirtualizer = useVirtualizer(
     computed(() => {
@@ -148,5 +155,15 @@ export function useDataGridLayout(
     }
   }
 
-  return { rows, columns, rowVirtualizer, columnWindow, style, scrollTo };
+  return {
+    rows,
+    columns,
+    rowVirtualizer,
+    columnWindow,
+    style,
+    scrollTo,
+    edges,
+    viewportWidth: width,
+    viewportHeight,
+  };
 }

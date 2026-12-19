@@ -1,9 +1,7 @@
 <script lang="ts" setup>
-import { useGithub } from "@sulaf/registry/shared/hooks/use-github";
-
 import { siteConfig } from "~/lib/siteConfig";
 
-const { stars } = useGithub({ repo: siteConfig.repo });
+const { stars, isRepoError } = useRepoStars();
 
 const revealStars = shallowRef(false);
 onNuxtReady(() => {
@@ -23,7 +21,7 @@ const starCount = computed(() => (revealStars.value ? stars.value : null));
           v-if="starCount != null"
           class="text-xs text-muted-foreground tabular-nums"
         />
-        <Skeleton v-else class="h-4 w-8" />
+        <Skeleton v-else-if="!isRepoError" class="h-4 w-8" />
       </GitHubStars>
     </NuxtLink>
   </Button>

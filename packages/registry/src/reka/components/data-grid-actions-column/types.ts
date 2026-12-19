@@ -15,4 +15,6 @@ export type GetDataGridActions<TData> = (context: DataGridActionContext<TData>) 
 
 export type DataGridActionsCellProps = DataGridCellPartProps & {
   actions: GetDataGridActions<DataGridTableCell["row"]["original"]>;
+  /** Names a row for screen readers. Without it, the row number is used. */
+  rowLabel?: (row: DataGridTableCell["row"]["original"]) => string;
 };

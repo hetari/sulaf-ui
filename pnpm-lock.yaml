@@ -341,6 +341,9 @@ catalogs:
     pathe:
       specifier: ^2.0.3
       version: 2.0.3
+    perfect-freehand:
+      specifier: ^1.2.2
+      version: 1.2.3
     qrcode:
       specifier: ^1.5.4
       version: 1.5.4
@@ -585,6 +588,9 @@ importers:
       '@tailwindcss/typography':
         specifier: 'catalog:'
         version: 0.5.20(tailwindcss@4.3.5)
+      shadcn-vue:
+        specifier: 'catalog:'
+        version: 2.9.0(@volar/typescript@2.4.30(typescript@5.9.3))(@vue/language-core@3.3.14)(esbuild@0.28.2)(eslint@10.13.0(jiti@2.7.0)(supports-color@10.2.2))(magicast@0.5.5)(supports-color@10.2.2)
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -660,6 +666,9 @@ importers:
       motion-v:
         specifier: 'catalog:'
         version: 2.13.0(@vueuse/core@15.0.0(vue@3.5.47(typescript@5.9.3)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vue@3.5.47(typescript@5.9.3))
+      perfect-freehand:
+        specifier: 'catalog:'
+        version: 1.2.3
       qrcode:
         specifier: 'catalog:'
         version: 1.5.4
@@ -6775,6 +6784,9 @@ packages:
 
   perfect-debounce@2.1.0:
     resolution: {integrity: sha512-LjgdTytVFXeUgtHZr9WYViYSM/g8MkcTPYDlPa3cDqMirHjKiSZPYd6DoL7pK8AJQr+uWkQvCjHNdiMqsrJs+g==}
+
+  perfect-freehand@1.2.3:
+    resolution: {integrity: sha512-bHZSfqDHGNlPpgH2yxXgPHlQSPpEbo+qg7li0M78J9vNAi2yjwLeA4x79BEQhX44lEWpCLSFCeRZwpw0niiXPA==}
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
@@ -16076,6 +16088,8 @@ snapshots:
   perfect-debounce@1.0.0: {}
 
   perfect-debounce@2.1.0: {}
+
+  perfect-freehand@1.2.3: {}
 
   picocolors@1.1.1: {}
 

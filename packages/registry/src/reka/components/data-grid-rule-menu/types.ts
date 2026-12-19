@@ -19,4 +19,6 @@ export type DataGridRuleMenuProps<TRule extends DataGridRule = DataGridRule> = O
   emptyTitle: string;
   /** Text of the button that adds a rule. */
   addLabel?: string;
+  /** Most rules at once. The add button is blocked at this count. */
+  maxRules?: number;
 };

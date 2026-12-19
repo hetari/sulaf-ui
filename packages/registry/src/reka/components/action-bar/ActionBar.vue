@@ -86,7 +86,7 @@ const position = computed(() => ({
         @focusin="onFocusin"
         :class="
           cn(
-            'fixed z-50 flex w-max max-w-[calc(100%-2rem)] gap-2 rounded-2xl border bg-popover text-popover-foreground shadow-lg outline-none',
+            'fixed z-50 flex w-max max-w-[calc(100%-2rem)] gap-2 rounded-xl border bg-popover text-popover-foreground shadow-lg outline-none',
             // A closing bar must not take clicks.
             'data-[state=closed]:pointer-events-none',
             !props.disableAnimation && [

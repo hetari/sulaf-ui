@@ -14,21 +14,25 @@
  *
  * Then add the item's page and run `pnpm docs:sync`, which adds the section page.
  * Category slugs are unique across all sections.
+ *
+ * order them by name
  */
 export const SECTIONS = {
   components: {
     title: "Components",
     types: ["registry:ui", "registry:component"],
     categories: {
-      inputs: "Inputs",
-      "date-time": "Date & Time",
       actions: "Actions",
-      overlays: "Overlays",
+      animation: "Animation",
+      controls: "Controls",
       "data-display": "Data Display",
+      "date-time": "Date & Time",
       feedback: "Feedback",
+      inputs: "Inputs",
       layout: "Layout",
       media: "Media",
-      animation: "Animation",
+      overlays: "Overlays",
+      selection: "Selection",
     },
   },
   composables: {

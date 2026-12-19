@@ -4,6 +4,7 @@
 @import "../../../../../packages/registry/src/reka/components/marquee/marquee.css";
 @import "../../../../../packages/registry/src/reka/components/qr-code/qr-code.css";
 @import "../../../../../packages/registry/src/shared/styles/hitbox/hitbox.css";
+@import "../../../../../packages/registry/src/shared/styles/hover-intent/hover-intent.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant fixed (&:is(.layout-fixed *));

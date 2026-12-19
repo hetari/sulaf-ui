@@ -1,4 +1,4 @@
-import type { DataGridStyleProps } from "../data-grid";
+import type { DataGridInstance, DataGridStyleProps } from "../data-grid";
 
 // No `disableAnimation`: only the bars inside it move.
 export type DataGridSkeletonProps = Pick<DataGridStyleProps, "class"> & {
@@ -12,6 +12,13 @@ export type DataGridSkeletonToolbarProps = DataGridStyleProps & {
 };
 
 export type DataGridSkeletonGridProps = DataGridStyleProps & {
+  /**
+   * What `useDataGrid` returns. The skeleton then has the header, column widths and row height of
+   * that grid, and `columnCount` is ignored.
+   */
+  grid?: DataGridInstance;
+  /** Set it when the `DataGrid` has `stretchColumns`. It works with `grid` only. */
+  stretchColumns?: boolean;
   /** Number of rows. @preview min=1 max=20 step=1 */
   rowCount?: number;
   /** Number of columns. @preview min=1 max=10 step=1 */

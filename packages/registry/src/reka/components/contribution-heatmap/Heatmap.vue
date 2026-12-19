@@ -63,7 +63,7 @@ provideHeatmapContext({
     :aria-busy="isLoading || undefined"
     :class="
       cn(
-        'bg-muted/20 w-fit max-w-full gap-0 overflow-hidden rounded-2xl border-0 py-4 shadow-none',
+        'bg-muted/20 w-fit max-w-full gap-0 overflow-hidden rounded-xl border-0 py-4 shadow-none',
         props.class,
       )
     "

@@ -51,7 +51,7 @@ function Rows(scope: Record<string, unknown>) {
     :dir="props.dir"
     :class="
       cn(
-        'bg-muted/40 flex max-h-80 w-full flex-col rounded-2xl *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1',
+        'bg-muted/40 flex max-h-80 w-full flex-col rounded-xl *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1',
         props.class,
       )
     "

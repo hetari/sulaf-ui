@@ -1,7 +1,7 @@
 import { nextTick } from "vue";
 
 import type { DataGridInstance } from "./types";
-import { getDisplayColumns, getPosition } from "./values";
+import { getDisplayColumns, getPosition, getVariant, hasData } from "./values";
 
 const isMod = (event: KeyboardEvent) => event.ctrlKey || event.metaKey;
 
@@ -118,10 +118,15 @@ export function useDataGridKeyboard(getGrid: () => DataGridInstance) {
       case "F2":
         grid.startEditing(position);
         return true;
-      case " ":
-        if (event.shiftKey) cell.row.toggleSelected();
-        else grid.startEditing(position);
+      case " ": {
+        // A checkbox, a switch or another control takes the press. Elsewhere it selects the row.
+        const isControl = !hasData(cell.column) || getVariant(cell.column) === "boolean";
+        if (isControl && !event.shiftKey) grid.startEditing(position);
+        // Through the handler, so a later Shift + click ranges from this row.
+        else
+          cell.row.getToggleSelectedHandler()({ target: { checked: !cell.row.getIsSelected() } });
         return true;
+      }
       case "Delete":
       case "Backspace":
         grid.clear();

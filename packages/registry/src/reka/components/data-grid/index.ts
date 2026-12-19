@@ -41,6 +41,7 @@ export type {
   DataGridTable,
   DataGridTableCell,
   DataGridTableHeader,
+  DataGridTone,
   DataGridVariant,
   UseDataGridOptions,
 } from "./types";

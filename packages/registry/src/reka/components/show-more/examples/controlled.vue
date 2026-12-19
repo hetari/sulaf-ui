@@ -36,7 +36,7 @@ const { cloned: value } = useCloned(() => (props.open ? "notes" : undefined), {
       :key="String(props.collapsible)"
       v-bind="rootProps"
       v-model="value"
-      class="w-full rounded-2xl bg-muted/40 p-4"
+      class="w-full rounded-xl bg-muted/40 p-4"
     >
       <ShowMoreItem v-slot="{ open: expanded }" value="notes">
         <ShowMoreContent class="text-sm leading-6 text-muted-foreground">
