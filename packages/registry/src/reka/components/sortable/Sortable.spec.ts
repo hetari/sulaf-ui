@@ -55,11 +55,14 @@ const still = { dropAnimation: { duration: 0 }, keyboardTransition: null };
 describe("Sortable animation", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("moves everything with one timing by default", () => {
+  it("moves with one timing and drops on a spring by default", () => {
     const { transition, dropAnimation, feedback } = setup(false);
     expect(transition).toEqual(MOVE);
     expect(dropAnimation).toBeUndefined();
-    expect(feedback?.options).toEqual({ dropAnimation: MOVE, keyboardTransition: MOVE });
+    expect(feedback?.options).toEqual({
+      dropAnimation: expect.any(Function),
+      keyboardTransition: MOVE,
+    });
   });
 
   it("lifts the item and the overlay only without disableAnimation", () => {

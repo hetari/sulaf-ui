@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { MagicRegExpTransformPlugin } from "magic-regexp/transform";
 
+import { SECTION_LIST } from "../../packages/registry/scripts/categories";
 import { NAVIGATION } from "./app/lib/navigation";
 import { payloadExtractionForNuxtCommand } from "./app/lib/nuxt-payload-extraction";
 import { siteConfig } from "./app/lib/siteConfig";
@@ -13,7 +14,7 @@ import { fromRoot } from "./shared/from-root";
 import { REKA_UI_CHUNK_RE, VUE_VENDOR_CHUNK_RE } from "./shared/regexp/path";
 import { INSTALL_TABS_RE } from "./shared/regexp/surface";
 import { REGISTRY_DIST, REGISTRY_SRC, UI_SRC } from "./shared/repo-paths";
-import { flatRedirects } from "./shared/utils/content-pages";
+import { categoryRedirects, flatRedirects } from "./shared/utils/content-pages";
 import { expandReferences } from "./shared/utils/item-reference";
 
 /** The `sources` options take paths from this app, not absolute ones. */
@@ -167,6 +168,13 @@ export default defineNuxtConfig({
       Object.entries(flatRedirects(`${CONTENT_DIR}/docs`)).map(([from, to]) => [
         from,
         { redirect: { to, statusCode: 301 } },
+      ]),
+    ),
+    // Category URLs have no page, so they open their section.
+    ...Object.fromEntries(
+      Object.entries(categoryRedirects(`${CONTENT_DIR}/docs`, SECTION_LIST)).map(([from, to]) => [
+        from,
+        { redirect: to },
       ]),
     ),
     // Pages only change with a deploy, so build them once.
@@ -411,7 +419,8 @@ export default defineNuxtConfig({
 1. Before you write UI by hand, call search-items with the need.
 2. Call get-item before you use an item. Use only the props, events, slots and exports it lists.
 3. Install with the command from get-item. Never paste the source, and never edit files in components/ui.
-4. If no item fits, use shadcn-vue.`,
+4. If no item fits, use shadcn-vue.
+5. For anything shadcn-vue provides, such as a tooltip, hover card or dropdown menu, use shadcn-vue, not a Sulaf CSS utility such as hover-intent.`,
   },
 
   nitro: {

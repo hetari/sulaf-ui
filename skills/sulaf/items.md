@@ -4,16 +4,22 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 
 | Id | Kind | Description |
 | --- | --- | --- |
+| `android` | components | An Android phone frame for an app screenshot, a screen recording or a screen built in markup. |
+| `browser` | components | A browser window to frame a website screenshot, a screen recording or a live page, with the URL you choose. |
 | `hitbox` | styles | Tailwind utilities that grow the clickable area of a small control without moving anything. No component, no primitive library. |
+| `hover-intent` | styles | A safe triangle for submenus you build in plain HTML. For tooltips, menus, popovers or anything shadcn-vue has, use shadcn-vue instead. |
+| `iphone` | components | An iPhone frame with the Dynamic Island over its screen, for app screenshots, screen recordings or live markup. |
 | `reka/action-bar` | components | A floating bar at the top or bottom of the viewport with actions for the selected items. |
 | `reka/angle-slider` | components | A circular slider to pick angles or ranges with mouse, touch or keyboard, in LTR and RTL. |
 | `reka/autocomplete` | components | Searchable single or multiple select with a filtered list, built on Reka UI Combobox and shadcn-vue. |
 | `reka/border-beam` | components | A conic beam clipped to the border ring. Set color, length, thickness, duration, and reveal modes. |
+| `reka/card-group` | components | A pile of cards, in an isometric view, a fan, a cascade, a stack or a wallet, that spreads on hover and brings the card you click to the top. |
 | `reka/circular-progress` | components | A ring that shows how far a task is, or spins while the length is unknown. |
 | `reka/color-picker` | components | Pick a color as a hex string, in a popover. Built from Reka UI color parts. |
 | `reka/command-stack` | components | A searchable command list with nested pages that works inline, in a popover, or in a dialog. |
 | `reka/compare-slider` | components | Compare two images or blocks with a draggable divider, horizontal or vertical, in LTR and RTL. |
 | `reka/contribution-heatmap` | components | GitHub-style activity calendar with month and weekday labels, tooltips, a legend, and keyboard navigation. |
+| `reka/credit-card` | components | A payment card in the colors of its network, with a chip, number, name and expiry, that flips to show the security code. |
 | `reka/cropper` | components | Crop an image or video with resize handles, zoom, rotation, flip and a fixed or free crop area. |
 | `reka/data-grid` | components | An editable data grid with virtual rows and columns, keyboard navigation, copy and paste, undo and search. |
 | `reka/data-grid-actions-column` | components | A column for the data grid with a menu of actions for each row. |
@@ -25,6 +31,7 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `reka/data-grid-skeleton` | components | Placeholder parts that keep the place of the data grid while its rows load. |
 | `reka/data-grid-sort-menu` | components | A menu that sorts the data grid by several columns. Drag a sort to change its rank. |
 | `reka/data-grid-view-menu` | components | A menu with search that shows and hides the columns of the data grid. |
+| `reka/date-field` | components | A field to type a date, or a date range with `range`. Each part of the date is edited on its own. |
 | `reka/editable` | components | A text field that shows as plain text and switches to an input for inline edits. |
 | `reka/file-library` | components | Saved files for File Upload. Drag one back in and it is not uploaded again. |
 | `reka/file-upload` | components | A file upload with drag and drop, previews, and progress for each file. |
@@ -32,21 +39,29 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `reka/github-stars` | components | Animated GitHub star count with fill icon and count-up. |
 | `reka/kanban` | components | A drag and drop board that moves cards between columns and reorders the columns. |
 | `reka/key-value` | components | A list of key and value inputs with paste, validation and form support. |
+| `reka/link-overlay` | components | Makes a whole card clickable through one real link, while the buttons and links inside keep their own clicks. |
 | `reka/listbox` | components | A keyboard-navigable list of options with single or multiple selection. |
 | `reka/marquee` | components | Content that scrolls in a loop, sideways or up and down. Set speed, gap, direction, and edge fade. |
 | `reka/mask-input` | components | An input that formats what the user types with a pattern, such as a phone number, a date or a card number. |
 | `reka/masonry` | components | A responsive masonry layout that renders only the items near the window, with automatic columns and server fallback. |
 | `reka/media-player` | components | A video and audio player built on Video.js, with composable controls for files, HLS, YouTube and Vimeo. |
+| `reka/mini-calendar` | components | A strip of days between two arrows that page through them, for picking a day close to today. |
+| `reka/month-picker` | components | A calendar of the months of a year, to pick one month or a range of months. |
+| `reka/password-input` | components | A password input with a button that shows or hides the password. |
 | `reka/phone-input` | components | Phone number field with a searchable country list, formatting and validation, built on libphonenumber-js. |
 | `reka/qr-code` | components | A QR code with dot, square, rounded or diamond modules, a center logo and download. |
 | `reka/rating` | components | A star rating input with half values, keyboard support and an animated pop. |
 | `reka/selection-toolbar` | components | A floating toolbar that appears on text selection with formatting and utility actions. |
 | `reka/show-more` | components | Cuts long content to a set number of lines, with a button to show the rest, an optional fade and a height animation. |
+| `reka/signature-pad` | components | A box to sign in with a mouse, a pen or a finger, kept as SVG paths and exported as a PNG, JPEG or SVG image. |
 | `reka/sortable` | components | A drag and drop list that reorders items with the pointer or the keyboard. |
 | `reka/speed-dial` | components | A floating action button that opens a set of actions with a staggered animation. Opens on click or hover, in any direction. |
 | `reka/stack` | components | Items piled on top of each other that fan out into a list on hover, like stacked toasts. |
 | `reka/swap` | components | Swaps between two states on click or hover, with fade, rotate, flip and scale animations. |
-| `reka/time-picker` | components | A time field with inline editing and a list to pick from. It uses a 12-hour or 24-hour cycle, based on the locale. |
+| `reka/time-picker` | components | A time or time range field with inline editing and a list to pick from. It uses a 12-hour or 24-hour cycle, based on the locale. |
+| `reka/timer` | components | A countdown or a stopwatch, from days to milliseconds, with start, pause and reset buttons. |
 | `reka/tour` | components | A guided tour that highlights elements and walks users through them, one step at a time. |
+| `reka/tree-view` | components | Nested folders and hierarchical data with expand, collapse, and selection. |
+| `reka/year-picker` | components | A grid of years, to pick one year, several years or a range of years. |
 | `use-github` | hooks | Reactive GitHub data: a user's profile and contribution counts, and a repository's info and star count. |
 | `use-is-mac` | hooks | Shared Mac detection for keyboard hints (⌘ vs Ctrl). |

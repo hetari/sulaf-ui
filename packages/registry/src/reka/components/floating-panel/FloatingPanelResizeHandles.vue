@@ -28,6 +28,8 @@ const edges: { edge: FloatingPanelEdge; class: string; style: Record<string, str
     :style="handle.style"
     @pointerdown.prevent="startDrag($event, handle.edge)"
     @pointermove="moveDrag"
+    @pointerup="endDrag"
+    @pointercancel="endDrag"
     @lostpointercapture="endDrag"
   />
   <!-- One corner takes focus, so the keyboard can resize too. -->
@@ -40,6 +42,8 @@ const edges: { edge: FloatingPanelEdge; class: string; style: Record<string, str
     :style="{ bottom: '0', right: '0' }"
     @pointerdown.prevent="startDrag($event, 'se')"
     @pointermove="moveDrag"
+    @pointerup="endDrag"
+    @pointercancel="endDrag"
     @lostpointercapture="endDrag"
     @keydown="onArrowKey($event, 'se')"
   >

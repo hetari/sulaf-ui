@@ -35,10 +35,12 @@
     "libphonenumber-js": "catalog:",
     "magic-regexp": "catalog:",
     "motion-v": "catalog:",
+    "perfect-freehand": "catalog:",
     "qrcode": "catalog:",
     "reka-ui": "catalog:",
     "vue": "catalog:",
-    "vue-sonner": "catalog:"
+    "vue-sonner": "catalog:",
+    "zod": "catalog:docs"
   },
   "devDependencies": {
     "@sulaf/transforms": "workspace:*",
@@ -57,7 +59,6 @@
     "vite": "catalog:",
     "vitest": "catalog:",
     "vue-component-meta": "catalog:",
-    "vue-tsc": "catalog:",
-    "zod": "catalog:"
+    "vue-tsc": "catalog:"
   }
 }

@@ -1,11 +1,18 @@
 <script setup lang="ts" generic="T">
 import type { Plugins } from "@dnd-kit/abstract";
-import { Accessibility, Feedback } from "@dnd-kit/dom";
+import {
+  Accessibility,
+  Feedback,
+  PointerActivationConstraints,
+  PointerSensor,
+  type Sensors,
+} from "@dnd-kit/dom";
 import { move } from "@dnd-kit/helpers";
 import { DragDropProvider } from "@dnd-kit/vue";
 import type {
   DragDropProviderEmits,
   DragEndEvent,
+  DragMoveEvent,
   DragOverEvent,
   DragStartEvent,
 } from "@dnd-kit/vue";
@@ -15,7 +22,7 @@ import { computed, shallowRef, toRef } from "vue";
 
 import { createAnnouncements, screenReaderInstructions } from "./announcements";
 import { provideKanbanContext } from "./context";
-import { MOVE } from "./motion";
+import { MOVE, createDrop } from "./motion";
 import type { KanbanProps, KanbanValue, UniqueIdentifier } from "./types";
 
 const props = defineProps<KanbanProps<T>>();
@@ -32,6 +39,7 @@ const forwarded = useForwardPropsEmits(
     "getColumnLabel",
     "disableAnimation",
     "plugins",
+    "sensors",
   ),
   emits,
 );
@@ -79,12 +87,31 @@ provideKanbanContext({
   disableAnimation: toRef(props, "disableAnimation"),
 });
 
+// A handle has `touch-action: none` and nothing to tell a drag apart from, so it starts at once.
+// A mouse on a whole card only needs the distance that keeps a click a click. Touch and pen on a
+// whole card keep dnd-kit's long press, so the board still scrolls.
+const tunedSensors = (defaults: Sensors): Sensors => [
+  ...defaults,
+  PointerSensor.configure({
+    activationConstraints(event, source) {
+      if (event.target instanceof Node && source.handle?.contains(event.target)) return undefined;
+      if (event.pointerType === "mouse") {
+        return [new PointerActivationConstraints.Distance({ value: 5 })];
+      }
+      const fallback = PointerSensor.defaults.activationConstraints;
+      return typeof fallback === "function" ? fallback(event, source) : fallback;
+    },
+  }),
+];
+
+const drop = createDrop();
+
 const plugins = computed(() => {
   const own =
     props.plugins ??
     ((defaults: Plugins) => [
       ...defaults,
-      Feedback.configure({ dropAnimation: MOVE, keyboardTransition: MOVE }),
+      Feedback.configure({ dropAnimation: drop.animation, keyboardTransition: MOVE }),
       Accessibility.configure({
         announcements: createAnnouncements({ ids: () => ids.value, columnLabel, itemLabel }),
         screenReaderInstructions,
@@ -102,8 +129,14 @@ const plugins = computed(() => {
 let valueAtStart: KanbanValue<T> | undefined;
 
 function onDragStart(event: DragStartEvent) {
+  drop.reset();
   valueAtStart = model.value;
   activeId.value = event.operation.source?.id;
+}
+
+// The pointer's path gives the drop its velocity. Keyboard moves have no `to`.
+function onDragMove(event: DragMoveEvent) {
+  if (event.to) drop.move(event.to);
 }
 
 // Cards move while they are dragged, so the target column makes room for them.
@@ -125,9 +158,12 @@ function onDragOver(event: DragOverEvent) {
 function onDragEnd(event: DragEndEvent) {
   activeId.value = undefined;
   if (event.canceled) {
+    // A cancelled drag goes back from rest.
+    drop.reset();
     if (valueAtStart) model.value = valueAtStart;
     return;
   }
+  drop.release();
   if (event.operation.source?.type !== "column") return;
 
   const current = columns.value;
@@ -141,7 +177,9 @@ function onDragEnd(event: DragEndEvent) {
   <DragDropProvider
     v-bind="forwarded"
     :plugins="plugins"
+    :sensors="props.sensors ?? tunedSensors"
     @drag-start="onDragStart"
+    @drag-move="onDragMove"
     @drag-over="onDragOver"
     @drag-end="onDragEnd"
   >

@@ -72,7 +72,7 @@ It emits the dnd-kit events `beforeDragStart`, `dragStart`, `dragMove`, `dragOve
 
 ### SortableContent
 
-Wraps the items. The dragged item stays inside it.
+Wraps the items. Past its edges, the dragged item is rubber-banded.
 
 | Data Attribute       | Value                                   |
 | :------------------- | :-------------------------------------- |

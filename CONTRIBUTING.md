@@ -189,7 +189,7 @@ components/
 
 Renovate opens grouped pull requests (`renovate.json`). To do a bump by hand, follow [ADR-0009](docs/adr/0009-dependency-updates.md): preview with `pnpm exec taze patch -r`, write with `-w`, then gate and commit, one level at a time (patch, minor, each major, then pins such as `cn` and the Nuxt modules with `-l --include <name>`). Do not run `pnpm up -r -L`.
 
-Do not take a new `zod` major in the main catalog, because `@vee-validate/zod` needs zod 3. Only the docs app uses zod 4, from the `docs` catalog, because the MCP toolkit needs it. Bump `shadcn-vue` on its own, as below.
+Do not take a new `zod` major in the main catalog, because `@vee-validate/zod` needs zod 3. The docs app and the registry use zod 4, from the `docs` catalog, because the MCP toolkit and `z.creditCard()` need it. Bump `shadcn-vue` on its own, as below.
 
 ### Bumping shadcn-vue
 

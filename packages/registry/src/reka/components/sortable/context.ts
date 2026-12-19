@@ -11,7 +11,7 @@ export type SortableContext = {
   animated: ComputedRef<boolean>;
   /** For CSS motion, which follows reduced motion on its own. */
   disableAnimation: Ref<boolean | undefined>;
-  /** The element of `SortableContent`. The dragged item stays inside it. */
+  /** The element of `SortableContent`. Past its edges, the dragged item is rubber-banded. */
   contentElement: ShallowRef<HTMLElement | null>;
 };
 

@@ -91,7 +91,7 @@ catalog:
   "@tanstack/vue-table": ^9.3.1
   "@tanstack/vue-virtual": ^3.14.3
 
-# The MCP toolkit needs zod 4. Everything else stays on zod 3 (ADR-0009).
+# The MCP toolkit and the registry (`z.creditCard()`) need zod 4. packages/ui stays on zod 3 (ADR-0009).
 catalogs:
   docs:
     zod: ^4.6.5

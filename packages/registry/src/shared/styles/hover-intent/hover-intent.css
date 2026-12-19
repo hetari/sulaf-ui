@@ -1,0 +1,59 @@
+/*
+ * A safe triangle for submenus you build yourself: the pointer can cut across the items below
+ * the trigger, on its way to the submenu, without closing it or opening another one.
+ *
+ * Put `hover-intent` and `hover-intent-end` or `hover-intent-start` on the submenu. Its parent
+ * holds the trigger too. Position the submenu yourself.
+ *
+ * Keep the variants inside `@apply`: the shadcn-vue CLI does not keep CSS nested two levels deep.
+ */
+@utility hover-intent {
+  & {
+    @apply invisible scale-98 opacity-0;
+    @apply transition-[opacity,scale,visibility] delay-[var(--hi-out,300ms)] duration-100 ease-[cubic-bezier(0.2,0,0,1)];
+
+    /* Open: a hover that lasts, keyboard focus at once, or a tap on a touch screen. */
+    @apply [:where(:hover)>&]:visible [:where(:hover)>&]:scale-100 [:where(:hover)>&]:opacity-100 [:where(:hover)>&]:delay-[var(--hi-in,100ms)];
+    @apply [:has(:focus-visible)>&]:visible [:has(:focus-visible)>&]:scale-100 [:has(:focus-visible)>&]:opacity-100 [:has(:focus-visible)>&]:delay-0;
+    @apply [@media(hover:none)]:[:focus-within>&]:visible [@media(hover:none)]:[:focus-within>&]:scale-100 [@media(hover:none)]:[:focus-within>&]:opacity-100 [@media(hover:none)]:[:focus-within>&]:delay-0;
+
+    /* The pointer is on another item, so this one closes as that one opens. */
+    @apply [:has(>:hover)>:not(:hover)>&]:delay-[var(--hi-in,100ms)];
+
+    @apply motion-reduce:scale-100 motion-reduce:transition-[opacity,visibility];
+  }
+
+  /*
+   * The triangle: an unseen area from the submenu back to the trigger row, `--hi-row` high. CSS
+   * cannot read the pointer. To start the triangle at the pointer, set `--hi-x` (its distance from
+   * the submenu) and `--hi-y` (its distance from the top of the submenu) on `mousemove`.
+   */
+  &::before {
+    @apply pointer-fine:absolute pointer-fine:inset-y-0 pointer-fine:w-[var(--hi-x,5rem)];
+    @apply pointer-fine:[clip-path:polygon(0_var(--hi-y,0px),100%_0,100%_100%,0_var(--hi-y,var(--hi-row,2rem)))];
+  }
+}
+
+/* The submenu is after its trigger: on the right, or on the left in RTL. */
+@utility hover-intent-end {
+  & {
+    @apply origin-top-left rtl:origin-top-right;
+  }
+
+  &::before {
+    inset-inline-end: 100%;
+    @apply content-[''] rtl:-scale-x-100;
+  }
+}
+
+/* The submenu is before its trigger. */
+@utility hover-intent-start {
+  & {
+    @apply origin-top-right rtl:origin-top-left;
+  }
+
+  &::before {
+    inset-inline-start: 100%;
+    @apply content-[''] ltr:-scale-x-100;
+  }
+}

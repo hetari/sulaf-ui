@@ -2,9 +2,9 @@
 import type { Plugins } from "@dnd-kit/abstract";
 import { RestrictToHorizontalAxis, RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers";
 import { Accessibility, Feedback } from "@dnd-kit/dom";
-import { RestrictToElement } from "@dnd-kit/dom/modifiers";
+import { isKeyboardEvent } from "@dnd-kit/dom/utilities";
 import { DragDropProvider } from "@dnd-kit/vue";
-import type { DragDropProviderEmits, DragEndEvent } from "@dnd-kit/vue";
+import type { DragDropProviderEmits, DragDropProviderProps, DragEndEvent } from "@dnd-kit/vue";
 import { isSortable } from "@dnd-kit/vue/sortable";
 import { reactiveOmit, usePreferredReducedMotion } from "@vueuse/core";
 import { useForwardPropsEmits } from "reka-ui";
@@ -12,7 +12,7 @@ import { computed, shallowRef, toRef } from "vue";
 
 import { createAnnouncements, createScreenReaderInstructions } from "./announcements";
 import { provideSortableContext } from "./context";
-import { MOVE } from "./motion";
+import { HandlePointerSensor, MOVE, createDrop, rubberBandTo } from "./motion";
 import type { SortableProps, UniqueIdentifier } from "./types";
 
 const props = withDefaults(defineProps<SortableProps<T>>(), { orientation: "vertical" });
@@ -30,6 +30,7 @@ const forwarded = useForwardPropsEmits(
     "disableAnimation",
     "plugins",
     "modifiers",
+    "sensors",
   ),
   emits,
 );
@@ -61,9 +62,19 @@ const modifiers = computed(
     props.modifiers ?? [
       ...(props.orientation === "vertical" ? [RestrictToVerticalAxis] : []),
       ...(props.orientation === "horizontal" ? [RestrictToHorizontalAxis] : []),
-      RestrictToElement.configure({ element: () => contentElement.value }),
+      rubberBandTo({ element: () => contentElement.value }),
     ],
 );
+
+const sensors = computed<DragDropProviderProps["sensors"]>(
+  () => props.sensors ?? ((defaults) => [...defaults, HandlePointerSensor]),
+);
+
+const drop = createDrop();
+
+function onDragMove(...[{ operation }, manager]: DragDropProviderEmits["dragMove"]) {
+  if (!isKeyboardEvent(operation.activatorEvent)) drop.sample(manager.dragOperation.transform);
+}
 
 function getLabel(id: UniqueIdentifier) {
   const item = model.value[ids.value.indexOf(id)];
@@ -77,7 +88,7 @@ const plugins = computed(() => {
     props.plugins ??
     ((defaults: Plugins) => [
       ...defaults,
-      Feedback.configure({ dropAnimation: MOVE, keyboardTransition: MOVE }),
+      Feedback.configure({ dropAnimation: drop.animation, keyboardTransition: MOVE }),
       Accessibility.configure({
         announcements: createAnnouncements({
           total: () => ids.value.length,
@@ -112,6 +123,9 @@ function onDragEnd(event: DragEndEvent) {
     v-bind="forwarded"
     :plugins="plugins"
     :modifiers="modifiers"
+    :sensors="sensors"
+    @drag-start="drop.reset"
+    @drag-move="onDragMove"
     @drag-end="onDragEnd"
   >
     <slot :items="model" />

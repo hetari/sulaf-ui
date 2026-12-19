@@ -5,7 +5,7 @@ export default defineConfig({
   maturityPeriod: 3,
   requestTimeout: 30000,
   packageMode: {
-    // Stays on 3 while @vee-validate/zod needs it.
+    // The main catalog stays on 3 while @vee-validate/zod needs it.
     zod: "ignore",
   },
 });

@@ -12,11 +12,11 @@ export type SortableOrientation = "vertical" | "horizontal" | "mixed";
 export type SortableProps<T = unknown> = {
   /** Your own dnd-kit manager. */
   manager?: DragDropProviderProps["manager"];
-  /** Sensors that start a drag. Pointer and keyboard by default. */
+  /** Sensors that start a drag. Pointer and keyboard by default, and a handle drags at once. */
   sensors?: DragDropProviderProps["sensors"];
   /** Replaces the plugins, and so the screen reader text. */
   plugins?: DragDropProviderProps["plugins"];
-  /** Replaces the axis lock and the limit to the content. */
+  /** Replaces the axis lock and the rubber band at the edges of the content. */
   modifiers?: DragDropProviderProps["modifiers"];
   /** Direction of the list. It sets the axis lock and the keys in the screen reader text. */
   orientation?: SortableOrientation;

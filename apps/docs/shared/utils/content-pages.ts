@@ -35,3 +35,22 @@ export function flatRedirects(docsDir: string): Record<string, string> {
   }
   return redirects;
 }
+
+/**
+ * A category folder has no page of its own, so its URL goes to the section page:
+ * `/docs/components/media` -> `/docs/components`. A category with an `index.md` keeps it.
+ */
+export function categoryRedirects(
+  docsDir: string,
+  sections: readonly (readonly [string, { categories?: Readonly<Record<string, string>> }])[],
+): Record<string, string> {
+  const taken = new Set(listPages(docsDir).map(pagePath));
+  const redirects: Record<string, string> = {};
+  for (const [section, { categories = {} }] of sections) {
+    for (const category of Object.keys(categories)) {
+      const from = `/docs/${section}/${category}`;
+      if (!taken.has(from)) redirects[from] = `/docs/${section}`;
+    }
+  }
+  return redirects;
+}

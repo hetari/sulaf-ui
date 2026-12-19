@@ -32,4 +32,4 @@ Agents that use Sulaf had `llms.txt` and the raw docs pages. A raw page names it
 
 - The registry build takes about 15 seconds longer, because it loads the types of every item.
 - The docs need a server, as before: the MCP endpoint does not work with `nuxt generate`.
-- The docs app has zod 4, and the rest of the workspace zod 3.
+- The docs app has zod 4, and the rest of the workspace zod 3. (The registry also moved to zod 4 later, see ADR-0009.)

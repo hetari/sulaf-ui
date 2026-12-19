@@ -99,7 +99,13 @@ export async function stageRegistry({ root, items, baseUrl, homepage, build }: S
       description: item.description,
       author: item.author,
       extends: item.extends,
-      dependencies: unique([...packages, ...item.dependencies]),
+      // A versioned extra, such as `zod@^4.6.5`, replaces the bare name read from the imports.
+      dependencies: unique([
+        ...packages.filter(
+          (name) => !item.dependencies.some((extra) => extra.startsWith(`${name}@`)),
+        ),
+        ...item.dependencies,
+      ]),
       devDependencies: item.devDependencies.length ? item.devDependencies : undefined,
       registryDependencies: unique([
         ...primitives,

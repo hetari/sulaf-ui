@@ -50,6 +50,8 @@ function onDblclick(event: MouseEvent) {
     "
     @pointerdown="onPointerdown"
     @pointermove="moveDrag"
+    @pointerup="endDrag"
+    @pointercancel="endDrag"
     @lostpointercapture="endDrag"
     @dblclick="onDblclick"
     @keydown="onArrowKey($event, 'move')"
