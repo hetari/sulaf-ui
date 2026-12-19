@@ -22,7 +22,7 @@ replay: true
 
 ::
 
-`TreeView` shows data that has levels, such as folders and files. Open a row to see its children, and select one row or many. For a flat list of options, use [Listbox](/docs/components/inputs/listbox).
+`TreeView` shows data that has levels, such as folders and files. Open a row to see its children, and select one row or many. For a flat list of options, use [Listbox](/docs/components/selection/listbox).
 
 ## Installation
 

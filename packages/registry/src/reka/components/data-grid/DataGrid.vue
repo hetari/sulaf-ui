@@ -415,7 +415,7 @@ tryOnScopeDispose(() => {
           <div
             v-if="!rows.length && !loading && !error"
             data-slot="data-grid-empty"
-            class="text-muted-foreground sticky start-0 flex h-24 items-center justify-center text-xs"
+            class="text-muted-foreground sticky inset-s-0 flex h-24 items-center justify-center text-xs"
             :style="{ width: viewportWidth ? `${viewportWidth}px` : undefined }"
           >
             <slot name="empty">No results.</slot>

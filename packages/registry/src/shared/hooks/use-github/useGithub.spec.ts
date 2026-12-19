@@ -96,6 +96,20 @@ describe("useGithub", () => {
     expect(stars.value).toBeNull();
   });
 
+  it("retries a network error and a server error", async () => {
+    const fetch = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError("offline"))
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockResolvedValue(Response.json({ stargazers_count: 7 }));
+    vi.stubGlobal("fetch", fetch);
+    const { stars, isRepoError } = run({ repo: "a/b" });
+
+    await vi.waitFor(() => expect(stars.value).toBe(7), { timeout: 3000 });
+    expect(isRepoError.value).toBe(false);
+    expect(fetch).toHaveBeenCalledTimes(3);
+  });
+
   it("sends no request for empty names", async () => {
     const fetch = stubFetch();
     const { isLoadingProfile, isLoadingRepo } = run({ username: " ", repo: " " });

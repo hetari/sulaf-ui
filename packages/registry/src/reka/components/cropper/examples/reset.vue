@@ -39,7 +39,7 @@ const root = useTemplateRef("root");
       <Button
         size="sm"
         variant="ghost"
-        class="bg-background/75 absolute end-3 bottom-3 backdrop-blur-md"
+        class="bg-background/75 absolute inset-e-3 bottom-3 backdrop-blur-md"
         @pointerdown.stop
         @click="cropper.reset()"
       >

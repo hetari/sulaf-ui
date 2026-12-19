@@ -33,7 +33,7 @@ const restart = (player: Player) => player.run((s: MediaPlayerStore) => s.seek(0
 
     <MediaPlayerConsumer v-slot="{ player }">
       <div
-        class="bg-background/75 absolute start-3 top-3 z-10 rounded-full px-2.5 py-1.5 text-xs tabular-nums backdrop-blur-md"
+        class="bg-background/75 absolute inset-s-3 top-3 z-10 rounded-full px-2.5 py-1.5 text-xs tabular-nums backdrop-blur-md"
       >
         {{ player.playbackRate.value }}x · {{ player.muted.value ? "muted" : "sound" }} ·
         {{ Math.round(player.currentTime.value) }}s

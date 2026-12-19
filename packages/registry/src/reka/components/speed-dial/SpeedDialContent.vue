@@ -19,10 +19,10 @@ const { forwardRef, currentElement } = useForwardExpose();
 const root = useSpeedDialRootContext();
 
 const placement: Record<SpeedDialSide, string> = {
-  top: "bottom-full end-0 mb-(--speed-dial-offset) flex-col-reverse items-end",
-  bottom: "top-full end-0 mt-(--speed-dial-offset) flex-col items-end",
-  left: "end-full top-0 me-(--speed-dial-offset) flex-row-reverse items-center",
-  right: "start-full top-0 ms-(--speed-dial-offset) flex-row items-center",
+  top: "bottom-full inset-e-0 mb-(--speed-dial-offset) flex-col-reverse items-end",
+  bottom: "top-full inset-e-0 mt-(--speed-dial-offset) flex-col items-end",
+  left: "inset-e-full top-0 me-(--speed-dial-offset) flex-row-reverse items-center",
+  right: "inset-s-full top-0 ms-(--speed-dial-offset) flex-row items-center",
 };
 
 // Each action needs its position, to delay it in turn. Index 0 is the closest to the trigger.

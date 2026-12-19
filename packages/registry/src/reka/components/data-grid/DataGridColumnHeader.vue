@@ -175,7 +175,7 @@ function onCloseAutoFocus(event: Event) {
       aria-hidden="true"
       :data-resizing="column.getIsResizing() ? '' : undefined"
       :title="`Resize ${label}`"
-      class="hover:after:bg-ring data-resizing:after:bg-primary absolute data-resizing:after:bottom-auto data-resizing:after:h-(--grid-height,100%) inset-y-0 -end-1.5 z-10 w-3 cursor-col-resize touch-none after:absolute after:inset-y-0 after:start-1 after:w-0.5"
+      class="hover:after:bg-ring data-resizing:after:bg-primary absolute data-resizing:after:bottom-auto data-resizing:after:h-(--grid-height,100%) inset-y-0 -inset-e-1.5 z-10 w-3 cursor-col-resize touch-none after:absolute after:inset-y-0 after:inset-s-1 after:w-0.5"
       @mousedown="header.getResizeHandler()($event)"
       @touchstart.passive="header.getResizeHandler()($event)"
       @dblclick="fitColumn(column.id)"

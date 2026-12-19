@@ -58,7 +58,7 @@ const {
 </script>
 
 <template>
-  <div class="flex w-full max-w-sm flex-col gap-4 rounded-2xl bg-muted/40 p-4">
+  <div class="flex w-full max-w-sm flex-col gap-4 rounded-xl bg-muted/40 p-4">
     <p v-if="!username?.trim()" class="text-sm text-muted-foreground">Enter a username.</p>
 
     <p v-else-if="isProfileError" role="alert" class="text-sm text-destructive">

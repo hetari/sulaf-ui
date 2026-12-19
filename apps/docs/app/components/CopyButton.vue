@@ -44,7 +44,7 @@ function handleCopy() {
           :swapped="copied"
           animation="scale"
           as-child
-          class="absolute top-3 end-2 z-10"
+          class="absolute top-3 inset-e-2 z-10"
           @click="handleCopy"
         >
           <Button

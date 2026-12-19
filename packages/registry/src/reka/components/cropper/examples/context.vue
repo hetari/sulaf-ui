@@ -37,7 +37,7 @@ const root = useTemplateRef("root");
         />
       </CropperSelection>
       <CropperContext v-slot="{ cropper }">
-        <div class="absolute end-3 bottom-3 flex gap-2" @pointerdown.stop>
+        <div class="absolute inset-e-3 bottom-3 flex gap-2" @pointerdown.stop>
           <Button
             size="sm"
             variant="ghost"

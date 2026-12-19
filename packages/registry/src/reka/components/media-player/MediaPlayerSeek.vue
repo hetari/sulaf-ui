@@ -84,7 +84,7 @@ async function onCommit(values: number[]) {
       class="bg-foreground/20 relative h-1 grow overflow-hidden rounded-full group-hover/seek:h-1.5 motion-safe:transition-[height] motion-safe:ease-out"
     >
       <div
-        class="bg-foreground/25 absolute inset-y-0 start-0"
+        class="bg-foreground/25 absolute inset-y-0 inset-s-0"
         :style="{ width: `${bufferedPercent}%` }"
         aria-hidden="true"
       />

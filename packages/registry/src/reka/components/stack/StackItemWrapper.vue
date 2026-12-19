@@ -43,7 +43,7 @@ const opacity = computed(() => {
     :inert="!visible"
     :class="
       cn(
-        'start-0 w-full',
+        'inset-s-0 w-full',
         root.animated && [
           'ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[translate,scale,opacity] motion-reduce:transition-opacity',
           root.expanded ? 'duration-300' : 'duration-200',
@@ -53,7 +53,7 @@ const opacity = computed(() => {
         root.side === 'bottom' ? 'bottom-0 origin-bottom' : 'top-0 origin-top',
         !visible && 'pointer-events-none',
         // Fills the gap between two items, so the pointer does not leave the stack.
-        `after:absolute after:start-0 after:h-(--stack-gap) after:w-full after:content-['']`,
+        `after:absolute after:inset-s-0 after:h-(--stack-gap) after:w-full after:content-['']`,
         root.side === 'bottom' ? 'after:bottom-full' : 'after:top-full',
       )
     "

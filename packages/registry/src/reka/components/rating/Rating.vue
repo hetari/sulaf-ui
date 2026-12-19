@@ -71,7 +71,7 @@ async function onClick(event: MouseEvent, count: number) {
         :step="step"
         :aria-label="itemLabel(step, items.length)"
         data-slot="rating-step"
-        class="group/step absolute inset-y-0 start-0 z-(--reka-rating-item-step-z-index) flex w-(--reka-rating-item-step-width) cursor-pointer overflow-hidden rounded-sm opacity-(--reka-rating-item-step-opacity) outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
+        class="group/step absolute inset-y-0 inset-s-0 z-(--reka-rating-item-step-z-index) flex w-(--reka-rating-item-step-width) cursor-pointer overflow-hidden rounded-sm opacity-(--reka-rating-item-step-opacity) outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
         @click="onClick($event, item)"
       >
         <span

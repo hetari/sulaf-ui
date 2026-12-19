@@ -70,7 +70,7 @@ function onDragEnd() {
       type="button"
       variant="ghost"
       size="icon-xs"
-      class="absolute inset-y-0 end-1.5 my-auto rounded-full text-muted-foreground"
+      class="absolute inset-y-0 inset-e-1.5 my-auto rounded-full text-muted-foreground"
       :disabled="disabled"
       :aria-label="`Delete ${entry.file.name} from saved files`"
       @click="emit('forget')"

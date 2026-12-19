@@ -20,7 +20,7 @@ const root = useTourContext();
     variant="ghost"
     size="icon-sm"
     :disabled="root.required.value"
-    :class="cn('absolute end-2 top-2 pointer-coarse:size-11', props.class)"
+    :class="cn('absolute inset-e-2 top-2 pointer-coarse:size-11', props.class)"
     @click="root.close()"
   >
     <slot><X /></slot>

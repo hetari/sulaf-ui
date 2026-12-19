@@ -28,7 +28,7 @@ const monthMarkers = computed(() => getMonthMarkers(cells.value));
     "
   >
     <div v-for="(label, i) in monthMarkers" :key="i" class="relative w-full flex-1">
-      <span v-if="label" class="absolute start-0 bottom-0 whitespace-nowrap">
+      <span v-if="label" class="absolute inset-s-0 bottom-0 whitespace-nowrap">
         {{ label }}
       </span>
     </div>

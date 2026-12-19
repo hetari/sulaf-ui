@@ -13,6 +13,26 @@ const REPOS_API = "https://api.github.com/repos";
 const CONTRIBUTIONS_API = "https://github-contributions-api.jogruber.de/v4";
 /** Milliseconds. For the repository request. */
 const REPO_TIMEOUT = 3000;
+/** Milliseconds to wait before each retry. */
+const RETRY_DELAYS = [500, 1000];
+
+/**
+ * `fetch` that tries again after a network error or a server error (5xx). A 4xx, such as GitHub's
+ * rate limit, stays the same on a retry. An aborted request is not retried.
+ */
+// oxlint-disable no-await-in-loop -- each try waits for the one before
+async function fetchWithRetry(input: RequestInfo | URL, init?: RequestInit) {
+  for (const delay of RETRY_DELAYS) {
+    try {
+      const response = await fetch(input, init);
+      if (response.status < 500) return response;
+    } catch (error) {
+      if (init?.signal?.aborted) throw error;
+    }
+    await new Promise((resolve) => setTimeout(resolve, delay));
+  }
+  return fetch(input, init);
+}
 
 /** Gets JSON from `url`, and again when it changes. An empty `url` means no request. */
 function useJson<T>(
@@ -23,6 +43,7 @@ function useJson<T>(
     url,
     { headers },
     {
+      fetch: fetchWithRetry,
       refetch: true,
       timeout,
       // No request on the server: it has a rate limit, and timers and aborts belong to the client.

@@ -271,7 +271,7 @@ The keys of `messages` are `copied`, `cut`, `pasted`, `clipboardBlocked`, `clear
 | `label`                    | `string`                   | the header   | Name of the column in menus and for screen readers.                                   |
 | `icon`                     | `Component`                | by variant   | Icon of the header.                                                                   |
 | `readOnly`                 | `boolean`                  | `false`      | Blocks editing of the column.                                                         |
-| `options`                  | `DataGridOption[]`         | —            | The choices of `select` and `multi-select`. Both need it.                             |
+| `options`                  | `DataGridOption[]`         | —            | The choices of `select` and `multi-select`. A `tone` makes it a pill.                 |
 | `min` / `max`              | `number`                   | —            | Limits of `number`.                                                                   |
 | `format`                   | `Intl.NumberFormatOptions` | —            | How `number` shows, such as a currency.                                               |
 | `control`                  | `"checkbox" \| "switch"`   | `"checkbox"` | The control of `boolean`.                                                             |
@@ -351,6 +351,8 @@ onBeforeUnmount(() => save());
 
 The grid itself. `aria-label` and other attributes go to the element with the `grid` role. The label is `Data grid` if you set none.
 
+Set `loading` while rows load: with no rows it shows skeleton rows, and after that it keeps the rows. Set `error` to say why a load failed; `retry` runs when its button is pressed.
+
 The `empty` slot shows when there are no rows. The `add-row` slot is the text of the button that adds a row.
 
 With a pointer, people can do this:
@@ -389,11 +391,11 @@ Changed cells flash after a paste, an undo, a redo or `updateCells`. Rows glide 
 
 ### getDataGridSelectColumn
 
-A column of checkboxes. The one in the header selects all rows. It takes any column option, such as `size`. Read the selected rows with `grid.table.getSelectedRowIds()`.
+A column of checkboxes. The one in the header selects all rows. It takes any column option, such as `size`. Set `rowLabel` to name each row for screen readers. Read the selected rows with `grid.table.getSelectedRowIds()`.
 
 ### getDataGridActionsColumn
 
-A column with a menu button in each row. It takes `actions` and any column option.
+A column with a menu button in each row. It takes `actions`, an optional `rowLabel` and any column option.
 
 | Option    | Type                                         | Description                                                |
 | :-------- | :------------------------------------------- | :--------------------------------------------------------- |
@@ -453,7 +455,7 @@ Bars for the buttons above the grid.
 
 ### DataGridSkeletonGrid
 
-Bars for the cells.
+Bars for the cells. Pass `:grid="grid"` to get the header, columns and widths of the real grid, with `stretch-columns` if the grid has it.
 
 ### DataGridRuleMenu
 
@@ -510,12 +512,14 @@ Follows the [Grid WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patte
 | `Ctrl` + arrow keys      | Moves to the edge of the grid. With `Shift`, extends the selection.   |
 | `Home` / `End`           | Moves to the first or last cell of the row. With `Ctrl`, of the grid. |
 | `PageUp` / `PageDown`    | Moves one page.                                                       |
-| `Enter` / `F2` / `Space` | Edits the cell, or toggles a `boolean` cell.                          |
+| `Enter` / `F2`           | Edits the cell, or toggles a `boolean` cell.                          |
+| `Space`                  | Selects the row, or toggles a `boolean` cell.                         |
 | `Enter`                  | While you edit, saves and moves down. With `Shift`, up.               |
 | `Ctrl` + `Enter`         | Saves a `long-text` cell, where `Enter` adds a line.                  |
 | Any character            | Replaces the value of the cell.                                       |
 | `Tab`                    | While you edit, saves and moves to the next cell. With `Shift`, back. |
 | `Escape`                 | Cancels the edit, or clears the selection.                            |
+| `Shift` + `←` / `→`      | On a column header, resizes the column.                               |
 | `Delete` / `Backspace`   | Clears the selected cells.                                            |
 | `Shift` + `Space`        | Selects the row.                                                      |
 | `Ctrl` + `A`             | Selects all cells.                                                    |
