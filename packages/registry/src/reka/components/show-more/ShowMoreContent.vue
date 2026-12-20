@@ -59,9 +59,15 @@ function onFocusin(event: FocusEvent) {
 </script>
 
 <template>
+  <!--
+    Reka makes this a region landmark named by the button. Several items then have landmarks with
+    the same name, and without a button the name points to nothing. So it is a plain element.
+  -->
   <AccordionContent
     v-bind="forwarded"
     force-mount
+    :role="undefined"
+    :aria-labelledby="undefined"
     data-slot="show-more-content"
     :class="cn(props.class)"
   >

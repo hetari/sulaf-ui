@@ -59,6 +59,7 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
     "
   >
     <!-- The grid body and row of Reka are the same for both pickers. -->
+    <!-- No `aria-label` of Reka on a year: the name is the text on screen, also of a custom slot. -->
     <YearPickerGridBody>
       <YearPickerGridRow v-for="(years, index) in grid.rows" :key="index">
         <!-- With `range`, the cell draws the band that joins the start and the end. -->
@@ -83,6 +84,7 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
             as="button"
             type="button"
             v-bind="single?.isYearSelected(year) ? { 'aria-pressed': true } : {}"
+            :aria-label="undefined"
             :aria-current="
               isSameYear(year, toCalendar(thisYear, year.calendar)) ? 'date' : undefined
             "

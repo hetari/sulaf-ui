@@ -54,10 +54,13 @@ provideHeatmapContext({
 </script>
 
 <template>
-  <!-- `aria-label` is the name when there is no HeatmapHeader. -->
+  <!--
+    A group, not a region: a page can hold several heatmaps, and landmarks must have unique names.
+    `aria-label` is the name when there is no HeatmapHeader.
+  -->
   <Card
     data-slot="contribution-heatmap"
-    role="region"
+    role="group"
     aria-label="Contribution heatmap"
     :aria-labelledby="id"
     :aria-busy="isLoading || undefined"

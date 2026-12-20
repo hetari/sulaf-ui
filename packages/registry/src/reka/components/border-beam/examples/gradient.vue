@@ -4,7 +4,7 @@ import type {
   BorderBeamColorStops,
   BorderBeamProps,
 } from "@sulaf/registry/reka/components/border-beam";
-import { Card, CardDescription, CardTitle } from "@sulaf/ui/components/ui/card";
+import { Card, CardDescription } from "@sulaf/ui/components/ui/card";
 import { computed } from "vue";
 
 const props = withDefaults(defineProps<BorderBeamProps>(), {
@@ -39,7 +39,7 @@ const glow = computed(() => ({
         class="absolute inset-0 -z-10 rounded-xl opacity-60 blur-xl"
         :style="glow"
       />
-      <CardTitle class="text-sm font-medium">Gradient glow</CardTitle>
+      <p class="text-sm leading-none font-medium">Gradient glow</p>
       <CardDescription class="text-xs">Turns with the beam</CardDescription>
     </BorderBeam>
   </div>

@@ -1,6 +1,6 @@
 import { type MaybeRefOrGetter, toValue, watch } from "vue";
 
-import { loadMedia } from "./source";
+import { loadMedia, loadPlayer } from "./source";
 import type { MediaPlayerSource, MediaPlayerSourceKind } from "./types";
 
 export type MediaElement = HTMLElement & { source?: MediaPlayerSource | null };
@@ -19,9 +19,11 @@ export function useMediaEngine(
   watch(
     [() => toValue(element), () => toValue(kind), () => toValue(source)],
     async ([el, current, value]) => {
-      if (!el) return;
+      if (!el || current === "file") return;
+      // An engine defined before the player attaches too early, without the container.
+      await loadPlayer();
       await loadMedia(current);
-      if (current !== "file" && value && el.isConnected) el.source = value;
+      if (value && el.isConnected) el.source = value;
     },
     { immediate: true },
   );

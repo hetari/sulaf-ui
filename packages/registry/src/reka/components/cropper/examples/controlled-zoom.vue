@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Button } from "@sulaf/ui/components/ui/button";
 import { Slider } from "@sulaf/ui/components/ui/slider";
-import { ref, useTemplateRef } from "vue";
+import { onMounted, ref, useTemplateRef } from "vue";
 
 type Props = {
   /** Image to crop. */
@@ -15,6 +15,12 @@ const props = withDefaults(defineProps<Props>(), {
 const zoom = ref(1);
 
 const root = useTemplateRef("root");
+
+// `Slider` does not pass attributes to its thumb, which is the control that needs the name.
+const controls = useTemplateRef("controls");
+onMounted(() => {
+  controls.value?.querySelector("[role=slider]")?.setAttribute("aria-label", "Zoom");
+});
 </script>
 
 <template>
@@ -41,7 +47,7 @@ const root = useTemplateRef("root");
           />
         </CropperSelection>
       </Cropper>
-      <div class="flex items-center gap-3">
+      <div ref="controls" class="flex items-center gap-3">
         <Button variant="outline" size="sm" @click="zoom = Math.max(1, zoom - 0.5)"
           >Zoom out</Button
         >
@@ -50,7 +56,6 @@ const root = useTemplateRef("root");
           :min="1"
           :max="5"
           :step="0.1"
-          aria-label="Zoom"
           @update:model-value="zoom = $event![0]!"
         />
         <Button variant="outline" size="sm" @click="zoom = Math.min(5, zoom + 0.5)">Zoom in</Button>

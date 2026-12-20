@@ -40,7 +40,7 @@ function add() {
     </div>
     <Stack v-bind="props" class="w-full max-w-sm">
       <StackItem v-for="item in items" :key="item">
-        <h4 class="text-sm font-medium">{{ message(item).title }}</h4>
+        <p class="text-sm font-medium">{{ message(item).title }}</p>
         <p class="mt-1 text-sm text-muted-foreground">{{ message(item).body }}</p>
       </StackItem>
     </Stack>

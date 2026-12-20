@@ -78,8 +78,10 @@ function onDragStart(event: DragEvent, entry: FileLibraryEntry) {
 </script>
 
 <template>
+  <!-- A group, not a region: a page can hold several libraries, and landmarks must be unique. -->
   <section
     ref="section"
+    role="group"
     data-slot="file-library"
     aria-label="Saved files"
     :class="cn('flex flex-col items-center gap-2 p-3', props.class)"

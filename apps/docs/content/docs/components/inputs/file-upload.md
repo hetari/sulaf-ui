@@ -210,7 +210,7 @@ The `disableAnimation` prop of `FileUpload` also applies to the library.
 
 ### FileLibraryBadge
 
-A mark in a row that came from saved files. It shows the Sulaf logo. Use its slot for your own logo.
+A mark in a row that came from saved files. It shows a check badge. Use its slot for your own logo.
 
 ### CSS Variables
 

@@ -11,7 +11,7 @@ describe("MiniCalendar", () => {
   it("shows the days from the start date", () => {
     const wrapper = mount(MiniCalendar, { props: { defaultStartDate: start, locale: "en-US" } });
     expect(wrapper.findAll(days)).toHaveLength(7);
-    expect(wrapper.find(days).text()).toBe("Dec19");
+    expect(wrapper.find(days).text()).toBe("Dec19Saturday, December 19, 2026");
   });
 
   it("emits the clicked day", async () => {
@@ -42,7 +42,7 @@ describe("MiniCalendar", () => {
     const wrapper = mount(MiniCalendar, {
       props: { defaultStartDate: start, maxValue: new CalendarDate(2026, 12, 21), locale: "en-US" },
     });
-    expect(wrapper.find(days).text()).toBe("Dec15");
+    expect(wrapper.find(days).text()).toBe("Dec15Tuesday, December 15, 2026");
   });
 
   it("stays on the page when the same day is passed again", async () => {

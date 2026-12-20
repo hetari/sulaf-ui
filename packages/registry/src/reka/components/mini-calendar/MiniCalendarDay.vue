@@ -44,7 +44,6 @@ const format = (options: Intl.DateTimeFormatOptions) =>
     v-bind="forwarded"
     :value="key"
     :disabled="disabled || isDisabled(date)"
-    :aria-label="format({ dateStyle: 'full' })"
     :aria-current="today ? 'date' : undefined"
     data-slot="mini-calendar-day"
     :data-today="today ? '' : undefined"
@@ -65,5 +64,7 @@ const format = (options: Intl.DateTimeFormatOptions) =>
       <span class="text-xs uppercase opacity-70">{{ format({ month: "short" }) }}</span>
       <span class="text-base font-medium tabular-nums">{{ date.day }}</span>
     </slot>
+    <!-- Not an `aria-label`: the name must start with the text on screen, also of a custom slot. -->
+    <span class="sr-only">{{ format({ dateStyle: "full" }) }}</span>
   </ToggleGroupItem>
 </template>

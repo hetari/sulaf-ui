@@ -14,7 +14,7 @@ const open = ref(false);
 <template>
   <div class="flex min-h-72 flex-col items-center justify-center gap-6">
     <div class="flex flex-col items-center gap-2 text-center">
-      <h3 id="centered-title" class="text-lg font-semibold">Your dashboard</h3>
+      <h2 id="centered-title" class="text-lg font-semibold">Your dashboard</h2>
       <p class="text-sm text-muted-foreground">
         Steps with no target open in the middle of the screen.
       </p>

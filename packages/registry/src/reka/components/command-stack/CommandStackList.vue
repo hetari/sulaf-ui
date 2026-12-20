@@ -11,6 +11,9 @@ import { useTemplateRef, watch } from "vue";
 import { injectCommandStackContext } from "./context";
 import { useSmoothHeight } from "./useCommandStackMotion";
 
+// Attributes such as `aria-label` belong on the list, not on the scroll area.
+defineOptions({ inheritAttrs: false });
+
 const props = defineProps<ListboxContentProps & { class?: HTMLAttributes["class"] }>();
 const forwarded = useForwardProps(reactiveOmit(props, "class"));
 
@@ -71,7 +74,8 @@ useSmoothHeight(
   >
     <CommandList
       ref="list"
-      v-bind="forwarded"
+      aria-label="Suggestions"
+      v-bind="{ ...forwarded, ...$attrs }"
       data-slot="command-stack-list"
       class="max-h-none p-1"
     >

@@ -1,6 +1,7 @@
 import { tryOnMounted, tryOnScopeDispose, unrefElement } from "@vueuse/core";
 import { type MaybeRefOrGetter, computed, shallowRef, toValue, watch } from "vue";
 
+import { loadPlayer } from "./source";
 import type { MediaPlayerState, MediaPlayerStore } from "./types";
 
 /**
@@ -17,7 +18,7 @@ export function useMediaPlayer(
   let disposed = false;
 
   tryOnMounted(async () => {
-    await Promise.all([import("@videojs/html/video/player"), import("@videojs/html/ui/container")]);
+    await loadPlayer();
     await customElements.whenDefined("video-player");
     const element = unrefElement(playerEl) as
       | (HTMLElement & { store?: MediaPlayerStore })

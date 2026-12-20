@@ -26,7 +26,7 @@ const rows = [
     <!-- The slot wins over the media props, so it steps aside when one is set. -->
     <template v-if="!props.src && !props.videoSrc" #default>
       <div class="flex h-full flex-col gap-3 px-3 pt-[16cqw] pb-4">
-        <h3 class="px-2 text-xl font-medium">Today</h3>
+        <p class="px-2 text-xl font-medium">Today</p>
 
         <ul class="flex flex-col gap-1 rounded-xl bg-muted/40 p-1">
           <li v-for="row in rows" :key="row.title" class="flex items-center gap-3 rounded-xl p-2">

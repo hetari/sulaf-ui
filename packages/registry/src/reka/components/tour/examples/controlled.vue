@@ -26,7 +26,7 @@ function start(index: number) {
 <template>
   <div class="flex min-h-72 flex-col items-center justify-center gap-6">
     <div class="flex flex-col items-center gap-2 text-center">
-      <h3 id="controlled-title" class="text-lg font-semibold">Your dashboard</h3>
+      <h2 id="controlled-title" class="text-lg font-semibold">Your dashboard</h2>
       <p class="text-sm text-muted-foreground">Take a short tour of the main areas.</p>
     </div>
     <div class="grid w-full max-w-lg grid-cols-3 gap-3">

@@ -33,7 +33,7 @@ const items = [
       :value="item.value"
       class="rounded-xl bg-muted/40 p-4"
     >
-      <h4 class="mb-2 text-sm font-medium">{{ item.title }}</h4>
+      <p class="mb-2 text-sm font-medium">{{ item.title }}</p>
       <ShowMoreContent class="text-sm leading-6 text-muted-foreground">
         <p>{{ item.content }}</p>
       </ShowMoreContent>

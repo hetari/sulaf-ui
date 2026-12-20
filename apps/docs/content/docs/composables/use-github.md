@@ -42,7 +42,7 @@ useGithub(options);
 | `contributionsEndpoint` | `MaybeRefOrGetter<string \| undefined>`           | —        | Your contributions URL. The composable fills `{username}` and `{year}`. |
 | `repoEndpoint`          | `MaybeRefOrGetter<string \| undefined>`           | —        | Your URL for the repository. The composable fills `{repo}`.             |
 
-#### Returns
+### Returns
 
 | Name                     | Type                                  | Description                                               |
 | :----------------------- | :------------------------------------ | :-------------------------------------------------------- |

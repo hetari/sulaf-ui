@@ -113,21 +113,6 @@ replay: true
 
 ::
 
-### Selection info
-
-Listen to `selection-change` to show the word and character count.
-
-::component-preview
----
-
-name: selection-toolbar/selection-info
-align: center
-customize: true
-replay: true
----
-
-::
-
 ### No animation
 
 With `disableAnimation`, the toolbar opens and closes without a fade, zoom or slide.

@@ -3,7 +3,7 @@ import type { CropperProps } from "@sulaf/registry/reka/components/cropper";
 import { Button } from "@sulaf/ui/components/ui/button";
 import { Slider } from "@sulaf/ui/components/ui/slider";
 import { reactiveOmit } from "@vueuse/core";
-import { ref, useTemplateRef } from "vue";
+import { onMounted, ref, useTemplateRef } from "vue";
 
 type Props = CropperProps & {
   /** Image to crop. */
@@ -18,6 +18,12 @@ const options = reactiveOmit(props, "src", "rotation");
 const rotation = ref(props.rotation ?? 0);
 
 const root = useTemplateRef("root");
+
+// `Slider` does not pass attributes to its thumb, which is the control that needs the name.
+const controls = useTemplateRef("controls");
+onMounted(() => {
+  controls.value?.querySelector("[role=slider]")?.setAttribute("aria-label", "Rotation");
+});
 </script>
 
 <template>
@@ -44,14 +50,9 @@ const root = useTemplateRef("root");
           />
         </CropperSelection>
       </Cropper>
-      <div class="flex items-center gap-3">
+      <div ref="controls" class="flex items-center gap-3">
         <Button variant="outline" size="sm" @click="rotation = (rotation + 270) % 360">-90°</Button>
-        <Slider
-          :model-value="[rotation]"
-          :max="360"
-          aria-label="Rotation"
-          @update:model-value="rotation = $event![0]!"
-        />
+        <Slider :model-value="[rotation]" :max="360" @update:model-value="rotation = $event![0]!" />
         <Button variant="outline" size="sm" @click="rotation = (rotation + 90) % 360">+90°</Button>
       </div>
     </div>

@@ -26,7 +26,7 @@ const items = [
     </Button>
     <Stack v-bind="props" v-model:expanded="expanded" class="w-full max-w-sm">
       <StackItem v-for="item in items" :key="item.title">
-        <h4 class="text-sm font-medium">{{ item.title }}</h4>
+        <p class="text-sm font-medium">{{ item.title }}</p>
         <p class="mt-1 text-sm text-muted-foreground">{{ item.body }}</p>
       </StackItem>
     </Stack>

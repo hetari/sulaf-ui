@@ -11,8 +11,13 @@ import type { HTMLAttributes } from "vue";
 
 type WithClass = { class?: HTMLAttributes["class"] };
 
-export type TreeViewProps<T = any> = Omit<TreeRootProps<T, any, boolean>, "as"> &
+export type TreeViewProps<T = any> = Omit<TreeRootProps<T, any, boolean>, "as" | "getKey"> &
   WithClass & {
+    /**
+     * The unique key of an item. `expanded` and `defaultExpanded` hold these keys.
+     * @default the `id` of the item, or a generated key if it has none
+     */
+    getKey?: TreeRootProps<T>["getKey"];
     /**
      * The element or component to render the tree as.
      * @default "ul"

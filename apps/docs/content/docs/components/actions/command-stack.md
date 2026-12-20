@@ -108,6 +108,8 @@ Built on top of [Command](https://www.shadcn-vue.com/docs/components/command) an
 
 Holds the pages. It scrolls, and goes back to the top when the page changes. A deeper page slides in from the end side, and an earlier one from the start side.
 
+The list is named "Suggestions". Set `aria-label` or `aria-labelledby` to say what it holds.
+
 | Data Attribute       | Value                        |
 | :------------------- | :--------------------------- |
 | `[data-orientation]` | `"horizontal" \| "vertical"` |

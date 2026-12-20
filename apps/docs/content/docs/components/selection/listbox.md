@@ -85,6 +85,8 @@ Built on top of [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-
 
 Holds the items. It scrolls when the list is taller than 18rem.
 
+The list is named "Options". Set `aria-label` or `aria-labelledby` to say what it holds.
+
 | Data Attribute       | Value                        |
 | :------------------- | :--------------------------- |
 | `[data-orientation]` | `"vertical" \| "horizontal"` |

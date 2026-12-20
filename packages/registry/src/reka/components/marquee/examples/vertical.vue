@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { MarqueeProps } from "@sulaf/registry/reka/components/marquee";
-import { Card, CardDescription, CardTitle } from "@sulaf/ui/components/ui/card";
+import { Card, CardDescription } from "@sulaf/ui/components/ui/card";
 
 const props = withDefaults(defineProps<MarqueeProps>(), {
   orientation: "vertical",
@@ -25,7 +25,7 @@ const updates = [
       :key="update.name"
       class="w-full gap-1 rounded-xl border-0 bg-muted/60 p-4 shadow-none"
     >
-      <CardTitle class="text-sm font-medium">{{ update.name }}</CardTitle>
+      <p class="text-sm leading-none font-medium">{{ update.name }}</p>
       <CardDescription class="text-xs">{{ update.text }}</CardDescription>
     </Card>
   </Marquee>

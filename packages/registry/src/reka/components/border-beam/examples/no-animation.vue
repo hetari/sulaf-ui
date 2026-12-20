@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { BorderBeamProps } from "@sulaf/registry/reka/components/border-beam";
-import { Card, CardDescription, CardTitle } from "@sulaf/ui/components/ui/card";
+import { Card, CardDescription } from "@sulaf/ui/components/ui/card";
 
 const props = withDefaults(defineProps<BorderBeamProps>(), {
   color: "#41b883",
@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<BorderBeamProps>(), {
     :as="Card"
     class="flex min-h-40 w-full max-w-sm flex-col items-center justify-center gap-1 p-6 text-center rounded-xl border-0 bg-muted/40 shadow-none"
   >
-    <CardTitle class="text-sm font-medium">No animation</CardTitle>
+    <p class="text-sm leading-none font-medium">No animation</p>
     <CardDescription class="text-xs">The beam stands still</CardDescription>
   </BorderBeam>
 </template>

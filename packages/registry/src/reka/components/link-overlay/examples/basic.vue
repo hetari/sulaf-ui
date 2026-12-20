@@ -17,7 +17,7 @@ const saved = ref(false);
     />
 
     <div class="flex flex-col gap-1 px-1">
-      <h3 class="text-sm font-medium">
+      <h2 class="text-sm font-medium">
         <LinkOverlay
           href="https://unsplash.com/s/photos/mountain-lake"
           target="_blank"
@@ -25,7 +25,7 @@ const saved = ref(false);
         >
           Mountain lakes
         </LinkOverlay>
-      </h3>
+      </h2>
       <p class="text-sm text-pretty text-muted-foreground">
         Still water, sharp peaks and early light.
       </p>

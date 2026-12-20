@@ -9,7 +9,7 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit } from "@vueuse/core";
 import type { ListboxItemEmits } from "reka-ui";
 import { useForwardPropsEmits } from "reka-ui";
-import { computed, useTemplateRef, watch } from "vue";
+import { computed, useId, useTemplateRef, watch } from "vue";
 
 import { injectCommandStackContext, injectCommandStackPageContext } from "./context";
 import type { CommandStackItemProps } from "./types";
@@ -18,6 +18,9 @@ const props = defineProps<CommandStackItemProps>();
 const emits = defineEmits<ListboxItemEmits>();
 
 const forwarded = useForwardPropsEmits(reactiveOmit(props, "class", "page", "keywords"), emits);
+
+// The listbox needs a value on every item.
+const fallbackValue = useId();
 
 const { value, pushPage, selectItem, enter } = injectCommandStackContext();
 const pageContext = injectCommandStackPageContext(null);
@@ -46,6 +49,7 @@ function onSelect(event: Event) {
 <template>
   <CommandItem
     v-bind="forwarded"
+    :value="props.value ?? page ?? fallbackValue"
     data-slot="command-stack-item"
     :data-checked="checkable ? checked : undefined"
     :class="cn('rounded-md', props.class)"

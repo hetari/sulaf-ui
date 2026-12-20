@@ -43,7 +43,10 @@ defineSlots<{
 
 const { range } = useMonthPickerContext();
 // `range` picks the Reka root, so only that root's context exists.
-const { grid } = range.value ? injectMonthRangePickerRootContext() : injectMonthPickerRootContext();
+const root = range.value ? injectMonthRangePickerRootContext() : injectMonthPickerRootContext();
+const { grid } = root;
+const fullName = (month: DateValue) =>
+  root.formatter.custom(month.toDate(getLocalTimeZone()), { month: "long", year: "numeric" });
 // The range trigger of Reka has `aria-pressed`, the single one does not.
 const single = range.value ? undefined : injectMonthPickerRootContext();
 const thisMonth = today(getLocalTimeZone());
@@ -82,6 +85,7 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
             as="button"
             type="button"
             v-bind="single?.isMonthSelected(month) ? { 'aria-pressed': true } : {}"
+            :aria-label="undefined"
             :aria-current="
               isSameMonth(month, toCalendar(thisMonth, month.calendar)) ? 'date' : undefined
             "
@@ -97,6 +101,8 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
             "
           >
             <slot v-bind="state" :month="month">{{ state.monthValue }}</slot>
+            <!-- Instead of the `aria-label` of Reka, which does not contain the text on screen. -->
+            <span class="sr-only">{{ fullName(month) }}</span>
           </component>
         </component>
       </MonthPickerGridRow>

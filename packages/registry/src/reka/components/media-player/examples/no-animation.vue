@@ -30,7 +30,7 @@ const video = reactiveOmit(props, "autoHide", "variant", "disableAnimation");
 <template>
   <MediaPlayer
     class="max-w-2xl"
-    label="Demo video"
+    label="Demo video without animation"
     :variant="props.variant"
     :disable-animation="props.disableAnimation"
   >

@@ -4,7 +4,7 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit, useMounted } from "@vueuse/core";
 import { TreeRoot, useForwardPropsEmits } from "reka-ui";
 import type { FlattenedItem } from "reka-ui";
-import { TransitionGroup, h, shallowReactive, toRef, useSlots } from "vue";
+import { TransitionGroup, h, shallowReactive, toRaw, toRef, useSlots } from "vue";
 import type { VNode } from "vue";
 
 import { provideTreeViewContext } from "./context";
@@ -35,6 +35,17 @@ provideTreeViewContext({
   disabledKeys: shallowReactive(new Set<string>()),
 });
 
+// Not the name: two folders can both have an `index.ts`.
+const generatedKeys = new WeakMap<object, string>();
+let generatedCount = 0;
+function defaultKey(item: T) {
+  if (item.id != null) return String(item.id);
+  const raw = toRaw(item);
+  let key = generatedKeys.get(raw);
+  if (!key) generatedKeys.set(raw, (key = `tree-view-${++generatedCount}`));
+  return key;
+}
+
 const slots = useSlots();
 const leave = useRowLeave(() => props.disableAnimation);
 
@@ -58,7 +69,7 @@ function Rows(scope: Record<string, unknown>) {
   >
     <TreeRoot
       v-slot="slotProps"
-      v-bind="{ ...forwarded, ...$attrs }"
+      v-bind="{ ...forwarded, ...$attrs, getKey: props.getKey ?? defaultKey }"
       data-slot="tree-view"
       class="flex flex-col gap-1 p-2"
     >

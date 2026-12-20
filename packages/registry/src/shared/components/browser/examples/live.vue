@@ -12,7 +12,7 @@ const plans = [
 <template>
   <Browser v-bind="props" class="max-w-2xl">
     <div class="flex size-full flex-col items-center justify-center gap-3 bg-background p-4">
-      <h3 class="text-sm font-medium">Pick a plan</h3>
+      <p class="text-sm font-medium">Pick a plan</p>
       <div class="grid w-full max-w-sm grid-cols-2 gap-2">
         <div
           v-for="plan in plans"

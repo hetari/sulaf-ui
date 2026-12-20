@@ -39,6 +39,15 @@ export const VIDEO_TAGS: Record<MediaPlayerSourceKind, string> = {
   vimeo: "vimeo-video",
 };
 
+/**
+ * Registers the player and its container. The container comes first: a player that is defined
+ * before it attaches without a container, and Video.js warns about that.
+ */
+export async function loadPlayer(): Promise<void> {
+  await import("@videojs/html/ui/container");
+  await import("@videojs/html/video/player");
+}
+
 /** Registers the element for a kind. Each one loads on its own, only when used. */
 export function loadMedia(kind: MediaPlayerSourceKind): Promise<unknown> {
   switch (kind) {

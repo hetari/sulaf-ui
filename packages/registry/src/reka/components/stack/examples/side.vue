@@ -29,7 +29,7 @@ const items = [
     >
       <Stack v-bind="props" :side="side" class="w-full">
         <StackItem v-for="item in items" :key="item.title">
-          <h4 class="text-sm font-medium">{{ item.title }}</h4>
+          <p class="text-sm font-medium">{{ item.title }}</p>
           <p class="mt-1 text-sm text-muted-foreground">{{ item.body }}</p>
         </StackItem>
       </Stack>

@@ -24,7 +24,7 @@ const notifications = [
   <div class="flex h-80 w-full items-start justify-center pt-4">
     <Stack v-bind="props" class="w-full max-w-sm">
       <StackItem v-for="item in notifications" :key="item.title">
-        <h4 class="text-sm font-medium">{{ item.title }}</h4>
+        <p class="text-sm font-medium">{{ item.title }}</p>
         <p class="mt-1 text-sm text-muted-foreground">{{ item.body }}</p>
       </StackItem>
     </Stack>
