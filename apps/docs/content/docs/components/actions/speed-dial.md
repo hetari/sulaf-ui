@@ -62,6 +62,52 @@ import {
 ::api-reference{item="reka/speed-dial"}
 ::
 
+## Examples
+
+The demos show a toast when you click an action. They use `toast` from `vue-sonner` and the shadcn-vue [Sonner](https://www.shadcn-vue.com/docs/components/sonner) `Toaster`. To run them in your app, install it with `npx shadcn-vue@latest add sonner`. The component itself does not need it.
+
+### Labels and hover
+
+Add a `SpeedDialLabel` to each item, and set `activationMode="hover"`.
+
+::component-preview
+---
+
+name: speed-dial/labels
+customize: true
+align: center
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the actions and the plus icon change at once, without sliding, fading, or turning.
+
+::component-preview
+---
+
+name: speed-dial/no-animation
+align: center
+customize: true
+replay: true
+---
+
+::
+
+## Accessibility
+
+### Keyboard Interactions
+
+Follows the [WAI-ARIA Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
+
+| Key                  | Description                                              |
+| :------------------- | :------------------------------------------------------- |
+| `Enter`, `Space`     | On the trigger, opens or closes the actions.             |
+| `Tab`, `Shift + Tab` | Moves between the actions. Leaving them closes the dial. |
+| `Escape`             | Closes the dial and moves focus to the trigger.          |
+
 ## Notes
 
 ### SpeedDial
@@ -113,49 +159,3 @@ A round [Button](https://www.shadcn-vue.com/docs/components/button). Give it an 
 ### SpeedDialLabel
 
 Text next to an action. It names the action for screen readers. Put it before the action for `top` and `bottom`. It takes `as`, `asChild`, and `class`.
-
-## Examples
-
-The demos show a toast when you click an action. They use `toast` from `vue-sonner` and the shadcn-vue [Sonner](https://www.shadcn-vue.com/docs/components/sonner) `Toaster`. To run them in your app, install it with `npx shadcn-vue@latest add sonner`. The component itself does not need it.
-
-### Labels and hover
-
-Add a `SpeedDialLabel` to each item, and set `activationMode="hover"`.
-
-::component-preview
----
-
-name: speed-dial/labels
-customize: true
-align: center
-replay: true
----
-
-::
-
-### No animation
-
-With `disableAnimation`, the actions and the plus icon change at once, without sliding, fading, or turning.
-
-::component-preview
----
-
-name: speed-dial/no-animation
-align: center
-customize: true
-replay: true
----
-
-::
-
-## Accessibility
-
-### Keyboard Interactions
-
-Follows the [WAI-ARIA Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
-
-| Key                  | Description                                              |
-| :------------------- | :------------------------------------------------------- |
-| `Enter`, `Space`     | On the trigger, opens or closes the actions.             |
-| `Tab`, `Shift + Tab` | Moves between the actions. Leaving them closes the dial. |
-| `Escape`             | Closes the dial and moves focus to the trigger.          |

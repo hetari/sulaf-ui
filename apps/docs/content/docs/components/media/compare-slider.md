@@ -61,36 +61,6 @@ import {
 ::api-reference{item="reka/compare-slider"}
 ::
 
-## Notes
-
-### CompareSlider
-
-The root has a 16:9 ratio and the full width. Set another size with `class`.
-
-The default slot gives `modelValue`.
-
-| Data Attribute       | Value                        |
-| :------------------- | :--------------------------- |
-| `[data-orientation]` | `"horizontal" \| "vertical"` |
-| `[data-disabled]`    | Present when disabled        |
-
-### CompareSliderBefore and CompareSliderAfter
-
-The two layers. An `img` directly inside fills the layer. "Before" is on the start side, or on top in a vertical slider.
-
-### CompareSliderHandle
-
-The divider line and its grip. Use the default slot to draw your own grip, and `class` to style the line. It takes the props of the Reka [SliderThumb](https://reka-ui.com/docs/components/slider#thumb).
-
-| Data Attribute       | Value                        |
-| :------------------- | :--------------------------- |
-| `[data-orientation]` | `"horizontal" \| "vertical"` |
-| `[data-disabled]`    | Present when disabled        |
-
-### CompareSliderLabel
-
-A tag in the corner of its layer. Put it inside `CompareSliderBefore` or `CompareSliderAfter`. The default slot replaces the text "Before" or "After". It takes `as` and `asChild`.
-
 ## Examples
 
 ### Vertical
@@ -166,3 +136,33 @@ Follows the [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) pattern.
 | Page Up / Page Down | Moves the divider by ten steps. |
 | Home                | Moves the divider to the start. |
 | End                 | Moves the divider to the end.   |
+
+## Notes
+
+### CompareSlider
+
+The root has a 16:9 ratio and the full width. Set another size with `class`.
+
+The default slot gives `modelValue`.
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
+| `[data-disabled]`    | Present when disabled        |
+
+### CompareSliderBefore and CompareSliderAfter
+
+The two layers. An `img` directly inside fills the layer. "Before" is on the start side, or on top in a vertical slider.
+
+### CompareSliderHandle
+
+The divider line and its grip. Use the default slot to draw your own grip, and `class` to style the line. It takes the props of the Reka [SliderThumb](https://reka-ui.com/docs/components/slider#thumb).
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
+| `[data-disabled]`    | Present when disabled        |
+
+### CompareSliderLabel
+
+A tag in the corner of its layer. Put it inside `CompareSliderBefore` or `CompareSliderAfter`. The default slot replaces the text "Before" or "After". It takes `as` and `asChild`.

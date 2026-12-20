@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { ChevronDown } from "@lucide/vue";
+import { motion, useReducedMotion } from "motion-v";
 
 import type { NavCategory } from "~/lib/navigation";
 
 const groups = await useNavGroups();
 const { path } = toRefs(useRoute());
+const reduceMotion = useReducedMotion();
 
 // Passed to each trigger and content. Left to itself, `Collapsible` adds `aria-controls`
 // after hydration, which is a hydration mismatch.
@@ -48,9 +50,7 @@ watch(
       />
 
       <SidebarGroup v-for="group in groups" :key="group.title">
-        <SidebarGroupLabel
-          class="flex items-center gap-2 px-2 text-[0.8rem] font-semibold text-foreground"
-        >
+        <SidebarGroupLabel class="flex items-center gap-2 px-2 text-sm font-medium text-foreground">
           <LucideIcon
             v-if="group.icon"
             :name="group.icon"
@@ -80,7 +80,7 @@ watch(
             <CollapsibleTrigger
               :aria-controls="`${sidebarId}-${category.path}`"
               :class="[
-                'flex h-7 w-full items-center gap-2 rounded-md px-2 text-start text-[0.8rem] text-muted-foreground outline-none transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring group-data-[state=open]/category:text-foreground',
+                'flex h-7 w-full items-center gap-2 rounded-md px-2 text-start text-sm text-muted-foreground outline-none transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring group-data-[state=open]/category:text-foreground',
               ]"
             >
               <ChevronDown
@@ -91,22 +91,36 @@ watch(
                 {{ category.soon ? "Soon" : category.entries.length }}
               </span>
             </CollapsibleTrigger>
-            <CollapsibleContent :id="`${sidebarId}-${category.path}`">
-              <DocsSidebarEntries
-                class="ms-[0.95rem] mt-0.5 mb-1.5 border-s border-border ps-1.5"
-                :entries="
-                  category.soon
-                    ? [
-                        {
-                          ...category.overview,
-                          title: 'Coming soon',
-                          path: category.overview?.path ?? category.path,
-                          soon: false,
-                        },
-                      ]
-                    : category.entries
+            <!-- Kept mounted so Motion can animate the close. `visibility` takes the closed
+                 links out of the tab order and the accessibility tree. -->
+            <CollapsibleContent force-mount>
+              <motion.div
+                :id="`${sidebarId}-${category.path}`"
+                class="overflow-hidden"
+                :initial="false"
+                :animate="
+                  isOpen(category)
+                    ? { height: 'auto', opacity: 1, visibility: 'visible' }
+                    : { height: 0, opacity: 0, visibility: 'hidden' }
                 "
-              />
+                :transition="{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }"
+              >
+                <DocsSidebarEntries
+                  class="ms-[0.95rem] mt-0.5 mb-1.5 border-s border-border ps-1.5"
+                  :entries="
+                    category.soon
+                      ? [
+                          {
+                            ...category.overview,
+                            title: 'Coming soon',
+                            path: category.overview?.path ?? category.path,
+                            soon: false,
+                          },
+                        ]
+                      : category.entries
+                  "
+                />
+              </motion.div>
             </CollapsibleContent>
           </Collapsible>
         </SidebarGroupContent>

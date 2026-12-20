@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit, unrefElement, useLiveAnnouncer, useMounted } from "@vueuse/core";
-import { Presence, ToolbarRoot, injectConfigProviderContext, useForwardProps } from "reka-ui";
+import { motion } from "motion-v";
+import { ToolbarRoot, injectConfigProviderContext, useForwardProps } from "reka-ui";
 import { computed, toRef, useTemplateRef } from "vue";
 
 import { provideActionBar } from "./context";
 import type { ActionBarEmits, ActionBarProps } from "./types";
 import { useActionBarDismiss } from "./useActionBarDismiss";
+import { useActionBarMotion } from "./useActionBarMotion";
 
 defineOptions({ inheritAttrs: false });
 
@@ -34,6 +36,8 @@ const forwarded = useForwardProps(
     "to",
     "disablePortal",
     "disableAnimation",
+    "as",
+    "asChild",
   ),
 );
 
@@ -52,6 +56,14 @@ const { onFocusin } = useActionBarDismiss(bar, open, (event) => {
   emit("escapeKeyDown", event);
   if (!event.defaultPrevented) open.value = false;
 });
+
+const { present, hidden, target, onAnimationComplete } = useActionBarMotion(
+  open,
+  () => props.side,
+  () => props.disableAnimation,
+);
+// A bar that the server renders open shows at once, or it would stay hidden until hydration.
+const serverRendered = props.disablePortal && open.value;
 
 // Creates the live region early, so `ActionBarSelection` can announce as soon as it shows.
 useLiveAnnouncer();
@@ -72,43 +84,42 @@ const position = computed(() => ({
     :to="props.to ?? config?.teleportTo?.value ?? 'body'"
     :disabled="props.disablePortal"
   >
-    <Presence :present="open">
-      <ToolbarRoot
-        ref="bar"
-        aria-label="Actions"
-        v-bind="{ ...$attrs, ...forwarded }"
+    <ToolbarRoot
+      v-if="present"
+      ref="bar"
+      aria-label="Actions"
+      v-bind="{ ...$attrs, ...forwarded }"
+      as-child
+      @focusin="onFocusin"
+    >
+      <motion.div
+        :as="props.as"
+        :as-child="props.asChild"
         data-slot="action-bar"
         :data-state="open ? 'open' : 'closed'"
         :data-side="props.side"
         :data-align="props.align"
         :data-orientation="props.orientation"
+        :inert="!open || undefined"
         :style="position"
-        @focusin="onFocusin"
+        :initial="props.disableAnimation || serverRendered ? false : hidden"
+        :animate="target"
         :class="
           cn(
             'fixed z-50 flex w-max max-w-[calc(100%-2rem)] gap-2 rounded-xl border bg-popover text-popover-foreground shadow-lg outline-none',
             // A closing bar must not take clicks.
             'data-[state=closed]:pointer-events-none',
-            !props.disableAnimation && [
-              // Transitions, not keyframes: a bar that reopens while it leaves turns around in place.
-              // With reduced motion only the fade stays.
-              'transition-opacity duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[opacity,transform] motion-safe:duration-[150ms,240ms]',
-              'starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-150',
-              // `Presence` waits only for keyframes. `step-end` holds these still, so they only time the exit.
-              'data-[state=closed]:animate-[exit_150ms_step-end] data-[state=closed]:fade-out-0',
-              props.side === 'top'
-                ? 'origin-top motion-safe:starting:transform-[translateY(-1rem)_scale(0.97)] motion-safe:data-[state=closed]:transform-[translateY(-1rem)_scale(0.97)]'
-                : 'origin-bottom motion-safe:starting:transform-[translateY(1rem)_scale(0.97)] motion-safe:data-[state=closed]:transform-[translateY(1rem)_scale(0.97)]',
-            ],
+            props.side === 'top' ? 'origin-top' : 'origin-bottom',
             props.orientation === 'vertical'
               ? 'flex-col items-stretch p-2'
               : 'flex-row flex-wrap items-center p-2',
             props.class,
           )
         "
+        @animation-complete="onAnimationComplete"
       >
         <slot />
-      </ToolbarRoot>
-    </Presence>
+      </motion.div>
+    </ToolbarRoot>
   </Teleport>
 </template>

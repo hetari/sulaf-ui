@@ -8,7 +8,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <p :class="cn('leading-relaxed not-first:mt-6', props.class)">
+  <p :class="cn('leading-[1.55] not-first:mt-6', props.class)">
     <slot />
   </p>
 </template>

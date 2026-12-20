@@ -75,6 +75,63 @@ import {
 ::api-reference{item="reka/floating-panel"}
 ::
 
+## Examples
+
+### Controlled
+
+Bind `v-model` to open the panel from your own button, and to save where the user puts it.
+
+::component-preview
+---
+
+name: floating-panel/controlled
+align: center
+customize: true
+---
+
+::
+
+### Across pages
+
+Open the panel, type in it, then open another docs page. This needs [`FloatingPanelOutlet`](#floatingpaneloutlet).
+
+::component-preview
+---
+
+name: floating-panel/persist
+align: center
+customize: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the panel opens, closes and changes stage at once.
+
+::component-preview
+---
+
+name: floating-panel/no-animation
+align: center
+customize: true
+replay: true
+---
+
+::
+
+## Accessibility
+
+The panel is a non-modal [dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), so focus can leave it. Opening it moves focus inside. Closing it returns focus to the trigger, if the trigger is still on the page.
+
+| Key                  | Action                                                |
+| :------------------- | :---------------------------------------------------- |
+| `Enter`, `Space`     | Opens or closes the panel from the trigger.           |
+| `Tab`                | Moves through the panel and on to the page.           |
+| Arrow keys           | On the header, move the panel. On the corner, resize. |
+| `Shift` + arrow keys | Move or resize in bigger steps.                       |
+| `Escape`             | Closes the panel.                                     |
+
 ## Notes
 
 ### FloatingPanel
@@ -143,60 +200,3 @@ Know these limits:
 ### useFloatingPanel
 
 Call it in a part inside `FloatingPanel`. It returns `stage`, `setStage()`, `rect` and `dragging`.
-
-## Examples
-
-### Controlled
-
-Bind `v-model` to open the panel from your own button, and to save where the user puts it.
-
-::component-preview
----
-
-name: floating-panel/controlled
-align: center
-customize: true
----
-
-::
-
-### Across pages
-
-Open the panel, type in it, then open another docs page. This needs [`FloatingPanelOutlet`](#floatingpaneloutlet).
-
-::component-preview
----
-
-name: floating-panel/persist
-align: center
-customize: true
----
-
-::
-
-### No animation
-
-With `disableAnimation`, the panel opens, closes and changes stage at once.
-
-::component-preview
----
-
-name: floating-panel/no-animation
-align: center
-customize: true
-replay: true
----
-
-::
-
-## Accessibility
-
-The panel is a non-modal [dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), so focus can leave it. Opening it moves focus inside. Closing it returns focus to the trigger, if the trigger is still on the page.
-
-| Key                  | Action                                                |
-| :------------------- | :---------------------------------------------------- |
-| `Enter`, `Space`     | Opens or closes the panel from the trigger.           |
-| `Tab`                | Moves through the panel and on to the page.           |
-| Arrow keys           | On the header, move the panel. On the corner, resize. |
-| `Shift` + arrow keys | Move or resize in bigger steps.                       |
-| `Escape`             | Closes the panel.                                     |

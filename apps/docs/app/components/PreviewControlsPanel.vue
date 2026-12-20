@@ -40,7 +40,7 @@ const sections = computed(() => {
 <template>
   <div
     data-slot="controls-panel"
-    class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-md bg-accent"
+    class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-2xl bg-accent"
   >
     <DocsScrollArea
       type="auto"
@@ -48,10 +48,7 @@ const sections = computed(() => {
       viewport-class="max-h-[inherit] min-h-0 scroll-fade [--scroll-fade-reveal:0.75rem]"
     >
       <div class="flex flex-col">
-        <div
-          v-if="showToolbar"
-          class="flex justify-end gap-0.5 border-b border-border/50 px-1 py-1"
-        >
+        <div v-if="showToolbar" class="flex justify-end gap-0.5 px-1 pt-1">
           <Tooltip v-if="showReset">
             <TooltipTrigger as-child>
               <Button
@@ -74,7 +71,7 @@ const sections = computed(() => {
             <template v-for="section in sections" :key="section.key">
               <Collapsible v-if="section.grouped" default-open class="flex flex-col not-first:pt-1">
                 <CollapsibleTrigger
-                  class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md p-1.5 text-sm font-medium text-foreground/80 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                  class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg p-1.5 text-sm font-medium text-foreground/80 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <span class="truncate leading-[1.2]">{{ section.name }}</span>
                   <ChevronsUpDown class="size-3.5 shrink-0 text-muted-foreground" />
@@ -82,7 +79,7 @@ const sections = computed(() => {
                 <CollapsibleContent>
                   <div class="pt-1">
                     <div
-                      class="flex space-y-2 flex-col rounded-[7px] bg-background py-1.5 pr-1.5 pl-2"
+                      class="flex space-y-2 flex-col rounded-lg bg-background py-1.5 pr-1.5 pl-2"
                     >
                       <PreviewControlFields
                         :rows="section.rows"
@@ -95,7 +92,7 @@ const sections = computed(() => {
                 </CollapsibleContent>
               </Collapsible>
 
-              <div v-else class="flex flex-col rounded-[7px] bg-background py-1.75 pr-1.5 pl-2">
+              <div v-else class="flex flex-col rounded-lg bg-background py-1.75 pr-1.5 pl-2">
                 <PreviewControlFields
                   separated
                   :rows="section.rows"

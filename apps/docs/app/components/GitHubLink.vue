@@ -12,7 +12,7 @@ const starCount = computed(() => (revealStars.value ? stars.value : null));
 </script>
 
 <template>
-  <Button class="h-8 shadow-none" size="sm" variant="ghost" as-child>
+  <Button class="h-8 rounded-[14px] shadow-none" size="sm" variant="ghost" as-child>
     <NuxtLink :to="siteConfig.links.github" rel="noreferrer" target="_blank" external>
       <span class="sr-only">GitHub</span>
       <GitHubStars :value="starCount ?? undefined" class="inline-flex items-center gap-1.5">

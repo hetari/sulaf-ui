@@ -50,6 +50,11 @@ import { ColorPicker, ColorPickerTrigger, ColorPickerContent } from "@/component
 </template>
 ```
 
+## API Reference
+
+::api-reference{item="reka/color-picker"}
+::
+
 ## Examples
 
 ### Square swatch trigger
@@ -125,10 +130,22 @@ replay: true
 
 ::
 
-## API Reference
+## Accessibility
 
-::api-reference{item="reka/color-picker"}
-::
+### Keyboard Interactions
+
+It follows the [WAI-ARIA slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
+
+| Key                     | Description                                                  |
+| :---------------------- | :----------------------------------------------------------- |
+| `Enter` / `Space`       | On the trigger, opens or closes the panel.                   |
+| `Escape`                | Closes the panel and returns focus to the trigger.           |
+| `Tab` / `Shift` + `Tab` | Moves between the controls.                                  |
+| `Arrow keys`            | Changes the area or a slider by one step.                    |
+| `Shift` + `Arrow keys`  | Changes the area or a slider by ten steps.                   |
+| `Page Up` / `Page Down` | Takes a larger step.                                         |
+| `Home` / `End`          | In a slider or number box, sets the lowest or highest value. |
+| `Enter`                 | In a number or hex box, applies the typed value.             |
 
 ## Notes
 
@@ -175,20 +192,3 @@ It also takes the [Reka UI Color Swatch](https://reka-ui.com/docs/components/col
 - Functions with commas: `rgb()`, `rgba()`, `hsl()`, and `hsb()`.
 
 Other strings, such as `red`, `var(--primary)`, or `ff0000`, are ignored. After you change the color, the picker writes hex back.
-
-## Accessibility
-
-### Keyboard Interactions
-
-It follows the [WAI-ARIA slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
-
-| Key                     | Description                                                  |
-| :---------------------- | :----------------------------------------------------------- |
-| `Enter` / `Space`       | On the trigger, opens or closes the panel.                   |
-| `Escape`                | Closes the panel and returns focus to the trigger.           |
-| `Tab` / `Shift` + `Tab` | Moves between the controls.                                  |
-| `Arrow keys`            | Changes the area or a slider by one step.                    |
-| `Shift` + `Arrow keys`  | Changes the area or a slider by ten steps.                   |
-| `Page Up` / `Page Down` | Takes a larger step.                                         |
-| `Home` / `End`          | In a slider or number box, sets the lowest or highest value. |
-| `Enter`                 | In a number or hex box, applies the typed value.             |

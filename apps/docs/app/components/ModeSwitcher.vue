@@ -25,7 +25,7 @@ function transitionTheme(fn: () => void) {
   <Button
     variant="ghost"
     size="icon"
-    class="group/toggle extend-touch-target size-8"
+    class="group/toggle extend-touch-target size-8 rounded-[14px]"
     title="Toggle theme"
     @click="transitionTheme(toggleTheme)"
   >

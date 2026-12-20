@@ -67,63 +67,6 @@ import {
 ::api-reference{item="reka/cropper"}
 ::
 
-## Notes
-
-### Cropper
-
-The root has a 16:9 ratio and the full width. Set another size with `class`. Crop areas are in pixels of the cropper.
-
-The default slot gives `cropper`.
-
-### CropperFile
-
-The image or video to crop. Every cropper needs one. A flip, a quarter turn and a reset animate, unless the user asks for reduced motion. It accepts every `img` or `video` attribute. A file from another site needs `crossorigin="anonymous"`, or saving fails.
-
-### CropperSelection
-
-The crop area. It moves with a drag or with the arrow keys. Put the grid and the handles inside it.
-
-### CropperHandle
-
-It also accepts `as` and `asChild`. Handles are hidden when `fixedCropArea` is on.
-
-### CropperRotateHandle
-
-An invisible area just outside a corner. A drag rotates the image around the center of the crop area. Hold Shift to snap to 15 degrees. Corner handles include it, so add it yourself only when `fixedCropArea` hides them or you want your own.
-
-It also accepts `as` and `asChild`. In code, use `rotateBy` or `v-model:rotation`.
-
-### CropperContext
-
-Gives `cropper` to its slot, for controls inside the root.
-
-### CropperRootProvider
-
-The root for a cropper that you create with `useCropper`. Pass the result as `value`. It also takes `as`, `asChild` and `disableAnimation`.
-
-### useCropper
-
-`useCropper(options, listeners)` takes the props of `Cropper`, without `as`, `asChild`, `class` and `disableAnimation`. It returns:
-
-| Name                                                      | Description                                                  |
-| :-------------------------------------------------------- | :----------------------------------------------------------- |
-| `crop`, `zoom`, `rotation`, `flip`                        | Current values.                                              |
-| `cropData`                                                | Crop in pixels of the source image, after rotation and flip. |
-| `ready`                                                   | The image and the cropper have a size.                       |
-| `dragging`                                                | A drag is in progress.                                       |
-| `setCrop(rect)`                                           | Sets the crop area.                                          |
-| `moveBy(x, y)`, `panBy(x, y)`                             | Moves the crop area or the image.                            |
-| `setZoom(value)`, `zoomBy(delta)`                         | Changes the zoom.                                            |
-| `setRotation(degrees)`, `rotateBy(degrees)`               | Changes the rotation.                                        |
-| `setFlip(flip)`, `flipHorizontally()`, `flipVertically()` | Changes the flip.                                            |
-| `reset()`                                                 | Goes back to the start values.                               |
-| `getCroppedImage(options)`                                | Resolves to a `Blob` of the cropped part.                    |
-| `getCroppedVideo(options)`                                | Records the cropped video and resolves to a `Blob`.          |
-| `save(fileName)`                                          | Downloads the cropped image or video.                        |
-| `saving`                                                  | A video is being recorded.                                   |
-
-A video is recorded while it plays once, so saving takes as long as the video. The result has no sound. Keep the tab open until it ends.
-
 ## Examples
 
 ### Aspect ratio
@@ -394,3 +337,60 @@ The crop area and each handle take focus. Each follows the [WAI-ARIA Slider patt
 | `Arrow keys` on a rotate handle | Rotate by 1 degree, or 15 degrees with `Shift`. |
 | `+` / `-`                       | Zoom in or out when the crop area has focus.    |
 | `Tab` / `Shift + Tab`           | Move between the crop area and the handles.     |
+
+## Notes
+
+### Cropper
+
+The root has a 16:9 ratio and the full width. Set another size with `class`. Crop areas are in pixels of the cropper.
+
+The default slot gives `cropper`.
+
+### CropperFile
+
+The image or video to crop. Every cropper needs one. A flip, a quarter turn and a reset animate, unless the user asks for reduced motion. It accepts every `img` or `video` attribute. A file from another site needs `crossorigin="anonymous"`, or saving fails.
+
+### CropperSelection
+
+The crop area. It moves with a drag or with the arrow keys. Put the grid and the handles inside it.
+
+### CropperHandle
+
+It also accepts `as` and `asChild`. Handles are hidden when `fixedCropArea` is on.
+
+### CropperRotateHandle
+
+An invisible area just outside a corner. A drag rotates the image around the center of the crop area. Hold Shift to snap to 15 degrees. Corner handles include it, so add it yourself only when `fixedCropArea` hides them or you want your own.
+
+It also accepts `as` and `asChild`. In code, use `rotateBy` or `v-model:rotation`.
+
+### CropperContext
+
+Gives `cropper` to its slot, for controls inside the root.
+
+### CropperRootProvider
+
+The root for a cropper that you create with `useCropper`. Pass the result as `value`. It also takes `as`, `asChild` and `disableAnimation`.
+
+### useCropper
+
+`useCropper(options, listeners)` takes the props of `Cropper`, without `as`, `asChild`, `class` and `disableAnimation`. It returns:
+
+| Name                                                      | Description                                                  |
+| :-------------------------------------------------------- | :----------------------------------------------------------- |
+| `crop`, `zoom`, `rotation`, `flip`                        | Current values.                                              |
+| `cropData`                                                | Crop in pixels of the source image, after rotation and flip. |
+| `ready`                                                   | The image and the cropper have a size.                       |
+| `dragging`                                                | A drag is in progress.                                       |
+| `setCrop(rect)`                                           | Sets the crop area.                                          |
+| `moveBy(x, y)`, `panBy(x, y)`                             | Moves the crop area or the image.                            |
+| `setZoom(value)`, `zoomBy(delta)`                         | Changes the zoom.                                            |
+| `setRotation(degrees)`, `rotateBy(degrees)`               | Changes the rotation.                                        |
+| `setFlip(flip)`, `flipHorizontally()`, `flipVertically()` | Changes the flip.                                            |
+| `reset()`                                                 | Goes back to the start values.                               |
+| `getCroppedImage(options)`                                | Resolves to a `Blob` of the cropped part.                    |
+| `getCroppedVideo(options)`                                | Records the cropped video and resolves to a `Blob`.          |
+| `save(fileName)`                                          | Downloads the cropped image or video.                        |
+| `saving`                                                  | A video is being recorded.                                   |
+
+A video is recorded while it plays once, so saving takes as long as the video. The result has no sound. Keep the tab open until it ends.

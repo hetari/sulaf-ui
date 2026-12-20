@@ -83,7 +83,7 @@ const groups = await useNavGroups();
               <span v-if="group.count" class="text-muted-foreground tabular-nums">
                 {{ group.count }}
               </span>
-              <NavBadge :item="group" class="uppercase" />
+              <NavBadge :item="group" />
             </div>
             <div
               v-for="list in [
@@ -127,10 +127,7 @@ const groups = await useNavGroups();
                 <span v-if="item.variants?.length" class="text-base text-muted-foreground">
                   {{ item.variants.length }}
                 </span>
-                <NavBadge
-                  :item="item"
-                  class="ms-auto h-5 px-2 text-[0.7rem] font-semibold tracking-widest uppercase"
-                />
+                <NavBadge :item="item" class="ms-auto" />
               </NuxtLink>
             </div>
           </div>

@@ -9,7 +9,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <Kbd :class="cn('border border-border bg-background px-1 text-[0.7rem]', props.class)">
+  <Kbd :class="cn('border border-border bg-background px-1 text-xs', props.class)">
     <slot />
   </Kbd>
 </template>

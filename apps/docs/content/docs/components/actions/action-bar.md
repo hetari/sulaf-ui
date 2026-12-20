@@ -67,67 +67,6 @@ import {
 ::api-reference{item="reka/action-bar"}
 ::
 
-## Notes
-
-### ActionBar
-
-The bar stays hidden until it is open. Bind `open` to your selection, and clear the selection on `update:open`:
-
-```vue
-<ActionBar :open="selected.length > 0" @update:open="selected = []">
-```
-
-The toolbar is named "Actions". Set `aria-label` to change the name.
-
-| Data Attribute       | Value                          |
-| :------------------- | :----------------------------- |
-| `[data-state]`       | `"open" \| "closed"`           |
-| `[data-side]`        | `"top" \| "bottom"`            |
-| `[data-align]`       | `"start" \| "center" \| "end"` |
-| `[data-orientation]` | `"horizontal" \| "vertical"`   |
-
-### ActionBarSelection
-
-Shows what is selected. Screen readers announce its text when it shows and when it changes. It stays a row in a vertical bar. `as` and `asChild` change the element.
-
-### ActionBarGroup
-
-Groups related items. `as` and `asChild` change the element.
-
-| Data Attribute       | Value                        |
-| :------------------- | :--------------------------- |
-| `[data-orientation]` | `"horizontal" \| "vertical"` |
-
-### ActionBarItem
-
-A [Button](https://www.shadcn-vue.com/docs/components/button) that you move to with the arrow keys. It closes the bar after it runs.
-
-| Data Attribute       | Value                        |
-| :------------------- | :--------------------------- |
-| `[data-orientation]` | `"horizontal" \| "vertical"` |
-| `[data-disabled]`    | Present when `disabled`.     |
-
-### ActionBarClose
-
-A [Button](https://www.shadcn-vue.com/docs/components/button) that closes the bar. It shows an X icon and is named "Close". Use the slot to change the icon.
-
-| Data Attribute       | Value                        |
-| :------------------- | :--------------------------- |
-| `[data-orientation]` | `"horizontal" \| "vertical"` |
-| `[data-disabled]`    | Present when `disabled`.     |
-
-### ActionBarSeparator
-
-A line between parts. It turns with `orientation`. Inside `ActionBarSelection`, it stays upright.
-
-| Data Attribute       | Value                        |
-| :------------------- | :--------------------------- |
-| `[data-orientation]` | `"horizontal" \| "vertical"` |
-
-### useActionBar
-
-Call it in a component inside `ActionBar`. It returns `orientation` as a ref, and `close()`.
-
 ## Examples
 
 ### Table
@@ -228,3 +167,64 @@ The action bar follows the [WAI-ARIA Toolbar pattern](https://www.w3.org/WAI/ARI
 If the bar closes while it has focus, focus goes back to where it was before. If the action removed that element, or a menu or dialog has focus, the bar does not move focus.
 
 The bar is fixed to the viewport and can cover content at that edge. Add padding to the page or the list.
+
+## Notes
+
+### ActionBar
+
+The bar stays hidden until it is open. Bind `open` to your selection, and clear the selection on `update:open`:
+
+```vue
+<ActionBar :open="selected.length > 0" @update:open="selected = []">
+```
+
+The toolbar is named "Actions". Set `aria-label` to change the name.
+
+| Data Attribute       | Value                          |
+| :------------------- | :----------------------------- |
+| `[data-state]`       | `"open" \| "closed"`           |
+| `[data-side]`        | `"top" \| "bottom"`            |
+| `[data-align]`       | `"start" \| "center" \| "end"` |
+| `[data-orientation]` | `"horizontal" \| "vertical"`   |
+
+### ActionBarSelection
+
+Shows what is selected. Screen readers announce its text when it shows and when it changes. It stays a row in a vertical bar. `as` and `asChild` change the element.
+
+### ActionBarGroup
+
+Groups related items. `as` and `asChild` change the element.
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
+
+### ActionBarItem
+
+A [Button](https://www.shadcn-vue.com/docs/components/button) that you move to with the arrow keys. It closes the bar after it runs.
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
+| `[data-disabled]`    | Present when `disabled`.     |
+
+### ActionBarClose
+
+A [Button](https://www.shadcn-vue.com/docs/components/button) that closes the bar. It shows an X icon and is named "Close". Use the slot to change the icon.
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
+| `[data-disabled]`    | Present when `disabled`.     |
+
+### ActionBarSeparator
+
+A line between parts. It turns with `orientation`. Inside `ActionBarSelection`, it stays upright.
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |
+
+### useActionBar
+
+Call it in a component inside `ActionBar`. It returns `orientation` as a ref, and `close()`.

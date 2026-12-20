@@ -55,7 +55,7 @@ function showCode() {
       :class="
         cn(
           'group/reveal relative overflow-hidden',
-          'transition-[max-height] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
+          'transition-[max-height] duration-200 ease-out motion-reduce:transition-none',
         )
       "
       :style="{ maxHeight: `${clipMaxHeightPx}px` }"
@@ -77,9 +77,7 @@ function showCode() {
           cn(
             'absolute inset-0 z-10 flex items-center justify-center',
             'bg-linear-to-t from-code via-code/60 to-transparent',
-            'transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
-            'group-data-[expanded=true]/reveal:delay-50',
-            'group-data-[expanded=false]/reveal:delay-100',
+            'transition-opacity duration-200 ease-out motion-reduce:transition-none',
             expanded ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100',
           )
         "
@@ -88,7 +86,7 @@ function showCode() {
         <Button
           variant="outline"
           size="sm"
-          class="bg-background transition-[background-color,scale] duration-150 active:scale-[0.97] dark:bg-background dark:hover:bg-accent"
+          class="bg-background [transition:background-color_150ms,scale_120ms_ease-out] active:scale-[0.97] dark:bg-background dark:hover:bg-accent"
           :tabindex="expanded ? -1 : undefined"
           @click="showCode"
         >
@@ -100,7 +98,7 @@ function showCode() {
     <div
       :class="
         cn(
-          'grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
+          'grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none',
           expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
         )
       "
@@ -110,7 +108,7 @@ function showCode() {
           :class="
             cn(
               'flex justify-center py-1',
-              'transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
+              'transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none',
               expanded
                 ? 'pointer-events-auto translate-y-0 opacity-100'
                 : 'pointer-events-none -translate-y-1.5 opacity-0',

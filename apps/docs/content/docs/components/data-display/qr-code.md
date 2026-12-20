@@ -56,30 +56,6 @@ import { QrCode, QrCodeDownload, QrCodeOverlay, QrCodeSvg } from "@/components/q
 ::api-reference{item="reka/qr-code"}
 ::
 
-## Notes
-
-### QrCode
-
-The default slot gives `error`.
-
-| Data Attribute | Value                                          |
-| :------------- | :--------------------------------------------- |
-| `[data-shape]` | `"dots" \| "square" \| "rounded" \| "diamond"` |
-
-### QrCodeSvg
-
-Draws the code. Screen readers read it as "QR code:" and the value. Its default slot goes on top of the code. It takes `class`.
-
-### QrCodeOverlay
-
-A box in the center for a logo. Set `logoSize` on `QrCode` to clear space for it. An `img` or `svg` directly inside fills the box.
-
-### QrCodeDownload
-
-A [Button](https://www.shadcn-vue.com/docs/components/button) that saves the code as a file. It is disabled when there is no code. The default slot replaces the icon and text.
-
-The file keeps the colors on screen. It includes a logo only if the logo is an `<img>`. An image from another site must allow CORS. An inline `<svg>` logo is left out.
-
 ## Examples
 
 ### Shapes
@@ -141,3 +117,27 @@ replay: true
 ---
 
 ::
+
+## Notes
+
+### QrCode
+
+The default slot gives `error`.
+
+| Data Attribute | Value                                          |
+| :------------- | :--------------------------------------------- |
+| `[data-shape]` | `"dots" \| "square" \| "rounded" \| "diamond"` |
+
+### QrCodeSvg
+
+Draws the code. Screen readers read it as "QR code:" and the value. Its default slot goes on top of the code. It takes `class`.
+
+### QrCodeOverlay
+
+A box in the center for a logo. Set `logoSize` on `QrCode` to clear space for it. An `img` or `svg` directly inside fills the box.
+
+### QrCodeDownload
+
+A [Button](https://www.shadcn-vue.com/docs/components/button) that saves the code as a file. It is disabled when there is no code. The default slot replaces the icon and text.
+
+The file keeps the colors on screen. It includes a logo only if the logo is an `<img>`. An image from another site must allow CORS. An inline `<svg>` logo is left out.

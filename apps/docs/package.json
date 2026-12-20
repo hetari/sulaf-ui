@@ -16,7 +16,6 @@
     "docs:sync": "tsx scripts/sync-sections.ts"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "catalog:",
     "@lucide/vue": "catalog:",
     "@nuxt/content": "catalog:",
     "@nuxt/fonts": "catalog:",
@@ -34,6 +33,7 @@
     "better-sqlite3": "catalog:",
     "cn": "catalog:",
     "geist": "catalog:",
+    "lenis": "catalog:",
     "magic-regexp": "catalog:",
     "motion-v": "catalog:",
     "nuxt": "catalog:",

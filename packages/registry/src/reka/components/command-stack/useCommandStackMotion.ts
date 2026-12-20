@@ -9,6 +9,9 @@ import type { Ref } from "vue";
 /** Fast start, soft landing. */
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
+/** Sideways travel of a page, in px. */
+export const PAGE_OFFSET = 12;
+
 export type CommandStackEnterOptions = {
   /** Where the element slides in from, in px. Positive is the end side, also in RTL. */
   x?: number;
@@ -34,10 +37,50 @@ export function useCommandStackMotion(disableAnimation: Ref<boolean | undefined>
       keyframes.transform = [`translateX(${offset}px) scale(${scale})`, "translateX(0px) scale(1)"];
     }
     // The inline end values would win over the classes, so they are removed.
-    animate(element, keyframes, { duration: 0.2, ease: EASE_OUT }).then(() => {
+    animate(element, keyframes, { duration: 0.22, ease: EASE_OUT }).then(() => {
       element.style.opacity = "";
       element.style.transform = "";
     });
+  };
+}
+
+/**
+ * Fades out a copy of the page that closes, while the next one comes in. A copy, because the items
+ * of the old page must leave the listbox at once. Call it before the DOM changes.
+ */
+export function useCommandStackExit(disableAnimation: Ref<boolean | undefined>) {
+  const reducedMotion = usePreferredReducedMotion();
+  let ghost: HTMLElement | undefined;
+
+  return function leave(
+    container: HTMLElement | null | undefined,
+    viewport: HTMLElement | null | undefined,
+    x: number,
+  ) {
+    ghost?.remove();
+    ghost = undefined;
+    if (disableAnimation.value || !container || !viewport?.firstElementChild) return;
+
+    const copy = viewport.firstElementChild.cloneNode(true) as HTMLElement;
+    for (const node of [copy, ...copy.querySelectorAll("[id]")]) node.removeAttribute("id");
+    // Keeps the scroll position the user saw.
+    copy.style.marginTop = `-${viewport.scrollTop}px`;
+
+    const layer = document.createElement("div");
+    layer.className = "pointer-events-none absolute inset-0 overflow-hidden";
+    layer.dataset.slot = "command-stack-exit";
+    layer.setAttribute("aria-hidden", "true");
+    layer.inert = true;
+    layer.append(copy);
+    container.append(layer);
+    ghost = layer;
+
+    const keyframes: { opacity: number[]; transform?: string[] } = { opacity: [1, 0] };
+    if (reducedMotion.value !== "reduce") {
+      const offset = getComputedStyle(container).direction === "rtl" ? -x : x;
+      keyframes.transform = ["translateX(0px)", `translateX(${offset}px)`];
+    }
+    animate(layer, keyframes, { duration: 0.14, ease: EASE_OUT }).then(() => layer.remove());
   };
 }
 

@@ -57,7 +57,7 @@ describe("CommandStack animation", () => {
     const pages = await openPage(false);
     expect(animate.mock.lastCall).toMatchObject([
       {},
-      { transform: ["translateX(8px) scale(1)", expect.any(String)] },
+      { transform: ["translateX(12px) scale(1)", expect.any(String)] },
       {},
     ]);
 
@@ -65,7 +65,7 @@ describe("CommandStack animation", () => {
     await flushPromises();
     expect(animate.mock.lastCall).toMatchObject([
       {},
-      { transform: ["translateX(-8px) scale(1)", expect.any(String)] },
+      { transform: ["translateX(-12px) scale(1)", expect.any(String)] },
       {},
     ]);
   });

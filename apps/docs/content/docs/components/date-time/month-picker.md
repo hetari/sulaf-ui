@@ -59,6 +59,11 @@ import {
 </template>
 ```
 
+## API Reference
+
+::api-reference{item="reka/month-picker"}
+::
+
 ## Examples
 
 ### Range
@@ -129,11 +134,6 @@ align: center
 customize: true
 ---
 
-::
-
-## API Reference
-
-::api-reference{item="reka/month-picker"}
 ::
 
 ## Accessibility

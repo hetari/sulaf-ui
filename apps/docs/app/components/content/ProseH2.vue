@@ -11,7 +11,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <h2 :class="cn('scroll-m-28 font-heading text-xl font-medium tracking-tight', props.class)">
+  <h2 :class="cn('scroll-m-28 font-heading text-xl font-medium tracking-[-0.01em]', props.class)">
     <slot />
   </h2>
 </template>

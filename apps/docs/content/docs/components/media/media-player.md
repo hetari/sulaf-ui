@@ -38,27 +38,6 @@ replay: true
 
 Each engine loads only when a source needs it. A page with an MP4 loads no YouTube or HLS code.
 
-## Skins
-
-Video.js ships several skins. `variant` gives the player the same three looks. Set it on `MediaPlayer`. The controls you put inside stay the same.
-
-| Variant   | Look                                                                        |
-| :-------- | :-------------------------------------------------------------------------- |
-| `default` | A floating frosted bar, like the Video.js default skin.                     |
-| `neutral` | A flat bar along the bottom edge, on a soft fade.                           |
-| `minimal` | A bare progress bar with a few controls. Pair it with `MediaPlayerBigPlay`. |
-
-::component-preview
----
-
-name: media-player/variants
-align: center
-customize: true
-replay: true
----
-
-::
-
 ## Layout
 
 Import the parts and compose them together. Put the controls you want inside `MediaPlayerControls`, in the order you want them.
@@ -104,6 +83,122 @@ import {
 ## API Reference
 
 ::api-reference{item="reka/media-player"}
+::
+
+## Examples
+
+### HLS and quality
+
+Set an `.m3u8` address. The stream lists its quality levels, so `MediaPlayerQuality` and the Quality item of `MediaPlayerSettings` appear. Pick `Auto` to let Video.js choose by bandwidth, or lock one level such as `720p`. A plain file has one level, so neither shows.
+
+::component-preview
+---
+
+name: media-player/hls
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### YouTube
+
+Set a YouTube address, such as a watch, share or Shorts link. YouTube keeps its own picture-in-picture off.
+
+::component-preview
+---
+
+name: media-player/youtube
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Vimeo
+
+Set a Vimeo address.
+
+::component-preview
+---
+
+name: media-player/vimeo
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Audio
+
+Use `MediaPlayerAudio` and leave out the video. The bar stays on screen.
+
+::component-preview
+---
+
+name: media-player/audio
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, the controls, overlays, icons, menus and tooltips change at once, and the loading spinner stays still.
+
+::component-preview
+---
+
+name: media-player/no-animation
+align: center
+customize: true
+replay: true
+---
+
+::
+
+## Accessibility
+
+### Keyboard Interactions
+
+The seek bar and the volume bar follow the [WAI-ARIA Slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/). These keys work while focus is inside the player.
+
+| Key                        | Description                      |
+| :------------------------- | :------------------------------- |
+| `Space` / `K`              | Play or pause.                   |
+| `ArrowLeft` / `ArrowRight` | Seek 5 seconds back or forward.  |
+| `J` / `L`                  | Seek 10 seconds back or forward. |
+| `ArrowUp` / `ArrowDown`    | Raise or lower the volume.       |
+| `M`                        | Mute or unmute.                  |
+| `F`                        | Turn fullscreen on or off.       |
+| `C`                        | Turn captions on or off.         |
+| `0` to `9`                 | Jump to that tenth of the media. |
+| `Home` / `End`             | Jump to the start or the end.    |
+
+## Skins
+
+Video.js ships several skins. `variant` gives the player the same three looks. Set it on `MediaPlayer`. The controls you put inside stay the same.
+
+| Variant   | Look                                                                        |
+| :-------- | :-------------------------------------------------------------------------- |
+| `default` | A floating frosted bar, like the Video.js default skin.                     |
+| `neutral` | A flat bar along the bottom edge, on a soft fade.                           |
+| `minimal` | A bare progress bar with a few controls. Pair it with `MediaPlayerBigPlay`. |
+
+::component-preview
+---
+
+name: media-player/variants
+align: center
+customize: true
+replay: true
+---
+
 ::
 
 ## Notes
@@ -239,83 +334,6 @@ const player = injectMediaPlayerContext();
 </template>
 ```
 
-## Examples
-
-### HLS and quality
-
-Set an `.m3u8` address. The stream lists its quality levels, so `MediaPlayerQuality` and the Quality item of `MediaPlayerSettings` appear. Pick `Auto` to let Video.js choose by bandwidth, or lock one level such as `720p`. A plain file has one level, so neither shows.
-
-::component-preview
----
-
-name: media-player/hls
-align: center
-customize: true
-replay: true
----
-
-::
-
-### YouTube
-
-Set a YouTube address, such as a watch, share or Shorts link. YouTube keeps its own picture-in-picture off.
-
-::component-preview
----
-
-name: media-player/youtube
-align: center
-customize: true
-replay: true
----
-
-::
-
-### Vimeo
-
-Set a Vimeo address.
-
-::component-preview
----
-
-name: media-player/vimeo
-align: center
-customize: true
-replay: true
----
-
-::
-
-### Audio
-
-Use `MediaPlayerAudio` and leave out the video. The bar stays on screen.
-
-::component-preview
----
-
-name: media-player/audio
-align: center
-customize: true
-replay: true
----
-
-::
-
-### No animation
-
-With `disableAnimation`, the controls, overlays, icons, menus and tooltips change at once, and the loading spinner stays still.
-
-::component-preview
----
-
-name: media-player/no-animation
-align: center
-customize: true
-replay: true
----
-
-::
-
 ## Guides
 
 Each guide matches a [Video.js guide](https://videojs.org/docs/framework/html/llms.txt).
@@ -393,21 +411,3 @@ Named actions: `togglePaused`, `toggleMuted`, `toggleFullscreen`, `toggleSubtitl
 ```
 
 Put it anywhere inside `MediaPlayer`. For the media element itself (events, `controlslist`, DRM and so on), set attributes, events and `source` on `MediaPlayerVideo`. For the references, use the [Video.js docs](https://videojs.org/docs/framework/html/llms.txt).
-
-## Accessibility
-
-### Keyboard Interactions
-
-The seek bar and the volume bar follow the [WAI-ARIA Slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/). These keys work while focus is inside the player.
-
-| Key                        | Description                      |
-| :------------------------- | :------------------------------- |
-| `Space` / `K`              | Play or pause.                   |
-| `ArrowLeft` / `ArrowRight` | Seek 5 seconds back or forward.  |
-| `J` / `L`                  | Seek 10 seconds back or forward. |
-| `ArrowUp` / `ArrowDown`    | Raise or lower the volume.       |
-| `M`                        | Mute or unmute.                  |
-| `F`                        | Turn fullscreen on or off.       |
-| `C`                        | Turn captions on or off.         |
-| `0` to `9`                 | Jump to that tenth of the media. |
-| `Home` / `End`             | Jump to the start or the end.    |

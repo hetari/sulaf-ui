@@ -8,7 +8,14 @@ const props = defineProps<{
 </script>
 
 <template>
-  <h1 :class="cn('mt-8 scroll-m-28 font-heading text-3xl font-bold tracking-tight', props.class)">
+  <h1
+    :class="
+      cn(
+        'mt-8 scroll-m-28 font-heading text-4xl leading-[1.08] font-medium tracking-[-0.03em]',
+        props.class,
+      )
+    "
+  >
     <slot />
   </h1>
 </template>

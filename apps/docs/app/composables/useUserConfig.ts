@@ -6,6 +6,8 @@ export type InstallationType = "cli" | "manual";
 
 export type IUserConfig = {
   layout: Layout;
+  /** The header of the home page: across the window, or in line with the column. */
+  homeHeader?: "full" | "contained";
   packageManager: PackageManager;
   installationType: InstallationType;
 };
@@ -16,6 +18,7 @@ export const useConfig = createSharedComposable(() => {
   const config = useCookie<IUserConfig>("user-config", {
     default: () => ({
       layout: "fixed",
+      homeHeader: "full",
       packageManager: "pnpm",
       installationType: "cli",
     }),

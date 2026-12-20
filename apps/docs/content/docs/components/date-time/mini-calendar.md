@@ -54,6 +54,11 @@ import {
 
 The values are `DateValue` objects from [`@internationalized/date`](https://react-spectrum.adobe.com/internationalized/date/). Keep them in `shallowRef`. With server rendering, give `defaultStartDate` a date that is the same on the server and in the browser.
 
+## API Reference
+
+::api-reference{item="reka/mini-calendar"}
+::
+
 ## Examples
 
 ### Controlled
@@ -106,10 +111,19 @@ To send the selected day with a form, set `name` on `MiniCalendarDays`. The form
 <MiniCalendarDays name="delivery" required />
 ```
 
-## API Reference
+## Accessibility
 
-::api-reference{item="reka/mini-calendar"}
-::
+### Keyboard Interactions
+
+The days are [toggle buttons](https://www.w3.org/WAI/ARIA/apg/patterns/button/) in one group. In right-to-left layouts, `ArrowLeft` and `ArrowRight` swap.
+
+| Key                        | Description                                 |
+| :------------------------- | :------------------------------------------ |
+| `Tab`                      | Moves between the arrows and the days.      |
+| `ArrowRight` / `ArrowDown` | Moves to the next day.                      |
+| `ArrowLeft` / `ArrowUp`    | Moves to the previous day.                  |
+| `Home` / `End`             | Moves to the first or last day on screen.   |
+| `Space` / `Enter`          | Picks the focused day, or presses an arrow. |
 
 ## Notes
 
@@ -126,17 +140,3 @@ To send the selected day with a form, set `name` on `MiniCalendarDays`. The form
 | `[data-state]`    | `"on" \| "off"`       |
 | `[data-today]`    | Present on today      |
 | `[data-disabled]` | Present when disabled |
-
-## Accessibility
-
-### Keyboard Interactions
-
-The days are [toggle buttons](https://www.w3.org/WAI/ARIA/apg/patterns/button/) in one group. In right-to-left layouts, `ArrowLeft` and `ArrowRight` swap.
-
-| Key                        | Description                                 |
-| :------------------------- | :------------------------------------------ |
-| `Tab`                      | Moves between the arrows and the days.      |
-| `ArrowRight` / `ArrowDown` | Moves to the next day.                      |
-| `ArrowLeft` / `ArrowUp`    | Moves to the previous day.                  |
-| `Home` / `End`             | Moves to the first or last day on screen.   |
-| `Space` / `Enter`          | Picks the focused day, or presses an arrow. |

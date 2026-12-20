@@ -57,45 +57,6 @@ import {
 ::api-reference{item="reka/selection-toolbar"}
 ::
 
-## Notes
-
-### SelectionToolbar
-
-Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
-
-It takes every prop of Reka `PopoverContent`, except `reference`.
-
-The default slot gives `selectedText`.
-
-The toolbar sets the CSS variables `--reka-popover-content-available-width`, `--reka-popover-content-available-height`, `--reka-popover-trigger-width` and `--reka-popover-trigger-height`. The last two give the size of the selection.
-
-| Data Attribute | Value                                    |
-| :------------- | :--------------------------------------- |
-| `[data-state]` | `"open" \| "closed"`                     |
-| `[data-side]`  | `"top" \| "right" \| "bottom" \| "left"` |
-| `[data-align]` | `"start" \| "center" \| "end"`           |
-
-### SelectionToolbarItem
-
-A [Button](https://www.shadcn-vue.com/docs/components/button) that is one stop of the toolbar. Name every icon-only item with `aria-label`.
-
-| Data Attribute       | Value                    |
-| :------------------- | :----------------------- |
-| `[data-orientation]` | `"horizontal"`           |
-| `[data-disabled]`    | Present when `disabled`. |
-
-### SelectionToolbarSeparator
-
-A vertical line between groups of items.
-
-| Data Attribute       | Value          |
-| :------------------- | :------------- |
-| `[data-orientation]` | `"horizontal"` |
-
-### useSelectionToolbar
-
-Call it in a part inside `SelectionToolbar`. It returns `selectedText`, `open` and `copied` as refs, and `refresh()`. Call `refresh()` after an action changes the text, so the toolbar moves with it. `SelectionToolbarItem` does this for you.
-
 ## Examples
 
 ### Container
@@ -139,3 +100,42 @@ The toolbar is one tab stop. Press `Alt+F10` to move focus from the selection to
 | `Home`, `End`             | Moves to the first or last item.                                              |
 | `Enter`, `Space`          | Runs the item.                                                                |
 | `Escape`                  | Closes the toolbar. After `Alt+F10` the selection stays. Otherwise it clears. |
+
+## Notes
+
+### SelectionToolbar
+
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
+
+It takes every prop of Reka `PopoverContent`, except `reference`.
+
+The default slot gives `selectedText`.
+
+The toolbar sets the CSS variables `--reka-popover-content-available-width`, `--reka-popover-content-available-height`, `--reka-popover-trigger-width` and `--reka-popover-trigger-height`. The last two give the size of the selection.
+
+| Data Attribute | Value                                    |
+| :------------- | :--------------------------------------- |
+| `[data-state]` | `"open" \| "closed"`                     |
+| `[data-side]`  | `"top" \| "right" \| "bottom" \| "left"` |
+| `[data-align]` | `"start" \| "center" \| "end"`           |
+
+### SelectionToolbarItem
+
+A [Button](https://www.shadcn-vue.com/docs/components/button) that is one stop of the toolbar. Name every icon-only item with `aria-label`.
+
+| Data Attribute       | Value                    |
+| :------------------- | :----------------------- |
+| `[data-orientation]` | `"horizontal"`           |
+| `[data-disabled]`    | Present when `disabled`. |
+
+### SelectionToolbarSeparator
+
+A vertical line between groups of items.
+
+| Data Attribute       | Value          |
+| :------------------- | :------------- |
+| `[data-orientation]` | `"horizontal"` |
+
+### useSelectionToolbar
+
+Call it in a part inside `SelectionToolbar`. It returns `selectedText`, `open` and `copied` as refs, and `refresh()`. Call `refresh()` after an action changes the text, so the toolbar moves with it. `SelectionToolbarItem` does this for you.

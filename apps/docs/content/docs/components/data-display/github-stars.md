@@ -57,6 +57,11 @@ import {
 </template>
 ```
 
+## API Reference
+
+::api-reference{item="reka/github-stars"}
+::
+
 ## Examples
 
 ### Full numbers
@@ -128,11 +133,6 @@ customize: true
 replay: true
 ---
 
-::
-
-## API Reference
-
-::api-reference{item="reka/github-stars"}
 ::
 
 ## Notes

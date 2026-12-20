@@ -64,49 +64,6 @@ import {
 ::api-reference{item="reka/editable"}
 ::
 
-## Notes
-
-### Editable
-
-The default slot gives `isEditing`, `isEmpty`, `modelValue`, `edit`, `submit` and `cancel`.
-
-### EditableArea
-
-Holds `EditablePreview` and `EditableInput`. It shows one of them at a time.
-
-| Data Attribute             | Value                           |
-| :------------------------- | :------------------------------ |
-| `[data-placeholder-shown]` | Present while not editing       |
-| `[data-focused]`           | Present while editing           |
-| `[data-empty]`             | Present when the value is empty |
-| `[data-readonly]`          | Present when read only          |
-| `[data-disabled]`          | Present when disabled           |
-
-### EditablePreview
-
-The text shown while the user is not editing. Use `class` to style it.
-
-| Data Attribute             | Value                     |
-| :------------------------- | :------------------------ |
-| `[data-placeholder-shown]` | Present while not editing |
-
-### EditableInput
-
-The input shown while editing. It has the default name `editable input`. Pass `aria-label` or use a `<label>` to name it. Use `as="textarea"` for more than one line.
-
-| Data Attribute    | Value                  |
-| :---------------- | :--------------------- |
-| `[data-disabled]` | Present when disabled  |
-| `[data-readonly]` | Present when read only |
-
-### EditableEditTrigger, EditableSubmitTrigger, EditableCancelTrigger
-
-[Buttons](https://www.shadcn-vue.com/docs/components/button) that start editing, save, and cancel.
-
-| Data Attribute    | Value                 |
-| :---------------- | :-------------------- |
-| `[data-disabled]` | Present when disabled |
-
 ## Examples
 
 ### Controls
@@ -195,3 +152,46 @@ replay: true
 | `Tab`    | Moves focus to the preview. With `activation-mode="focus"`, this starts editing.      |
 | `Enter`  | Saves the change when `submit-mode` is `enter` or `both`. On a button, it presses it. |
 | `Escape` | Cancels the change and restores the old value.                                        |
+
+## Notes
+
+### Editable
+
+The default slot gives `isEditing`, `isEmpty`, `modelValue`, `edit`, `submit` and `cancel`.
+
+### EditableArea
+
+Holds `EditablePreview` and `EditableInput`. It shows one of them at a time.
+
+| Data Attribute             | Value                           |
+| :------------------------- | :------------------------------ |
+| `[data-placeholder-shown]` | Present while not editing       |
+| `[data-focused]`           | Present while editing           |
+| `[data-empty]`             | Present when the value is empty |
+| `[data-readonly]`          | Present when read only          |
+| `[data-disabled]`          | Present when disabled           |
+
+### EditablePreview
+
+The text shown while the user is not editing. Use `class` to style it.
+
+| Data Attribute             | Value                     |
+| :------------------------- | :------------------------ |
+| `[data-placeholder-shown]` | Present while not editing |
+
+### EditableInput
+
+The input shown while editing. It has the default name `editable input`. Pass `aria-label` or use a `<label>` to name it. Use `as="textarea"` for more than one line.
+
+| Data Attribute    | Value                  |
+| :---------------- | :--------------------- |
+| `[data-disabled]` | Present when disabled  |
+| `[data-readonly]` | Present when read only |
+
+### EditableEditTrigger, EditableSubmitTrigger, EditableCancelTrigger
+
+[Buttons](https://www.shadcn-vue.com/docs/components/button) that start editing, save, and cancel.
+
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |

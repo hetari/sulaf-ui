@@ -8,7 +8,9 @@ const props = defineProps<{
 </script>
 
 <template>
-  <p :class="cn('max-w-3xl text-base text-balance text-foreground sm:text-lg', props.class)">
+  <p
+    :class="cn('max-w-3xl text-lg leading-[1.55] text-balance text-muted-foreground', props.class)"
+  >
     <slot />
   </p>
 </template>

@@ -18,8 +18,8 @@ const links = Object.values(NAVIGATION.main);
       <NuxtLink
         :class="
           cn(
-            'transition-colors hover:text-primary',
-            path === link.href ? 'text-primary' : 'text-muted-foreground',
+            'rounded-[14px] font-normal transition-colors duration-150 hover:bg-transparent hover:text-foreground dark:hover:bg-transparent',
+            path === link.href ? 'text-foreground' : 'text-muted-foreground',
           )
         "
         :to="link.href"

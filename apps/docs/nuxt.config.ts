@@ -199,6 +199,9 @@ export default defineNuxtConfig({
     },
   },
 
+  // Registers the provider that serves a file as it is, for SVGs such as the logo.
+  image: { none: {} },
+
   css: ["vue-sonner/style.css", "~/assets/css/main.css"],
 
   vite: {
@@ -345,15 +348,15 @@ export default defineNuxtConfig({
     },
     families: [
       {
-        name: "Inter",
-        global: true,
-        src: "/fonts/inter-latin-wght-normal.woff2",
-        weight: "400 700",
-      },
-      {
         name: "Geist",
         global: true,
         src: "/fonts/Geist-Variable.woff2",
+        weight: "400 600",
+      },
+      {
+        name: "Geist Mono",
+        global: true,
+        src: "/fonts/GeistMono-Variable.woff2",
         weight: "400 600",
       },
     ],

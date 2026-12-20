@@ -62,32 +62,6 @@ import {
 ::api-reference{item="reka/circular-progress"}
 ::
 
-## Notes
-
-### CircularProgress
-
-A value below `0` or above `max` is clamped to that range. A `max` that is not valid logs an error and becomes `100`. A value that is not a number logs an error and becomes indeterminate. The default slot gives `modelValue`. Pass `aria-label` to name the task, such as `Upload`.
-
-### CircularProgressIndicator
-
-The SVG that holds the ring. It spins while the value is indeterminate, and pulses if the user asks for reduced motion. When a value arrives, the ring finishes its turn first. With `disableAnimation`, it shows a still quarter arc.
-
-### CircularProgressTrack
-
-The full ring behind the range. It uses the text color at 20% opacity.
-
-### CircularProgressRange
-
-The arc for the value. It uses the text color. It starts at the top and turns the other way in right-to-left text.
-
-### CircularProgressCombined
-
-`CircularProgress`, `CircularProgressIndicator`, `CircularProgressTrack` and `CircularProgressRange` in one tag. It takes every prop of `CircularProgress`. Its default slot goes inside the ring, so put `CircularProgressValueText` there.
-
-### CircularProgressValueText
-
-The text in the middle. It shows the percent, and nothing while indeterminate. The default slot gives `percentage`, from `0` to `100`.
-
 ## Examples
 
 ### Combined
@@ -168,6 +142,32 @@ replay: true
 ## Accessibility
 
 `CircularProgress` has the `progressbar` role. It sets `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`. A `null` value leaves out `aria-valuenow`, so it reads as indeterminate. Use `aria-label` to name the task. The ring itself is hidden from screen readers.
+
+## Notes
+
+### CircularProgress
+
+A value below `0` or above `max` is clamped to that range. A `max` that is not valid logs an error and becomes `100`. A value that is not a number logs an error and becomes indeterminate. The default slot gives `modelValue`. Pass `aria-label` to name the task, such as `Upload`.
+
+### CircularProgressIndicator
+
+The SVG that holds the ring. It spins while the value is indeterminate, and pulses if the user asks for reduced motion. When a value arrives, the ring finishes its turn first. With `disableAnimation`, it shows a still quarter arc.
+
+### CircularProgressTrack
+
+The full ring behind the range. It uses the text color at 20% opacity.
+
+### CircularProgressRange
+
+The arc for the value. It uses the text color. It starts at the top and turns the other way in right-to-left text.
+
+### CircularProgressCombined
+
+`CircularProgress`, `CircularProgressIndicator`, `CircularProgressTrack` and `CircularProgressRange` in one tag. It takes every prop of `CircularProgress`. Its default slot goes inside the ring, so put `CircularProgressValueText` there.
+
+### CircularProgressValueText
+
+The text in the middle. It shows the percent, and nothing while indeterminate. The default slot gives `percentage`, from `0` to `100`.
 
 ## Customization
 

@@ -63,62 +63,6 @@ import {
 ::api-reference{item="reka/listbox"}
 ::
 
-## Notes
-
-### Listbox
-
-| Data Attribute    | Value                 |
-| :---------------- | :-------------------- |
-| `[data-disabled]` | Present when disabled |
-
-### ListboxFilter
-
-An input above the items. It does not filter for you: bind it with `v-model` and filter your own list.
-
-| Data Attribute    | Value                 |
-| :---------------- | :-------------------- |
-| `[data-disabled]` | Present when disabled |
-
-### ListboxContent
-
-Built on top of [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
-
-Holds the items. It scrolls when the list is taller than 18rem.
-
-The list is named "Options". Set `aria-label` or `aria-labelledby` to say what it holds.
-
-| Data Attribute       | Value                        |
-| :------------------- | :--------------------------- |
-| `[data-orientation]` | `"vertical" \| "horizontal"` |
-
-### ListboxGroup, ListboxGroupLabel
-
-Group related items under a label.
-
-### ListboxItem
-
-The item shows a check mark when it is selected.
-
-| Data Attribute       | Value                      |
-| :------------------- | :------------------------- |
-| `[data-state]`       | `"checked" \| "unchecked"` |
-| `[data-highlighted]` | Present when highlighted   |
-| `[data-disabled]`    | Present when disabled      |
-
-## Accessibility
-
-### Keyboard Interactions
-
-`Listbox` follows the [WAI-ARIA Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/).
-
-| Key                             | Description                                       |
-| :------------------------------ | :------------------------------------------------ |
-| `ArrowDown` / `ArrowUp`         | Moves the highlight to the next or previous item. |
-| `Home` / `End`                  | Moves the highlight to the first or last item.    |
-| `Space` / `Enter`               | Selects the highlighted item.                     |
-| `Shift + ArrowDown` / `ArrowUp` | Extends the selection with `multiple`.            |
-| `Ctrl + A`                      | Selects all items with `multiple`.                |
-
 ## Examples
 
 ### Multiple
@@ -195,3 +139,59 @@ replay: true
 ---
 
 ::
+
+## Accessibility
+
+### Keyboard Interactions
+
+`Listbox` follows the [WAI-ARIA Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/).
+
+| Key                             | Description                                       |
+| :------------------------------ | :------------------------------------------------ |
+| `ArrowDown` / `ArrowUp`         | Moves the highlight to the next or previous item. |
+| `Home` / `End`                  | Moves the highlight to the first or last item.    |
+| `Space` / `Enter`               | Selects the highlighted item.                     |
+| `Shift + ArrowDown` / `ArrowUp` | Extends the selection with `multiple`.            |
+| `Ctrl + A`                      | Selects all items with `multiple`.                |
+
+## Notes
+
+### Listbox
+
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
+### ListboxFilter
+
+An input above the items. It does not filter for you: bind it with `v-model` and filter your own list.
+
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
+### ListboxContent
+
+Built on top of [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
+
+Holds the items. It scrolls when the list is taller than 18rem.
+
+The list is named "Options". Set `aria-label` or `aria-labelledby` to say what it holds.
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-orientation]` | `"vertical" \| "horizontal"` |
+
+### ListboxGroup, ListboxGroupLabel
+
+Group related items under a label.
+
+### ListboxItem
+
+The item shows a check mark when it is selected.
+
+| Data Attribute       | Value                      |
+| :------------------- | :------------------------- |
+| `[data-state]`       | `"checked" \| "unchecked"` |
+| `[data-highlighted]` | Present when highlighted   |
+| `[data-disabled]`    | Present when disabled      |

@@ -146,7 +146,7 @@ onMounted(() => {
     <DialogTrigger as-child>
       <Button
         variant="secondary"
-        class="relative h-8 w-full justify-start bg-surface pl-3 font-medium text-foreground shadow-none sm:pr-12 md:w-48 lg:w-56 xl:w-64"
+        class="relative h-8 w-full justify-start rounded-[14px] bg-surface pl-3 font-medium text-foreground shadow-none sm:pr-12 md:w-48 lg:w-56 xl:w-64"
         @pointerenter="warmPalette"
       >
         <span class="hidden lg:inline-flex">Search documentation...</span>
@@ -159,7 +159,7 @@ onMounted(() => {
     </DialogTrigger>
     <DialogContent
       v-if="paletteMounted"
-      class="rounded-xl border-none bg-clip-padding p-2 pb-11 shadow-2xl ring-4 ring-border/80"
+      class="rounded-xl border bg-popover p-2 pb-11 shadow-lg"
       :show-close-button="false"
     >
       <DialogHeader class="sr-only">

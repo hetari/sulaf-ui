@@ -52,55 +52,6 @@ import { ShowMore, ShowMoreItem, ShowMoreContent, ShowMoreButton } from "@/compo
 ::api-reference{item="reka/show-more"}
 ::
 
-## Notes
-
-### ShowMore
-
-It takes all [Reka UI Accordion root props](https://reka-ui.com/docs/components/accordion#root), such as `type`, `modelValue`, `defaultValue`, and `disabled`. `unmountOnHide` has no effect, because the content is always rendered.
-
-The height change does not animate if the user turns off motion, even when `disableAnimation` is `false`. If focus moves to a link in the hidden part, the item opens.
-
-### ShowMoreItem
-
-It takes all [Reka UI Accordion item props](https://reka-ui.com/docs/components/accordion#item). `value` is required.
-
-| Data Attribute       | Value                              |
-| :------------------- | :--------------------------------- |
-| `[data-state]`       | `"open" \| "closed"`               |
-| `[data-disabled]`    | Present when the item is disabled. |
-| `[data-orientation]` | `"horizontal" \| "vertical"`       |
-
-### ShowMoreContent
-
-It takes the [Reka UI Accordion content props](https://reka-ui.com/docs/components/accordion#content) `as` and `asChild`, and `class`.
-
-The collapsed height is `threshold` lines of this element, so set the text size and line height here. Space between paragraphs and images also counts toward this height. Screen readers read all of the content, also while it is collapsed.
-
-| Data Attribute       | Value                              |
-| :------------------- | :--------------------------------- |
-| `[data-state]`       | `"open" \| "closed"`               |
-| `[data-disabled]`    | Present when the item is disabled. |
-| `[data-orientation]` | `"horizontal" \| "vertical"`       |
-
-### ShowMoreButton
-
-Built on top of [Button](https://www.shadcn-vue.com/docs/components/button).
-
-It renders only if the content is too long. It shows after the browser measures the content, so it is not in the server HTML.
-
-| Data Attribute       | Value                              |
-| :------------------- | :--------------------------------- |
-| `[data-state]`       | `"open" \| "closed"`               |
-| `[data-disabled]`    | Present when the item is disabled. |
-| `[data-orientation]` | `"horizontal" \| "vertical"`       |
-
-#### Functions
-
-| Function                 | Returns               | Description                       |
-| :----------------------- | :-------------------- | :-------------------------------- |
-| `useShowMoreRootContext` | `ShowMoreRootContext` | Call it in a child of `ShowMore`. |
-| `useShowMoreItemContext` | `ShowMoreItemContext` | Call it in a child of an item.    |
-
 ## Examples
 
 ### More than one item
@@ -160,3 +111,52 @@ Follows the [WAI-ARIA Accordion pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 | `Tab`, `Shift + Tab`   | Moves to the next or previous control.       |
 | `ArrowUp`, `ArrowDown` | Moves between the buttons of one `ShowMore`. |
 | `Home`, `End`          | Moves to the first or last button.           |
+
+## Notes
+
+### ShowMore
+
+It takes all [Reka UI Accordion root props](https://reka-ui.com/docs/components/accordion#root), such as `type`, `modelValue`, `defaultValue`, and `disabled`. `unmountOnHide` has no effect, because the content is always rendered.
+
+The height change does not animate if the user turns off motion, even when `disableAnimation` is `false`. If focus moves to a link in the hidden part, the item opens.
+
+### ShowMoreItem
+
+It takes all [Reka UI Accordion item props](https://reka-ui.com/docs/components/accordion#item). `value` is required.
+
+| Data Attribute       | Value                              |
+| :------------------- | :--------------------------------- |
+| `[data-state]`       | `"open" \| "closed"`               |
+| `[data-disabled]`    | Present when the item is disabled. |
+| `[data-orientation]` | `"horizontal" \| "vertical"`       |
+
+### ShowMoreContent
+
+It takes the [Reka UI Accordion content props](https://reka-ui.com/docs/components/accordion#content) `as` and `asChild`, and `class`.
+
+The collapsed height is `threshold` lines of this element, so set the text size and line height here. Space between paragraphs and images also counts toward this height. Screen readers read all of the content, also while it is collapsed.
+
+| Data Attribute       | Value                              |
+| :------------------- | :--------------------------------- |
+| `[data-state]`       | `"open" \| "closed"`               |
+| `[data-disabled]`    | Present when the item is disabled. |
+| `[data-orientation]` | `"horizontal" \| "vertical"`       |
+
+### ShowMoreButton
+
+Built on top of [Button](https://www.shadcn-vue.com/docs/components/button).
+
+It renders only if the content is too long. It shows after the browser measures the content, so it is not in the server HTML.
+
+| Data Attribute       | Value                              |
+| :------------------- | :--------------------------------- |
+| `[data-state]`       | `"open" \| "closed"`               |
+| `[data-disabled]`    | Present when the item is disabled. |
+| `[data-orientation]` | `"horizontal" \| "vertical"`       |
+
+#### Functions
+
+| Function                 | Returns               | Description                       |
+| :----------------------- | :-------------------- | :-------------------------------- |
+| `useShowMoreRootContext` | `ShowMoreRootContext` | Call it in a child of `ShowMore`. |
+| `useShowMoreItemContext` | `ShowMoreItemContext` | Call it in a child of an item.    |

@@ -47,16 +47,6 @@ import { Masonry, MasonryItem } from "@/components/masonry";
 ::api-reference{item="reka/masonry"}
 ::
 
-## Notes
-
-### Masonry
-
-`Masonry` follows the scroll of the window, so use it in a page that scrolls, not in a box that scrolls. Items are measured in the browser, so they are not in the server HTML. Use `fallback` to avoid a jump.
-
-### MasonryItem
-
-`Masonry` sets the position and the width of an item, so set the height with content or with a class. The layout follows when the height changes, and the items slide to their new places. Use a transition class that names its property, such as `transition-shadow`. With `transition-all`, the item moves twice.
-
 ## Examples
 
 ### Linear
@@ -101,3 +91,13 @@ replay: true
 ---
 
 ::
+
+## Notes
+
+### Masonry
+
+`Masonry` follows the scroll of the window, so use it in a page that scrolls, not in a box that scrolls. Items are measured in the browser, so they are not in the server HTML. Use `fallback` to avoid a jump.
+
+### MasonryItem
+
+`Masonry` sets the position and the width of an item, so set the height with content or with a class. The layout follows when the height changes, and the items slide to their new places. Use a transition class that names its property, such as `transition-shadow`. With `transition-all`, the item moves twice.

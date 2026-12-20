@@ -2,14 +2,14 @@
 import { CommandList } from "@sulaf/ui/components/ui/command";
 import { ScrollArea } from "@sulaf/ui/components/ui/scroll-area";
 import { cn } from "@sulaf/ui/lib/utils";
-import { reactiveOmit } from "@vueuse/core";
+import { reactiveOmit, useTimeoutFn } from "@vueuse/core";
 import type { ListboxContentProps } from "reka-ui";
 import { useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 import { useTemplateRef, watch } from "vue";
 
 import { injectCommandStackContext } from "./context";
-import { useSmoothHeight } from "./useCommandStackMotion";
+import { PAGE_OFFSET, useCommandStackExit, useSmoothHeight } from "./useCommandStackMotion";
 
 // Attributes such as `aria-label` belong on the list, not on the scroll area.
 defineOptions({ inheritAttrs: false });
@@ -24,39 +24,61 @@ function getViewport() {
   return scrollArea.value?.$el.querySelector<HTMLElement>("[data-slot=scroll-area-viewport]");
 }
 
-// Each page starts at the top. A deeper page comes from the end side, an earlier one from the start.
-// `overflow-x-clip` on the root keeps the slide from scrolling the stack sideways.
+// The list takes its new height with a glide after a page change or a load. The search stays instant.
+let glide = false;
+// A page of the same height reports no resize, so the wish to glide runs out.
+const { start: expireGlide } = useTimeoutFn(() => (glide = false), 100, { immediate: false });
+function glideNext() {
+  glide = true;
+  expireGlide();
+}
+
+// A deeper page comes from the end side, an earlier one from the start, and the old one goes the
+// other way. `overflow-clip` on the root keeps the slide from scrolling the stack sideways.
+const leave = useCommandStackExit(disableAnimation);
+let direction = 0;
+
+// `sync`, so the old page is still in the DOM.
 watch(
-  [activePage, () => pages.value.length],
+  () => [activePage.value, pages.value.length] as const,
   ([page, depth], [oldPage, oldDepth]) => {
     if (page === oldPage) return;
+    direction = Math.sign(depth - oldDepth);
+    leave(scrollArea.value?.$el, getViewport(), -direction * PAGE_OFFSET);
+  },
+  { flush: "sync" },
+);
+
+// Each page starts at the top.
+watch(
+  activePage,
+  () => {
     const viewport = getViewport();
     viewport?.scrollTo({ top: 0 });
-    enter(viewport, { x: Math.sign(depth - oldDepth) * 8 });
+    glideNext();
+    enter(viewport, { x: direction * PAGE_OFFSET });
   },
   { flush: "post" },
 );
 
-// Loaded items fade in together where the loader was, and the list glides to their height.
-let loaded = false;
+// Loaded items fade in together where the loader was.
 watch(
   isLoading,
   (loading) => {
     if (loading) return;
-    loaded = true;
+    glideNext();
     enter(getViewport());
   },
   { flush: "post" },
 );
 
-// Only after a load: a page change and the search are keyboard actions, so they stay instant.
 const list = useTemplateRef<{ $el: HTMLElement }>("list");
 useSmoothHeight(
   () => list.value?.$el,
   () => scrollArea.value?.$el,
   () => {
-    const wanted = loaded && !disableAnimation.value;
-    loaded = false;
+    const wanted = glide && !disableAnimation.value;
+    glide = false;
     return wanted;
   },
 );
@@ -67,7 +89,7 @@ useSmoothHeight(
     ref="scrollArea"
     :class="
       cn(
-        'flex max-h-[300px] flex-col overflow-x-clip *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1 *:data-[slot=scroll-area-viewport]:scroll-py-1',
+        'flex max-h-[300px] flex-col overflow-clip *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1 *:data-[slot=scroll-area-viewport]:scroll-py-1',
         props.class,
       )
     "

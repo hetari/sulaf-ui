@@ -203,6 +203,176 @@ const grid = useDataGrid({ data, columns, getRowId: (person) => person.id });
 ::api-reference{item="reka/data-grid-rule-menu"}
 ::
 
+## Examples
+
+### Toolbar
+
+The select column, the filter, sort, row height and view menus, and the keyboard shortcuts in one grid. Rows glide to their new places when you sort.
+
+::component-preview
+---
+
+name: data-grid/toolbar
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Add and delete rows
+
+`createRow` and `enableRowDeletion` let people change the rows. Each row also has a menu, and every step can be undone.
+
+::component-preview
+---
+
+name: data-grid/rows
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Row actions
+
+`getDataGridActionsColumn` adds a menu to each row.
+
+::component-preview
+---
+
+name: data-grid-actions-column/basic
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Your own menu
+
+`DataGridRuleMenu` makes a menu that freezes columns.
+
+::component-preview
+---
+
+name: data-grid-rule-menu/basic
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Loading
+
+`DataGridSkeleton` holds the place of the grid.
+
+::component-preview
+---
+
+name: data-grid-skeleton/basic
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Custom cells
+
+Pass `cell` to draw a cell yourself. The editor still follows `variant`. A column with `accessorFn` is read only.
+
+::component-preview
+---
+
+name: data-grid/custom-cells
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Live updates
+
+Use `updateCells` for data that comes from a server. With `history: false`, undo skips the change.
+
+::component-preview
+---
+
+name: data-grid/live-updates
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, rows move to their new places at once.
+
+::component-preview
+---
+
+name: data-grid/no-animation
+align: center
+customize: true
+replay: true
+---
+
+::
+
+## Accessibility
+
+### Keyboard Interactions
+
+Follows the [Grid WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/). On a Mac, use `Cmd` in place of `Ctrl`. `Tab` leaves the grid, so nobody gets stuck in it.
+
+| Key                      | Description                                                           |
+| :----------------------- | :-------------------------------------------------------------------- |
+| Arrow keys               | Moves one cell. With `Shift`, extends the selection.                  |
+| `Ctrl` + arrow keys      | Moves to the edge of the grid. With `Shift`, extends the selection.   |
+| `Home` / `End`           | Moves to the first or last cell of the row. With `Ctrl`, of the grid. |
+| `PageUp` / `PageDown`    | Moves one page.                                                       |
+| `Enter` / `F2`           | Edits the cell, or toggles a `boolean` cell.                          |
+| `Space`                  | Selects the row, or toggles a `boolean` cell.                         |
+| `Enter`                  | While you edit, saves and moves down. With `Shift`, up.               |
+| `Ctrl` + `Enter`         | Saves a `long-text` cell, where `Enter` adds a line.                  |
+| Any character            | Replaces the value of the cell.                                       |
+| `Tab`                    | While you edit, saves and moves to the next cell. With `Shift`, back. |
+| `Escape`                 | Cancels the edit, or clears the selection.                            |
+| `Shift` + `←` / `→`      | On a column header, resizes the column.                               |
+| `Delete` / `Backspace`   | Clears the selected cells.                                            |
+| `Shift` + `Space`        | Selects the row.                                                      |
+| `Ctrl` + `A`             | Selects all cells.                                                    |
+| `Ctrl` + `C` / `X` / `V` | Copies, cuts and pastes.                                              |
+| `Ctrl` + `Z`             | Undoes. With `Shift`, redoes. `Ctrl` + `Y` also redoes.               |
+| `Ctrl` + `F`             | Opens search, with `enableSearch`.                                    |
+| `Enter` / `Escape`       | In search, goes to the next match, or closes the search.              |
+| `Shift` + `Enter`        | Adds a row below, with `createRow`.                                   |
+| `Ctrl` + `Backspace`     | Deletes the selected rows, with `enableRowDeletion`.                  |
+
+#### Optional parts
+
+| Part                       | Key                     | Description                                         |
+| :------------------------- | :---------------------- | :-------------------------------------------------- |
+| Column headers             | Arrow keys, `Enter`     | Moves between headers, and opens the menu.          |
+| Select column              | `Enter` / `Space`       | Selects the row when its checkbox cell is active.   |
+| Select column              | `Shift` + click         | Selects all rows from the last one to this one.     |
+| Actions column             | `Enter` / `Space`       | Opens the menu when its cell is active.             |
+| Actions column             | `ArrowUp` / `ArrowDown` | Moves between the actions.                          |
+| Sort, filter and rule menu | `Space` / `Enter`       | On a handle, picks the row up or drops it.          |
+| Sort, filter and rule menu | `ArrowUp` / `ArrowDown` | Moves the picked up row.                            |
+| View menu                  | `ArrowUp` / `ArrowDown` | Moves between the columns.                          |
+| View menu                  | `Enter`                 | Shows or hides the column.                          |
+| Row height menu            | `Enter` / `Space`       | Opens the select, or picks a height.                |
+| Row height menu            | `ArrowUp` / `ArrowDown` | Moves between the heights.                          |
+| Keyboard shortcuts         | `Ctrl` + `/`            | Opens or closes the dialog.                         |
+| All menus and the dialog   | `Escape`                | Closes it. While you move a rule, cancels the move. |
+
 ## Notes
 
 ### useDataGrid
@@ -499,173 +669,3 @@ The `rule` slot holds the controls of one rule, and gives `rule`, `column` and `
 | `popupMotion(disableAnimation)`        | The motion classes of the menus and dialogs, for your own popups.   |
 | `DataGridCell`, `DataGridColumnHeader` | The cell and header parts that `DataGrid` renders.                  |
 | `DataGridVariantIcon`                  | The icon of a variant.                                              |
-
-## Accessibility
-
-### Keyboard Interactions
-
-Follows the [Grid WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/). On a Mac, use `Cmd` in place of `Ctrl`. `Tab` leaves the grid, so nobody gets stuck in it.
-
-| Key                      | Description                                                           |
-| :----------------------- | :-------------------------------------------------------------------- |
-| Arrow keys               | Moves one cell. With `Shift`, extends the selection.                  |
-| `Ctrl` + arrow keys      | Moves to the edge of the grid. With `Shift`, extends the selection.   |
-| `Home` / `End`           | Moves to the first or last cell of the row. With `Ctrl`, of the grid. |
-| `PageUp` / `PageDown`    | Moves one page.                                                       |
-| `Enter` / `F2`           | Edits the cell, or toggles a `boolean` cell.                          |
-| `Space`                  | Selects the row, or toggles a `boolean` cell.                         |
-| `Enter`                  | While you edit, saves and moves down. With `Shift`, up.               |
-| `Ctrl` + `Enter`         | Saves a `long-text` cell, where `Enter` adds a line.                  |
-| Any character            | Replaces the value of the cell.                                       |
-| `Tab`                    | While you edit, saves and moves to the next cell. With `Shift`, back. |
-| `Escape`                 | Cancels the edit, or clears the selection.                            |
-| `Shift` + `←` / `→`      | On a column header, resizes the column.                               |
-| `Delete` / `Backspace`   | Clears the selected cells.                                            |
-| `Shift` + `Space`        | Selects the row.                                                      |
-| `Ctrl` + `A`             | Selects all cells.                                                    |
-| `Ctrl` + `C` / `X` / `V` | Copies, cuts and pastes.                                              |
-| `Ctrl` + `Z`             | Undoes. With `Shift`, redoes. `Ctrl` + `Y` also redoes.               |
-| `Ctrl` + `F`             | Opens search, with `enableSearch`.                                    |
-| `Enter` / `Escape`       | In search, goes to the next match, or closes the search.              |
-| `Shift` + `Enter`        | Adds a row below, with `createRow`.                                   |
-| `Ctrl` + `Backspace`     | Deletes the selected rows, with `enableRowDeletion`.                  |
-
-#### Optional parts
-
-| Part                       | Key                     | Description                                         |
-| :------------------------- | :---------------------- | :-------------------------------------------------- |
-| Column headers             | Arrow keys, `Enter`     | Moves between headers, and opens the menu.          |
-| Select column              | `Enter` / `Space`       | Selects the row when its checkbox cell is active.   |
-| Select column              | `Shift` + click         | Selects all rows from the last one to this one.     |
-| Actions column             | `Enter` / `Space`       | Opens the menu when its cell is active.             |
-| Actions column             | `ArrowUp` / `ArrowDown` | Moves between the actions.                          |
-| Sort, filter and rule menu | `Space` / `Enter`       | On a handle, picks the row up or drops it.          |
-| Sort, filter and rule menu | `ArrowUp` / `ArrowDown` | Moves the picked up row.                            |
-| View menu                  | `ArrowUp` / `ArrowDown` | Moves between the columns.                          |
-| View menu                  | `Enter`                 | Shows or hides the column.                          |
-| Row height menu            | `Enter` / `Space`       | Opens the select, or picks a height.                |
-| Row height menu            | `ArrowUp` / `ArrowDown` | Moves between the heights.                          |
-| Keyboard shortcuts         | `Ctrl` + `/`            | Opens or closes the dialog.                         |
-| All menus and the dialog   | `Escape`                | Closes it. While you move a rule, cancels the move. |
-
-## Examples
-
-### Toolbar
-
-The select column, the filter, sort, row height and view menus, and the keyboard shortcuts in one grid. Rows glide to their new places when you sort.
-
-::component-preview
----
-
-name: data-grid/toolbar
-align: center
-customize: true
-replay: true
----
-
-::
-
-### Add and delete rows
-
-`createRow` and `enableRowDeletion` let people change the rows. Each row also has a menu, and every step can be undone.
-
-::component-preview
----
-
-name: data-grid/rows
-align: center
-customize: true
-replay: true
----
-
-::
-
-### Row actions
-
-`getDataGridActionsColumn` adds a menu to each row.
-
-::component-preview
----
-
-name: data-grid-actions-column/basic
-align: center
-customize: true
-replay: true
----
-
-::
-
-### Your own menu
-
-`DataGridRuleMenu` makes a menu that freezes columns.
-
-::component-preview
----
-
-name: data-grid-rule-menu/basic
-align: center
-customize: true
-replay: true
----
-
-::
-
-### Loading
-
-`DataGridSkeleton` holds the place of the grid.
-
-::component-preview
----
-
-name: data-grid-skeleton/basic
-align: center
-customize: true
-replay: true
----
-
-::
-
-### Custom cells
-
-Pass `cell` to draw a cell yourself. The editor still follows `variant`. A column with `accessorFn` is read only.
-
-::component-preview
----
-
-name: data-grid/custom-cells
-align: center
-customize: true
-replay: true
----
-
-::
-
-### Live updates
-
-Use `updateCells` for data that comes from a server. With `history: false`, undo skips the change.
-
-::component-preview
----
-
-name: data-grid/live-updates
-align: center
-customize: true
-replay: true
----
-
-::
-
-### No animation
-
-With `disableAnimation`, rows move to their new places at once.
-
-::component-preview
----
-
-name: data-grid/no-animation
-align: center
-customize: true
-replay: true
----
-
-::

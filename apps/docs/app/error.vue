@@ -26,7 +26,7 @@ const useIdFunction = () => useId();
           <PageHeader>
             <div v-if="errorCode" class="mb-2 flex items-center justify-center gap-2">
               <span
-                class="inline-flex items-center rounded-md border border-border px-2.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground"
+                class="inline-flex items-center rounded-[10px] bg-muted px-2.5 py-1 font-mono text-xs text-muted-foreground"
               >
                 {{ errorCode }}
               </span>
@@ -35,14 +35,14 @@ const useIdFunction = () => useId();
                 :href="`https://nuxt.com/docs/getting-started/error-codes#${errorCode.toLowerCase()}`"
                 target="_blank"
                 rel="noreferrer"
-                class="text-xs text-primary underline underline-offset-4 hover:opacity-80"
+                class="text-xs text-brand-text underline underline-offset-4"
               >
                 Docs ↗
               </a>
             </div>
             <PageHeaderHeading>{{ error.status || error.statusCode }}</PageHeaderHeading>
             <PageHeaderDescription>{{ error.message || error.statusText }}</PageHeaderDescription>
-            <Button as-child class="mt-6 w-fit">
+            <Button as-child class="mt-6 h-[42px] w-fit rounded-[14px] px-[18px]">
               <NuxtLink to="/" prefetch-on="interaction"> Go back home </NuxtLink>
             </Button>
           </PageHeader>

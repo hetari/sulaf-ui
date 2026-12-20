@@ -49,36 +49,6 @@ import { Swap, SwapOff, SwapOn } from "@/components/swap";
 ::api-reference{item="reka/swap"}
 ::
 
-## Notes
-
-### Swap
-
-It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primitive) `as` and `asChild`.
-
-The root is a `button` with `aria-pressed`. Give it an `aria-label` when it holds only an icon. Hover works for a mouse only. A tap, `Enter` and `Space` swap it in both modes.
-
-| Data Attribute     | Value                                     |
-| :----------------- | :---------------------------------------- |
-| `[data-state]`     | `"on" \| "off"`                           |
-| `[data-animation]` | `"fade" \| "rotate" \| "flip" \| "scale"` |
-| `[data-disabled]`  | Present when `disabled`.                  |
-
-### SwapOn and SwapOff
-
-`SwapOn` shows when the state is on. `SwapOff` shows when it is off. Each part takes `as`, `asChild`, and `class`.
-
-The hidden part is `absolute`, invisible, and inert. Add `flex` and `gap-*` on a part to put an icon next to a label. If the user asks for reduced motion, the parts only fade. Set `disableAnimation` on `Swap` to change them with no animation.
-
-| Data Attribute | Value           |
-| :------------- | :-------------- |
-| `[data-state]` | `"on" \| "off"` |
-
-#### Functions
-
-| Function         | Returns           | Description                   |
-| :--------------- | :---------------- | :---------------------------- |
-| `useSwapContext` | `SwapRootContext` | Call it in a child of `Swap`. |
-
 ## Examples
 
 ### Animations
@@ -177,3 +147,33 @@ Follows the [WAI-ARIA Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/b
 | :--------------- | :----------------------- |
 | `Enter`, `Space` | Swaps the state.         |
 | `Tab`            | Moves focus to the swap. |
+
+## Notes
+
+### Swap
+
+It takes the [Reka UI Primitive props](https://reka-ui.com/docs/utilities/primitive) `as` and `asChild`.
+
+The root is a `button` with `aria-pressed`. Give it an `aria-label` when it holds only an icon. Hover works for a mouse only. A tap, `Enter` and `Space` swap it in both modes.
+
+| Data Attribute     | Value                                     |
+| :----------------- | :---------------------------------------- |
+| `[data-state]`     | `"on" \| "off"`                           |
+| `[data-animation]` | `"fade" \| "rotate" \| "flip" \| "scale"` |
+| `[data-disabled]`  | Present when `disabled`.                  |
+
+### SwapOn and SwapOff
+
+`SwapOn` shows when the state is on. `SwapOff` shows when it is off. Each part takes `as`, `asChild`, and `class`.
+
+The hidden part is `absolute`, invisible, and inert. Add `flex` and `gap-*` on a part to put an icon next to a label. If the user asks for reduced motion, the parts only fade. Set `disableAnimation` on `Swap` to change them with no animation.
+
+| Data Attribute | Value           |
+| :------------- | :-------------- |
+| `[data-state]` | `"on" \| "off"` |
+
+#### Functions
+
+| Function         | Returns           | Description                   |
+| :--------------- | :---------------- | :---------------------------- |
+| `useSwapContext` | `SwapRootContext` | Call it in a child of `Swap`. |

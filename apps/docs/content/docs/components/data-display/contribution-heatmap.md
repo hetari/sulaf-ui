@@ -79,47 +79,6 @@ import {
 ::api-reference{item="reka/contribution-heatmap"}
 ::
 
-## Notes
-
-### Heatmap
-
-Built on top of [Card](https://www.shadcn-vue.com/docs/components/card) and [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
-
-The root. It builds the days and shares them with its parts.
-
-### HeatmapHeader, HeatmapContent, HeatmapFooter
-
-The header, the body, and the footer of the [Card](https://www.shadcn-vue.com/docs/components/card). The body is a [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area) that scrolls sideways. Each takes `class`. The header names the heatmap for screen readers.
-
-| Part             | Slot props                                                           |
-| :--------------- | :------------------------------------------------------------------- |
-| `HeatmapHeader`  | `totalContributions: number`                                         |
-| `HeatmapContent` | `isLoading: boolean`, `isError: boolean`, `cells: HeatmapCellProp[]` |
-
-### HeatmapMain, HeatmapMonths, HeatmapWeekdays, HeatmapGrid, HeatmapRow
-
-`HeatmapMain` places the month names, the weekday names, and the grid. These parts take `class`, `as`, and `asChild`.
-
-The `default` slot of `HeatmapGrid` gives `cells` and `cellGrid` (cells as `[row][col]`).
-
-### HeatmapCell
-
-One day, with a [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
-
-| Data Attribute | Value                        |
-| :------------- | :--------------------------- |
-| `[data-state]` | `"open" \| "closed"`         |
-| `[data-level]` | Level of the day, from `0`   |
-| `[data-date]`  | The day, as `YYYY-MM-DD`     |
-| `[data-row]`   | Row in the grid, from `0`    |
-| `[data-col]`   | Column in the grid, from `0` |
-
-### HeatmapLegend
-
-Built on top of [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
-
-A swatch for each level. It takes `class`, `as`, and `asChild`.
-
 ## Examples
 
 ### GitHub user
@@ -209,3 +168,44 @@ Follows the [Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) pattern. The 
 | `Arrow keys`            | Moves to the next day or week and shows its tooltip. |
 | `Enter` / `Space`       | Emits `click:cell` for the focused day.              |
 | `Escape`                | Closes the tooltip.                                  |
+
+## Notes
+
+### Heatmap
+
+Built on top of [Card](https://www.shadcn-vue.com/docs/components/card) and [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
+
+The root. It builds the days and shares them with its parts.
+
+### HeatmapHeader, HeatmapContent, HeatmapFooter
+
+The header, the body, and the footer of the [Card](https://www.shadcn-vue.com/docs/components/card). The body is a [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area) that scrolls sideways. Each takes `class`. The header names the heatmap for screen readers.
+
+| Part             | Slot props                                                           |
+| :--------------- | :------------------------------------------------------------------- |
+| `HeatmapHeader`  | `totalContributions: number`                                         |
+| `HeatmapContent` | `isLoading: boolean`, `isError: boolean`, `cells: HeatmapCellProp[]` |
+
+### HeatmapMain, HeatmapMonths, HeatmapWeekdays, HeatmapGrid, HeatmapRow
+
+`HeatmapMain` places the month names, the weekday names, and the grid. These parts take `class`, `as`, and `asChild`.
+
+The `default` slot of `HeatmapGrid` gives `cells` and `cellGrid` (cells as `[row][col]`).
+
+### HeatmapCell
+
+One day, with a [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
+
+| Data Attribute | Value                        |
+| :------------- | :--------------------------- |
+| `[data-state]` | `"open" \| "closed"`         |
+| `[data-level]` | Level of the day, from `0`   |
+| `[data-date]`  | The day, as `YYYY-MM-DD`     |
+| `[data-row]`   | Row in the grid, from `0`    |
+| `[data-col]`   | Column in the grid, from `0` |
+
+### HeatmapLegend
+
+Built on top of [Tooltip](https://www.shadcn-vue.com/docs/components/tooltip).
+
+A swatch for each level. It takes `class`, `as`, and `asChild`.

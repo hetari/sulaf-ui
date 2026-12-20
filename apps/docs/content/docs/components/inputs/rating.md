@@ -46,16 +46,6 @@ import { Rating } from "@/components/rating";
 ::api-reference{item="reka/rating"}
 ::
 
-## Notes
-
-### Rating
-
-| Data Attribute       | Value                        |
-| :------------------- | :--------------------------- |
-| `[data-state]`       | `"active"` on filled steps   |
-| `[data-disabled]`    | Present when disabled        |
-| `[data-orientation]` | `"horizontal" \| "vertical"` |
-
 ## Examples
 
 ### Half values
@@ -146,3 +136,13 @@ Follows the [WAI-ARIA Radio Group pattern](https://www.w3.org/WAI/ARIA/apg/patte
 | `ArrowDown`, `ArrowUp`    | With `orientation="vertical"`, these replace the left and right arrows. |
 | `Space`                   | Selects the focused step.                                               |
 | `Home`, `End`             | Moves focus to the first or last step.                                  |
+
+## Notes
+
+### Rating
+
+| Data Attribute       | Value                        |
+| :------------------- | :--------------------------- |
+| `[data-state]`       | `"active"` on filled steps   |
+| `[data-disabled]`    | Present when disabled        |
+| `[data-orientation]` | `"horizontal" \| "vertical"` |

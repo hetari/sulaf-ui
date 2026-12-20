@@ -67,6 +67,52 @@ import {
 ::api-reference{item="reka/kanban"}
 ::
 
+## Examples
+
+### Card handle
+
+Add `KanbanItemHandle` when a card holds links, buttons, or text to select. Each handle here has its own `aria-label`.
+
+::component-preview
+---
+
+name: kanban/handle
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+With `disableAnimation`, cards and columns move to their new places at once.
+
+::component-preview
+---
+
+name: kanban/no-animation
+align: center
+customize: true
+replay: true
+---
+
+::
+
+## Accessibility
+
+### Keyboard Interactions
+
+The WAI-ARIA Authoring Practices have no drag and drop [pattern](https://www.w3.org/WAI/ARIA/apg/patterns/). `Kanban` uses the dnd-kit keyboard sensor, and it tells screen readers where a card or column lands.
+
+| Key                        | Description                                                           |
+| :------------------------- | :-------------------------------------------------------------------- |
+| `Space` / `Enter`          | Picks up the focused card or column. Press again to drop it.          |
+| `Tab`                      | Drops what you picked up.                                             |
+| `ArrowUp` / `ArrowDown`    | Moves a card up or down. Moves a column when the columns are stacked. |
+| `ArrowLeft` / `ArrowRight` | Moves a card or column to the column beside it.                       |
+| `Escape`                   | Cancels the move and returns it to its place.                         |
+
 ## Notes
 
 ### Kanban
@@ -125,49 +171,3 @@ A button that drags the card. Its label is `Drag to move the card`. Pass an `ari
 ### KanbanOverlay
 
 Shows a copy of the card or column while you drag it. Put it inside `Kanban`, once. Without it, the card or column itself moves. The default slot gives the `value` and the `type` of what is dragged. Render plain elements in it, not `KanbanItem` or `KanbanColumn`.
-
-## Accessibility
-
-### Keyboard Interactions
-
-The WAI-ARIA Authoring Practices have no drag and drop [pattern](https://www.w3.org/WAI/ARIA/apg/patterns/). `Kanban` uses the dnd-kit keyboard sensor, and it tells screen readers where a card or column lands.
-
-| Key                        | Description                                                           |
-| :------------------------- | :-------------------------------------------------------------------- |
-| `Space` / `Enter`          | Picks up the focused card or column. Press again to drop it.          |
-| `Tab`                      | Drops what you picked up.                                             |
-| `ArrowUp` / `ArrowDown`    | Moves a card up or down. Moves a column when the columns are stacked. |
-| `ArrowLeft` / `ArrowRight` | Moves a card or column to the column beside it.                       |
-| `Escape`                   | Cancels the move and returns it to its place.                         |
-
-## Examples
-
-### Card handle
-
-Add `KanbanItemHandle` when a card holds links, buttons, or text to select. Each handle here has its own `aria-label`.
-
-::component-preview
----
-
-name: kanban/handle
-align: center
-customize: true
-replay: true
----
-
-::
-
-### No animation
-
-With `disableAnimation`, cards and columns move to their new places at once.
-
-::component-preview
----
-
-name: kanban/no-animation
-align: center
-customize: true
-replay: true
----
-
-::

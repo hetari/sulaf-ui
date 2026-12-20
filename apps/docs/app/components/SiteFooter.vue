@@ -13,7 +13,7 @@ import { siteConfig } from "~/lib/siteConfig";
               href="https://shadcn-vue.com"
               target="_blank"
               rel="noopener noreferrer"
-              class="underline underline-offset-4"
+              class="text-brand-text underline underline-offset-4"
               >shadcn-vue</a
             >
             . The source code is available on
@@ -21,7 +21,7 @@ import { siteConfig } from "~/lib/siteConfig";
               :href="siteConfig.links.github"
               target="_blank"
               rel="noopener noreferrer"
-              class="underline underline-offset-4"
+              class="text-brand-text underline underline-offset-4"
               >GitHub</a
             >.
           </p>
@@ -31,7 +31,7 @@ import { siteConfig } from "~/lib/siteConfig";
               href="https://github.com/hetari/shadcn-docs-template"
               target="_blank"
               rel="noopener noreferrer"
-              class="underline underline-offset-4"
+              class="text-brand-text underline underline-offset-4"
               >shadcn-docs-template</a
             >
           </p>

@@ -41,16 +41,6 @@ import { CreditCard } from "@/components/credit-card";
 </template>
 ```
 
-## Validation
-
-`cardNumberSchema` is [zod](https://zod.dev)'s `z.creditCard()`. It accepts 12 to 19 digits that pass the Luhn check, with or without spaces and dashes. It does not show that the card exists, so let your payment provider check that. It needs zod 4.6 or later.
-
-```ts
-import { cardNumberSchema } from "@/components/credit-card";
-
-cardNumberSchema.safeParse("4242 4242 4242 4242").success; // true
-```
-
 ## API Reference
 
 ::api-reference{item="reka/credit-card"}
@@ -130,3 +120,13 @@ With `flippable`, the card has a toggle button that follows the [button pattern]
 | `Tab`             | Moves focus to the card. |
 
 Screen readers read only the side that shows.
+
+## Validation
+
+`cardNumberSchema` is [zod](https://zod.dev)'s `z.creditCard()`. It accepts 12 to 19 digits that pass the Luhn check, with or without spaces and dashes. It does not show that the card exists, so let your payment provider check that. It needs zod 4.6 or later.
+
+```ts
+import { cardNumberSchema } from "@/components/credit-card";
+
+cardNumberSchema.safeParse("4242 4242 4242 4242").success; // true
+```

@@ -62,59 +62,6 @@ import {
 ::api-reference{item="reka/sortable"}
 ::
 
-## Notes
-
-### Sortable
-
-The root. It holds the list and has no element of its own. Bind the items with `v-model`.
-
-It emits the dnd-kit events `beforeDragStart`, `dragStart`, `dragMove`, `dragOver`, `dragEnd` and `collision`. The `v-model` updates on `dragEnd`. The default slot gives `items`.
-
-### SortableContent
-
-Wraps the items. Past its edges, the dragged item is rubber-banded.
-
-| Data Attribute       | Value                                   |
-| :------------------- | :-------------------------------------- |
-| `[data-orientation]` | `"vertical" \| "horizontal" \| "mixed"` |
-
-### SortableItem
-
-One item. Give it a `value` that matches the id of the item, and use the same id as `key`.
-
-Without a `SortableItemHandle`, people drag the whole item. The default slot gives `isDragging`.
-
-| Data Attribute    | Value                             |
-| :---------------- | :-------------------------------- |
-| `[data-dragging]` | Present when the item is dragged. |
-| `[data-disabled]` | Present when `disabled`.          |
-
-### SortableItemHandle
-
-A button that starts the drag. Put it inside `SortableItem`. It has the label `Drag to reorder`. Pass `aria-label` to change it.
-
-| Data Attribute    | Value                                |
-| :---------------- | :----------------------------------- |
-| `[data-dragging]` | Present when its item is dragged.    |
-| `[data-disabled]` | Present when the handle is disabled. |
-
-### SortableOverlay
-
-Shows a copy of the item under the pointer while people drag. Put it inside `Sortable`, once. We recommend it for every list. The default slot gives the `value` of the dragged item. Without it, the item itself moves.
-
-## Accessibility
-
-### Keyboard Interactions
-
-The WAI-ARIA Authoring Practices have no drag and drop pattern. `Sortable` uses the dnd-kit keyboard sensor, and it tells screen readers how to move an item and where it lands. With a `SortableItemHandle`, focus goes to the handle. Without one, focus goes to the item.
-
-| Key                        | Description                                         |
-| :------------------------- | :-------------------------------------------------- |
-| `Space` / `Enter`          | Picks up the focused item. Press again to drop it.  |
-| `ArrowUp` / `ArrowDown`    | Moves the picked up item in a vertical list.        |
-| `ArrowLeft` / `ArrowRight` | Moves the picked up item in a horizontal list.      |
-| `Escape`                   | Cancels the move and returns the item to its place. |
-
 ## Examples
 
 ### Overlay
@@ -161,3 +108,56 @@ replay: true
 ---
 
 ::
+
+## Accessibility
+
+### Keyboard Interactions
+
+The WAI-ARIA Authoring Practices have no drag and drop pattern. `Sortable` uses the dnd-kit keyboard sensor, and it tells screen readers how to move an item and where it lands. With a `SortableItemHandle`, focus goes to the handle. Without one, focus goes to the item.
+
+| Key                        | Description                                         |
+| :------------------------- | :-------------------------------------------------- |
+| `Space` / `Enter`          | Picks up the focused item. Press again to drop it.  |
+| `ArrowUp` / `ArrowDown`    | Moves the picked up item in a vertical list.        |
+| `ArrowLeft` / `ArrowRight` | Moves the picked up item in a horizontal list.      |
+| `Escape`                   | Cancels the move and returns the item to its place. |
+
+## Notes
+
+### Sortable
+
+The root. It holds the list and has no element of its own. Bind the items with `v-model`.
+
+It emits the dnd-kit events `beforeDragStart`, `dragStart`, `dragMove`, `dragOver`, `dragEnd` and `collision`. The `v-model` updates on `dragEnd`. The default slot gives `items`.
+
+### SortableContent
+
+Wraps the items. Past its edges, the dragged item is rubber-banded.
+
+| Data Attribute       | Value                                   |
+| :------------------- | :-------------------------------------- |
+| `[data-orientation]` | `"vertical" \| "horizontal" \| "mixed"` |
+
+### SortableItem
+
+One item. Give it a `value` that matches the id of the item, and use the same id as `key`.
+
+Without a `SortableItemHandle`, people drag the whole item. The default slot gives `isDragging`.
+
+| Data Attribute    | Value                             |
+| :---------------- | :-------------------------------- |
+| `[data-dragging]` | Present when the item is dragged. |
+| `[data-disabled]` | Present when `disabled`.          |
+
+### SortableItemHandle
+
+A button that starts the drag. Put it inside `SortableItem`. It has the label `Drag to reorder`. Pass `aria-label` to change it.
+
+| Data Attribute    | Value                                |
+| :---------------- | :----------------------------------- |
+| `[data-dragging]` | Present when its item is dragged.    |
+| `[data-disabled]` | Present when the handle is disabled. |
+
+### SortableOverlay
+
+Shows a copy of the item under the pointer while people drag. Put it inside `Sortable`, once. We recommend it for every list. The default slot gives the `value` of the dragged item. Without it, the item itself moves.

@@ -128,94 +128,6 @@ import {
 ::api-reference{item="reka/file-library"}
 ::
 
-## Notes
-
-### FileUpload
-
-The component also exposes `open()`, `add(files)`, `remove(file)`, `clear()`, and `retry(file)` through a template ref.
-
-| Data Attribute    | Value                 |
-| :---------------- | :-------------------- |
-| `[data-disabled]` | Present when disabled |
-
-### FileUploadDropzone
-
-The area that takes dropped and pasted files. A click opens the file dialog. It takes `as`, `asChild`, and `class`, and its slot gives `isDragging`.
-
-An icon that is a direct child sits on a small tile. Put a `FileUploadTrigger` with `variant="link"` in your text for a "browse" link.
-
-| Data Attribute    | Value                     |
-| :---------------- | :------------------------ |
-| `[data-dragging]` | Present under a drag      |
-| `[data-invalid]`  | Present after a rejection |
-| `[data-disabled]` | Present when disabled     |
-
-### FileUploadTrigger
-
-A [Button](https://www.shadcn-vue.com/docs/components/button) that opens the file dialog. It takes `variant` (default `"outline"`), `size`, `disabled`, `as`, `asChild`, and `class`.
-
-### FileUploadPanel
-
-A box around `FileUploadList`. It shows the file count and a "Clear all" button, and its height follows the list. With a panel, the dropzone and the list sit on one surface. It takes `as`, `asChild`, and `class`.
-
-### FileUploadList
-
-The animated list of files. It takes `class`, and its slot gives `items`, an array of `{ file, key }`.
-
-### FileUploadItem
-
-One row. Its slot gives `file` and `state`.
-
-| Data Attribute  | Value                                           |
-| :-------------- | :---------------------------------------------- |
-| `[data-status]` | `"idle" \| "uploading" \| "success" \| "error"` |
-
-### FileUploadItemPreview
-
-An image preview, or an icon for other files. It takes `as`, `asChild`, and `class`. Its slot gives `file` and `url`. Only images have a `url`.
-
-### FileUploadFileIcon
-
-The icon for the type of a file. Pass it the `file`. The preview and the saved files use it.
-
-### FileUploadItemMetadata
-
-The name and size of the file. It shows the percent and the sent size during an upload, then "Uploaded". A failed upload shows its error.
-
-It takes `as`, `asChild`, and `class`. Put the progress bar in the `progress` slot. The `default` slot gives `file` and `state` and replaces the text. The `progress` slot still renders after it.
-
-### FileUploadItemProgress
-
-Built on top of [Progress](https://www.shadcn-vue.com/docs/components/progress). It renders only while the file uploads. It takes `class` and the Progress props, except `modelValue` and `max`.
-
-### FileUploadItemDelete, FileUploadItemRetry, FileUploadClear
-
-[Buttons](https://www.shadcn-vue.com/docs/components/button) that remove a file, upload a failed file again, or empty the list. Each takes `variant` (default `"ghost"`), `size`, `disabled`, `as`, `asChild`, and `class`. The retry button shows only after a failure. The clear button shows only when the list has files.
-
-### FileLibrary
-
-An add-on that shows the saved files as chips. Drag a chip to the dropzone, or click it. The file is not uploaded again.
-
-| Data Attribute    | Value                           |
-| :---------------- | :------------------------------ |
-| `[data-dragging]` | Present on a chip that you drag |
-
-A file is saved after `upload` succeeds, with its result. Without `upload`, it is saved at once. When you add it again, `success` gives the same result, so return plain data such as an id or a URL.
-
-The library cannot tell if your server deleted a file. Keep `duration` shorter than the time your server keeps files.
-
-The `disableAnimation` prop of `FileUpload` also applies to the library.
-
-`useFileLibrary(key, duration)` gives `files`, `save`, `forget`, and `refresh`, for your own design.
-
-### FileLibraryBadge
-
-A mark in a row that came from saved files. It shows a check badge. Use its slot for your own logo.
-
-### CSS Variables
-
-The install adds `--success` for light and dark themes. It colors the "Uploaded" text.
-
 ## Examples
 
 ### Upload progress
@@ -330,3 +242,91 @@ Drag and drop needs a mouse. A click or a key press adds a saved file in the sam
 | `Enter`, `Space` | Adds or deletes the focused file.    |
 
 A file that is already in the list cannot be added again.
+
+## Notes
+
+### FileUpload
+
+The component also exposes `open()`, `add(files)`, `remove(file)`, `clear()`, and `retry(file)` through a template ref.
+
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
+### FileUploadDropzone
+
+The area that takes dropped and pasted files. A click opens the file dialog. It takes `as`, `asChild`, and `class`, and its slot gives `isDragging`.
+
+An icon that is a direct child sits on a small tile. Put a `FileUploadTrigger` with `variant="link"` in your text for a "browse" link.
+
+| Data Attribute    | Value                     |
+| :---------------- | :------------------------ |
+| `[data-dragging]` | Present under a drag      |
+| `[data-invalid]`  | Present after a rejection |
+| `[data-disabled]` | Present when disabled     |
+
+### FileUploadTrigger
+
+A [Button](https://www.shadcn-vue.com/docs/components/button) that opens the file dialog. It takes `variant` (default `"outline"`), `size`, `disabled`, `as`, `asChild`, and `class`.
+
+### FileUploadPanel
+
+A box around `FileUploadList`. It shows the file count and a "Clear all" button, and its height follows the list. With a panel, the dropzone and the list sit on one surface. It takes `as`, `asChild`, and `class`.
+
+### FileUploadList
+
+The animated list of files. It takes `class`, and its slot gives `items`, an array of `{ file, key }`.
+
+### FileUploadItem
+
+One row. Its slot gives `file` and `state`.
+
+| Data Attribute  | Value                                           |
+| :-------------- | :---------------------------------------------- |
+| `[data-status]` | `"idle" \| "uploading" \| "success" \| "error"` |
+
+### FileUploadItemPreview
+
+An image preview, or an icon for other files. It takes `as`, `asChild`, and `class`. Its slot gives `file` and `url`. Only images have a `url`.
+
+### FileUploadFileIcon
+
+The icon for the type of a file. Pass it the `file`. The preview and the saved files use it.
+
+### FileUploadItemMetadata
+
+The name and size of the file. It shows the percent and the sent size during an upload, then "Uploaded". A failed upload shows its error.
+
+It takes `as`, `asChild`, and `class`. Put the progress bar in the `progress` slot. The `default` slot gives `file` and `state` and replaces the text. The `progress` slot still renders after it.
+
+### FileUploadItemProgress
+
+Built on top of [Progress](https://www.shadcn-vue.com/docs/components/progress). It renders only while the file uploads. It takes `class` and the Progress props, except `modelValue` and `max`.
+
+### FileUploadItemDelete, FileUploadItemRetry, FileUploadClear
+
+[Buttons](https://www.shadcn-vue.com/docs/components/button) that remove a file, upload a failed file again, or empty the list. Each takes `variant` (default `"ghost"`), `size`, `disabled`, `as`, `asChild`, and `class`. The retry button shows only after a failure. The clear button shows only when the list has files.
+
+### FileLibrary
+
+An add-on that shows the saved files as chips. Drag a chip to the dropzone, or click it. The file is not uploaded again.
+
+| Data Attribute    | Value                           |
+| :---------------- | :------------------------------ |
+| `[data-dragging]` | Present on a chip that you drag |
+
+A file is saved after `upload` succeeds, with its result. Without `upload`, it is saved at once. When you add it again, `success` gives the same result, so return plain data such as an id or a URL.
+
+The library cannot tell if your server deleted a file. Keep `duration` shorter than the time your server keeps files.
+
+The `disableAnimation` prop of `FileUpload` also applies to the library.
+
+`useFileLibrary(key, duration)` gives `files`, `save`, `forget`, and `refresh`, for your own design.
+
+### FileLibraryBadge
+
+A mark in a row that came from saved files. It shows a check badge. Use its slot for your own logo.
+
+### CSS Variables
+
+The install adds `--success` for light and dark themes. It colors the "Uploaded" text.

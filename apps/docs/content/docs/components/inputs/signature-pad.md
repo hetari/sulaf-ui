@@ -51,6 +51,11 @@ import {
 </template>
 ```
 
+## API Reference
+
+::api-reference{item="reka/signature-pad"}
+::
+
 ## Examples
 
 ### Image
@@ -93,11 +98,6 @@ align: center
 customize: true
 ---
 
-::
-
-## API Reference
-
-::api-reference{item="reka/signature-pad"}
 ::
 
 ## Accessibility

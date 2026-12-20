@@ -81,40 +81,6 @@ import {
 ::api-reference{item="reka/autocomplete"}
 ::
 
-## Notes
-
-Each part takes a `class`. Each part with a Reka UI part also takes all its props and events.
-
-### Autocomplete
-
-It takes all [Combobox root props and events](https://reka-ui.com/docs/components/combobox#root).
-
-### AutocompleteInput
-
-Set `displayValue` when the value is an object, or when it is not the text of the item. Without it, an object leaves the input empty.
-
-### AutocompleteItem
-
-It emits `select`. Call `event.preventDefault()` to stop the selection.
-
-### Other parts
-
-| Part                  | Reka UI part                                                      | Notes                                                                           |
-| :-------------------- | :---------------------------------------------------------------- | :------------------------------------------------------------------------------ |
-| `AutocompleteControl` | [Anchor](https://reka-ui.com/docs/components/combobox#anchor)     | Input group around the input and buttons. `class` goes to the group.            |
-| `AutocompleteClear`   | [Cancel](https://reka-ui.com/docs/components/combobox#cancel)     | Clears the input text. It is not in the tab order. The slot replaces the icon.  |
-| `AutocompleteTrigger` | [Trigger](https://reka-ui.com/docs/components/combobox#trigger)   | Opens and closes the list. The slot replaces the icon.                          |
-| `AutocompleteContent` | [Content](https://reka-ui.com/docs/components/combobox#content)   | As wide as the control. `position="popper"`, `align="start"`, `sideOffset="8"`. |
-| `AutocompleteList`    | [Viewport](https://reka-ui.com/docs/components/combobox#viewport) | Scrolls the items.                                                              |
-| `AutocompleteEmpty`   | [Empty](https://reka-ui.com/docs/components/combobox#empty)       | Shows when no item matches.                                                     |
-| `AutocompleteLoading` | None                                                              | Status message. Show it with `v-if`. The slot replaces the text.                |
-| `AutocompleteGroup`   | [Group](https://reka-ui.com/docs/components/combobox#group)       | Hides when none of its items match.                                             |
-| `AutocompleteLabel`   | [Label](https://reka-ui.com/docs/components/combobox#label)       | Title of a group.                                                               |
-
-`AutocompleteContent` does not take `sticky`.
-
-The buttons have the names `Clear` and `Toggle autocomplete options`. Set `aria-label` to change a name, for example to translate it.
-
 ## Examples
 
 ### Multiple selection
@@ -178,3 +144,37 @@ Pass the direction to Reka with `ConfigProvider`, so the list lines up with the 
   <Autocomplete />
 </ConfigProvider>
 ```
+
+## Notes
+
+Each part takes a `class`. Each part with a Reka UI part also takes all its props and events.
+
+### Autocomplete
+
+It takes all [Combobox root props and events](https://reka-ui.com/docs/components/combobox#root).
+
+### AutocompleteInput
+
+Set `displayValue` when the value is an object, or when it is not the text of the item. Without it, an object leaves the input empty.
+
+### AutocompleteItem
+
+It emits `select`. Call `event.preventDefault()` to stop the selection.
+
+### Other parts
+
+| Part                  | Reka UI part                                                      | Notes                                                                           |
+| :-------------------- | :---------------------------------------------------------------- | :------------------------------------------------------------------------------ |
+| `AutocompleteControl` | [Anchor](https://reka-ui.com/docs/components/combobox#anchor)     | Input group around the input and buttons. `class` goes to the group.            |
+| `AutocompleteClear`   | [Cancel](https://reka-ui.com/docs/components/combobox#cancel)     | Clears the input text. It is not in the tab order. The slot replaces the icon.  |
+| `AutocompleteTrigger` | [Trigger](https://reka-ui.com/docs/components/combobox#trigger)   | Opens and closes the list. The slot replaces the icon.                          |
+| `AutocompleteContent` | [Content](https://reka-ui.com/docs/components/combobox#content)   | As wide as the control. `position="popper"`, `align="start"`, `sideOffset="8"`. |
+| `AutocompleteList`    | [Viewport](https://reka-ui.com/docs/components/combobox#viewport) | Scrolls the items.                                                              |
+| `AutocompleteEmpty`   | [Empty](https://reka-ui.com/docs/components/combobox#empty)       | Shows when no item matches.                                                     |
+| `AutocompleteLoading` | None                                                              | Status message. Show it with `v-if`. The slot replaces the text.                |
+| `AutocompleteGroup`   | [Group](https://reka-ui.com/docs/components/combobox#group)       | Hides when none of its items match.                                             |
+| `AutocompleteLabel`   | [Label](https://reka-ui.com/docs/components/combobox#label)       | Title of a group.                                                               |
+
+`AutocompleteContent` does not take `sticky`.
+
+The buttons have the names `Clear` and `Toggle autocomplete options`. Set `aria-label` to change a name, for example to translate it.

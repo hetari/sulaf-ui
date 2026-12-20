@@ -51,20 +51,6 @@ import { Marquee } from "@/components/marquee";
 ::api-reference{item="reka/marquee"}
 ::
 
-## Notes
-
-### Marquee
-
-| Data Attribute             | Value                           |
-| :------------------------- | :------------------------------ |
-| `[data-orientation]`       | `"horizontal" \| "vertical"`    |
-| `[data-reverse]`           | Present when reversed           |
-| `[data-paused]`            | Present when `paused`           |
-| `[data-slowing]`           | Present while slowing to a stop |
-| `[data-pause-on-hover]`    | Present when `pauseOnHover`     |
-| `[data-fade]`              | Present when the ends fade      |
-| `[data-disable-animation]` | Present when animation is off   |
-
 ## Examples
 
 ### Vertical
@@ -111,3 +97,17 @@ replay: true
 ---
 
 ::
+
+## Notes
+
+### Marquee
+
+| Data Attribute             | Value                           |
+| :------------------------- | :------------------------------ |
+| `[data-orientation]`       | `"horizontal" \| "vertical"`    |
+| `[data-reverse]`           | Present when reversed           |
+| `[data-paused]`            | Present when `paused`           |
+| `[data-slowing]`           | Present while slowing to a stop |
+| `[data-pause-on-hover]`    | Present when `pauseOnHover`     |
+| `[data-fade]`              | Present when the ends fade      |
+| `[data-disable-animation]` | Present when animation is off   |

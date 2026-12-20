@@ -101,7 +101,7 @@ const viewport = [
           </NavigationMenuTrigger>
 
           <NavigationMenuContent
-            class="absolute w-auto p-3 pr-3 ease-[ease] data-motion:duration-250 motion-reduce:animate-none!"
+            class="absolute w-auto p-3 pr-3 ease-[ease] data-motion:duration-200 motion-reduce:animate-none!"
           >
             <ul
               class="grid gap-1"
@@ -132,7 +132,7 @@ const viewport = [
 
       <!-- The arrow that slides under the open button. It also covers the gap to the panel. -->
       <NavigationMenuIndicator
-        class="absolute top-(--docs-links-row,100%) left-0 z-60 h-2.5 w-(--reka-navigation-menu-indicator-size) translate-x-(--reka-navigation-menu-indicator-position) transition-[width,translate,top] duration-250 motion-reduce:animate-none! motion-reduce:transition-none [&>div]:top-[50%] [&>div]:size-3 [&>div]:border [&>div]:bg-popover [&>div]:shadow-none"
+        class="absolute top-(--docs-links-row,100%) left-0 z-60 h-2.5 w-(--reka-navigation-menu-indicator-size) translate-x-(--reka-navigation-menu-indicator-position) transition-[width,translate,top] duration-200 motion-reduce:animate-none! motion-reduce:transition-none [&>div]:top-[50%] [&>div]:size-3 [&>div]:border [&>div]:bg-popover [&>div]:shadow-none"
       />
     </NavigationMenuList>
   </NavigationMenu>

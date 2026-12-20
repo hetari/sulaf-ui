@@ -50,6 +50,11 @@ import { Timer, TimerButton, TimerDisplay, TimerUnit } from "@/components/timer"
 </template>
 ```
 
+## API Reference
+
+::api-reference{item="reka/timer"}
+::
+
 ## Examples
 
 ### Stopwatch
@@ -91,11 +96,6 @@ align: center
 customize: true
 ---
 
-::
-
-## API Reference
-
-::api-reference{item="reka/timer"}
 ::
 
 ## Accessibility

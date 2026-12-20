@@ -8,7 +8,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <blockquote :class="cn('mt-6 border-l-2 pl-6 italic', props.class)">
+  <blockquote :class="cn('mt-6 rounded-xl bg-muted/60 px-4 py-3', props.class)">
     <slot />
   </blockquote>
 </template>

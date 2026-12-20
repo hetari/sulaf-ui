@@ -46,16 +46,6 @@ import { LinkBox, LinkOverlay } from "@/components/link-overlay";
 ::api-reference{item="reka/link-overlay"}
 ::
 
-## Router links
-
-Set `as-child` on `LinkOverlay`, and put `RouterLink` or `NuxtLink` inside.
-
-```vue
-<LinkOverlay as-child>
-  <NuxtLink to="/post">Title</NuxtLink>
-</LinkOverlay>
-```
-
 ## Accessibility
 
 ### Keyboard Interactions
@@ -66,3 +56,13 @@ Follows the [WAI-ARIA Link pattern](https://www.w3.org/WAI/ARIA/apg/patterns/lin
 | :------ | :----------------------------------------------- |
 | `Tab`   | Moves focus to the link, then to other controls. |
 | `Enter` | Opens the link that has focus.                   |
+
+## Router links
+
+Set `as-child` on `LinkOverlay`, and put `RouterLink` or `NuxtLink` inside.
+
+```vue
+<LinkOverlay as-child>
+  <NuxtLink to="/post">Title</NuxtLink>
+</LinkOverlay>
+```

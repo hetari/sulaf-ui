@@ -14,23 +14,16 @@ const BADGES = [
   {
     key: "soon",
     label: "Soon",
-    dot: "bg-sky-500",
-    color: "border-sky-500/35 bg-sky-500/12 text-sky-900 dark:bg-sky-500/18 dark:text-sky-200",
+    dot: "border border-muted-foreground bg-transparent",
+    color: "text-muted-foreground",
   },
   {
     key: "beta",
     label: "Beta",
-    dot: "bg-orange-500",
-    color:
-      "border-orange-500/35 bg-orange-500/12 text-orange-900 dark:bg-orange-500/18 dark:text-orange-200",
+    dot: "border-0 bg-muted-foreground",
+    color: "text-muted-foreground",
   },
-  {
-    key: "new",
-    label: "New",
-    dot: "bg-emerald-500",
-    color:
-      "border-emerald-500/35 bg-emerald-500/12 text-emerald-900 dark:bg-emerald-500/18 dark:text-emerald-200",
-  },
+  { key: "new", label: "New", dot: "border-0 bg-foreground", color: "text-foreground" },
 ] as const;
 
 const badge = computed(() => BADGES.find(({ key }) => props.item[key]));
@@ -43,7 +36,7 @@ const badge = computed(() => BADGES.find(({ key }) => props.item[key]));
       <Badge
         variant="outline"
         tabindex="0"
-        :class="cn('size-2.5 shrink-0 rounded-full border-none p-0', badge.dot, props.class)"
+        :class="cn('size-2.5 shrink-0 rounded-full p-0', badge.dot, props.class)"
       >
         <span class="sr-only">{{ badge.label }}</span>
       </Badge>
@@ -53,7 +46,13 @@ const badge = computed(() => BADGES.find(({ key }) => props.item[key]));
   <Badge
     v-else-if="badge"
     variant="outline"
-    :class="cn('h-4 px-1.5 text-[0.65rem] leading-none', badge.color, props.class)"
+    :class="
+      cn(
+        'h-5 rounded-[10px] border-transparent bg-muted px-2 text-xs leading-none',
+        badge.color,
+        props.class,
+      )
+    "
   >
     {{ badge.label }}
   </Badge>

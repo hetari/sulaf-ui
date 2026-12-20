@@ -5,10 +5,7 @@ defineProps<{ value: string }>();
 </script>
 
 <template>
-  <CommandStackItem
-    :value="value"
-    class="h-9 border border-transparent px-3 font-medium data-[highlighted]:border-input data-[highlighted]:bg-input/50"
-  >
+  <CommandStackItem :value="value" class="h-9 px-3 font-medium data-[highlighted]:bg-accent">
     <slot />
   </CommandStackItem>
 </template>

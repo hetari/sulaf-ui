@@ -11,7 +11,7 @@ const props = defineProps<{
   <h1
     :class="
       cn(
-        'max-w-2xl text-4xl font-semibold tracking-tight text-balance text-primary lg:leading-[1.1] lg:font-semibold xl:text-5xl xl:tracking-tighter',
+        'max-w-2xl text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.02] font-medium tracking-[-0.03em] text-balance text-foreground',
         props.class ?? '',
       )
     "

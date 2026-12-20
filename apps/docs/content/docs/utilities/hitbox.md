@@ -28,6 +28,39 @@ It is plain CSS: Tailwind `@utility` rules that the CLI adds to your stylesheet.
 ::install-tabs{item="hitbox"}
 ::
 
+## Layout
+
+Put `hitbox` on the element that handles the click. The element gets `position: relative`. If it has `overflow: hidden`, the extra area is cut off.
+
+```vue
+<template>
+  <Button size="icon-sm" class="hitbox hitbox-lg rounded-full" aria-label="Close">
+    <X />
+  </Button>
+</template>
+```
+
+Add `hitbox-debug` while you build to see the extra area, then remove it.
+
+## API Reference
+
+| Class                    | Effect                                                 |
+| :----------------------- | :----------------------------------------------------- |
+| `hitbox`                 | Grows every side by 12px. Needed by every other class. |
+| `hitbox-sm`              | Grows by 8px.                                          |
+| `hitbox-lg`              | Grows by 16px.                                         |
+| `hitbox-size-[<length>]` | Grows by any length, such as `hitbox-size-[18px]`.     |
+| `hitbox-x`               | Grows only the start and end sides.                    |
+| `hitbox-y`               | Grows only the top and bottom.                         |
+| `hitbox-t`, `hitbox-b`   | Grows only the top, or only the bottom.                |
+| `hitbox-s`, `hitbox-e`   | Grows only the start, or only the end side.            |
+| `hitbox-debug`           | Shows the extra area with a dashed outline.            |
+| `after:rounded-*`        | Changes the radius of the extra area.                  |
+
+| CSS variable    | Default | Description                                      |
+| :-------------- | :------ | :----------------------------------------------- |
+| `--hitbox-size` | `12px`  | How far the area grows. Set by the size classes. |
+
 ## Examples
 
 ### Button
@@ -79,36 +112,3 @@ align: center
 ---
 
 ::
-
-## Layout
-
-Put `hitbox` on the element that handles the click. The element gets `position: relative`. If it has `overflow: hidden`, the extra area is cut off.
-
-```vue
-<template>
-  <Button size="icon-sm" class="hitbox hitbox-lg rounded-full" aria-label="Close">
-    <X />
-  </Button>
-</template>
-```
-
-Add `hitbox-debug` while you build to see the extra area, then remove it.
-
-## API Reference
-
-| Class                    | Effect                                                 |
-| :----------------------- | :----------------------------------------------------- |
-| `hitbox`                 | Grows every side by 12px. Needed by every other class. |
-| `hitbox-sm`              | Grows by 8px.                                          |
-| `hitbox-lg`              | Grows by 16px.                                         |
-| `hitbox-size-[<length>]` | Grows by any length, such as `hitbox-size-[18px]`.     |
-| `hitbox-x`               | Grows only the start and end sides.                    |
-| `hitbox-y`               | Grows only the top and bottom.                         |
-| `hitbox-t`, `hitbox-b`   | Grows only the top, or only the bottom.                |
-| `hitbox-s`, `hitbox-e`   | Grows only the start, or only the end side.            |
-| `hitbox-debug`           | Shows the extra area with a dashed outline.            |
-| `after:rounded-*`        | Changes the radius of the extra area.                  |
-
-| CSS variable    | Default | Description                                      |
-| :-------------- | :------ | :----------------------------------------------- |
-| `--hitbox-size` | `12px`  | How far the area grows. Set by the size classes. |

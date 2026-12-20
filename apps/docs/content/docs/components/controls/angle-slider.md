@@ -59,44 +59,6 @@ import {
 ::api-reference{item="reka/angle-slider"}
 ::
 
-## Notes
-
-### AngleSlider
-
-The default slot gives `modelValue`.
-
-| Data Attribute    | Value                 |
-| :---------------- | :-------------------- |
-| `[data-disabled]` | Present when disabled |
-
-### AngleSliderTrack
-
-The ring. Put `AngleSliderRange` inside it. `class` styles the rail.
-
-| Data Attribute    | Value                 |
-| :---------------- | :-------------------- |
-| `[data-disabled]` | Present when disabled |
-
-### AngleSliderRange
-
-The filled arc. With one thumb it starts at `min`. With more, it goes from the first value to the last.
-
-| Data Attribute    | Value                 |
-| :---------------- | :-------------------- |
-| `[data-disabled]` | Present when disabled |
-
-### AngleSliderThumb
-
-Pass `aria-label` to name the value, such as `Rotation`.
-
-| Data Attribute    | Value                 |
-| :---------------- | :-------------------- |
-| `[data-disabled]` | Present when disabled |
-
-### AngleSliderValue
-
-The default slot gives `modelValue`, so you can format the text.
-
 ## Examples
 
 ### Controlled
@@ -209,3 +171,41 @@ Each thumb is a `slider` and a separate tab stop. It follows the [WAI-ARIA slide
 | Tab / Shift + Tab   | Moves between the thumbs.                                          |
 
 Up and Page Up always raise the value. With `dir="rtl"` or `inverted`, the left and right arrow keys swap.
+
+## Notes
+
+### AngleSlider
+
+The default slot gives `modelValue`.
+
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
+### AngleSliderTrack
+
+The ring. Put `AngleSliderRange` inside it. `class` styles the rail.
+
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
+### AngleSliderRange
+
+The filled arc. With one thumb it starts at `min`. With more, it goes from the first value to the last.
+
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
+### AngleSliderThumb
+
+Pass `aria-label` to name the value, such as `Rotation`.
+
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-disabled]` | Present when disabled |
+
+### AngleSliderValue
+
+The default slot gives `modelValue`, so you can format the text.

@@ -3,7 +3,7 @@ import { siteConfig } from "~/lib/siteConfig";
 </script>
 
 <template>
-  <Button as-child class="h-8 shadow-none" size="sm" variant="ghost">
+  <Button as-child class="h-8 rounded-[14px] shadow-none" size="sm" variant="ghost">
     <NuxtLink
       :to="siteConfig.links.x"
       rel="noreferrer"

@@ -25,7 +25,10 @@ const lists = computed(() =>
 
 <template>
   <section v-for="list in lists" :key="list.path" class="mt-8 first:mt-6">
-    <h2 v-if="list.title" class="mb-4 flex items-center gap-2 text-lg font-semibold">
+    <h2
+      v-if="list.title"
+      class="mb-4 flex items-center gap-2 text-lg font-medium tracking-[-0.01em]"
+    >
       {{ list.title }}
       <NavBadge v-if="list.soon" :item="list" />
       <span v-else class="text-sm font-normal text-muted-foreground tabular-nums">
@@ -36,7 +39,7 @@ const lists = computed(() =>
       Coming soon.
       <NuxtLink
         :to="list.overview?.path ?? list.path"
-        class="underline underline-offset-4 hover:text-foreground"
+        class="text-brand-text underline underline-offset-4"
       >
         See what is planned.
       </NuxtLink>
@@ -49,7 +52,7 @@ const lists = computed(() =>
         v-for="entry in list.entries"
         :key="entry.path"
         :to="entry.path"
-        class="inline-flex items-center gap-2 text-lg font-medium underline-offset-4 hover:underline md:text-base"
+        class="inline-flex items-center gap-2 text-lg font-medium underline-offset-4 transition-colors hover:text-brand-text hover:underline md:text-base"
       >
         {{ entry.title }}
         <span v-if="entry.variants?.length" class="text-sm text-muted-foreground tabular-nums">

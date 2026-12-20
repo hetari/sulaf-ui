@@ -66,65 +66,6 @@ import {
 ::api-reference{item="reka/phone-input"}
 ::
 
-## Notes
-
-### PhoneInput
-
-Built on top of [Input Group](https://www.shadcn-vue.com/docs/components/input-group).
-
-`v-model` holds the text in the field, such as `(415) 555-2671`. To get the E.164 number, call `parsePhone(phone, country)?.number`. A native form submit also sends the text in the field.
-
-The country list, the flag and the clear button animate when they change. With reduced motion, they only fade. `disableAnimation` turns off all animation in every part.
-
-The default slot takes the parts.
-
-| Data Attribute            | Value                                            |
-| :------------------------ | :----------------------------------------------- |
-| `[data-country]`          | ISO country code, such as `"US"`                 |
-| `[data-validation-state]` | `"empty" \| "valid"` or a `PhoneValidationError` |
-| `[data-valid]`            | `"true" \| "false"`                              |
-| `[data-invalid]`          | `"true" \| "false"`                              |
-| `[data-disabled]`         | `"true" \| "false"`                              |
-
-### PhoneInputField
-
-A `tel` input. It takes all input attributes and events.
-
-The field sets `aria-invalid` when `variant` is `danger`. Set `aria-invalid` yourself to change that.
-
-It has the same `data-country`, `data-validation-state`, `data-valid` and `data-invalid` attributes as `PhoneInput`.
-
-### PhoneInputCountrySelect
-
-Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover), [Command](https://www.shadcn-vue.com/docs/components/command), [Button](https://www.shadcn-vue.com/docs/components/button) and [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
-
-It takes all [Reka UI root](https://reka-ui.com/docs/components/popover#root) and [content](https://reka-ui.com/docs/components/popover#content) props and events, except `sticky`. Other attributes go to the button.
-
-| Data Attribute | Value                |
-| :------------- | :------------------- |
-| `[data-state]` | `"open" \| "closed"` |
-
-### PhoneInputClear
-
-Built on top of [Input Group](https://www.shadcn-vue.com/docs/components/input-group).
-
-Shows when the field has a value. It takes the `InputGroupButton` props `variant`, `size`, `as` and `asChild`, and `class`. `size` is `"icon-sm"` by default. The slot replaces the icon.
-
-### PhoneFieldCountryFlag
-
-An emoji flag. Some systems, such as Windows, show two letters in place of it.
-
-### Functions
-
-| Function                  | Signature                                    | Description                                   |
-| :------------------------ | :------------------------------------------- | :-------------------------------------------- |
-| `validatePhoneNumber`     | `(phone, country?) => PhoneValidationResult` | Success, or why it failed. Empty text passes. |
-| `getPhoneValidationState` | `(phone, country?) => PhoneValidationState`  | `"empty"`, `"valid"`, or the error.           |
-| `parsePhone`              | `(value, country) => PhoneNumber \| null`    | Parses a number. `.number` is the E.164 form. |
-| `buildCountryOptions`     | `(locale?) => CountryOption[]`               | All countries with name and calling code.     |
-
-The `phoneInput…Variants` names are the class variants of the parts.
-
 ## Examples
 
 ### Allowed countries
@@ -232,3 +173,62 @@ It follows the [WAI-ARIA pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listb
 | `Enter`                   | In the list, selects the highlighted country.    |
 | `Escape`                  | Closes the list and returns focus to the button. |
 | `Tab` / `Shift` + `Tab`   | Moves between the button, field and clear.       |
+
+## Notes
+
+### PhoneInput
+
+Built on top of [Input Group](https://www.shadcn-vue.com/docs/components/input-group).
+
+`v-model` holds the text in the field, such as `(415) 555-2671`. To get the E.164 number, call `parsePhone(phone, country)?.number`. A native form submit also sends the text in the field.
+
+The country list, the flag and the clear button animate when they change. With reduced motion, they only fade. `disableAnimation` turns off all animation in every part.
+
+The default slot takes the parts.
+
+| Data Attribute            | Value                                            |
+| :------------------------ | :----------------------------------------------- |
+| `[data-country]`          | ISO country code, such as `"US"`                 |
+| `[data-validation-state]` | `"empty" \| "valid"` or a `PhoneValidationError` |
+| `[data-valid]`            | `"true" \| "false"`                              |
+| `[data-invalid]`          | `"true" \| "false"`                              |
+| `[data-disabled]`         | `"true" \| "false"`                              |
+
+### PhoneInputField
+
+A `tel` input. It takes all input attributes and events.
+
+The field sets `aria-invalid` when `variant` is `danger`. Set `aria-invalid` yourself to change that.
+
+It has the same `data-country`, `data-validation-state`, `data-valid` and `data-invalid` attributes as `PhoneInput`.
+
+### PhoneInputCountrySelect
+
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover), [Command](https://www.shadcn-vue.com/docs/components/command), [Button](https://www.shadcn-vue.com/docs/components/button) and [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
+
+It takes all [Reka UI root](https://reka-ui.com/docs/components/popover#root) and [content](https://reka-ui.com/docs/components/popover#content) props and events, except `sticky`. Other attributes go to the button.
+
+| Data Attribute | Value                |
+| :------------- | :------------------- |
+| `[data-state]` | `"open" \| "closed"` |
+
+### PhoneInputClear
+
+Built on top of [Input Group](https://www.shadcn-vue.com/docs/components/input-group).
+
+Shows when the field has a value. It takes the `InputGroupButton` props `variant`, `size`, `as` and `asChild`, and `class`. `size` is `"icon-sm"` by default. The slot replaces the icon.
+
+### PhoneFieldCountryFlag
+
+An emoji flag. Some systems, such as Windows, show two letters in place of it.
+
+### Functions
+
+| Function                  | Signature                                    | Description                                   |
+| :------------------------ | :------------------------------------------- | :-------------------------------------------- |
+| `validatePhoneNumber`     | `(phone, country?) => PhoneValidationResult` | Success, or why it failed. Empty text passes. |
+| `getPhoneValidationState` | `(phone, country?) => PhoneValidationState`  | `"empty"`, `"valid"`, or the error.           |
+| `parsePhone`              | `(value, country) => PhoneNumber \| null`    | Parses a number. `.number` is the E.164 form. |
+| `buildCountryOptions`     | `(locale?) => CountryOption[]`               | All countries with name and calling code.     |
+
+The `phoneInput…Variants` names are the class variants of the parts.

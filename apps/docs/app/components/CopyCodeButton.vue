@@ -43,9 +43,7 @@ const props = defineProps<{
         <span class="group-data-[size=icon-sm]/button:sr-only"> Copy Code </span>
       </Button>
     </DialogTrigger>
-    <DialogContent
-      class="rounded-xl border-none bg-clip-padding shadow-2xl ring-4 ring-border/80 outline-none md:max-w-2xl"
-    >
+    <DialogContent class="rounded-xl border bg-popover shadow-lg outline-none md:max-w-2xl">
       <DialogHeader>
         <DialogTitle class="capitalize"> Theme Code </DialogTitle>
         <DialogDescription>

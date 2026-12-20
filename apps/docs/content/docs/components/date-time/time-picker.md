@@ -81,119 +81,6 @@ With `range`, add one list for each end: `<TimePickerHour />` sets the start, an
 ::api-reference{item="reka/time-picker"}
 ::
 
-## Notes
-
-### TimePicker
-
-Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
-
-It takes `as`, `asChild`, and `class`.
-
-A time stays `""` until every part has a number. If you pick from a list while the field is empty, the other parts start at `0`.
-
-With `range`, each end fills on its own. An end before the start marks the field invalid, and the end lists stop at the start. `allowWrap` turns both off.
-
-| Data Attribute    | Value                    |
-| :---------------- | :----------------------- |
-| `[data-disabled]` | Present when `disabled`. |
-| `[data-readonly]` | Present when `readonly`. |
-| `[data-invalid]`  | Present when `invalid`.  |
-
-### TimePickerLabel
-
-Built on top of [Label](https://www.shadcn-vue.com/docs/components/label).
-
-Names the field. A click on it focuses the first part. It takes `as`, `asChild`, and `class`.
-
-### TimePickerInputGroup
-
-Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
-
-The field. It draws the editable parts. Put `TimePickerClear` and `TimePickerTrigger` in its slot, which sits at the end. It takes `as`, `asChild`, and `class`. Other attributes go to the Reka field.
-
-The list opens next to this element, not next to the button.
-
-| Data Attribute    | Value                                             |
-| :---------------- | :------------------------------------------------ |
-| `[data-disabled]` | Present when `disabled`.                          |
-| `[data-readonly]` | Present when `readonly`.                          |
-| `[data-invalid]`  | Present when the time is outside `min` and `max`. |
-
-With `range`, the parts of each end sit in a group with `[data-type="start"]` or `[data-type="end"]`.
-
-### Field part
-
-One editable part of `TimePickerInputGroup`, such as the hour.
-
-| Data Attribute       | Value                                             |
-| :------------------- | :------------------------------------------------ |
-| `[data-placeholder]` | Present when the part is empty.                   |
-| `[data-disabled]`    | Present when `disabled`.                          |
-| `[data-invalid]`     | Present when the time is outside `min` and `max`. |
-
-### TimePickerTrigger
-
-Built on top of [Button](https://www.shadcn-vue.com/docs/components/button) and [Popover](https://www.shadcn-vue.com/docs/components/popover).
-
-Opens the list. Its default slot holds a clock icon. Set `aria-label` to change its name, `Select time`.
-
-| Data Attribute   | Value                   |
-| :--------------- | :---------------------- |
-| `[data-state]`   | `"open" \| "closed"`    |
-| `[data-invalid]` | Present when `invalid`. |
-
-### TimePickerClear
-
-A [Button](https://www.shadcn-vue.com/docs/components/button) that clears the time, or both ends of a range. It shows only when the field has a time, and moves focus to the field. It takes the same props as `TimePickerTrigger`. Its name is `Clear time`.
-
-### TimePickerContent
-
-Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
-
-The list. It takes all the [Reka UI content props](https://reka-ui.com/docs/components/popover#content), such as `side`, `align`, and `sideOffset`. Put the columns inside, in the order that you want them.
-
-The list stays open after a pick, so you can pick the hour and then the minute.
-
-| Data Attribute | Value                                    |
-| :------------- | :--------------------------------------- |
-| `[data-state]` | `"open" \| "closed"`                     |
-| `[data-side]`  | `"top" \| "right" \| "bottom" \| "left"` |
-| `[data-align]` | `"start" \| "center" \| "end"`           |
-
-### TimePickerHour, TimePickerMinute, TimePickerSecond, TimePickerPeriod
-
-One column each. They take `as`, `asChild`, and `class`. Items out of range are disabled.
-
-| Data Attribute | Value                             |
-| :------------- | :-------------------------------- |
-| `[data-type]`  | `"start" \| "end"`, with `range`. |
-
-`TimePickerHour` shows `1` to `12` in a 12-hour cycle, and `00` to `23` in a 24-hour cycle. `TimePickerPeriod` renders only in a 12-hour cycle.
-
-### TimePickerColumn
-
-Built on top of [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
-
-The list that the four columns use. Use it to make your own column.
-
-### List item
-
-One value in a column.
-
-| Data Attribute       | Value                      |
-| :------------------- | :------------------------- |
-| `[data-state]`       | `"checked" \| "unchecked"` |
-| `[data-highlighted]` | Present when highlighted.  |
-| `[data-disabled]`    | Present when out of range. |
-
-### Types and functions
-
-#### Functions
-
-| Function               | Returns                 | Description                         |
-| :--------------------- | :---------------------- | :---------------------------------- |
-| `useTimePickerContext` | `TimePickerRootContext` | Call it in a child of `TimePicker`. |
-
 ## Examples
 
 ### Seconds
@@ -444,3 +331,116 @@ Follows the [WAI-ARIA Spinbutton pattern](https://www.w3.org/WAI/ARIA/apg/patter
 | `Home`, `End`             | In a list, moves to the first or last item.                                                               |
 | `Backspace`, `Delete`     | In a field part, clears it.                                                                               |
 | `Escape`                  | Closes the list and returns focus to the button.                                                          |
+
+## Notes
+
+### TimePicker
+
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
+
+It takes `as`, `asChild`, and `class`.
+
+A time stays `""` until every part has a number. If you pick from a list while the field is empty, the other parts start at `0`.
+
+With `range`, each end fills on its own. An end before the start marks the field invalid, and the end lists stop at the start. `allowWrap` turns both off.
+
+| Data Attribute    | Value                    |
+| :---------------- | :----------------------- |
+| `[data-disabled]` | Present when `disabled`. |
+| `[data-readonly]` | Present when `readonly`. |
+| `[data-invalid]`  | Present when `invalid`.  |
+
+### TimePickerLabel
+
+Built on top of [Label](https://www.shadcn-vue.com/docs/components/label).
+
+Names the field. A click on it focuses the first part. It takes `as`, `asChild`, and `class`.
+
+### TimePickerInputGroup
+
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
+
+The field. It draws the editable parts. Put `TimePickerClear` and `TimePickerTrigger` in its slot, which sits at the end. It takes `as`, `asChild`, and `class`. Other attributes go to the Reka field.
+
+The list opens next to this element, not next to the button.
+
+| Data Attribute    | Value                                             |
+| :---------------- | :------------------------------------------------ |
+| `[data-disabled]` | Present when `disabled`.                          |
+| `[data-readonly]` | Present when `readonly`.                          |
+| `[data-invalid]`  | Present when the time is outside `min` and `max`. |
+
+With `range`, the parts of each end sit in a group with `[data-type="start"]` or `[data-type="end"]`.
+
+### Field part
+
+One editable part of `TimePickerInputGroup`, such as the hour.
+
+| Data Attribute       | Value                                             |
+| :------------------- | :------------------------------------------------ |
+| `[data-placeholder]` | Present when the part is empty.                   |
+| `[data-disabled]`    | Present when `disabled`.                          |
+| `[data-invalid]`     | Present when the time is outside `min` and `max`. |
+
+### TimePickerTrigger
+
+Built on top of [Button](https://www.shadcn-vue.com/docs/components/button) and [Popover](https://www.shadcn-vue.com/docs/components/popover).
+
+Opens the list. Its default slot holds a clock icon. Set `aria-label` to change its name, `Select time`.
+
+| Data Attribute   | Value                   |
+| :--------------- | :---------------------- |
+| `[data-state]`   | `"open" \| "closed"`    |
+| `[data-invalid]` | Present when `invalid`. |
+
+### TimePickerClear
+
+A [Button](https://www.shadcn-vue.com/docs/components/button) that clears the time, or both ends of a range. It shows only when the field has a time, and moves focus to the field. It takes the same props as `TimePickerTrigger`. Its name is `Clear time`.
+
+### TimePickerContent
+
+Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
+
+The list. It takes all the [Reka UI content props](https://reka-ui.com/docs/components/popover#content), such as `side`, `align`, and `sideOffset`. Put the columns inside, in the order that you want them.
+
+The list stays open after a pick, so you can pick the hour and then the minute.
+
+| Data Attribute | Value                                    |
+| :------------- | :--------------------------------------- |
+| `[data-state]` | `"open" \| "closed"`                     |
+| `[data-side]`  | `"top" \| "right" \| "bottom" \| "left"` |
+| `[data-align]` | `"start" \| "center" \| "end"`           |
+
+### TimePickerHour, TimePickerMinute, TimePickerSecond, TimePickerPeriod
+
+One column each. They take `as`, `asChild`, and `class`. Items out of range are disabled.
+
+| Data Attribute | Value                             |
+| :------------- | :-------------------------------- |
+| `[data-type]`  | `"start" \| "end"`, with `range`. |
+
+`TimePickerHour` shows `1` to `12` in a 12-hour cycle, and `00` to `23` in a 24-hour cycle. `TimePickerPeriod` renders only in a 12-hour cycle.
+
+### TimePickerColumn
+
+Built on top of [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area).
+
+The list that the four columns use. Use it to make your own column.
+
+### List item
+
+One value in a column.
+
+| Data Attribute       | Value                      |
+| :------------------- | :------------------------- |
+| `[data-state]`       | `"checked" \| "unchecked"` |
+| `[data-highlighted]` | Present when highlighted.  |
+| `[data-disabled]`    | Present when out of range. |
+
+### Types and functions
+
+#### Functions
+
+| Function               | Returns                 | Description                         |
+| :--------------------- | :---------------------- | :---------------------------------- |
+| `useTimePickerContext` | `TimePickerRootContext` | Call it in a child of `TimePicker`. |

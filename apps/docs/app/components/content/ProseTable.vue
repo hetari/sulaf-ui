@@ -16,7 +16,7 @@ const props = defineProps<{
     tabindex="0"
     role="group"
     aria-label="Scrollable table"
-    class="my-6 no-scrollbar w-full overflow-y-auto rounded-lg border outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+    class="my-6 no-scrollbar w-full overflow-y-auto rounded-xl border outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
   >
     <table
       :class="

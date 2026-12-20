@@ -77,7 +77,7 @@ function lineVariant(index: number): CodeBlockLineVariants["variant"] {
     v-else
     :class="
       cn(
-        !preview && 'not-prose my-6 rounded-xl bg-accent p-1 text-foreground first:mt-0',
+        !preview && 'not-prose my-6 rounded-xl bg-code p-1 text-foreground dark:bg-code first:mt-0',
         !preview && props.class,
       )
     "
@@ -86,7 +86,7 @@ function lineVariant(index: number): CodeBlockLineVariants["variant"] {
       data-docs-code
       :class="
         cn(
-          'm-0 overflow-hidden rounded-lg border-0 bg-accent',
+          'm-0 overflow-hidden rounded-lg border-0 bg-code dark:bg-code',
           preview && 'my-0',
           preview && props.class,
         )

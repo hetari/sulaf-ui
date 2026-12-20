@@ -66,57 +66,6 @@ import { TreeView, TreeViewItem, TreeViewVirtualizer } from "@/components/tree-v
 ::api-reference{item="reka/tree-view"}
 ::
 
-## Notes
-
-### TreeView
-
-A [Tree](https://reka-ui.com/docs/components/tree) inside a [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area). It takes all props and events of the Reka root. `class` goes on the scroll area, which is at most 20rem high. Other attributes, such as `aria-label`, go on the tree.
-
-The default slot gives `flattenItems`, `modelValue`, and `expanded`. `flattenItems` is the list of visible rows. Bind `item.bind` of each row to a `TreeViewItem`.
-
-### TreeViewItem
-
-One row. It shows an arrow when the item has children. With `multiple`, it shows a mark when it is selected or partly selected.
-
-The default slot gives `isExpanded`, `isSelected`, `isIndeterminate`, `isDisabled`, `handleSelect`, and `handleToggle`.
-
-| Data Attribute    | Value                 |
-| :---------------- | :-------------------- |
-| `[data-indent]`   | The level, from `1`   |
-| `[data-expanded]` | Present when expanded |
-| `[data-selected]` | Present when selected |
-| `[data-disabled]` | Present when disabled |
-
-Set the `--tree-view-indent` CSS variable to change the indent of each level. The default is `1.25rem`.
-
-### TreeViewVirtualizer
-
-A [Tree Virtualizer](https://reka-ui.com/docs/components/tree#virtualized-tree) that renders only the rows near the visible area. It is its own scroll area, at most 19rem high. The default slot gives `item`, `virtualizer`, and `virtualItem`. Render exactly one `TreeViewItem` in it. Virtual rows do not animate.
-
-## Accessibility
-
-### Keyboard Interactions
-
-`TreeView` follows the [WAI-ARIA Tree View pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/). Give the tree an `aria-label`.
-
-| Key                                   | Description                                                                                                         |
-| :------------------------------------ | :------------------------------------------------------------------------------------------------------------------ |
-| `ArrowDown` / `ArrowUp`               | Moves focus to the next or previous row.                                                                            |
-| `ArrowRight`                          | Opens a closed row. On an open row, moves to its first child.                                                       |
-| `ArrowLeft`                           | Closes an open row. On other rows, moves to the parent.                                                             |
-| `Home` / `End`, `PageUp` / `PageDown` | Moves to the first or last visible row.                                                                             |
-| `Enter` / `Space`                     | Selects the focused row.                                                                                            |
-| Type a character                      | Moves to the next row that starts with it.                                                                          |
-| `*`                                   | Opens all rows at the level of the focused row.                                                                     |
-| `Shift + ArrowDown` / `ArrowUp`       | With `multiple`, moves focus and selects or clears that row. With `selectionBehavior="replace"`, extends the range. |
-| `Ctrl` / `Cmd` + `A`                  | With `multiple`, selects all rows, or clears them when all are selected.                                            |
-
-`Ctrl + A` skips disabled rows that were rendered. It cannot see `disabled` on rows inside a closed folder, or outside a virtual list.
-
-When focus enters the tree, it goes to the selected row. A partly selected folder has `aria-checked="mixed"`.
-
-With `dir="rtl"`, `ArrowLeft` and `ArrowRight` swap.
-
 ## Examples
 
 ### Multiple
@@ -192,3 +141,54 @@ replay: true
 ---
 
 ::
+
+## Accessibility
+
+### Keyboard Interactions
+
+`TreeView` follows the [WAI-ARIA Tree View pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/). Give the tree an `aria-label`.
+
+| Key                                   | Description                                                                                                         |
+| :------------------------------------ | :------------------------------------------------------------------------------------------------------------------ |
+| `ArrowDown` / `ArrowUp`               | Moves focus to the next or previous row.                                                                            |
+| `ArrowRight`                          | Opens a closed row. On an open row, moves to its first child.                                                       |
+| `ArrowLeft`                           | Closes an open row. On other rows, moves to the parent.                                                             |
+| `Home` / `End`, `PageUp` / `PageDown` | Moves to the first or last visible row.                                                                             |
+| `Enter` / `Space`                     | Selects the focused row.                                                                                            |
+| Type a character                      | Moves to the next row that starts with it.                                                                          |
+| `*`                                   | Opens all rows at the level of the focused row.                                                                     |
+| `Shift + ArrowDown` / `ArrowUp`       | With `multiple`, moves focus and selects or clears that row. With `selectionBehavior="replace"`, extends the range. |
+| `Ctrl` / `Cmd` + `A`                  | With `multiple`, selects all rows, or clears them when all are selected.                                            |
+
+`Ctrl + A` skips disabled rows that were rendered. It cannot see `disabled` on rows inside a closed folder, or outside a virtual list.
+
+When focus enters the tree, it goes to the selected row. A partly selected folder has `aria-checked="mixed"`.
+
+With `dir="rtl"`, `ArrowLeft` and `ArrowRight` swap.
+
+## Notes
+
+### TreeView
+
+A [Tree](https://reka-ui.com/docs/components/tree) inside a [Scroll Area](https://www.shadcn-vue.com/docs/components/scroll-area). It takes all props and events of the Reka root. `class` goes on the scroll area, which is at most 20rem high. Other attributes, such as `aria-label`, go on the tree.
+
+The default slot gives `flattenItems`, `modelValue`, and `expanded`. `flattenItems` is the list of visible rows. Bind `item.bind` of each row to a `TreeViewItem`.
+
+### TreeViewItem
+
+One row. It shows an arrow when the item has children. With `multiple`, it shows a mark when it is selected or partly selected.
+
+The default slot gives `isExpanded`, `isSelected`, `isIndeterminate`, `isDisabled`, `handleSelect`, and `handleToggle`.
+
+| Data Attribute    | Value                 |
+| :---------------- | :-------------------- |
+| `[data-indent]`   | The level, from `1`   |
+| `[data-expanded]` | Present when expanded |
+| `[data-selected]` | Present when selected |
+| `[data-disabled]` | Present when disabled |
+
+Set the `--tree-view-indent` CSS variable to change the indent of each level. The default is `1.25rem`.
+
+### TreeViewVirtualizer
+
+A [Tree Virtualizer](https://reka-ui.com/docs/components/tree#virtualized-tree) that renders only the rows near the visible area. It is its own scroll area, at most 19rem high. The default slot gives `item`, `virtualizer`, and `virtualItem`. Render exactly one `TreeViewItem` in it. Virtual rows do not animate.

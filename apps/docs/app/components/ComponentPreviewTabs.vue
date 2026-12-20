@@ -54,19 +54,10 @@ const showToolbar = computed(() => replay || showControlsButton.value);
 
 const PANEL_WIDTH_PX = 250;
 
-/** Drawer open — subtle spring (Apple-style, low bounce). */
-const PANEL_OPEN_TRANSITION: Transition = {
-  type: "spring",
-  duration: 0.42,
-  bounce: 0.12,
-};
+/** Enter 200ms, leave 140ms, both ease out. */
+const PANEL_OPEN_TRANSITION: Transition = { duration: 0.2, ease: "easeOut" };
 
-/** Close snaps faster with no overshoot. */
-const PANEL_CLOSE_TRANSITION: Transition = {
-  type: "spring",
-  duration: 0.28,
-  bounce: 0,
-};
+const PANEL_CLOSE_TRANSITION: Transition = { duration: 0.14, ease: "easeOut" };
 
 const PANEL_REDUCE_TRANSITION: Transition = { duration: 0.2, ease: "easeOut" };
 

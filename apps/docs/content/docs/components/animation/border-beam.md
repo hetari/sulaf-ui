@@ -46,6 +46,11 @@ import { BorderBeam } from "@/components/border-beam";
 </template>
 ```
 
+## API Reference
+
+::api-reference{item="reka/border-beam"}
+::
+
 ## Examples
 
 ### Hover reveal
@@ -145,11 +150,6 @@ customize: true
 replay: true
 ---
 
-::
-
-## API Reference
-
-::api-reference{item="reka/border-beam"}
 ::
 
 ## Notes

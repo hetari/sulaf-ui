@@ -74,7 +74,7 @@ function starred() {
     <DialogContent class="gap-0 overflow-hidden p-0 sm:max-w-md">
       <div class="flex flex-col gap-5 p-6">
         <DialogHeader class="text-start">
-          <DialogTitle class="text-xl text-balance">
+          <DialogTitle class="text-lg font-medium tracking-[-0.01em] text-balance">
             Help us reach {{ goal.toLocaleString("en") }} stars
           </DialogTitle>
           <DialogDescription class="text-pretty">
@@ -88,10 +88,10 @@ function starred() {
             <GitHubStars
               :value="stars ?? 0"
               :delay="0.3"
-              class="flex items-center gap-2 font-semibold"
+              class="flex items-center gap-2 font-medium"
             >
               <GitHubStarsParticles class="overflow-visible">
-                <GitHubStarsIcon color="var(--warning)" />
+                <GitHubStarsIcon color="var(--foreground)" />
               </GitHubStarsParticles>
               <GitHubStarsNumber :format="{}" />
             </GitHubStars>
@@ -107,16 +107,12 @@ function starred() {
             />
             <div
               aria-hidden="true"
-              class="absolute inset-y-0 inset-s-0 overflow-hidden rounded-full bg-linear-to-r from-amber-500 to-yellow-400 transition-[width] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+              class="absolute inset-y-0 inset-s-0 rounded-full bg-foreground transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
               :style="{ width: `${progress}%` }"
-            >
-              <span
-                class="fill-shine absolute inset-y-0 inset-s-0 w-1/3 bg-linear-to-r from-transparent via-white/60 to-transparent motion-reduce:hidden"
-              />
-            </div>
+            />
             <Star
               aria-hidden="true"
-              class="absolute top-1/2 size-4.5 -translate-x-1/2 -translate-y-1/2 fill-yellow-400 text-amber-500 drop-shadow-[0_0_6px_var(--color-yellow-400)] transition-[inset-inline-start] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+              class="absolute top-1/2 size-4.5 -translate-x-1/2 -translate-y-1/2 fill-foreground text-foreground transition-[inset-inline-start] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
               :style="{ insetInlineStart: `${progress}%` }"
             />
           </div>
@@ -135,21 +131,3 @@ function starred() {
     </DialogContent>
   </Dialog>
 </template>
-
-<style scoped>
-/* Timed from the reference: a 1.2s pass across the fill, then a 1.2s rest. */
-.fill-shine {
-  animation: fill-shine 2.4s ease-in-out 0.4s infinite both;
-}
-
-/* The band is a third of the fill, so 300% carries it just past the end. */
-@keyframes fill-shine {
-  from {
-    transform: translateX(-100%);
-  }
-  50%,
-  to {
-    transform: translateX(300%);
-  }
-}
-</style>

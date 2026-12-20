@@ -49,7 +49,7 @@ const add = computed(() => data.value?.registryDependencies?.join(" "));
 </script>
 
 <template>
-  <p v-if="!data" class="rounded-md border p-4 text-sm text-muted-foreground">
+  <p v-if="!data" class="rounded-xl bg-muted/60 p-4 text-sm text-muted-foreground">
     Registry item <code class="font-mono">{{ item }}</code> not found.
   </p>
 

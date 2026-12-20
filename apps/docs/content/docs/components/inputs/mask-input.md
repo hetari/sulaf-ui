@@ -45,70 +45,6 @@ import { MaskInput } from "@/components/mask-input";
 ::api-reference{item="reka/mask-input"}
 ::
 
-## Notes
-
-### MaskInput
-
-Built on top of [Input](https://www.shadcn-vue.com/docs/components/input).
-
-It also takes every attribute of an `<input>`, such as `name`.
-
-A form sends the masked text. Use `valueChange` for the unmasked text.
-
-| Data Attribute    | Value                  |
-| :---------------- | :--------------------- |
-| `[data-invalid]`  | Present when `invalid` |
-| `[data-disabled]` | Present when disabled  |
-| `[data-readonly]` | Present when read only |
-| `[data-required]` | Present when required  |
-
-#### Validation modes
-
-| Mode        | The `validate` event fires                    |
-| :---------- | :-------------------------------------------- |
-| `onChange`  | On every change.                              |
-| `onBlur`    | When the input loses focus.                   |
-| `onTouched` | On blur first, then on every change.          |
-| `all`       | On every change and on blur.                  |
-| `onSubmit`  | Never. Check the value when the form is sent. |
-
-The event does not mark the input. Pass the result to `invalid`.
-
-### Presets
-
-| Preset               | Pattern                            | Example               | Valid when                                  |
-| :------------------- | :--------------------------------- | :-------------------- | :------------------------------------------ |
-| `phone`              | `(###) ###-####`                   | `(555) 123-4567`      | 10 digits                                   |
-| `ssn`                | `###-##-####`                      | `123-45-6789`         | 9 digits                                    |
-| `date`               | `##/##/####`                       | `12/25/2023`          | Real date, MM/DD/YYYY                       |
-| `time`               | `##:##`                            | `14:30`               | Hours below 24, minutes below 60            |
-| `creditCard`         | `#### #### #### #### ###`          | `1234 5678 9012 3456` | 13 to 19 digits, Luhn check                 |
-| `creditCardExpiry`   | `##/##`                            | `12/30`               | Month 01 to 12, not in the past (MM/YY)     |
-| `creditCardCvc`      | `####`                             | `123`                 | 3 or 4 digits                               |
-| `zipCode`            | `#####`                            | `12345`               | 5 digits                                    |
-| `zipCodeExtended`    | `#####-####`                       | `12345-6789`          | 9 digits                                    |
-| `canadianPostalCode` | `### ###`                          | `K1A 0B1`             | Letter, digit, letter, digit, letter, digit |
-| `currency`           | Formatted with `Intl.NumberFormat` | `$1,234.56`           | A number of 0 or more, two decimals         |
-| `percentage`         | `##.##%`                           | `12.34%`              | From `min` to `max`                         |
-| `licensePlate`       | `###-###`                          | `ABC-123`             | 6 letters or digits                         |
-| `ipv4`               | `###.###.###.###`                  | `192.168.1.1`         | Four parts, each from 0 to 255              |
-| `macAddress`         | `##:##:##:##:##:##`                | `00:1B:44:11:3A:B7`   | 12 hex digits                               |
-| `isbn`               | `###-#-###-#####-#`                | `978-0-123-45678-9`   | 13 digits                                   |
-| `ein`                | `##-#######`                       | `12-3456789`          | 9 digits                                    |
-| `iban`               | `#### #### …`                      | `GB82 WEST 1234 5698` | 15 to 34 letters or digits                  |
-
-The `currency` preset puts the symbol where the locale puts it, such as `1.234,56 €` for `de-DE`.
-
-### Custom pattern
-
-Pass an object as `mask`.
-
-| Field       | Type                                                 | Description                                                                |
-| :---------- | :--------------------------------------------------- | :------------------------------------------------------------------------- |
-| `pattern`   | `string`                                             | Each `#` is one character of the value. Every other character is the mask. |
-| `transform` | `(value: string, opts?: TransformOptions) => string` | Turns the text into the unmasked value. The default keeps digits.          |
-| `validate`  | `(value: string, opts?: ValidateOptions) => boolean` | Checks the unmasked value.                                                 |
-
 ## Examples
 
 ### Presets
@@ -180,3 +116,67 @@ customize: true
 ---
 
 ::
+
+## Notes
+
+### MaskInput
+
+Built on top of [Input](https://www.shadcn-vue.com/docs/components/input).
+
+It also takes every attribute of an `<input>`, such as `name`.
+
+A form sends the masked text. Use `valueChange` for the unmasked text.
+
+| Data Attribute    | Value                  |
+| :---------------- | :--------------------- |
+| `[data-invalid]`  | Present when `invalid` |
+| `[data-disabled]` | Present when disabled  |
+| `[data-readonly]` | Present when read only |
+| `[data-required]` | Present when required  |
+
+#### Validation modes
+
+| Mode        | The `validate` event fires                    |
+| :---------- | :-------------------------------------------- |
+| `onChange`  | On every change.                              |
+| `onBlur`    | When the input loses focus.                   |
+| `onTouched` | On blur first, then on every change.          |
+| `all`       | On every change and on blur.                  |
+| `onSubmit`  | Never. Check the value when the form is sent. |
+
+The event does not mark the input. Pass the result to `invalid`.
+
+### Presets
+
+| Preset               | Pattern                            | Example               | Valid when                                  |
+| :------------------- | :--------------------------------- | :-------------------- | :------------------------------------------ |
+| `phone`              | `(###) ###-####`                   | `(555) 123-4567`      | 10 digits                                   |
+| `ssn`                | `###-##-####`                      | `123-45-6789`         | 9 digits                                    |
+| `date`               | `##/##/####`                       | `12/25/2023`          | Real date, MM/DD/YYYY                       |
+| `time`               | `##:##`                            | `14:30`               | Hours below 24, minutes below 60            |
+| `creditCard`         | `#### #### #### #### ###`          | `1234 5678 9012 3456` | 13 to 19 digits, Luhn check                 |
+| `creditCardExpiry`   | `##/##`                            | `12/30`               | Month 01 to 12, not in the past (MM/YY)     |
+| `creditCardCvc`      | `####`                             | `123`                 | 3 or 4 digits                               |
+| `zipCode`            | `#####`                            | `12345`               | 5 digits                                    |
+| `zipCodeExtended`    | `#####-####`                       | `12345-6789`          | 9 digits                                    |
+| `canadianPostalCode` | `### ###`                          | `K1A 0B1`             | Letter, digit, letter, digit, letter, digit |
+| `currency`           | Formatted with `Intl.NumberFormat` | `$1,234.56`           | A number of 0 or more, two decimals         |
+| `percentage`         | `##.##%`                           | `12.34%`              | From `min` to `max`                         |
+| `licensePlate`       | `###-###`                          | `ABC-123`             | 6 letters or digits                         |
+| `ipv4`               | `###.###.###.###`                  | `192.168.1.1`         | Four parts, each from 0 to 255              |
+| `macAddress`         | `##:##:##:##:##:##`                | `00:1B:44:11:3A:B7`   | 12 hex digits                               |
+| `isbn`               | `###-#-###-#####-#`                | `978-0-123-45678-9`   | 13 digits                                   |
+| `ein`                | `##-#######`                       | `12-3456789`          | 9 digits                                    |
+| `iban`               | `#### #### …`                      | `GB82 WEST 1234 5698` | 15 to 34 letters or digits                  |
+
+The `currency` preset puts the symbol where the locale puts it, such as `1.234,56 €` for `de-DE`.
+
+### Custom pattern
+
+Pass an object as `mask`.
+
+| Field       | Type                                                 | Description                                                                |
+| :---------- | :--------------------------------------------------- | :------------------------------------------------------------------------- |
+| `pattern`   | `string`                                             | Each `#` is one character of the value. Every other character is the mask. |
+| `transform` | `(value: string, opts?: TransformOptions) => string` | Turns the text into the unmasked value. The default keeps digits.          |
+| `validate`  | `(value: string, opts?: ValidateOptions) => boolean` | Checks the unmasked value.                                                 |

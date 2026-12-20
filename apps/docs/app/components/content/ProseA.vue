@@ -19,7 +19,7 @@ const props = withDefaults(
     prefetch-on="interaction"
     :href="props.href"
     :target="props.target"
-    :class="cn('font-medium underline underline-offset-4', props.class)"
+    :class="cn('font-medium text-brand-text underline underline-offset-4', props.class)"
   >
     <slot />
   </NuxtLink>

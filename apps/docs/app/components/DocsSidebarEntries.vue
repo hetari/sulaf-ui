@@ -16,7 +16,7 @@ const isOpen = (entry: NavEntry) =>
       <SidebarMenuButton
         as-child
         :is-active="entry.path === path"
-        class="relative h-7.5 w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48"
+        class="relative h-7.5 w-fit overflow-visible border border-transparent text-sm font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48"
       >
         <NuxtLink
           :to="entry.path"
@@ -43,7 +43,7 @@ const isOpen = (entry: NavEntry) =>
             as-child
             size="sm"
             :is-active="variant.path === path"
-            class="text-[0.8rem] data-[active=true]:bg-accent"
+            class="text-sm data-[active=true]:bg-accent"
           >
             <NuxtLink :to="variant.path">
               {{ variant.title }}

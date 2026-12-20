@@ -5,15 +5,12 @@ const outDir = new URL("./public/fonts/", root);
 
 const fonts = [
   {
-    from: new URL(
-      "./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
-      root,
-    ),
-    to: new URL("./inter-latin-wght-normal.woff2", outDir),
-  },
-  {
     from: new URL("./node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2", root),
     to: new URL("./Geist-Variable.woff2", outDir),
+  },
+  {
+    from: new URL("./node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2", root),
+    to: new URL("./GeistMono-Variable.woff2", outDir),
   },
 ];
 

@@ -76,6 +76,81 @@ import {
 ::api-reference{item="reka/command-stack"}
 ::
 
+## Examples
+
+### Popover
+
+A filter menu. Set `selection-mode` on a page to check its items, and bind `v-model` to read them. The demo goes back to the first page when the popover opens.
+
+::component-preview
+---
+
+name: command-stack/popover
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Command palette
+
+Put the stack in a `Dialog` and use the `line` input. Press `⌘J` to open it.
+
+::component-preview
+---
+
+name: command-stack/dialog
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Async
+
+Show `CommandStackLoading` while a page loads. `CommandStackEmpty` stays hidden until it ends.
+
+::component-preview
+---
+
+name: command-stack/async
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### No animation
+
+A new page slides in as the old one fades out, and the list glides to its height. With `disableAnimation`, pages, loaded items and check marks change at once, and the list takes its new height without a glide.
+
+::component-preview
+---
+
+name: command-stack/no-animation
+align: center
+customize: true
+replay: true
+---
+
+::
+
+## Accessibility
+
+### Keyboard Interactions
+
+Follows the [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) pattern.
+
+| Key                   | Description                                                 |
+| :-------------------- | :---------------------------------------------------------- |
+| `ArrowDown / ArrowUp` | Moves the highlight to the next or previous item.           |
+| `Home / End`          | Moves the highlight to the first or last item.              |
+| `Enter`               | Selects the highlighted item. An item with a page opens it. |
+| `Backspace`           | In an empty input, goes back one page.                      |
+
 ## Notes
 
 ### CommandStack
@@ -175,78 +250,3 @@ const { pages, activePage, search, value, pushPage, popPage, setPages, setValue 
 | `popPage`    | `() => void`                         | Goes back one page.         |
 | `setPages`   | `(pages: string[]) => void`          | Replaces the open pages.    |
 | `setValue`   | `(value: CommandStackValue) => void` | Replaces the checked items. |
-
-## Accessibility
-
-### Keyboard Interactions
-
-Follows the [Listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) pattern.
-
-| Key                   | Description                                                 |
-| :-------------------- | :---------------------------------------------------------- |
-| `ArrowDown / ArrowUp` | Moves the highlight to the next or previous item.           |
-| `Home / End`          | Moves the highlight to the first or last item.              |
-| `Enter`               | Selects the highlighted item. An item with a page opens it. |
-| `Backspace`           | In an empty input, goes back one page.                      |
-
-## Examples
-
-### Popover
-
-A filter menu. Set `selection-mode` on a page to check its items, and bind `v-model` to read them. The demo goes back to the first page when the popover opens.
-
-::component-preview
----
-
-name: command-stack/popover
-align: center
-customize: true
-replay: true
----
-
-::
-
-### Command palette
-
-Put the stack in a `Dialog` and use the `line` input. Press `⌘J` to open it.
-
-::component-preview
----
-
-name: command-stack/dialog
-align: center
-customize: true
-replay: true
----
-
-::
-
-### Async
-
-Show `CommandStackLoading` while a page loads. `CommandStackEmpty` stays hidden until it ends.
-
-::component-preview
----
-
-name: command-stack/async
-align: center
-customize: true
-replay: true
----
-
-::
-
-### No animation
-
-With `disableAnimation`, a new page, loaded items and check marks appear at once, and the list takes its new height without a glide.
-
-::component-preview
----
-
-name: command-stack/no-animation
-align: center
-customize: true
-replay: true
----
-
-::

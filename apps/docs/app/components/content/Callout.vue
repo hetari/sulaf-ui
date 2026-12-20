@@ -27,67 +27,28 @@ const props = withDefaults(
   },
 );
 
+/** A status says its name too, so it never relies on color alone. */
 const typeMap = {
-  default: {
-    icon: InfoIcon,
-    classes:
-      "bg-slate-500/10 text-slate-900 dark:bg-slate-400/10 dark:text-slate-100 border border-slate-500/20 dark:border-slate-400/20",
-    iconClass: "text-slate-600 dark:text-slate-400",
-  },
-  info: {
-    icon: InfoIcon,
-    classes:
-      "bg-blue-500/10 text-blue-900 dark:bg-blue-400/10 dark:text-blue-100 border border-blue-500/20 dark:border-blue-400/20",
-    iconClass: "text-blue-600 dark:text-blue-400",
-  },
-  warning: {
-    icon: AlertTriangleIcon,
-    classes:
-      "bg-amber-500/10 text-amber-900 dark:bg-amber-400/10 dark:text-amber-100 border border-amber-500/20 dark:border-amber-400/20",
-    iconClass: "text-amber-600 dark:text-amber-400",
-  },
-  error: {
-    icon: AlertCircleIcon,
-    classes:
-      "bg-red-500/10 text-red-900 dark:bg-red-400/10 dark:text-red-100 border border-red-500/20 dark:border-red-400/20",
-    iconClass: "text-red-600 dark:text-red-400",
-  },
-  success: {
-    icon: CheckCircleIcon,
-    classes:
-      "bg-emerald-500/10 text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-100 border border-emerald-500/20 dark:border-emerald-400/20",
-    iconClass: "text-emerald-600 dark:text-emerald-400",
-  },
-  note: {
-    icon: NotebookPen,
-    classes:
-      "bg-purple-500/10 text-purple-900 dark:bg-purple-400/10 dark:text-purple-100 border border-purple-500/20 dark:border-purple-400/20",
-    iconClass: "text-purple-600 dark:text-purple-400",
-  },
-  tip: {
-    icon: LightbulbIcon,
-    classes:
-      "bg-emerald-500/10 text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-100 border border-emerald-500/20 dark:border-emerald-400/20",
-    iconClass: "text-emerald-600 dark:text-emerald-400",
-  },
-  danger: {
-    icon: BugIcon,
-    classes:
-      "bg-rose-500/10 text-rose-900 dark:bg-rose-400/10 dark:text-rose-100 border border-rose-500/20 dark:border-rose-400/20",
-    iconClass: "text-rose-600 dark:text-rose-400",
-  },
+  default: { icon: InfoIcon, iconClass: "text-muted-foreground", word: "" },
+  info: { icon: InfoIcon, iconClass: "text-muted-foreground", word: "" },
+  warning: { icon: AlertTriangleIcon, iconClass: "text-warning", word: "Warning" },
+  error: { icon: AlertCircleIcon, iconClass: "text-destructive", word: "Error" },
+  success: { icon: CheckCircleIcon, iconClass: "text-success", word: "Success" },
+  note: { icon: NotebookPen, iconClass: "text-muted-foreground", word: "" },
+  tip: { icon: LightbulbIcon, iconClass: "text-muted-foreground", word: "" },
+  danger: { icon: BugIcon, iconClass: "text-destructive", word: "Danger" },
 } as const;
 
 const selected = typeMap[props.type];
 const IconComponent = selected.icon;
+const title = props.title || selected.word;
 </script>
 
 <template>
   <Alert
     :class="
       cn(
-        'my-6 flex w-auto items-start gap-3 rounded-md p-4 transition-colors',
-        selected.classes,
+        'my-6 flex w-auto items-start gap-3 rounded-xl border-0 bg-muted/60 p-4 text-foreground',
         props.class,
       )
     "
@@ -98,10 +59,10 @@ const IconComponent = selected.icon;
       :class="cn('size-5 shrink-0 translate-y-0.5', selected.iconClass)"
     />
     <div class="flex-1">
-      <AlertTitle v-if="props.title" class="mb-1 leading-tight font-semibold tracking-tight">
-        {{ props.title }}
+      <AlertTitle v-if="title" class="mb-1 leading-tight font-medium tracking-[-0.01em]">
+        {{ title }}
       </AlertTitle>
-      <AlertDescription class="text-sm/relaxed text-foreground/90 select-text">
+      <AlertDescription class="text-sm leading-[1.55] text-foreground select-text">
         <slot />
       </AlertDescription>
     </div>
