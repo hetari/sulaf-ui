@@ -10,7 +10,7 @@ const props = withDefaults(
     language?: string;
     class?: HTMLAttributes["class"];
     chromeLessOnMobile?: boolean;
-    /** Blur source behind Show code; set false to show the full snippet immediately */
+    /** Blur source behind View code; set false to show the full snippet immediately */
     revealable?: boolean;
   }>(),
   {

@@ -6,6 +6,8 @@ import {
 import type { MaybeRefOrGetter } from "vue";
 import { computed, shallowRef, toValue } from "vue";
 
+import { withReadableColors } from "~/lib/shiki-contrast";
+
 function tokensAreHighlighted(line: HighlightedToken[]) {
   return line.some((token) => token.htmlStyle);
 }
@@ -41,7 +43,7 @@ export function useDocsHighlightedLines(
     ssrLines.value = await highlightCode(trimmedCode.value, lang.value).catch(() => null);
   }
 
-  const lines = computed(() => {
+  const highlighted = computed(() => {
     const client = clientLines.value;
     const ssr = ssrLines.value;
     if (hydrateTokens.value) {
@@ -52,6 +54,8 @@ export function useDocsHighlightedLines(
     if (ssr) return ssr;
     return client;
   });
+
+  const lines = computed(() => withReadableColors(highlighted.value));
 
   return { lines, primeSsrLines };
 }

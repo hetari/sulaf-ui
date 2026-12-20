@@ -54,6 +54,8 @@ function getLines() {
     :viewport-class="
       cn(
         '[--scroll-fade-reveal:0.75rem] scroll-fade-x overscroll-x-contain',
+        // The focus sits on the pre, which has no outline of its own.
+        'has-[pre:focus-visible]:ring-3 has-[pre:focus-visible]:ring-ring/50 has-[pre:focus-visible]:ring-inset',
         wrap && 'scroll-fade-y',
       )
     "

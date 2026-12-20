@@ -78,6 +78,12 @@ const hasSlider = computed(
 );
 
 const isSwitch = computed(() => typeof props.control.value === "boolean");
+
+// `Slider` does not pass attributes to its thumb, which is the control that needs the name.
+const sliderRow = useTemplateRef("sliderRow");
+watchPostEffect(() => {
+  sliderRow.value?.querySelector("[role=slider]")?.setAttribute("aria-label", fieldLabel.value);
+});
 </script>
 
 <template>
@@ -112,14 +118,13 @@ const isSwitch = computed(() => typeof props.control.value === "boolean");
       />
     </div>
 
-    <div v-else-if="hasSlider" class="flex w-full min-w-0 items-center gap-2">
+    <div v-else-if="hasSlider" ref="sliderRow" class="flex w-full min-w-0 items-center gap-2">
       <Slider
         :model-value="[control.value as number]"
         :min="control.min"
         :max="control.max"
         :step="control.step ?? 1"
         class="min-w-0 flex-1"
-        :aria-label="fieldLabel"
         @update:model-value="onSlider"
       />
       <PreviewNumberInput

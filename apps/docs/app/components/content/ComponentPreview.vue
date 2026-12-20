@@ -11,7 +11,7 @@ const props = withDefaults(
     align?: "center" | "start" | "end";
     description?: string;
     hideCode?: boolean;
-    /** Pass through to ComponentSource; false shows source without blur / Show code */
+    /** Pass through to ComponentSource; false shows source without blur / View code */
     revealable?: boolean;
     class?: HTMLAttributes["class"];
     /** Show the customize button and live prop panel */

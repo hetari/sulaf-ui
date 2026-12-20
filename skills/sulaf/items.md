@@ -8,7 +8,7 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `browser` | components | A browser window to frame a website screenshot, a screen recording or a live page, with the URL you choose. |
 | `hitbox` | styles | Tailwind utilities that grow the clickable area of a small control without moving anything. No component, no primitive library. |
 | `hover-intent` | styles | A safe triangle for submenus you build in plain HTML. For tooltips, menus, popovers or anything shadcn-vue has, use shadcn-vue instead. |
-| `iphone` | components | An iPhone frame with the Dynamic Island over its screen, for app screenshots, screen recordings or live markup. |
+| `iphone` | components | An iPhone frame for an app screenshot, a screen recording or a screen built in markup. |
 | `reka/action-bar` | components | A floating bar at the top or bottom of the viewport with actions for the selected items. |
 | `reka/angle-slider` | components | A circular slider to pick angles or ranges with mouse, touch or keyboard, in LTR and RTL. |
 | `reka/autocomplete` | components | Searchable single or multiple select with a filtered list, built on Reka UI Combobox and shadcn-vue. |

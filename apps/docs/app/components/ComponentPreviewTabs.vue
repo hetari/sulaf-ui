@@ -122,15 +122,12 @@ function replayPreview() {
     ref="previewFrame"
     :class="
       cn(
-        'not-prose my-6 flex flex-col gap-1 rounded-xl bg-accent p-1 text-foreground first:mt-0',
+        'not-prose my-6 flex flex-col rounded-xl border bg-background text-foreground first:mt-0',
         className,
       )
     "
   >
-    <div
-      data-slot="preview"
-      class="relative flex min-w-0 flex-col rounded-lg bg-background md:flex-row md:items-stretch"
-    >
+    <div data-slot="preview" class="relative flex min-w-0 flex-col md:flex-row md:items-stretch">
       <div
         ref="stage"
         data-slot="preview-stage"
@@ -142,7 +139,7 @@ function replayPreview() {
           :key="rerunKey"
           :class="
             cn(
-              'flex min-h-100 w-full min-w-0 justify-center px-6 py-16 sm:px-10',
+              'flex min-h-100 w-full min-w-0 justify-center px-6 py-14 sm:p-10',
               align === 'end' ? 'items-end' : align === 'start' ? 'items-start' : 'items-center',
               chromeLessOnMobile && 'max-sm:min-h-0 max-sm:py-8',
             )
@@ -222,7 +219,7 @@ function replayPreview() {
     <div
       v-if="!hideCode"
       data-slot="preview-code"
-      class="overflow-hidden rounded-lg **:data-docs-code:m-0! **:data-docs-code:rounded-lg **:data-docs-code:border-0"
+      class="overflow-hidden rounded-b-[calc(var(--radius-xl)-1px)] border-t bg-code **:data-docs-code:m-0! **:data-docs-code:rounded-none **:data-docs-code:border-0 **:data-docs-code:bg-code"
     >
       <slot />
     </div>

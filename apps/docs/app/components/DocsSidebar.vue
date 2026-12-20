@@ -6,6 +6,10 @@ import type { NavCategory } from "~/lib/navigation";
 const groups = await useNavGroups();
 const { path } = toRefs(useRoute());
 
+// Passed to each trigger and content. Left to itself, `Collapsible` adds `aria-controls`
+// after hydration, which is a hydration mismatch.
+const sidebarId = useId();
+
 /** Open state by category path. Kept across pages, so a closed category stays closed. */
 const open = useState<Record<string, boolean>>("docs-sidebar-categories", () => ({}));
 
@@ -74,6 +78,7 @@ watch(
             @update:open="(value: boolean) => (open[category.path] = value)"
           >
             <CollapsibleTrigger
+              :aria-controls="`${sidebarId}-${category.path}`"
               :class="[
                 'flex h-7 w-full items-center gap-2 rounded-md px-2 text-start text-[0.8rem] text-muted-foreground outline-none transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring group-data-[state=open]/category:text-foreground',
               ]"
@@ -86,7 +91,7 @@ watch(
                 {{ category.soon ? "Soon" : category.entries.length }}
               </span>
             </CollapsibleTrigger>
-            <CollapsibleContent>
+            <CollapsibleContent :id="`${sidebarId}-${category.path}`">
               <DocsSidebarEntries
                 class="ms-[0.95rem] mt-0.5 mb-1.5 border-s border-border ps-1.5"
                 :entries="
