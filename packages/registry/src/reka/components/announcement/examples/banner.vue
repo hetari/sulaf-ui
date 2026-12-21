@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { AnnouncementProps } from "@sulaf/registry/reka/components/announcement";
 
-const props = withDefaults(defineProps<AnnouncementProps>(), {
+// A banner has no running light, so the panel does not offer its color.
+const props = withDefaults(defineProps<Omit<AnnouncementProps, "beamColor">>(), {
   variant: "banner",
   ascii: true,
   open: undefined,

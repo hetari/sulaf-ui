@@ -1,5 +1,5 @@
 import type { BadgeVariants } from "@sulaf/ui/components/ui/badge";
-import type { PrimitiveProps } from "reka-ui";
+import type { Color, PrimitiveProps } from "reka-ui";
 import type { ComputedRef, HTMLAttributes } from "vue";
 
 // Comment each prop and event: the docs and the MCP server read them from here.
@@ -10,8 +10,8 @@ export interface AnnouncementProps extends PrimitiveProps {
   open?: boolean;
   /** Shows a moving field of ASCII characters behind the content. */
   ascii?: boolean;
-  /** Color of the light that runs round the pill, as a CSS color. */
-  beamColor?: string;
+  /** Color of the light that runs round the pill: a CSS color or a Reka UI `Color`. A banner has no light. */
+  beamColor?: string | Color;
   /** Stops the light, the rolling tag and the ASCII field. Reduced motion is followed even when this is `false`. */
   disableAnimation?: boolean;
   class?: HTMLAttributes["class"];

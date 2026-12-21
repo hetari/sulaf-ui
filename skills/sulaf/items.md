@@ -11,6 +11,7 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `iphone` | components | An iPhone frame for an app screenshot, a screen recording or a screen built in markup. |
 | `reka/action-bar` | components | A floating bar at the top or bottom of the viewport with actions for the selected items. |
 | `reka/angle-slider` | components | A circular slider to pick angles or ranges with mouse, touch or keyboard, in LTR and RTL. |
+| `reka/announcement` | components | A pill or full-width banner that says what is new, with a tag, an optional ASCII background, a light that runs round it and a close button. |
 | `reka/autocomplete` | components | Searchable single or multiple select with a filtered list, built on Reka UI Combobox and shadcn-vue. |
 | `reka/border-beam` | components | A conic beam clipped to the border ring. Set color, length, thickness, duration, and reveal modes. |
 | `reka/card-group` | components | A pile of cards, in an isometric view, a fan, a cascade, a stack or a wallet, that spreads on hover and brings the card you click to the top. |
