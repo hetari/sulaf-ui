@@ -7,6 +7,7 @@
     "dev:sync": "pnpm icons:sync && pnpm agents:sync && pnpm skill:sync",
     "icons:sync": "curl -fsS --max-time 10 https://shadcn-vue.com/r/icons/index.json -o packages/registry/scripts/icon-map.json || echo 'icon map not refreshed'",
     "build": "turbo run build",
+    "start": "node apps/docs/.output/server/index.mjs",
     "docs:dev": "pnpm --filter @sulaf/docs dev",
     "docs:sync": "pnpm --filter @sulaf/docs docs:sync",
     "fmt": "oxfmt .",
