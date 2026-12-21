@@ -201,6 +201,7 @@ const props = withDefaults(defineProps<{ color?: string[] }>(), {
           "revealOn",
           "showOnTouch",
           "colorMode",
+          "disableAnimation",
         ]),
       );
     },
