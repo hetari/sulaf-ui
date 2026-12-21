@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { useCssVar, useIntersectionObserver, useMediaQuery, useMounted } from "@vueuse/core";
+import {
+  tryOnMounted,
+  useIntersectionObserver,
+  useMediaQuery,
+  useMounted,
+  useMutationObserver,
+} from "@vueuse/core";
 
 import TeardownCode from "./TeardownCode.vue";
 import TeardownPlane from "./TeardownPlane.vue";
@@ -43,9 +49,16 @@ const TOKENS = [
   { name: "--ring", use: "Halo on hover and focus" },
 ];
 
-// Read from the page, so the list follows the theme of the reader.
+// Read from the page, so the list follows the theme of the reader. Read only: `useCssVar` writes
+// each value back as an inline style on `<html>`, which keeps it after the theme changes.
 const root = computed(() => (import.meta.client ? document.documentElement : null));
-const values = TOKENS.map(({ name }) => useCssVar(name, root, { observe: true }));
+const values = shallowRef<string[]>([]);
+function readTokens() {
+  const style = getComputedStyle(document.documentElement);
+  values.value = TOKENS.map(({ name }) => style.getPropertyValue(name).trim());
+}
+tryOnMounted(readTokens);
+useMutationObserver(root, readTokens, { attributeFilter: ["class", "style"] });
 
 const fileOf = (name: string) => props.files.find((file) => file.name === name);
 
@@ -167,7 +180,7 @@ useIntersectionObserver(
             >
               <dt dir="ltr" class="truncate text-start font-mono text-sm">{{ token.name }}</dt>
               <dd dir="ltr" class="min-w-16 text-end font-mono text-sm tabular-nums">
-                {{ mounted ? values[row]?.value : "" }}
+                {{ values[row] }}
               </dd>
               <dd class="col-span-2 text-xs text-muted-foreground">{{ token.use }}</dd>
             </div>

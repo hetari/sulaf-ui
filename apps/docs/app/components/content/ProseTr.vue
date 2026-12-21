@@ -12,12 +12,3 @@ const props = defineProps<{
     <slot />
   </tr>
 </template>
-
-<style scoped>
-tr {
-  border-bottom-width: 1px;
-}
-tr:last-child {
-  border-bottom-width: 0;
-}
-</style>

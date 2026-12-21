@@ -8,15 +8,19 @@ const props = defineProps<{
 </script>
 
 <template>
-  <td :class="cn('px-4 py-2', props.class)">
+  <td
+    :class="
+      cn(
+        'border-t px-3 py-2.5 text-start [&_code]:border [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-sans [&_code]:text-xs [&_code]:font-medium',
+        props.class,
+      )
+    "
+  >
     <slot />
   </td>
 </template>
 
 <style scoped>
-td {
-  text-align: left;
-}
 td[align="center"] {
   text-align: center;
 }
