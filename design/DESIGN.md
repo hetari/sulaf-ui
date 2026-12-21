@@ -1,7 +1,7 @@
 # Sulaf design
 
 One design for Sulaf. Light and dark both come from [Fabrickit](https://fabrickit.org/), and
-the component rules from the Sulaf UI blueprint. See it in [preview.html](preview.html).
+the component rules from the Sulaf UI blueprint.
 
 **In short: one woven material, white or charcoal. Round corners, quiet text, hairlines only
 around site cards, and motion that answers the user.**
@@ -124,7 +124,7 @@ Site layer only:
   can line it up with the container.
 - **Green on the landing page**: links, the install command's item name, the name of the card or
   link under the pointer, the beam of the badge and the crest of a hero wave. Nowhere larger.
-- **Badge beam**: the hero badge may carry a `BorderBeam` in `--brand`, 1px, 6s a turn.
+- **Badge beam**: the hero badge is an `Announcement` with its beam in `--brand`, one turn on hover or focus.
 - **Hero dots**: a 5px grid of 1px dots behind the hero, from one edge of the window to the
   other, faded out at the top and bottom. Both themes.
 

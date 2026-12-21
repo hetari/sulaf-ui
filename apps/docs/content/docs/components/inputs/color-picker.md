@@ -26,7 +26,7 @@ replay: true
 
 ::
 
-Use `ColorPicker` to let people choose a color. `v-model` is a hex string.
+`ColorPicker` lets people choose a color in a popover. Use it for themes, labels and design tools. `v-model` is a hex string.
 
 ## Installation
 
@@ -155,6 +155,13 @@ Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
 
 It takes all [Reka UI root props](https://reka-ui.com/docs/components/popover#root), such as `open`, `defaultOpen`, and `modal`.
 
+`v-model` accepts these strings:
+
+- Hex: `#rgb`, `#rrggbb`, or `#rrggbbaa`.
+- Functions with commas: `rgb()`, `rgba()`, `hsl()`, and `hsb()`.
+
+Other strings, such as `red`, `var(--primary)`, or `ff0000`, are ignored. After you change the color, the picker writes hex back.
+
 ### ColorPickerTrigger
 
 Built on top of [Button](https://www.shadcn-vue.com/docs/components/button) and [Popover](https://www.shadcn-vue.com/docs/components/popover).
@@ -183,12 +190,3 @@ It also takes the [Reka UI Color Swatch](https://reka-ui.com/docs/components/col
 | :---------------------- | :----------------------------- |
 | `[data-color-contrast]` | `"light" \| "dark"`            |
 | `[data-no-color]`       | Present when there is no color |
-
-## Accepted colors
-
-`v-model` accepts these strings:
-
-- Hex: `#rgb`, `#rrggbb`, or `#rrggbbaa`.
-- Functions with commas: `rgb()`, `rgba()`, `hsl()`, and `hsb()`.
-
-Other strings, such as `red`, `var(--primary)`, or `ff0000`, are ignored. After you change the color, the picker writes hex back.

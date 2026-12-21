@@ -19,7 +19,7 @@ customize: true
 
 ::
 
-`MaskInput` formats text while the user types. Pick a preset such as `phone`, or write your own pattern. It is a shadcn-vue `Input` with its own mask logic and no extra package. It is a port of the [Dice UI Mask Input](https://diceui.com/docs/components/base/mask-input).
+`MaskInput` formats text while the user types. Use it for phone numbers, dates, card numbers and other fixed formats. Pick a preset such as `phone`, or write your own pattern. It is a shadcn-vue `Input` with its own mask logic and no extra package. It is a port of the [Dice UI Mask Input](https://diceui.com/docs/components/base/mask-input).
 
 ## Installation
 

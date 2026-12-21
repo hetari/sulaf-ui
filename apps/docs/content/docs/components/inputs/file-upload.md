@@ -23,7 +23,7 @@ replay: true
 
 ::
 
-`FileUpload` lets people pick, drop, or paste files. It shows a preview and the upload progress of each file. The optional `FileLibrary` keeps uploaded files in the browser, so people can add them again without a new upload.
+`FileUpload` lets people pick, drop, or paste files. It shows a preview and the upload progress of each file. Use it for avatars, attachments and import forms. The optional `FileLibrary` keeps uploaded files in the browser, so people can add them again without a new upload.
 
 ## Installation
 

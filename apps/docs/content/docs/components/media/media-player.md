@@ -29,7 +29,7 @@ replay: true
 
 ::
 
-`MediaPlayer` plays video and audio. [Video.js](https://videojs.org) loads the media and keeps the state. The controls are Vue parts that you place and style yourself. A source can be a file, an HLS stream, a YouTube link or a Vimeo link.
+`MediaPlayer` plays video and audio. Use it for a video page, a course lesson or a podcast. [Video.js](https://videojs.org) loads the media and keeps the state. The controls are Vue parts that you place and style yourself. A source can be a file, an HLS stream, a YouTube link or a Vimeo link.
 
 ## Installation
 
@@ -162,25 +162,7 @@ replay: true
 
 ::
 
-## Accessibility
-
-### Keyboard Interactions
-
-The seek bar and the volume bar follow the [WAI-ARIA Slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/). These keys work while focus is inside the player.
-
-| Key                        | Description                      |
-| :------------------------- | :------------------------------- |
-| `Space` / `K`              | Play or pause.                   |
-| `ArrowLeft` / `ArrowRight` | Seek 5 seconds back or forward.  |
-| `J` / `L`                  | Seek 10 seconds back or forward. |
-| `ArrowUp` / `ArrowDown`    | Raise or lower the volume.       |
-| `M`                        | Mute or unmute.                  |
-| `F`                        | Turn fullscreen on or off.       |
-| `C`                        | Turn captions on or off.         |
-| `0` to `9`                 | Jump to that tenth of the media. |
-| `Home` / `End`             | Jump to the start or the end.    |
-
-## Skins
+### Variants
 
 Video.js ships several skins. `variant` gives the player the same three looks. Set it on `MediaPlayer`. The controls you put inside stay the same.
 
@@ -200,6 +182,83 @@ replay: true
 ---
 
 ::
+
+### Quality
+
+`MediaPlayerQuality` lists the levels of an HLS stream. For your own control, read `player.qualities`, `player.quality` and `player.activeRendition`, and call `player.setQuality(id)`. Use `'auto'` to let Video.js choose again. Set `maxAutoResolution` in `source` to cap the automatic level. See the [quality guide](https://videojs.org/docs/framework/html/guides/quality).
+
+::component-preview
+---
+
+name: media-player/quality
+align: center
+replay: true
+---
+
+::
+
+### Captions and subtitles
+
+Put `<track>` elements in `MediaPlayerVideo`. `MediaPlayerCaptions` toggles them and the Settings menu picks a language. A file from another origin needs CORS and `crossorigin="anonymous"`. See the [captions guide](https://videojs.org/docs/framework/html/guides/captions).
+
+::component-preview
+---
+
+name: media-player/captions
+align: center
+replay: true
+---
+
+::
+
+### Poster and loading placeholder
+
+`poster` is the image before playback. `placeholder` is a small image that shows behind it while the poster loads, such as a tiny blurred copy. Use `preload="none"` to load nothing until play. See the [poster guide](https://videojs.org/docs/framework/html/guides/poster).
+
+::component-preview
+---
+
+name: media-player/poster
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Keyboard shortcuts
+
+The built-in keys are listed in Keyboard. Set `:hotkeys="false"` on `MediaPlayer` to remove them, then add `MediaPlayerHotkey` for each key you want. A key with a modifier looks like `Shift+ArrowRight`. Your keys win over the built-in ones. See the [shortcuts guide](https://videojs.org/docs/framework/html/guides/keyboard-shortcuts).
+
+::component-preview
+---
+
+name: media-player/shortcuts
+align: center
+replay: true
+---
+
+::
+
+Named actions: `togglePaused`, `toggleMuted`, `toggleFullscreen`, `toggleSubtitles`, `togglePictureInPicture`, `seekStep`, `volumeStep`, `seekToPercent`, `speedUp` and `speedDown`.
+
+## Accessibility
+
+### Keyboard Interactions
+
+The seek bar and the volume bar follow the [WAI-ARIA Slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/). These keys work while focus is inside the player.
+
+| Key                        | Description                      |
+| :------------------------- | :------------------------------- |
+| `Space` / `K`              | Play or pause.                   |
+| `ArrowLeft` / `ArrowRight` | Seek 5 seconds back or forward.  |
+| `J` / `L`                  | Seek 10 seconds back or forward. |
+| `ArrowUp` / `ArrowDown`    | Raise or lower the volume.       |
+| `M`                        | Mute or unmute.                  |
+| `F`                        | Turn fullscreen on or off.       |
+| `C`                        | Turn captions on or off.         |
+| `0` to `9`                 | Jump to that tenth of the media. |
+| `Home` / `End`             | Jump to the start or the end.    |
 
 ## Notes
 
@@ -333,69 +392,6 @@ const player = injectMediaPlayerContext();
   </button>
 </template>
 ```
-
-## Guides
-
-Each guide matches a [Video.js guide](https://videojs.org/docs/framework/html/llms.txt).
-
-### Quality
-
-`MediaPlayerQuality` lists the levels of an HLS stream. For your own control, read `player.qualities`, `player.quality` and `player.activeRendition`, and call `player.setQuality(id)`. Use `'auto'` to let Video.js choose again. Set `maxAutoResolution` in `source` to cap the automatic level. See the [quality guide](https://videojs.org/docs/framework/html/guides/quality).
-
-::component-preview
----
-
-name: media-player/quality
-align: center
-replay: true
----
-
-::
-
-### Captions and subtitles
-
-Put `<track>` elements in `MediaPlayerVideo`. `MediaPlayerCaptions` toggles them and the Settings menu picks a language. A file from another origin needs CORS and `crossorigin="anonymous"`. See the [captions guide](https://videojs.org/docs/framework/html/guides/captions).
-
-::component-preview
----
-
-name: media-player/captions
-align: center
-replay: true
----
-
-::
-
-### Poster and loading placeholder
-
-`poster` is the image before playback. `placeholder` is a small image that shows behind it while the poster loads, such as a tiny blurred copy. Use `preload="none"` to load nothing until play. See the [poster guide](https://videojs.org/docs/framework/html/guides/poster).
-
-::component-preview
----
-
-name: media-player/poster
-align: center
-customize: true
-replay: true
----
-
-::
-
-### Keyboard shortcuts
-
-The built-in keys are listed in Keyboard. Set `:hotkeys="false"` on `MediaPlayer` to remove them, then add `MediaPlayerHotkey` for each key you want. A key with a modifier looks like `Shift+ArrowRight`. Your keys win over the built-in ones. See the [shortcuts guide](https://videojs.org/docs/framework/html/guides/keyboard-shortcuts).
-
-::component-preview
----
-
-name: media-player/shortcuts
-align: center
-replay: true
----
-
-::
-
-Named actions: `togglePaused`, `toggleMuted`, `toggleFullscreen`, `toggleSubtitles`, `togglePictureInPicture`, `seekStep`, `volumeStep`, `seekToPercent`, `speedUp` and `speedDown`.
 
 ### Use Video.js directly
 

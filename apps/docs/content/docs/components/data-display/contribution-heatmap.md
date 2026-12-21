@@ -24,7 +24,7 @@ replay: true
 
 ::
 
-`Heatmap` shows one cell for each day. A stronger color means more activity. Give it a count for each date, or a GitHub username. Dates and labels are in English only.
+`Heatmap` shows one cell for each day. A stronger color means more activity. Use it for a contribution graph, a habit log or a usage history. Give it a count for each date, or a GitHub username. Dates and labels are in English only.
 
 ## Installation
 

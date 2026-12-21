@@ -22,8 +22,6 @@ customize: true
 
 `DateField` lets users type a date, one part at a time. Add `range` to take a start date and an end date in the same field. Use it for a date that users already know, such as a birthday. To pick a day from a grid, use a calendar.
 
-The order of the parts follows the locale. Values are [`@internationalized/date`](https://react-spectrum.adobe.com/internationalized/date/) objects, not JavaScript `Date` objects.
-
 ## Installation
 
 ::install-tabs{item="reka/date-field"}
@@ -147,3 +145,9 @@ Each part follows the [WAI-ARIA spinbutton pattern](https://www.w3.org/WAI/ARIA/
 | `Tab`, `Shift` + `Tab`      | Moves to the next or previous part.                      |
 | `A`, `P`                    | In the AM/PM part, sets AM or PM.                        |
 | `Backspace`                 | Deletes the last digit of the part.                      |
+
+## Notes
+
+### DateField
+
+The order of the parts follows the locale. Values are [`@internationalized/date`](https://react-spectrum.adobe.com/internationalized/date/) objects, not JavaScript `Date` objects.

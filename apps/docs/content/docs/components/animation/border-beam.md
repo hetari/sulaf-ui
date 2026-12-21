@@ -22,8 +22,6 @@ replay: true
 
 `BorderBeam` draws a rotating conic gradient on the border of its content. Use it on a card, a button, or any rounded container. The ring takes the corner radius of the root. It hides if the user turns off motion.
 
-The root is a [Reka UI Primitive](https://reka-ui.com/docs/utilities/primitive), so `as` can make it a shadcn-vue [Card](https://www.shadcn-vue.com/docs/components/card) or [Button](https://www.shadcn-vue.com/docs/components/button). In right-to-left layouts, the ring is mirrored.
-
 ## Installation
 
 ::install-tabs{item="reka/border-beam"}
@@ -155,6 +153,8 @@ replay: true
 ## Notes
 
 ### BorderBeam
+
+The root is a [Reka UI Primitive](https://reka-ui.com/docs/utilities/primitive), so `as` can make it a shadcn-vue [Card](https://www.shadcn-vue.com/docs/components/card) or [Button](https://www.shadcn-vue.com/docs/components/button). In right-to-left layouts, the ring is mirrored.
 
 | Data Attribute     | Value                                                     |
 | :----------------- | :-------------------------------------------------------- |

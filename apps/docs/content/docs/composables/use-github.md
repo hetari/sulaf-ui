@@ -15,7 +15,7 @@ customize: true
 
 ::
 
-`useGithub` gets a GitHub user's profile and contribution counts, and a repository with its star count. Give it a `username`, a `repo`, or both. It sends requests only for the inputs you give, and gets the data again when they change.
+`useGithub` gets a GitHub user's profile and contribution counts, and a repository with its star count. Use it to build your own profile card or star badge. Give it a `username`, a `repo`, or both. It sends requests only for the inputs you give, and gets the data again when they change.
 
 ## Installation
 

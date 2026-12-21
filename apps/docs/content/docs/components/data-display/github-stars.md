@@ -23,7 +23,7 @@ replay: true
 
 ::
 
-`GitHubStars` shows the star count of a repository. Put the number, star, sparks, and GitHub logo inside it, in any layout. Pass a fixed `value`, or pass `username` and `repo` to get the count from GitHub.
+`GitHubStars` shows the star count of a repository. Use it on a landing page or next to a repository link. Put the number, star, sparks, and GitHub logo inside it, in any layout. Pass a fixed `value`, or pass `username` and `repo` to get the count from GitHub.
 
 ## Installation
 

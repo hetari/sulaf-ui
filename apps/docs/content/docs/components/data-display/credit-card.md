@@ -121,7 +121,9 @@ With `flippable`, the card has a toggle button that follows the [button pattern]
 
 Screen readers read only the side that shows.
 
-## Validation
+## Notes
+
+### cardNumberSchema
 
 `cardNumberSchema` is [zod](https://zod.dev)'s `z.creditCard()`. It accepts 12 to 19 digits that pass the Luhn check, with or without spaces and dashes. It does not show that the card exists, so let your payment provider check that. It needs zod 4.6 or later.
 

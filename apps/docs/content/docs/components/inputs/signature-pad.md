@@ -19,9 +19,7 @@ customize: true
 
 ::
 
-A signature pad is a box that people sign with a mouse, a pen or a finger. Each stroke is kept as an SVG path, and the pad gives you the drawing as a PNG, JPEG or SVG image when a stroke ends. Use it when a form needs a drawn mark, such as a proof of delivery, a consent form or a lease signed on a tablet.
-
-When a typed name is enough to agree to terms, an [Input](https://www.shadcn-vue.com/docs/components/input) with a [Checkbox](https://www.shadcn-vue.com/docs/components/checkbox) is faster to fill in.
+A signature pad is a box that people sign with a mouse, a pen or a finger. It gives you the drawing as a PNG, JPEG or SVG image when a stroke ends. Use it when a form needs a drawn mark, such as a proof of delivery or a lease signed on a tablet. When a typed name is enough, use an [Input](https://www.shadcn-vue.com/docs/components/input) with a [Checkbox](https://www.shadcn-vue.com/docs/components/checkbox).
 
 ## Installation
 

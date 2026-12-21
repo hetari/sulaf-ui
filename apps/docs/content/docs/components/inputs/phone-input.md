@@ -27,7 +27,7 @@ replay: true
 
 ::
 
-`PhoneInput` collects phone numbers from many countries. It formats the number while you type. A number that starts with `+` or `00` also selects its country.
+`PhoneInput` collects phone numbers from many countries. Use it in sign-up, checkout and contact forms. It formats the number while you type. A number that starts with `+` or `00` also selects its country.
 
 ## Installation
 

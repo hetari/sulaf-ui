@@ -30,8 +30,6 @@ replay: true
 
 `TimePicker` is a time field that you can type in, with lists to pick from. Use it when the user enters a time of day, or a start and an end time. You edit the hour, the minute, and AM or PM one at a time.
 
-The field is a Reka UI [Time Field](https://reka-ui.com/docs/components/time-field), or a [Time Range Field](https://reka-ui.com/docs/components/time-range-field) with `range`. It follows the locale: the order of the parts, the digits, and a 12-hour or 24-hour cycle. A time is a plain `HH:mm` string, or `HH:mm:ss` with `showSeconds`.
-
 ## Installation
 
 ::install-tabs{item="reka/time-picker"}
@@ -335,6 +333,8 @@ Follows the [WAI-ARIA Spinbutton pattern](https://www.w3.org/WAI/ARIA/apg/patter
 ## Notes
 
 ### TimePicker
+
+The field is a Reka UI [Time Field](https://reka-ui.com/docs/components/time-field), or a [Time Range Field](https://reka-ui.com/docs/components/time-range-field) with `range`. It follows the locale: the order of the parts, the digits, and a 12-hour or 24-hour cycle. A time is a plain `HH:mm` string, or `HH:mm:ss` with `showSeconds`.
 
 Built on top of [Popover](https://www.shadcn-vue.com/docs/components/popover).
 

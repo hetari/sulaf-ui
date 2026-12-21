@@ -20,7 +20,7 @@ Sulaf is a shadcn-vue registry: a pnpm monorepo with the registry, a shared UI p
 - `pnpm build`: build the registry and the docs.
 - `pnpm ui:add <name>` and `pnpm ui:sync`: take primitives from upstream.
 - `pnpm agents:sync`: regenerate the rule files from this file.
-- `pnpm skill:sync`: copy the item list into the skill, after `pnpm build`.
+- `pnpm skill:sync`: copy the item list and `design/DESIGN.md` into the skills, after `pnpm build`.
 
 ## Where things live
 

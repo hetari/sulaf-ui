@@ -40,9 +40,7 @@ replay: true
 
 ::
 
-`DataGrid` is a table that people edit like a spreadsheet. Select cells with the pointer or the keys, type to change them, and paste from Excel or Google Sheets. It is built on [TanStack Table](https://tanstack.com/table/latest), like the shadcn-vue [Data Table](https://www.shadcn-vue.com/docs/components/data-table).
-
-The preview has 10,000 rows. Only the rows and columns on screen are rendered. Press `Ctrl` + `F` in the grid to search it.
+`DataGrid` is a table that people edit like a spreadsheet. Use it for data that users type in, fix in bulk, or paste from a sheet. Select cells with the pointer or the keys, type to change them, and paste from Excel or Google Sheets. It is built on [TanStack Table](https://tanstack.com/table/latest), like the shadcn-vue [Data Table](https://www.shadcn-vue.com/docs/components/data-table).
 
 ## Installation
 
@@ -374,6 +372,10 @@ Follows the [Grid WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patte
 | All menus and the dialog   | `Escape`                | Closes it. While you move a rule, cancels the move. |
 
 ## Notes
+
+### DataGrid
+
+The preview has 10,000 rows. Only the rows and columns on screen are rendered. Press `Ctrl` + `F` in the grid to search it.
 
 ### useDataGrid
 

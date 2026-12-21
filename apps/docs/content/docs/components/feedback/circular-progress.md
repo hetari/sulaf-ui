@@ -151,7 +151,7 @@ A value below `0` or above `max` is clamped to that range. A `max` that is not v
 
 ### CircularProgressIndicator
 
-The SVG that holds the ring. It spins while the value is indeterminate, and pulses if the user asks for reduced motion. When a value arrives, the ring finishes its turn first. With `disableAnimation`, it shows a still quarter arc.
+The SVG that holds the ring. It spins while the value is indeterminate, and pulses if the user asks for reduced motion. When a value arrives, the ring finishes its turn first. With `disableAnimation`, it shows a still quarter arc. The spin is Tailwind `animate-spin`. Change it with the `--animate-spin` theme variable.
 
 ### CircularProgressTrack
 
@@ -159,7 +159,7 @@ The full ring behind the range. It uses the text color at 20% opacity.
 
 ### CircularProgressRange
 
-The arc for the value. It uses the text color. It starts at the top and turns the other way in right-to-left text.
+The arc for the value. It uses the text color, so a class such as `text-chart-1` on the root colors it. It starts at the top and turns the other way in right-to-left text.
 
 ### CircularProgressCombined
 
@@ -168,9 +168,3 @@ The arc for the value. It uses the text color. It starts at the top and turns th
 ### CircularProgressValueText
 
 The text in the middle. It shows the percent, and nothing while indeterminate. The default slot gives `percentage`, from `0` to `100`.
-
-## Customization
-
-The arc moves smoothly to a new value. To turn off this motion and the spin, set `disableAnimation`.
-
-The ring uses the text color, so a class such as `text-chart-1` on the root colors it. The indeterminate spin is Tailwind `animate-spin`. Change it with the `--animate-spin` theme variable.

@@ -18,7 +18,7 @@ align: center
 
 ::
 
-Link Overlay makes a whole card open one page, without an `<a>` around the card. The title stays the real link, and a layer stretched from it covers the card. Other links and buttons in the card keep their own clicks.
+Link Overlay makes a whole card open one page, without an `<a>` around the card. The title stays the real link, and a layer stretched from it covers the card. Other links and buttons in the card keep their own clicks. Use it for blog posts, products and any card that opens one page.
 
 ## Installation
 
@@ -57,9 +57,11 @@ Follows the [WAI-ARIA Link pattern](https://www.w3.org/WAI/ARIA/apg/patterns/lin
 | `Tab`   | Moves focus to the link, then to other controls. |
 | `Enter` | Opens the link that has focus.                   |
 
-## Router links
+## Notes
 
-Set `as-child` on `LinkOverlay`, and put `RouterLink` or `NuxtLink` inside.
+### LinkOverlay
+
+For router links, set `as-child` on `LinkOverlay`, and put `RouterLink` or `NuxtLink` inside.
 
 ```vue
 <LinkOverlay as-child>

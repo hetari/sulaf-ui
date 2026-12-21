@@ -23,7 +23,7 @@ replay: true
 
 ::
 
-`Sortable` lets people reorder a list with the pointer or the keyboard. It is built on [dnd-kit](https://dndkit.com/vue/quickstart). Bind the list with `v-model`, and the list updates when an item is dropped.
+`Sortable` lets people reorder a list with the pointer or the keyboard. Use it for to-do lists, playlists and any list where the order matters. It is built on [dnd-kit](https://dndkit.com/vue/quickstart). Bind the list with `v-model`, and the list updates when an item is dropped.
 
 ## Installation
 

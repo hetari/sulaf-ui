@@ -135,16 +135,6 @@ Give the input a name with a `<label>` or `aria-label`. A placeholder is not a n
 ::item-docs{name="reka/autocomplete"}
 ::
 
-## RTL
-
-Pass the direction to Reka with `ConfigProvider`, so the list lines up with the input.
-
-```vue
-<ConfigProvider dir="rtl">
-  <Autocomplete />
-</ConfigProvider>
-```
-
 ## Notes
 
 Each part takes a `class`. Each part with a Reka UI part also takes all its props and events.

@@ -27,7 +27,7 @@ replay: true
 
 ::
 
-`Cropper` lets you pick a part of an image or video. Drag the box to move it, drag a handle to resize it, and drag outside the box to move the image. Drag just outside a corner to rotate the image. The image zooms in as needed, so the crop area never shows empty space. Zoom with the mouse wheel or a pinch.
+`Cropper` lets you pick a part of an image or video. Use it for avatars, covers and any upload that needs a set shape. Drag the box to move it, drag a handle to resize it, and drag outside the box to move the image. Drag just outside a corner to rotate the image. The image zooms in as needed, so the crop area never shows empty space. Zoom with the mouse wheel or a pinch.
 
 ## Installation
 

@@ -22,8 +22,6 @@ replay: true
 
 `Marquee` repeats its content in a loop. Use it for logos, tags, or reviews. It adds copies of the content until the loop has no gap, and moves them at `speed`. The copies are hidden from screen readers and are inert: links and buttons work only in the first one. If the user turns off motion, the content stops.
 
-The root is a [Reka UI Primitive](https://reka-ui.com/docs/utilities/primitive), so `as` can change the element. In right-to-left layouts, the direction is mirrored.
-
 ## Installation
 
 ::install-tabs{item="reka/marquee"}
@@ -101,6 +99,8 @@ replay: true
 ## Notes
 
 ### Marquee
+
+The root is a [Reka UI Primitive](https://reka-ui.com/docs/utilities/primitive), so `as` can change the element. In right-to-left layouts, the direction is mirrored.
 
 | Data Attribute             | Value                           |
 | :------------------------- | :------------------------------ |

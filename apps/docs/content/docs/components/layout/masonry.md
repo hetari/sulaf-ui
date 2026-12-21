@@ -19,7 +19,7 @@ replay: true
 
 ::
 
-`Masonry` puts items of different heights in columns. Each item goes under the shortest column, so there are no big gaps. Only the items near the window are in the page, so long lists stay fast.
+`Masonry` puts items of different heights in columns. Each item goes under the shortest column, so there are no big gaps. Use it for galleries, cards and feeds. Only the items near the window are in the page, so long lists stay fast.
 
 ## Installation
 

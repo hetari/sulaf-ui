@@ -20,7 +20,7 @@ replay: true
 
 ::
 
-`CardGroup` piles its children and spreads them when you point at the group. The card you point at, or that has keyboard focus, slides out. Click it, or press `Enter` or `Space`, to bring it to the top. Set `selectable` to `false` to turn this off, or use `v-model:active` to follow or set the top card. Use it to show a few cards as one object. For cards that people read or compare, lay them out flat.
+`CardGroup` piles its children and spreads them when you point at the group. Use it to show a few cards as one object. For cards that people read or compare, lay them out flat.
 
 ## Installation
 
@@ -161,3 +161,9 @@ replay: true
 ---
 
 ::
+
+## Notes
+
+### CardGroup
+
+The card you point at, or that has keyboard focus, slides out. Click it, or press `Enter` or `Space`, to bring it to the top. Set `selectable` to `false` to turn this off, or use `v-model:active` to follow or set the top card.
