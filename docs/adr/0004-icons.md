@@ -12,7 +12,7 @@ Accepted
 
 A Sulaf item must install with the `iconLibrary` in the user's `components.json`, also with a plain `shadcn-vue add`. The first plan was an `IconPlaceholder` component and one built JSON per library.
 
-`shadcn-vue` 2.8.2 has no `IconPlaceholder` support. It rewrites `@lucide/vue` imports, template tags and the package dependency to the user's library.
+The current `shadcn-vue` has no `IconPlaceholder` support. It rewrites `@lucide/vue` imports, template tags and the package dependency to the user's library.
 
 ## Decision
 
@@ -35,4 +35,4 @@ A throwaway item was added to empty projects.
 - Only icons in shadcn-vue's map can be used. The registry `check` script requires a `tabler` equivalent.
 - `hugeicons` users get broken icon imports until shadcn-vue fixes it.
 - `radix` and `remixicon` were not run.
-- Run these cases again when the CLI pin changes.
+- Run these cases again when `shadcn-vue` is updated.

@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import type { ShowMoreButtonProps, ShowMoreProps } from "@sulaf/registry/reka/components/show-more";
-import { useCloned } from "@vueuse/core";
+import { reactiveOmit, useCloned } from "@vueuse/core";
 
-type DemoProps = Pick<ShowMoreProps, "threshold" | "fade" | "collapsible" | "disabled"> &
-  Pick<ShowMoreButtonProps, "variant" | "size"> & {
+type DemoProps = ShowMoreProps &
+  ShowMoreButtonProps & {
     /** Start open. The button above changes it. */
     open?: boolean;
-    /** Seconds the height change takes. @preview min=0 max=2 step=0.05 */
-    duration?: number;
-    ease?: "linear" | "easeIn" | "easeOut" | "easeInOut" | "backOut";
   };
 
 const props = withDefaults(defineProps<DemoProps>(), {
@@ -16,14 +13,16 @@ const props = withDefaults(defineProps<DemoProps>(), {
   threshold: 3,
   fade: true,
   collapsible: true,
-  disabled: false,
   variant: "ghost",
   size: "sm",
-  duration: 0.35,
-  ease: "easeInOut",
 });
 
-const { cloned: value } = useCloned(() => (props.open ? "notes" : undefined));
+const rootProps = reactiveOmit(props, "variant", "size", "open");
+
+const { cloned: value } = useCloned(() => (props.open ? "notes" : undefined), {
+  // The default clone goes through JSON, which cannot read `undefined`.
+  clone: (source) => source,
+});
 </script>
 
 <template>
@@ -35,12 +34,9 @@ const { cloned: value } = useCloned(() => (props.open ? "notes" : undefined));
     <!-- `collapsible` is read only at start, so a change restarts the preview. -->
     <ShowMore
       :key="String(props.collapsible)"
+      v-bind="rootProps"
       v-model="value"
-      :threshold="props.threshold"
-      :fade="props.fade"
-      :collapsible="props.collapsible"
-      :disabled="props.disabled"
-      :animation="{ duration: props.duration, ease: props.ease }"
+      class="w-full rounded-xl bg-muted/40 p-4"
     >
       <ShowMoreItem v-slot="{ open: expanded }" value="notes">
         <ShowMoreContent class="text-sm leading-6 text-muted-foreground">

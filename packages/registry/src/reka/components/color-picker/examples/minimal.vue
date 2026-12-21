@@ -4,10 +4,10 @@ import type {
   ColorPickerRootProps,
   ColorPickerTriggerProps,
 } from "@sulaf/registry/reka/components/color-picker";
-import { useCloned } from "@vueuse/core";
+import { reactiveOmit, reactivePick, useCloned } from "@vueuse/core";
 import { type Color, colorToString } from "reka-ui";
 
-type DemoProps = Pick<ColorPickerRootProps, "withAlpha" | "disabled"> &
+type DemoProps = ColorPickerRootProps &
   ColorPickerTriggerProps &
   ColorPickerContentProps & {
     /** Starting color. */
@@ -16,15 +16,52 @@ type DemoProps = Pick<ColorPickerRootProps, "withAlpha" | "disabled"> &
 
 const props = withDefaults(defineProps<DemoProps>(), {
   defaultValue: "#f97316",
-  withAlpha: false,
   variant: "swatch",
-  disabled: false,
   ariaLabel: "Background color",
   align: "start",
   sideOffset: 8,
+  open: undefined,
+  defaultOpen: undefined,
+  modal: undefined,
+  unmountOnHide: undefined,
+  asChild: undefined,
+  forceMount: undefined,
+  sideFlip: undefined,
+  alignFlip: undefined,
+  avoidCollisions: undefined,
+  hideShiftedArrow: undefined,
+  hideWhenDetached: undefined,
+  disableUpdateOnLayoutShift: undefined,
+  prioritizePosition: undefined,
+  disableOutsidePointerEvents: undefined,
   hidePreview: true,
   hideFields: true,
 });
+
+const rootProps = reactivePick(
+  props,
+  "open",
+  "defaultOpen",
+  "modal",
+  "unmountOnHide",
+  "withAlpha",
+  "disabled",
+  "disableAnimation",
+);
+const contentProps = reactiveOmit(
+  props,
+  "open",
+  "defaultOpen",
+  "modal",
+  "unmountOnHide",
+  "withAlpha",
+  "disabled",
+  "disableAnimation",
+  "defaultValue",
+  "variant",
+  "ariaLabel",
+  "class",
+);
 
 const toHex = (value: string | Color) => (typeof value === "object" ? colorToString(value) : value);
 
@@ -32,18 +69,8 @@ const { cloned: color } = useCloned(() => toHex(props.defaultValue));
 </script>
 
 <template>
-  <ColorPicker
-    v-model="color"
-    :with-alpha="props.withAlpha"
-    :disabled="props.disabled"
-    class="w-auto"
-  >
+  <ColorPicker v-model="color" v-bind="rootProps" class="w-auto">
     <ColorPickerTrigger :variant="props.variant" :aria-label="props.ariaLabel" />
-    <ColorPickerContent
-      :align="props.align"
-      :side-offset="props.sideOffset"
-      :hide-preview="props.hidePreview"
-      :hide-fields="props.hideFields"
-    />
+    <ColorPickerContent v-bind="contentProps" />
   </ColorPicker>
 </template>

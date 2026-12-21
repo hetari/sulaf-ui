@@ -1,23 +1,19 @@
 <script setup lang="ts">
 import { ChevronDownIcon } from "@lucide/vue";
 import type { ShowMoreButtonProps, ShowMoreProps } from "@sulaf/registry/reka/components/show-more";
+import { reactiveOmit } from "@vueuse/core";
 
-type DemoProps = Pick<ShowMoreProps, "threshold" | "fade" | "disabled"> &
-  Pick<ShowMoreButtonProps, "variant" | "size"> & {
-    /** Seconds the height change takes. @preview min=0 max=2 step=0.05 */
-    duration?: number;
-    ease?: "linear" | "easeIn" | "easeOut" | "easeInOut" | "backOut";
-  };
+type DemoProps = ShowMoreProps & ShowMoreButtonProps & {};
 
 const props = withDefaults(defineProps<DemoProps>(), {
+  type: "multiple",
   threshold: 2,
   fade: true,
-  disabled: false,
   variant: "link",
   size: "sm",
-  duration: 0.35,
-  ease: "easeInOut",
 });
+
+const rootProps = reactiveOmit(props, "variant", "size");
 
 const text =
   "Your order ships in two working days. You get an email with a tracking link when the parcel leaves the warehouse. You can change the address until then.";
@@ -29,22 +25,29 @@ const items = [
 </script>
 
 <template>
-  <ShowMore
-    type="multiple"
-    :threshold="props.threshold"
-    :fade="props.fade"
-    :disabled="props.disabled"
-    :animation="{ duration: props.duration, ease: props.ease }"
-    class="flex w-full max-w-md flex-col gap-6"
-  >
-    <ShowMoreItem v-for="item in items" v-slot="{ open }" :key="item.value" :value="item.value">
-      <h4 class="mb-2 font-semibold">{{ item.title }}</h4>
+  <ShowMore v-bind="rootProps" class="flex w-full max-w-md flex-col gap-2">
+    <ShowMoreItem
+      v-for="item in items"
+      v-slot="{ open }"
+      :key="item.value"
+      :value="item.value"
+      class="rounded-xl bg-muted/40 p-4"
+    >
+      <p class="mb-2 text-sm font-medium">{{ item.title }}</p>
       <ShowMoreContent class="text-sm leading-6 text-muted-foreground">
         <p>{{ item.content }}</p>
       </ShowMoreContent>
       <ShowMoreButton :variant="props.variant" :size="props.size" class="px-0">
         {{ open ? "Show less" : "Show more" }}
-        <ChevronDownIcon :class="open && 'rotate-180'" />
+        <ChevronDownIcon
+          :class="[
+            !props.disableAnimation && [
+              'motion-safe:transition-transform motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
+              open ? 'motion-safe:duration-240' : 'motion-safe:duration-160',
+            ],
+            open && 'rotate-180',
+          ]"
+        />
       </ShowMoreButton>
     </ShowMoreItem>
   </ShowMore>

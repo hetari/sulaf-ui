@@ -1,21 +1,23 @@
 <script setup lang="ts">
-import type { HeatmapCellProp } from "@sulaf/registry/reka/components/contribution-heatmap";
+import type {
+  HeatmapCellProp,
+  HeatmapMotionProps,
+  HeatmapWeekdaysProps,
+} from "@sulaf/registry/reka/components/contribution-heatmap";
 import { formatDate } from "@vueuse/core";
 import { shallowRef } from "vue";
 
-interface DemoProps {
-  /** Theme color of the cells. */
-  color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
-  /** Show every weekday label. */
-  showAll?: boolean;
-  title?: string;
-  /** What one count is, in plural. */
-  unit?: string;
-}
+type DemoProps = HeatmapWeekdaysProps &
+  HeatmapMotionProps & {
+    /** Theme color of the cells. */
+    color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
+    title?: string;
+    /** What one count is, in plural. */
+    unit?: string;
+  };
 
 const props = withDefaults(defineProps<DemoProps>(), {
   color: "primary",
-  showAll: false,
   title: "Tasks",
   unit: "tasks",
 });
@@ -53,6 +55,7 @@ const selected = shallowRef<HeatmapCellProp>();
 <template>
   <div class="flex w-full flex-col items-center gap-4">
     <Heatmap
+      :disable-animation="props.disableAnimation"
       :palette="palettes[props.color]"
       :data="data"
       :start-date="startDate"
@@ -60,7 +63,7 @@ const selected = shallowRef<HeatmapCellProp>();
       @click:cell="selected = $event"
     >
       <HeatmapHeader>
-        <span class="text-sm font-semibold">{{ props.title }}</span>
+        <span class="text-sm font-medium">{{ props.title }}</span>
       </HeatmapHeader>
 
       <HeatmapContent>

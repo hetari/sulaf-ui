@@ -5,29 +5,20 @@ import type {
 } from "@sulaf/registry/reka/components/github-stars";
 import type { Color } from "reka-ui";
 
-interface StarProps {
-  /** CSS color of the filled star. */
-  starColor?: string | Color;
-  /** @preview min=12 max=48 step=1 */
-  starSize?: number;
-  /** Seconds to wait before the star fills. @preview min=0 max=10 step=0.5 */
-  starDelay?: number;
-  /** Seconds the star takes to fill. @preview min=0.1 max=3 step=0.1 */
-  starDuration?: number;
-}
-
-type DemoProps = GitHubStarsProps & GitHubStarsParticlesProps & StarProps;
+type DemoProps = GitHubStarsProps &
+  GitHubStarsParticlesProps & {
+    /** CSS color of the filled star. */
+    starColor?: string | Color;
+    /** @preview min=12 max=48 step=1 */
+    starSize?: number;
+  };
 
 const props = withDefaults(defineProps<DemoProps>(), {
-  username: undefined,
-  repo: undefined,
   value: 3200,
   delay: 0,
-  asChild: false,
+  disableAnimation: false,
   starColor: "#eab308",
   starSize: 18,
-  starDelay: 0,
-  starDuration: 0.9,
   particlesSize: 3,
   particlesCount: 5,
   particlesRadius: 14,
@@ -35,24 +26,22 @@ const props = withDefaults(defineProps<DemoProps>(), {
   particlesDuration: 0.8,
   particlesHoldDelay: 0.05,
   particlesDelay: 0,
-  particlesOrder: "random",
-  particlesInherit: false,
-  particlesColor: undefined,
 });
 </script>
 
 <template>
-  <!-- A new delay only shows on a fresh start, so the preview restarts. -->
+  <!-- A new delay or animation setting only shows on a fresh start, so the preview restarts. -->
   <GitHubStars
-    :key="`${props.delay}-${props.starDelay}-${props.particlesDelay}-${props.particlesInherit}`"
+    :key="`${props.delay}-${props.particlesDelay}-${props.disableAnimation}`"
     :username="props.username"
     :repo="props.repo"
     :value="props.username && props.repo ? undefined : props.value"
     :delay="props.delay"
+    :disable-animation="props.disableAnimation"
     :as-child="props.asChild"
-    class="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2"
+    class="inline-flex items-center gap-2 rounded-full bg-muted/60 px-4 py-2"
   >
-    <span class="text-sm font-semibold">Star on GitHub</span>
+    <span class="text-sm font-medium">Star on GitHub</span>
     <GitHubStarsParticles
       :particles-color="props.particlesColor"
       :particles-size="props.particlesSize"
@@ -62,16 +51,9 @@ const props = withDefaults(defineProps<DemoProps>(), {
       :particles-duration="props.particlesDuration"
       :particles-hold-delay="props.particlesHoldDelay"
       :particles-delay="props.particlesDelay"
-      :particles-order="props.particlesOrder"
-      :particles-inherit="props.particlesInherit"
       class="overflow-visible"
     >
-      <GitHubStarsIcon
-        :color="props.starColor"
-        :size="props.starSize"
-        :delay="props.starDelay"
-        :duration="props.starDuration"
-      />
+      <GitHubStarsIcon :color="props.starColor" :size="props.starSize" />
     </GitHubStarsParticles>
   </GitHubStars>
 </template>

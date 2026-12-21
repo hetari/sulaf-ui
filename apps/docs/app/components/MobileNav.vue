@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "vue";
 import { ref } from "vue";
 
 import { NAVIGATION } from "~/lib/navigation";
+import type { NavCategory } from "~/lib/navigation";
 
 const props = defineProps<{
   class?: HTMLAttributes["class"];
@@ -79,11 +80,37 @@ const groups = await useNavGroups();
             <div class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <LucideIcon v-if="group.icon" :name="group.icon" class="size-4 shrink-0" />
               {{ group.title }}
-              <NavBadge :item="group" class="uppercase" />
+              <span v-if="group.count" class="text-muted-foreground tabular-nums">
+                {{ group.count }}
+              </span>
+              <NavBadge :item="group" />
             </div>
-            <div class="flex flex-col gap-3">
+            <div
+              v-for="list in [
+                { title: '', path: group.title, entries: group.entries } as NavCategory,
+                ...group.categories,
+              ].filter((list) => list.entries.length || list.soon)"
+              :key="list.path"
+              class="flex flex-col gap-3"
+            >
+              <p
+                v-if="list.title"
+                class="mt-2 flex items-center gap-2 text-xs font-medium text-muted-foreground"
+              >
+                {{ list.title }}
+                <NavBadge v-if="list.soon" :item="list" />
+                <span v-else class="tabular-nums">{{ list.entries.length }}</span>
+              </p>
               <NuxtLink
-                v-for="item in group.items"
+                v-if="list.soon"
+                class="text-2xl font-medium text-muted-foreground"
+                :to="list.overview?.path ?? list.path"
+                @click="open = false"
+              >
+                Coming soon
+              </NuxtLink>
+              <NuxtLink
+                v-for="item in list.entries"
                 :key="item.path"
                 class="flex items-center gap-2 text-2xl font-medium"
                 :to="item.path"
@@ -97,10 +124,10 @@ const groups = await useNavGroups();
                   class="size-6 shrink-0"
                 />
                 {{ item.title }}
-                <NavBadge
-                  :item="item"
-                  class="ms-auto h-5 px-2 text-[0.7rem] font-semibold tracking-widest uppercase"
-                />
+                <span v-if="item.variants?.length" class="text-base text-muted-foreground">
+                  {{ item.variants.length }}
+                </span>
+                <NavBadge :item="item" class="ms-auto" />
               </NuxtLink>
             </div>
           </div>

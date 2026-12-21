@@ -1,21 +1,23 @@
 <script setup lang="ts">
+import type {
+  HeatmapMotionProps,
+  HeatmapWeekdaysProps,
+} from "@sulaf/registry/reka/components/contribution-heatmap";
 import { refDebounced } from "@vueuse/core";
 import { toRef } from "vue";
 
-interface DemoProps {
-  /** Theme color of the cells. */
-  color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
-  username?: string;
-  /** Show every weekday label. */
-  showAll?: boolean;
-  /** Text in the legend. */
-  label?: string;
-}
+type DemoProps = HeatmapWeekdaysProps &
+  HeatmapMotionProps & {
+    /** Theme color of the cells. */
+    color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
+    username?: string;
+    /** Text in the legend. */
+    label?: string;
+  };
 
 const props = withDefaults(defineProps<DemoProps>(), {
   color: "primary",
   username: "hetari",
-  showAll: false,
   label: "Data from the GitHub API",
 });
 
@@ -41,17 +43,24 @@ const username = refDebounced(
 </script>
 
 <template>
-  <Heatmap v-slot="{ githubProfile }" :github-username="username" :palette="palettes[props.color]">
+  <Heatmap
+    v-slot="{ githubProfile }"
+    :disable-animation="props.disableAnimation"
+    :github-username="username"
+    :palette="palettes[props.color]"
+  >
     <HeatmapHeader v-slot="{ totalContributions }" class="justify-start sm:justify-start">
       <div class="flex items-center gap-3">
         <img
           v-if="githubProfile"
           :src="githubProfile.avatar_url"
           alt=""
-          class="size-10 rounded-full border border-border"
+          class="size-10 rounded-full"
         />
+        <!-- Holds the place of the avatar, so the text does not move. -->
+        <span v-else aria-hidden="true" class="size-10 shrink-0 rounded-full bg-muted" />
         <div class="flex flex-col">
-          <span class="text-sm font-semibold">
+          <span class="text-sm font-medium">
             GitHub activity of {{ githubProfile?.name || username }}
           </span>
           <span class="text-xs text-muted-foreground">
@@ -62,13 +71,15 @@ const username = refDebounced(
     </HeatmapHeader>
 
     <HeatmapContent v-slot="{ isLoading, isError }">
-      <p v-if="isLoading" role="status" class="p-8 text-center text-sm text-muted-foreground">
-        Loading GitHub activity...
-      </p>
-      <p v-else-if="isError" role="alert" class="p-8 text-center text-sm text-destructive">
+      <p v-if="isError" role="alert" class="p-8 text-center text-xs text-destructive">
         Could not load the GitHub activity of {{ username }}.
       </p>
-      <HeatmapMain v-else>
+      <!-- While it loads, the empty grid holds the final shape. -->
+      <HeatmapMain
+        v-else
+        :inert="isLoading || undefined"
+        :class="isLoading && !props.disableAnimation && 'motion-safe:animate-pulse'"
+      >
         <HeatmapMonths />
         <HeatmapWeekdays :show-all="props.showAll" />
         <HeatmapGrid v-slot="{ cellGrid }">
@@ -77,6 +88,7 @@ const username = refDebounced(
           </HeatmapRow>
         </HeatmapGrid>
       </HeatmapMain>
+      <p v-if="isLoading" role="status" class="sr-only">Loading GitHub activity...</p>
     </HeatmapContent>
 
     <HeatmapFooter>

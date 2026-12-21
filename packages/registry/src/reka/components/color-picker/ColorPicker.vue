@@ -11,12 +11,21 @@ import { useColorPickerModel } from "./useColorPicker";
 
 const props = withDefaults(defineProps<ColorPickerRootProps>(), {
   defaultValue: "#000000",
+  disableAnimation: false,
 });
 const emits = defineEmits<PopoverRootEmits>();
 const model = defineModel<string>();
 
 const forwarded = useForwardPropsEmits(
-  reactiveOmit(props, "class", "defaultValue", "disabled", "modelValue", "withAlpha"),
+  reactiveOmit(
+    props,
+    "class",
+    "defaultValue",
+    "disableAnimation",
+    "disabled",
+    "modelValue",
+    "withAlpha",
+  ),
   emits,
 );
 
@@ -31,6 +40,7 @@ provideColorPickerContext({
   hex,
   withAlpha: toRef(props, "withAlpha"),
   disabled: toRef(props, "disabled"),
+  disableAnimation: toRef(props, "disableAnimation"),
   commitColor,
   commitHex,
 });

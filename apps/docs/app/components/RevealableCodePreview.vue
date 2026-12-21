@@ -10,8 +10,8 @@ const props = defineProps<{
 
 const expanded = ref(false);
 
-/** Matches Tailwind `max-h-64` (16rem). */
-const collapsedHeightPx = 256;
+/** The first lines of the code, enough to recognise it. Matches Tailwind `max-h-28` (7rem). */
+const collapsedHeightPx = 112;
 
 const contentRef = useTemplateRef<HTMLElement>("content");
 const { height: contentHeight } = useElementSize(contentRef);
@@ -49,13 +49,13 @@ function showCode() {
 </script>
 
 <template>
-  <div :class="cn('relative md:-mx-1', props.class)">
+  <div :class="cn('relative', props.class)">
     <div
       :data-expanded="expanded ? 'true' : 'false'"
       :class="
         cn(
           'group/reveal relative overflow-hidden',
-          'transition-[max-height] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
+          'transition-[max-height] duration-200 ease-out motion-reduce:transition-none',
         )
       "
       :style="{ maxHeight: `${clipMaxHeightPx}px` }"
@@ -65,12 +65,8 @@ function showCode() {
         tabindex="-1"
         :inert="!expanded"
         :class="
-          cn(
-            'blur-none transition-[filter] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
-            'group-data-[expanded=true]/reveal:delay-75',
-            'group-data-[expanded=false]/reveal:delay-150',
-            !expanded && 'pointer-events-none blur-[6px] select-none',
-          )
+          !expanded &&
+          'pointer-events-none select-none [&_[data-slot=code-block-copy-button]]:invisible'
         "
       >
         <slot />
@@ -79,22 +75,22 @@ function showCode() {
       <div
         :class="
           cn(
-            'absolute inset-0 z-10 flex items-center justify-center rounded-lg',
-            'bg-linear-to-b from-background/15 via-background/45 to-background/75',
-            'transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
-            'group-data-[expanded=true]/reveal:delay-50',
-            'group-data-[expanded=false]/reveal:delay-100',
+            'absolute inset-0 z-10 flex items-center justify-center',
+            'bg-linear-to-t from-code via-code/60 to-transparent',
+            'transition-opacity duration-200 ease-out motion-reduce:transition-none',
             expanded ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100',
           )
         "
         :aria-hidden="expanded"
       >
         <Button
-          class="shadow-sm transition-transform duration-200 ease-out active:scale-[0.98] motion-reduce:transition-none"
+          variant="outline"
+          size="sm"
+          class="bg-background [transition:background-color_150ms,scale_120ms_ease-out] active:scale-[0.97] dark:bg-background dark:hover:bg-accent"
           :tabindex="expanded ? -1 : undefined"
           @click="showCode"
         >
-          Show code
+          View code
         </Button>
       </div>
     </div>
@@ -102,7 +98,7 @@ function showCode() {
     <div
       :class="
         cn(
-          'grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
+          'grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none',
           expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
         )
       "
@@ -111,8 +107,8 @@ function showCode() {
         <div
           :class="
             cn(
-              'flex justify-center pt-2',
-              'transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
+              'flex justify-center py-1',
+              'transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none',
               expanded
                 ? 'pointer-events-auto translate-y-0 opacity-100'
                 : 'pointer-events-none -translate-y-1.5 opacity-0',

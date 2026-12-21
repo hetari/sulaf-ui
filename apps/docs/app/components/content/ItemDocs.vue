@@ -8,7 +8,7 @@ interface ItemDocsData {
 }
 
 const props = defineProps<{
-  /** Registry item id, such as `reka/autocomplete`. The tables come from `meta.docs` in its item.ts. */
+  /** Registry item id, such as `reka/border-beam`. The tables come from `meta.docs` in its item.ts. */
   name: string;
 }>();
 

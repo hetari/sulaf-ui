@@ -64,7 +64,7 @@ function withAlpha(value: ControlValue) {
         </ColorPicker>
         <span
           v-if="items.length > 1"
-          class="text-center text-[0.65rem] leading-none whitespace-nowrap text-muted-foreground"
+          class="text-center text-xs leading-none whitespace-nowrap text-muted-foreground"
         >
           {{ swatchName(item.key) }}
         </span>

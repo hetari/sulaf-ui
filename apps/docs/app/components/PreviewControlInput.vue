@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Tooltip, TooltipContent, TooltipTrigger } from "@sulaf/ui/components/ui/tooltip";
-import { cn } from "cn";
 
 import type { ControlValue, PreviewControl } from "~/lib/preview-controls";
 import { PREVIEW_SLOT_TEXT_KEY, coerceControlInput } from "~/lib/preview-controls";
@@ -80,9 +79,11 @@ const hasSlider = computed(
 
 const isSwitch = computed(() => typeof props.control.value === "boolean");
 
-/** Hide native stepper arrows on number fields in the customize panel. */
-const numberInputClass =
-  "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
+// `Slider` does not pass attributes to its thumb, which is the control that needs the name.
+const sliderRow = useTemplateRef("sliderRow");
+watchPostEffect(() => {
+  sliderRow.value?.querySelector("[role=slider]")?.setAttribute("aria-label", fieldLabel.value);
+});
 </script>
 
 <template>
@@ -117,27 +118,23 @@ const numberInputClass =
       />
     </div>
 
-    <div v-else-if="hasSlider" class="flex w-full min-w-0 items-center gap-2">
+    <div v-else-if="hasSlider" ref="sliderRow" class="flex w-full min-w-0 items-center gap-2">
       <Slider
         :model-value="[control.value as number]"
         :min="control.min"
         :max="control.max"
         :step="control.step ?? 1"
         class="min-w-0 flex-1"
-        :aria-label="fieldLabel"
         @update:model-value="onSlider"
       />
-      <Input
+      <PreviewNumberInput
         :id="inputId"
         :model-value="draft"
-        type="number"
-        inputmode="decimal"
-        autocomplete="off"
         :min="control.min"
         :max="control.max"
         :step="control.step"
         :aria-label="fieldLabel"
-        :class="cn('h-8 w-14 shrink-0 px-2', numberInputClass)"
+        class="h-8 w-14 shrink-0 px-2"
         @update:model-value="onNumberInput"
         @blur="onNumberBlur"
       />
@@ -154,16 +151,13 @@ const numberInputClass =
       </SelectContent>
     </Select>
 
-    <Input
+    <PreviewNumberInput
       v-else-if="typeof control.value === 'number'"
       :id="inputId"
       :model-value="draft"
-      type="number"
-      inputmode="decimal"
-      autocomplete="off"
       @update:model-value="onNumberInput"
       @blur="onNumberBlur"
-      :class="cn('h-8 w-full min-w-0', numberInputClass)"
+      class="h-8 w-full min-w-0"
     />
 
     <Input

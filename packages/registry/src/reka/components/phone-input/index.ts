@@ -14,14 +14,7 @@ export type {
   PhoneInputProps,
   PhoneInputVariant,
 } from "./types";
-export {
-  buildCountryOptions,
-  detectCountryFromPhoneInput,
-  formatPhoneInputAsYouType,
-  formatPhoneNumber,
-  getFlagUnicode,
-  parsePhone,
-} from "./utils";
+export { buildCountryOptions, parsePhone } from "./utils";
 export * from "./validation";
 export * from "./variants";
 export type { CountryCode } from "libphonenumber-js";

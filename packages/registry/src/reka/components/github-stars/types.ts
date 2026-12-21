@@ -4,17 +4,22 @@ import type { Color, PrimitiveProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
 export interface GitHubStarsProps extends PrimitiveProps {
+  /** GitHub owner to fetch from. */
   username?: string;
+  /** Repository to fetch. */
   repo?: string;
+  /** Fixed star count. No fetch. */
   value?: number;
-  /** Seconds to wait before the count starts. @preview min=0 max=10 step=0.5 */
+  /** Seconds to wait before the count starts. A fetch always waits at least 0.5 s for input to settle. @preview min=0 max=10 step=0.5 */
   delay?: number;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   class?: HTMLAttributes["class"];
 }
 
 export type UseGitHubStarsProviderOptions = Pick<
   GitHubStarsProps,
-  "username" | "repo" | "value" | "delay"
+  "username" | "repo" | "value" | "delay" | "disableAnimation"
 >;
 
 /** Every NumberFlow prop and event. The count and the two props below are set by the component. */
@@ -27,18 +32,15 @@ type NumberFlowProps = Omit<
 export interface GitHubStarsNumberProps extends /* @vue-ignore */ NumberFlowProps {
   /** `Intl.NumberFormat` options. Defaults to GitHub style: 3200 → 3.2k */
   format?: Format;
+  /** `Intl.NumberFormat` locales. */
   locales?: Intl.LocalesArgument;
 }
 
 export interface GitHubStarsIconProps {
-  /** CSS color of the filled star. Omit to use the text color. */
+  /** Color of the filled star: a CSS color string or a Reka UI `Color`. Omit to use the text color. */
   color?: string | Color;
   /** Width and height in px. Omit for 18, or size it with `class`. @preview min=12 max=48 step=1 */
   size?: number;
-  /** Seconds to wait before the star fills. @preview min=0 max=10 step=0.5 */
-  delay?: number;
-  /** Seconds the star takes to fill. @preview min=0.1 max=3 step=0.1 */
-  duration?: number;
   class?: HTMLAttributes["class"];
 }
 
@@ -47,7 +49,7 @@ export interface GitHubStarsParticlesProps {
   particlesColor?: string | Color;
   /** Diameter in px. @preview min=0 max=5 step=1 */
   particlesSize?: number;
-  /** @preview min=0 max=10 step=1 */
+  /** Number of particles. @preview min=0 max=10 step=1 */
   particlesCount?: number;
   /** Travel distance in px. */
   particlesRadius?: number;
@@ -57,10 +59,7 @@ export interface GitHubStarsParticlesProps {
   particlesDuration?: number;
   /** Seconds between sparks. @preview min=0 max=0.5 step=0.01 */
   particlesHoldDelay?: number;
-  /** Seconds to wait before the burst. @preview min=0 max=10 step=0.5 */
+  /** Seconds before the burst. The particles are hidden until then. @preview min=0 max=10 step=0.5 */
   particlesDelay?: number;
-  /** Which spark leaves first: the first one, the last one, or any. */
-  particlesOrder?: "first" | "last" | "random";
-  /** Take color, size, radius, delay and duration from `GitHubStarsIcon`. */
-  particlesInherit?: boolean;
+  class?: HTMLAttributes["class"];
 }

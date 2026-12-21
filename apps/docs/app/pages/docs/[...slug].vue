@@ -5,9 +5,6 @@ import { toDocNeighbour, toDocPageView } from "~/lib/docs";
 
 const route = useRoute();
 
-const { data: navigation } = await useNavigation();
-const breadcrumbTree = computed(() => navigation.value?.[0]?.children ?? []);
-
 const {
   data: page,
   status: pageStatus,
@@ -54,26 +51,29 @@ useSeoMeta({
   ogDescription: () => page.value?.description,
 });
 
-defineOgImage("Custom", {
-  title: () => page.value?.title,
-  description: () => page.value?.description,
-});
+// The server sets the image. A link clicked before the first page has hydrated runs this setup
+// while `isHydrating` is still true, and then `defineOgImage` throws in dev.
+if (!useNuxtApp().isHydrating) {
+  defineOgImage("Custom", {
+    title: () => page.value?.title,
+    description: () => page.value?.description,
+  });
+}
 </script>
 
 <template>
   <div v-if="page" class="h-full">
-    <div data-slot="docs" class="flex h-full items-stretch text-[1.05rem] sm:text-[15px] xl:w-full">
+    <div data-slot="docs" class="flex h-full items-stretch text-sm leading-[1.55] xl:w-full">
       <div class="flex h-auto min-w-0 flex-1 flex-col">
         <div class="h-(--top-spacing) shrink-0" />
         <div
           class="mx-auto flex w-full max-w-2xl min-w-0 flex-1 flex-col gap-8 px-4 py-6 text-foreground md:px-0 lg:py-8"
         >
           <div class="flex flex-col gap-2">
-            <DocsBreadcrumb :tree="breadcrumbTree" class="mb-1" />
             <div class="flex flex-col gap-2">
               <div class="flex items-start justify-between">
                 <h1
-                  class="flex scroll-m-20 items-center gap-3 text-4xl font-semibold tracking-tight sm:text-3xl xl:text-4xl"
+                  class="flex scroll-m-20 items-center gap-3 text-4xl leading-[1.08] font-medium tracking-[-0.03em]"
                 >
                   <LucideIcon
                     v-if="page.icon"
@@ -84,7 +84,7 @@ defineOgImage("Custom", {
                 </h1>
 
                 <div
-                  class="fixed inset-x-0 bottom-0 isolate z-50 flex items-center gap-2 border-t border-border/50 bg-background/80 px-6 py-4 backdrop-blur-sm sm:static sm:z-0 sm:border-t-0 sm:bg-transparent sm:px-0 sm:pt-1.5 sm:backdrop-blur-none"
+                  class="fixed inset-x-0 bottom-0 isolate z-50 flex items-center gap-2 border-t bg-popover px-6 py-4 shadow-lg sm:static sm:z-0 sm:border-t-0 sm:bg-transparent sm:px-0 sm:pt-1.5 sm:shadow-none"
                 >
                   <DocsCopyPage :rawbody="page.rawbody" />
                   <DocsNeighbourPagination
@@ -95,7 +95,10 @@ defineOgImage("Custom", {
                   />
                 </div>
               </div>
-              <p v-if="page.description" class="text-[1.05rem] text-muted-foreground sm:text-base">
+              <p
+                v-if="page.description"
+                class="text-lg leading-[1.55] text-pretty text-muted-foreground"
+              >
                 {{ page.description }}
               </p>
             </div>

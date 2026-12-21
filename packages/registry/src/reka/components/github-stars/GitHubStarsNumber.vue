@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<GitHubStarsNumberProps>(), {
   locales: "en",
 });
 
-const { stars } = useGitHubStarsContext();
+const { stars, animated } = useGitHubStarsContext();
 
 // NumberFlow animates changes only, so the count starts from 0.
 const mounted = useMounted();
@@ -24,7 +24,8 @@ const mounted = useMounted();
     <!-- `lowercase` turns the compact "K" into GitHub's "k". -->
     <NumberFlow
       v-bind="$attrs"
-      :value="mounted ? stars : 0"
+      :value="mounted || !animated ? stars : 0"
+      :animated="animated && $attrs.animated !== false"
       :format="props.format"
       :locales="props.locales"
       class="tabular-nums [&::part(compact)]:lowercase"

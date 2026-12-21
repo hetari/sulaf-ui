@@ -6,12 +6,7 @@ import {
 import type { MaybeRefOrGetter } from "vue";
 import { computed, shallowRef, toValue } from "vue";
 
-function highlightedLinesStateKey(code: string, language: string) {
-  let h = 0;
-  const s = `${language}\0${code}`;
-  for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
-  return `${language}:${h.toString(36)}`;
-}
+import { withReadableColors } from "~/lib/shiki-contrast";
 
 function tokensAreHighlighted(line: HighlightedToken[]) {
   return line.some((token) => token.htmlStyle);
@@ -25,11 +20,9 @@ export function useDocsHighlightedLines(
   const trimmedCode = computed(() => toValue(code).trimEnd());
   const lang = computed(() => toValue(language));
 
-  const highlightStateId = useId();
-  const ssrCache = useState<Record<string, HighlightedToken[][] | null>>(
-    `docs-highlighted:${highlightStateId}`,
-    () => ({}),
-  );
+  // Not useState: tokens in the payload add hundreds of kB to a page with many code blocks.
+  // The server and the browser each highlight the same code.
+  const ssrLines = shallowRef<HighlightedToken[][] | null>(null);
 
   const nuxtApp = useNuxtApp();
   const hydrateTokens = shallowRef(nuxtApp.isHydrating);
@@ -45,25 +38,14 @@ export function useDocsHighlightedLines(
     () => lang.value,
   );
 
-  function cacheKey() {
-    return highlightedLinesStateKey(trimmedCode.value, lang.value);
-  }
-
-  function readSsrLines() {
-    return ssrCache.value[cacheKey()] ?? null;
-  }
-
+  /** Await before the first render, so the browser hydrates the same tokens as the server. */
   async function primeSsrLines() {
-    const key = cacheKey();
-    if (ssrCache.value[key] != null) return ssrCache.value[key];
-    const lines = await highlightCode(trimmedCode.value, lang.value).catch(() => null);
-    ssrCache.value = { ...ssrCache.value, [key]: lines };
-    return lines;
+    ssrLines.value = await highlightCode(trimmedCode.value, lang.value).catch(() => null);
   }
 
-  const lines = computed(() => {
+  const highlighted = computed(() => {
     const client = clientLines.value;
-    const ssr = readSsrLines();
+    const ssr = ssrLines.value;
     if (hydrateTokens.value) {
       if (ssr) return ssr;
       return client;
@@ -72,6 +54,8 @@ export function useDocsHighlightedLines(
     if (ssr) return ssr;
     return client;
   });
+
+  const lines = computed(() => withReadableColors(highlighted.value));
 
   return { lines, primeSsrLines };
 }

@@ -1,4 +1,6 @@
 alert
+alert-dialog
+avatar
 badge
 breadcrumb
 button
@@ -8,6 +10,7 @@ code-block
 collapsible
 combobox
 command
+context-menu
 dialog
 drawer
 dropdown-menu
@@ -18,6 +21,7 @@ label
 navigation-menu
 pagination
 popover
+progress
 scroll-area
 select
 separator
@@ -28,6 +32,7 @@ slider
 sonner
 spinner
 switch
+table
 tabs
 textarea
 tooltip

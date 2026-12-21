@@ -9,6 +9,8 @@ interface RegistryItem {
 const props = defineProps<{
   /** Registry item id: `reka/<name>`, or `<name>` for a shared item. The manual steps come from its built JSON. */
   item: string;
+  /** Show only the install command. For the optional items after the first block of a page. */
+  compact?: boolean;
 }>();
 
 const registryItems = import.meta.glob<RegistryItem>("@sulaf/registry-dist/r/**/*.json", {
@@ -17,7 +19,15 @@ const registryItems = import.meta.glob<RegistryItem>("@sulaf/registry-dist/r/**/
 
 const { data } = await useAsyncData(`registry-item:${props.item}`, async () => {
   const key = Object.keys(registryItems).find((path) => path.endsWith(`/r/${props.item}.json`));
-  return key ? await registryItems[key]!() : null;
+  if (!key) return null;
+  // The built file also holds every source file. Keep only what this component reads.
+  const { dependencies, registryDependencies, files, css } = await registryItems[key]!();
+  return {
+    dependencies,
+    registryDependencies,
+    files: files.map(({ path }) => ({ path })),
+    css: Boolean(css),
+  };
 });
 
 const { registryUrl } = useRuntimeConfig().public;
@@ -39,7 +49,7 @@ const add = computed(() => data.value?.registryDependencies?.join(" "));
 </script>
 
 <template>
-  <p v-if="!data" class="rounded-md border p-4 text-sm text-muted-foreground">
+  <p v-if="!data" class="rounded-xl bg-muted/60 p-4 text-sm text-muted-foreground">
     Registry item <code class="font-mono">{{ item }}</code> not found.
   </p>
 
@@ -52,12 +62,14 @@ const add = computed(() => data.value?.registryDependencies?.join(" "));
     <DocTabsContent value="cli">
       <!-- The page's install command (added at build time) and its notes. -->
       <slot />
-      <p class="mt-6 leading-7">
-        Or register the Sulaf namespace once in <code class="font-mono">components.json</code>, then
-        install by name:
-      </p>
-      <DocsCodeBlock :code="namespace" language="json" />
-      <CodeBlockCommand :code="`npx shadcn-vue@latest add @sulaf/${item}`" />
+      <template v-if="!compact">
+        <p class="mt-6 leading-7">
+          Or register the Sulaf namespace once in <code class="font-mono">components.json</code>,
+          then install by name:
+        </p>
+        <DocsCodeBlock :code="namespace" language="json" />
+        <CodeBlockCommand :code="`npx shadcn-vue@latest add @sulaf/${item}`" />
+      </template>
     </DocTabsContent>
 
     <DocTabsContent value="manual">

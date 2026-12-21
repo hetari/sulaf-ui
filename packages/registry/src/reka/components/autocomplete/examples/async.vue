@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { SearchIcon } from "@lucide/vue";
-import { refDebounced, useFetch } from "@vueuse/core";
-import { computed, ref } from "vue";
+import { refDebounced, useFetch, useTimeoutFn } from "@vueuse/core";
+import { computed, ref, watch } from "vue";
 
 type DemoProps = {
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   placeholder?: string;
   /** Accessible name of the input. */
   ariaLabel?: string;
@@ -26,6 +28,7 @@ const props = withDefaults(defineProps<DemoProps>(), {
   errorText: "Could not load users.",
   disabled: false,
   delay: 300,
+  disableAnimation: false,
 });
 
 type User = { id: number; firstName: string; username: string };
@@ -40,12 +43,32 @@ const url = computed(
   () => `https://dummyjson.com/users/search?q=${encodeURIComponent(query.value)}`,
 );
 const { data, error, isFetching } = useFetch(url, { refetch: true }).json<{ users: User[] }>();
+
+// Shows after 300 ms, so a fast answer flashes nothing, and then stays for at least 500 ms.
+const showLoading = ref(false);
+let shownAt = 0;
+watch(
+  isFetching,
+  (fetching, _, onCleanup) => {
+    if (fetching === showLoading.value) return;
+    const { stop } = useTimeoutFn(
+      () => {
+        showLoading.value = fetching;
+        shownAt = Date.now();
+      },
+      fetching ? 300 : Math.max(0, 500 - (Date.now() - shownAt)),
+    );
+    onCleanup(stop);
+  },
+  { immediate: true },
+);
 </script>
 
 <template>
   <div class="flex w-full max-w-xs flex-col gap-3">
     <!-- The server filters, so Reka must not. `by` keeps the check mark across requests. -->
     <Autocomplete
+      :disable-animation="props.disableAnimation"
       v-model="user"
       v-model:search-term="searchTerm"
       by="id"
@@ -61,23 +84,21 @@ const { data, error, isFetching } = useFetch(url, { refetch: true }).json<{ user
         />
       </AutocompleteControl>
 
-      <AutocompleteContent>
-        <AutocompleteLoading v-if="isFetching">
-          <Spinner aria-hidden="true" class="size-3.5" />
-          {{ props.loadingText }}
-        </AutocompleteLoading>
-
-        <template v-else>
-          <AutocompleteEmpty>{{ error ? props.errorText : props.emptyText }}</AutocompleteEmpty>
-          <AutocompleteList>
-            <AutocompleteItem v-for="item in data?.users" :key="item.id" :value="item">
-              <div class="flex flex-col">
-                <span>{{ item.firstName }}</span>
-                <span class="text-xs text-muted-foreground">@{{ item.username }}</span>
-              </div>
-            </AutocompleteItem>
-          </AutocompleteList>
-        </template>
+      <AutocompleteContent :aria-busy="isFetching">
+        <AutocompleteEmpty v-if="!isFetching && !showLoading">
+          {{ error ? props.errorText : props.emptyText }}
+        </AutocompleteEmpty>
+        <!-- The old results stay while the new ones load. -->
+        <AutocompleteList>
+          <AutocompleteItem v-for="item in data?.users" :key="item.id" :value="item">
+            <div class="flex flex-col">
+              <span>{{ item.firstName }}</span>
+              <span class="text-xs text-muted-foreground">@{{ item.username }}</span>
+            </div>
+          </AutocompleteItem>
+        </AutocompleteList>
+        <!-- Below the list, so that no result moves. -->
+        <AutocompleteLoading v-if="showLoading">{{ props.loadingText }}</AutocompleteLoading>
       </AutocompleteContent>
     </Autocomplete>
 

@@ -3,7 +3,9 @@ import { writeFile } from "node:fs/promises";
 import { execa } from "execa";
 import { resolve } from "pathe";
 
+import { readApis, readPrimitives } from "./api";
 import { emitAgentFiles } from "./emit-agent-files";
+import { createExampleReader } from "./examples";
 import { loadItems, root } from "./load";
 import { stageRegistry } from "./staging";
 
@@ -37,14 +39,17 @@ const built = registries.flatMap(({ manifest, loaded }) =>
 await writeFile(
   resolve(root, "dist/r/index.json"),
   json(
-    built.map(({ entry: { name, type, title, description }, loaded: { id, base } }) => ({
-      id,
-      name,
-      base,
-      type,
-      title,
-      description,
-    })),
+    built.map(
+      ({ entry: { name, type, title, description, categories }, loaded: { id, base } }) => ({
+        id,
+        name,
+        base,
+        type,
+        title,
+        description,
+        categories,
+      }),
+    ),
   ),
 );
 // `shadcn-vue search @sulaf` reads `/r/registry.json`, which the shared build wrote with only its
@@ -58,4 +63,14 @@ await writeFile(
     items: built.map(({ entry, loaded }) => ({ ...entry, name: loaded.id })),
   }),
 );
-await emitAgentFiles(items, resolve(root, "dist"), baseUrl);
+
+// Last, because it loads the types of every item. In dev, the registry is already served by now.
+const apis = readApis(items);
+await emitAgentFiles({
+  items,
+  distDir: resolve(root, "dist"),
+  baseUrl,
+  apis,
+  examplesOf: createExampleReader(items, apis, readPrimitives()),
+  dependencies: new Map(built.map(({ entry, loaded }) => [loaded.id, entry])),
+});

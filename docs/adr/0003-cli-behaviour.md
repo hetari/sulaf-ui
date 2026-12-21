@@ -10,9 +10,9 @@ Accepted
 
 ## Context
 
-Sulaf ships source files that the `shadcn-vue` CLI installs into other projects. These spikes record what the pinned CLI, **shadcn-vue 2.8.2**, does with them. Every block below was run with that version unless it says otherwise. Installs used throwaway items in copies of the e2e Nuxt fixture (and a small Vite project for S9).
+Sulaf ships source files that the `shadcn-vue` CLI installs into other projects. These spikes record what the current **shadcn-vue** CLI does with them. The blocks below were first run on an earlier release, so run one again before you rely on it. Installs used throwaway items in copies of the e2e Nuxt fixture (and a small Vite project for S9).
 
-The rules that follow from this record are in [`CONTRIBUTING.md`](../../CONTRIBUTING.md). Run the affected spikes again when the CLI pin changes.
+The rules that follow from this record are in [`CONTRIBUTING.md`](../../CONTRIBUTING.md). Run the affected spikes again when `shadcn-vue` is updated.
 
 ## S0: Do `@sulaf/ui/*` aliases work with `add`, and does `build --output` work?
 
@@ -75,7 +75,7 @@ The rules that follow from this record are in [`CONTRIBUTING.md`](../../CONTRIBU
 
 - What I did: ran `init` and `--help`.
 - What happened: `init` writes `components.json`, the CSS file and `lib/utils.ts`, and installs dependencies, including a newer `shadcn-vue` (2.9.0) with a preset. Commands: `init|create`, `add`, `apply`, `diff`, `docs`, `view`, `search|list`, `migrate`, `info`, `build`, `mcp`. No earlier record of this was found in `docs/`.
-- Decision: document commands with the pinned version.
+- Decision: document commands with the current version (`shadcn-vue@latest`).
 
 ## S9: `Primitive`, `asChild` and Reka's utilities
 

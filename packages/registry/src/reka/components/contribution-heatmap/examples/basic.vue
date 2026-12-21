@@ -1,24 +1,26 @@
 <script setup lang="ts">
+import type {
+  HeatmapLegendProps,
+  HeatmapMotionProps,
+  HeatmapWeekdaysProps,
+} from "@sulaf/registry/reka/components/contribution-heatmap";
 import { formatDate } from "@vueuse/core";
 import { computed } from "vue";
 
-interface DemoProps {
-  /** Theme color of the cells. */
-  color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
-  /** Days to show, in weeks. @preview min=4 max=53 step=1 */
-  weeks?: number;
-  /** Show every weekday label. */
-  showAll?: boolean;
-  /** Text in the legend. */
-  label?: string;
-  title?: string;
-}
+type DemoProps = HeatmapWeekdaysProps &
+  HeatmapMotionProps &
+  HeatmapLegendProps & {
+    /** Theme color of the cells. */
+    color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
+    /** Days to show, in weeks. @preview min=4 max=53 step=1 */
+    weeks?: number;
+    title?: string;
+  };
 
 const props = withDefaults(defineProps<DemoProps>(), {
   color: "primary",
   weeks: 52,
-  showAll: false,
-  label: "Learn how we count contributions",
+  label: "Commits, pull requests, and issues",
   title: "Contribution activity",
 });
 
@@ -64,10 +66,11 @@ const startDate = computed(() => daysAgo((props.weeks - 1) * 7));
     :data="data"
     :start-date="startDate"
     :end-date="endDate"
+    :disable-animation="props.disableAnimation"
     :palette="palettes[props.color]"
   >
     <HeatmapHeader>
-      <span class="text-sm font-semibold">{{ props.title }}</span>
+      <span class="text-sm font-medium">{{ props.title }}</span>
     </HeatmapHeader>
 
     <HeatmapContent>

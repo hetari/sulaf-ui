@@ -1,21 +1,23 @@
 <script setup lang="ts">
+import type {
+  HeatmapMotionProps,
+  HeatmapWeekdaysProps,
+} from "@sulaf/registry/reka/components/contribution-heatmap";
 import { formatDate } from "@vueuse/core";
 
-interface DemoProps {
-  /** Theme color of the cells. */
-  color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
-  /** Show every weekday label. */
-  showAll?: boolean;
-  title?: string;
-  /** Word for a day with activity. */
-  activeLabel?: string;
-  /** Word for a day without activity. */
-  inactiveLabel?: string;
-}
+type DemoProps = HeatmapWeekdaysProps &
+  HeatmapMotionProps & {
+    /** Theme color of the cells. */
+    color?: "primary" | "chart-1" | "chart-2" | "chart-3" | "destructive";
+    title?: string;
+    /** Word for a day with activity. */
+    activeLabel?: string;
+    /** Word for a day without activity. */
+    inactiveLabel?: string;
+  };
 
 const props = withDefaults(defineProps<DemoProps>(), {
   color: "primary",
-  showAll: false,
   title: "Daily check-ins",
   activeLabel: "Active",
   inactiveLabel: "Inactive",
@@ -45,6 +47,7 @@ const data = Object.fromEntries(
 
 <template>
   <Heatmap
+    :disable-animation="props.disableAnimation"
     :palette="palettes[props.color]"
     :data="data"
     :start-date="startDate"
@@ -52,7 +55,7 @@ const data = Object.fromEntries(
     :thresholds="[0, 1]"
   >
     <HeatmapHeader>
-      <span class="text-sm font-semibold">{{ props.title }}</span>
+      <span class="text-sm font-medium">{{ props.title }}</span>
     </HeatmapHeader>
 
     <HeatmapContent>

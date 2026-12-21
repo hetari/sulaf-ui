@@ -58,7 +58,6 @@ export function formatPhoneNumber(
       return phone.countryCallingCode === getCountryCallingCode(countryCode)
         ? phone.formatNational()
         : phone.formatInternational();
-    case "international":
     default:
       return phone.formatInternational();
   }

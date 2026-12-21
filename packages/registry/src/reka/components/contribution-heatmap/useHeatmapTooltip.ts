@@ -12,6 +12,8 @@ const SKIP_DELAY = 300;
 export function useHeatmapTooltip() {
   const activeKey = shallowRef<string>();
   const delay = shallowRef(0);
+  // `false` only for the first tooltip of a pointer. Keyboard focus and the next cell do not animate.
+  const isInstant = shallowRef(true);
   let closedAt = 0;
 
   function set(key?: string) {
@@ -30,6 +32,7 @@ export function useHeatmapTooltip() {
   /** Opens at once, as for keyboard focus. */
   function show(key: string) {
     stop();
+    isInstant.value = true;
     set(key);
   }
 
@@ -41,12 +44,16 @@ export function useHeatmapTooltip() {
 
   return {
     activeKey,
+    isInstant,
     show,
     hide,
     /** The pointer is on a cell. */
     enter(key: string) {
       if (activeKey.value || Date.now() - closedAt < SKIP_DELAY) show(key);
-      else schedule(OPEN_DELAY, key);
+      else {
+        isInstant.value = false;
+        schedule(OPEN_DELAY, key);
+      }
     },
     /** The pointer left a cell or the tooltip. */
     leave: () => schedule(CLOSE_DELAY),

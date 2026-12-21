@@ -1,23 +1,22 @@
 <script setup lang="ts">
+import type { PhoneInputProps } from "@sulaf/registry/reka/components/phone-input";
 import { useCloned } from "@vueuse/core";
-import { ref } from "vue";
 
-type DemoProps = {
-  format?: "international" | "national" | "e164";
-};
-
-const props = withDefaults(defineProps<DemoProps>(), {
+const props = withDefaults(defineProps<PhoneInputProps>(), {
+  autoDetectCountry: true,
+  modelValue: "+1 415 555 2671",
+  defaultCountry: "US",
   format: "international",
 });
 
-const phone = ref("+1 415 555 2671");
+const { cloned: phone } = useCloned(() => props.modelValue);
 const { cloned: format } = useCloned(() => props.format);
 const formats = ["international", "national", "e164"] as const;
 </script>
 
 <template>
   <div class="flex w-full max-w-sm flex-col gap-4">
-    <PhoneInput v-model="phone" default-country="US" :format="format">
+    <PhoneInput v-bind="props" v-model="phone" :format="format">
       <PhoneInputCountrySelect />
       <PhoneInputField aria-label="Phone number" />
       <PhoneInputClear />

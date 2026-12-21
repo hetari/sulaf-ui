@@ -25,7 +25,7 @@ Two reference registries solve this:
 - An item's id is `<base>/<name>`, or just `<name>` in `shared`. Ids are unique; names are unique only inside a base. The id is the item's path under `/r/`:
   - `https://sulaf.dev/r/reka/autocomplete.json`
   - `https://sulaf.dev/r/use-github.json`
-- With the `@sulaf` namespace (`/r/{name}.json`), users run `add @sulaf/reka/autocomplete`. shadcn-vue 2.8.2 matches `@namespace/(.+)` and puts the whole rest, slash included, into `{name}`. This was read from the CLI source, not tested with an install.
+- With the `@sulaf` namespace (`/r/{name}.json`), users run `add @sulaf/reka/autocomplete`. The current shadcn-vue matches `@namespace/(.+)` and puts the whole rest, slash included, into `{name}`. This was read from the CLI source, not tested with an install.
 - The build stages each base on its own (`dist/.stage/<base>/`) and builds it into `dist/r/<base>/`, or into `dist/r/` for `shared`. Staged and published file paths drop the base (`src/<kind>/<name>/...`), so the CLI places files exactly as ADR-0003 records, whatever the base.
 - `dist/r/index.json` and `dist/r/registry.json` list every base, with ids.
 

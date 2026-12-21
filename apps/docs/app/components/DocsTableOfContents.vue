@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
       :href="`${path}#${item.id}`"
       :class="
         cn(
-          'text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:text-foreground',
+          'text-sm text-muted-foreground no-underline transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:text-foreground',
           tocLinkIndentClass(item.depth),
         )
       "

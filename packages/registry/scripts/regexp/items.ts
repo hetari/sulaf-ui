@@ -1,4 +1,14 @@
-import { anyOf, createRegExp, digit, exactly, letter, oneOrMore, wordChar } from "magic-regexp";
+import {
+  anyOf,
+  charIn,
+  createRegExp,
+  digit,
+  exactly,
+  letter,
+  maybe,
+  oneOrMore,
+  wordChar,
+} from "magic-regexp";
 
 const word = oneOrMore(anyOf(letter.lowercase, digit));
 
@@ -32,4 +42,9 @@ export const STYLING = createRegExp(
     exactly(anyOf("cn", "cva"), "(").notAfter(wordChar),
     exactly(anyOf("class=", "className=", ":class")),
   ),
+);
+
+/** An import from the item's own index by `".."` (or `"../index"`), which demos must not use. */
+export const RELATIVE_ITEM_IMPORT = createRegExp(
+  exactly("from ", charIn("\"'"), "..", maybe("/index"), charIn("\"'")),
 );

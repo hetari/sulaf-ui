@@ -4,10 +4,10 @@ import type {
   ColorPickerRootProps,
   ColorPickerTriggerProps,
 } from "@sulaf/registry/reka/components/color-picker";
-import { useCloned } from "@vueuse/core";
+import { reactiveOmit, reactivePick, useCloned } from "@vueuse/core";
 import { type Color, colorToString } from "reka-ui";
 
-type DemoProps = Pick<ColorPickerRootProps, "withAlpha" | "disabled"> &
+type DemoProps = Pick<ColorPickerRootProps, "withAlpha" | "disabled" | "disableAnimation"> &
   ColorPickerTriggerProps &
   ColorPickerContentProps & {
     /** Starting stroke color. */
@@ -20,15 +20,32 @@ type DemoProps = Pick<ColorPickerRootProps, "withAlpha" | "disabled"> &
 const props = withDefaults(defineProps<DemoProps>(), {
   strokeColor: "#e11d48",
   fillColor: "#fecdd3",
-  withAlpha: false,
-  variant: undefined,
-  disabled: false,
-  ariaLabel: undefined,
   align: "start",
   sideOffset: 8,
-  hidePreview: undefined,
-  hideFields: false,
+  asChild: undefined,
+  forceMount: undefined,
+  sideFlip: undefined,
+  alignFlip: undefined,
+  avoidCollisions: undefined,
+  hideShiftedArrow: undefined,
+  hideWhenDetached: undefined,
+  disableUpdateOnLayoutShift: undefined,
+  prioritizePosition: undefined,
+  disableOutsidePointerEvents: undefined,
 });
+
+const rootProps = reactivePick(props, "withAlpha", "disabled", "disableAnimation");
+const contentProps = reactiveOmit(
+  props,
+  "strokeColor",
+  "fillColor",
+  "withAlpha",
+  "disabled",
+  "disableAnimation",
+  "variant",
+  "ariaLabel",
+  "class",
+);
 
 const toHex = (value: string | Color) => (typeof value === "object" ? colorToString(value) : value);
 
@@ -40,32 +57,22 @@ const { cloned: fill } = useCloned(() => toHex(props.fillColor));
   <div class="flex w-full max-w-sm flex-col gap-4">
     <label class="flex flex-col gap-1.5 text-xs font-medium text-foreground">
       Stroke
-      <ColorPicker v-model="stroke" :with-alpha="props.withAlpha" :disabled="props.disabled">
+      <ColorPicker v-model="stroke" v-bind="rootProps">
         <ColorPickerTrigger
           :variant="props.variant ?? 'default'"
           :aria-label="props.ariaLabel || 'Pick stroke color'"
         />
-        <ColorPickerContent
-          :align="props.align"
-          :side-offset="props.sideOffset"
-          :hide-preview="props.hidePreview ?? false"
-          :hide-fields="props.hideFields"
-        />
+        <ColorPickerContent v-bind="contentProps" :hide-preview="props.hidePreview ?? false" />
       </ColorPicker>
     </label>
     <label class="flex flex-col gap-1.5 text-xs font-medium text-foreground">
       Fill
-      <ColorPicker v-model="fill" :with-alpha="props.withAlpha" :disabled="props.disabled">
+      <ColorPicker v-model="fill" v-bind="rootProps">
         <ColorPickerTrigger
           :variant="props.variant ?? 'swatch'"
           :aria-label="props.ariaLabel || 'Fill color'"
         />
-        <ColorPickerContent
-          :align="props.align"
-          :side-offset="props.sideOffset"
-          :hide-preview="props.hidePreview ?? true"
-          :hide-fields="props.hideFields"
-        />
+        <ColorPickerContent v-bind="contentProps" :hide-preview="props.hidePreview ?? true" />
       </ColorPicker>
     </label>
   </div>

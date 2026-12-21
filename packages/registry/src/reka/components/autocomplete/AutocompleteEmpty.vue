@@ -14,7 +14,7 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
   <ComboboxEmpty
     v-bind="forwarded"
     data-slot="autocomplete-empty"
-    :class="cn('text-muted-foreground', props.class)"
+    :class="cn('text-muted-foreground text-xs', props.class)"
   >
     <slot />
   </ComboboxEmpty>

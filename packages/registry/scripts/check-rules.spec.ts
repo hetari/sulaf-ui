@@ -24,7 +24,7 @@ function problems(
     writeFileSync(resolve(root, path), content);
   }
   const loaded: LoadedItem = {
-    item: defineItem({ name: "a", description, ...item }),
+    item: defineItem({ name: "a", description, categories: ["inputs"], ...item }),
     type: "registry:ui",
     kind: "ui",
     base: "reka",
@@ -76,6 +76,14 @@ describe("findProblems", () => {
     expect(problems({}, { item: { description: "Too short." } })).toContain("40 to 160");
   });
 
+  it('rejects a demo that imports its item by ".."', () => {
+    const demo = (path: string) => ({
+      "src/reka/ui/a/examples/types.vue": script(`import type { AProps } from "${path}";`),
+    });
+    expect(problems(demo(".."))).toContain('not ".."');
+    expect(problems(demo("@sulaf/registry/reka/ui/a"))).toBe("");
+  });
+
   it("rejects a name that is not the folder name", () => {
     expect(problems({}, { item: { name: "b" } })).toContain("folder name");
   });
@@ -84,6 +92,13 @@ describe("findProblems", () => {
     const found = problems({ "src/reka/ui/a/useA.ts": `export const c = cn("p-2");` });
     expect(found).toContain("headless");
     expect(found).toContain("a11y.keys");
+  });
+
+  it("asks for exactly one known category", () => {
+    expect(problems({}, { item: { categories: [] } })).toContain("exactly one category");
+    expect(problems({}, { item: { categories: ["widgets"] } })).toContain(
+      'unknown category "widgets"',
+    );
   });
 
   it("rejects meta.docs with an unknown shape", () => {

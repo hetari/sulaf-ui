@@ -57,10 +57,13 @@ const colorMode = useColorMode();
         <NuxtLayout>
           <NuxtPage />
         </NuxtLayout>
+        <!-- Keeps floating panels with `persist` open across pages. -->
+        <FloatingPanelOutlet />
       </TooltipProvider>
     </ConfigProvider>
 
     <ClientOnly>
+      <StarPrompt />
       <Toaster
         class="pointer-events-auto"
         :theme="(colorMode.preference as 'light' | 'dark' | 'system') || 'system'"

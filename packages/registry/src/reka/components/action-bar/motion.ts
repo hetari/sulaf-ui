@@ -1,0 +1,4 @@
+/** Enter, exit, fade. Fast start, soft landing. */
+export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+/** Modals and panels that enter. */
+export const SPRING_PANEL = { type: "spring", stiffness: 420, damping: 40, mass: 0.5 } as const;

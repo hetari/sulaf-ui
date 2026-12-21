@@ -8,5 +8,5 @@ const props = defineProps<{
 </script>
 
 <template>
-  <img :class="cn('rounded-md', props.class)" />
+  <img :class="cn('rounded-xl', props.class)" />
 </template>

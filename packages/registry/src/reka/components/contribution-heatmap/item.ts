@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "contribution-heatmap",
   title: "Contribution Heatmap",
+  categories: ["data-display"],
   description:
     "GitHub-style activity calendar with month and weekday labels, tooltips, a legend, and keyboard navigation.",
   meta: {

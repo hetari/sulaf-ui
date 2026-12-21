@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Check, ChevronDown, Copy } from "@lucide/vue";
+import { Swap, SwapOff, SwapOn } from "@sulaf/registry/reka/components/swap";
 import { isClient, useClipboard } from "@vueuse/core";
 
 defineProps<{
@@ -128,27 +129,31 @@ const { copy, copied } = useClipboard();
   <Popover>
     <div class="group/buttons relative flex rounded-lg bg-secondary">
       <PopoverAnchor />
-      <Button
-        variant="secondary"
-        size="sm"
-        class="h-8 shadow-none focus-visible:relative focus-visible:z-10 md:h-7 md:text-[0.8rem]"
-        @click="copy(rawbody)"
-      >
-        <Check v-if="copied" /> <Copy v-else />
-        Copy Page
-      </Button>
+      <Swap :swapped="copied" animation="scale" as-child @click="copy(rawbody)">
+        <Button
+          variant="secondary"
+          size="sm"
+          class="h-8 shadow-none focus-visible:relative focus-visible:z-10 md:h-7"
+        >
+          <span class="relative inline-flex size-4 items-center justify-center">
+            <SwapOn as="span"><Check /></SwapOn>
+            <SwapOff as="span"><Copy /></SwapOff>
+          </span>
+          Copy Page
+        </Button>
+      </Swap>
       <DropdownMenu>
         <DropdownMenuTrigger as-child class="hidden sm:flex">
           <Button
             variant="secondary"
             size="sm"
-            class="peer -ml-0.5 size-8 shadow-none focus-visible:relative focus-visible:z-10 md:size-7 md:text-[0.8rem]"
+            class="peer -ml-0.5 size-8 shadow-none focus-visible:relative focus-visible:z-10 md:size-7"
           >
             <ChevronDown class="rotate-180 sm:rotate-0" />
             <span class="sr-only">menu button</span>
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" class="shadow-none">
+        <DropdownMenuContent align="end" class="shadow-lg">
           <DropdownMenuItem v-for="[key, value] in Object.entries(menuItems)" :key="key" as-child>
             <component :is="value(url)" />
           </DropdownMenuItem>
@@ -162,13 +167,13 @@ const { copy, copied } = useClipboard();
         <Button
           variant="secondary"
           size="sm"
-          class="peer -ml-0.5 size-8 shadow-none focus-visible:relative focus-visible:z-10 md:size-7 md:text-[0.8rem]"
+          class="peer -ml-0.5 size-8 shadow-none focus-visible:relative focus-visible:z-10 md:size-7"
         >
           <ChevronDown class="rotate-180 sm:rotate-0" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        class="w-52 origin-center! rounded-lg bg-background/70 p-1 shadow-sm backdrop-blur-sm"
+        class="w-52 origin-center! rounded-lg border bg-popover p-1 shadow-lg"
         align="start"
       >
         <Button

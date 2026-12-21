@@ -11,7 +11,7 @@ const props = withDefaults(
     align?: "center" | "start" | "end";
     description?: string;
     hideCode?: boolean;
-    /** Pass through to ComponentSource; false shows source without blur / Show code */
+    /** Pass through to ComponentSource; false shows source without blur / View code */
     revealable?: boolean;
     class?: HTMLAttributes["class"];
     /** Show the customize button and live prop panel */
@@ -37,7 +37,7 @@ const Component = demo
 </script>
 
 <template>
-  <p v-if="!Component" class="rounded-md border p-4 text-sm text-muted-foreground">
+  <p v-if="!Component" class="rounded-xl bg-muted/60 p-4 text-sm text-muted-foreground">
     Component
     <code class="relative rounded-sm bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">
       {{ name }}

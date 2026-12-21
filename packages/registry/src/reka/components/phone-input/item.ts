@@ -3,6 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "phone-input",
   title: "Phone Input",
+  categories: ["inputs"],
   description:
     "Phone number field with a searchable country list, formatting and validation, built on libphonenumber-js.",
   cssVars: {
@@ -12,6 +13,8 @@ export default defineItem({
   },
   meta: {
     docs: {
+      whenToUse: ["Phone numbers from many countries, with a country list and validation."],
+      avoid: ["Other formatted text: use mask-input."],
       anatomy: `<PhoneInput>
   <PhoneInputCountrySelect />
   <PhoneInputField />
@@ -27,18 +30,13 @@ export default defineItem({
         },
         {
           part: "PhoneInput, PhoneInputField",
-          name: "data-format",
-          values: "international | national | e164",
-        },
-        {
-          part: "PhoneInput, PhoneInputField",
           name: "data-validation-state",
           values:
             "empty | valid | TOO_SHORT | TOO_LONG | INVALID_COUNTRY | INVALID_NUMBER | INVALID_FORMAT",
         },
         {
           part: "PhoneInput, PhoneInputField",
-          name: "data-empty, data-valid, data-invalid",
+          name: "data-valid, data-invalid",
           values: "true | false",
         },
         { part: "PhoneInput", name: "data-disabled", values: "true | false" },

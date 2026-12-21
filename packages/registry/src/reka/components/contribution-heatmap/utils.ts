@@ -85,3 +85,25 @@ export function getPaletteColor(palette: string[], level: number): string | unde
 export function formatContributions(count: number): string {
   return `${count} ${count === 1 ? "contribution" : "contributions"}`;
 }
+
+/**
+ * Classes for the animation that the shadcn-vue tooltip already has. It grows from its trigger
+ * and leaves faster. With reduced motion only the fade stays.
+ */
+export function getTooltipMotion(animated: boolean) {
+  return animated
+    ? "origin-(--reka-tooltip-content-transform-origin) data-[state=closed]:animation-duration-100 motion-reduce:[--tw-enter-scale:1]! motion-reduce:[--tw-exit-scale:1]! motion-reduce:[--tw-enter-translate-x:0]! motion-reduce:[--tw-enter-translate-y:0]!"
+    : "animate-none!";
+}
+
+/**
+ * Classes that draw the grid from the first week to the last when it appears. The grid moves as
+ * one element, because a year has too many cells to animate each one. It is CSS, so it also plays
+ * on a page from the server. The clip stays 1rem outside the grid and does not cut focus rings.
+ */
+export function getRevealMotion(animated: boolean) {
+  return (
+    animated &&
+    "[clip-path:inset(-1rem)] starting:opacity-0 ltr:starting:[clip-path:inset(-1rem_100%_-1rem_-1rem)] rtl:starting:[clip-path:inset(-1rem_-1rem_-1rem_100%)] motion-safe:[transition:clip-path_500ms_cubic-bezier(0.16,1,0.3,1),opacity_200ms_cubic-bezier(0.16,1,0.3,1)] motion-reduce:[transition:opacity_200ms_cubic-bezier(0.16,1,0.3,1)]"
+  );
+}

@@ -6,6 +6,7 @@ export type ColorPickerContext = {
   hex: ComputedRef<string>;
   withAlpha: Ref<boolean>;
   disabled: Ref<boolean>;
+  disableAnimation: Ref<boolean>;
   commitColor: (value: Color) => void;
   commitHex: (value: string) => void;
 };

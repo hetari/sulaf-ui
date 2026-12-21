@@ -17,17 +17,6 @@ const props = defineProps<
 
 const delegatedProps = reactiveOmit(props, "class", "viewportClass", "horizontal");
 
-const rootClass = computed(() => cn("docs-scroll-area-root", props.class));
-
-// Horizontal previews: contain only x-axis so wheel scroll chains to the page when y has no overflow.
-const viewportClasses = computed(() =>
-  cn(
-    "size-full min-h-0 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1",
-    props.horizontal && "pb-2.5 overscroll-x-contain",
-    props.viewportClass,
-  ),
-);
-
 /**
  * Reka ScrollArea is not SSR-safe (overflow measurement). ClientOnly is not enough:
  * it mounts the real tree in its own onMounted while Nuxt is still isHydrating, so
@@ -45,17 +34,35 @@ onNuxtReady(() => {
     v-if="rekaScrollActive"
     data-slot="scroll-area"
     v-bind="delegatedProps"
-    :class="cn('relative', rootClass)"
+    :class="cn('docs-scroll-area-root relative', props.class)"
   >
-    <ScrollAreaViewport data-slot="scroll-area-viewport" :class="viewportClasses">
+    <ScrollAreaViewport
+      data-slot="scroll-area-viewport"
+      :class="
+        cn(
+          'size-full min-h-0 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1',
+          // Horizontal previews: contain only x-axis so wheel scroll chains to the page when y has no overflow.
+          horizontal && 'pb-2.5 overscroll-x-contain',
+          viewportClass,
+        )
+      "
+    >
       <slot />
     </ScrollAreaViewport>
     <ScrollBar />
     <ScrollBar v-if="horizontal" orientation="horizontal" />
     <ScrollAreaCorner />
   </ScrollAreaRoot>
-  <div v-else :class="cn('relative overflow-clip', rootClass)">
-    <div :class="viewportClasses">
+  <div v-else :class="cn('docs-scroll-area-root relative overflow-clip', props.class)">
+    <div
+      :class="
+        cn(
+          'size-full min-h-0 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1',
+          horizontal && 'pb-2.5 overscroll-x-contain',
+          viewportClass,
+        )
+      "
+    >
       <slot />
     </div>
   </div>

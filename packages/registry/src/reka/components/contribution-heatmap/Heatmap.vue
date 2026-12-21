@@ -11,10 +11,7 @@ import { useHeatmap } from "./useHeatmap";
 import { useHeatmapTooltip } from "./useHeatmapTooltip";
 
 const props = withDefaults(defineProps<HeatmapProps & { class?: HTMLAttributes["class"] }>(), {
-  startDate: undefined,
-  endDate: undefined,
   data: () => ({}),
-  githubUsername: undefined,
   thresholds: () => [0, 1, 3, 5, 7],
   palette: () => ["bg-muted", "bg-primary/25", "bg-primary/50", "bg-primary/75", "bg-primary"],
 });
@@ -48,6 +45,7 @@ provideHeatmapContext({
   isError,
   thresholds: computed(() => props.thresholds),
   palette: computed(() => props.palette),
+  disableAnimation: computed(() => Boolean(props.disableAnimation)),
   onCellClick: (cell) => emits("click:cell", cell),
   tabStop,
   setTabStop: (key) => (focusedKey.value = key),
@@ -56,14 +54,22 @@ provideHeatmapContext({
 </script>
 
 <template>
-  <!-- `aria-label` is the name when there is no HeatmapHeader. -->
+  <!--
+    A group, not a region: a page can hold several heatmaps, and landmarks must have unique names.
+    `aria-label` is the name when there is no HeatmapHeader.
+  -->
   <Card
     data-slot="contribution-heatmap"
-    role="region"
+    role="group"
     aria-label="Contribution heatmap"
     :aria-labelledby="id"
     :aria-busy="isLoading || undefined"
-    :class="cn('w-fit max-w-full overflow-hidden', props.class)"
+    :class="
+      cn(
+        'bg-muted/20 w-fit max-w-full gap-0 overflow-hidden rounded-xl border-0 py-4 shadow-none',
+        props.class,
+      )
+    "
   >
     <TooltipProvider :delay-duration="250">
       <slot :github-profile="profile" />

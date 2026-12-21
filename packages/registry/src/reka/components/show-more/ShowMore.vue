@@ -9,13 +9,14 @@ import type { ShowMoreEmits, ShowMoreProps } from "./types";
 const props = withDefaults(defineProps<ShowMoreProps>(), {
   threshold: 3,
   fade: false,
+  disableAnimation: false,
   // Without this, a single item cannot close again.
   collapsible: true,
 });
 const emits = defineEmits<ShowMoreEmits>();
 
 const forwarded = useForwardPropsEmits(
-  reactiveOmit(props, "animation", "class", "fade", "threshold"),
+  reactiveOmit(props, "class", "disableAnimation", "fade", "threshold"),
   emits,
 );
 

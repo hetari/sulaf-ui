@@ -10,6 +10,8 @@ import {
   AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
+  AutocompleteLoading,
+  AutocompleteTrigger,
 } from ".";
 
 // jsdom has neither; Reka's popper and listbox need them.
@@ -29,7 +31,7 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
-async function render(initialSearchTerm = "") {
+async function render(initialSearchTerm = "", disableAnimation = false) {
   const value = ref<string>();
   const searchTerm = ref(initialSearchTerm);
   wrappers.push(
@@ -43,14 +45,18 @@ async function render(initialSearchTerm = "") {
           AutocompleteInput,
           AutocompleteItem,
           AutocompleteList,
+          AutocompleteLoading,
+          AutocompleteTrigger,
         },
-        setup: () => ({ value, searchTerm }),
-        template: `<Autocomplete v-model="value" v-model:search-term="searchTerm">
+        setup: () => ({ value, searchTerm, disableAnimation }),
+        template: `<Autocomplete v-model="value" v-model:search-term="searchTerm" :disable-animation="disableAnimation">
           <AutocompleteControl>
             <AutocompleteInput />
             <AutocompleteClear />
+            <AutocompleteTrigger />
           </AutocompleteControl>
           <AutocompleteContent>
+            <AutocompleteLoading />
             <AutocompleteList>
               <AutocompleteItem value="Vue">Vue</AutocompleteItem>
               <AutocompleteItem value="React">React</AutocompleteItem>
@@ -70,6 +76,9 @@ const input = () =>
 const items = () => [
   ...document.body.querySelectorAll<HTMLElement>('[data-slot="autocomplete-item"]'),
 ];
+
+const part = (name: string) =>
+  document.body.querySelector<HTMLElement>(`[data-slot="autocomplete-${name}"]`)!;
 
 async function type(text: string) {
   input().value = text;
@@ -101,5 +110,40 @@ describe("Autocomplete", () => {
     await flushPromises();
     expect(searchTerm.value).toBe("");
     expect(input().value).toBe("");
+  });
+
+  it("marks only the selected item as checked", async () => {
+    await render();
+    await type("vu");
+    const indicator = () => part("item-indicator");
+    expect(indicator().dataset.state).toBe("unchecked");
+    items()[0]!.click();
+    await flushPromises();
+    await type("vu");
+    expect(indicator().dataset.state).toBe("checked");
+  });
+
+  it("turns all motion off with disableAnimation", async () => {
+    await render("", true);
+    await type("vu");
+    expect(part("content").classList).toContain("animate-none!");
+    expect(part("loading").querySelector("svg")!.classList).toContain("animate-none");
+    expect(part("trigger").querySelector("svg")!.getAttribute("class")).not.toContain("transition");
+    expect(part("item-indicator").className).not.toContain("transition");
+    expect(part("item-indicator").className).not.toContain("clip-path");
+  });
+
+  it("gates movement behind reduced motion without disableAnimation", async () => {
+    await render();
+    await type("vu");
+    expect(part("content").classList).toContain("motion-reduce:[--tw-enter-scale:1]!");
+    expect(part("content").classList).toContain("motion-reduce:[--tw-exit-translate-y:0]!");
+    expect(part("item-indicator").classList).toContain("motion-safe:[clip-path:inset(0)]");
+    expect(part("loading").querySelector("svg")!.classList).toContain(
+      "motion-reduce:animate-pulse",
+    );
+    expect(part("trigger").querySelector("svg")!.classList).toContain(
+      "motion-safe:transition-transform",
+    );
   });
 });

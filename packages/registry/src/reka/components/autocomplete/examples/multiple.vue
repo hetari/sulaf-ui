@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { SearchIcon, XIcon } from "@lucide/vue";
+import { Button } from "@sulaf/ui/components/ui/button";
 import { ref } from "vue";
 
 type DemoProps = {
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
   placeholder?: string;
   /** Accessible name of the input. */
   ariaLabel?: string;
@@ -20,6 +23,7 @@ const props = withDefaults(defineProps<DemoProps>(), {
   emptyText: "No framework found.",
   disabled: false,
   resetModelValueOnClear: false,
+  disableAnimation: false,
 });
 
 const frameworks = ["Vue", "React", "Svelte", "Angular", "Solid", "Nuxt", "Next.js"];
@@ -33,21 +37,28 @@ const remove = (framework: string) => {
 <template>
   <div class="flex w-full max-w-xs flex-col gap-3">
     <div v-if="value.length" class="flex flex-wrap gap-2">
-      <Badge v-for="framework in value" :key="framework" variant="secondary" class="gap-1">
+      <span
+        v-for="framework in value"
+        :key="framework"
+        class="flex items-center gap-1 rounded-full bg-muted/60 py-0.5 ps-3 pe-1 text-xs hover:bg-muted"
+      >
         {{ framework }}
-        <button
+        <Button
           type="button"
-          class="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          variant="ghost"
+          size="icon-xs"
+          class="rounded-full text-muted-foreground"
           :aria-label="`Remove ${framework}`"
           :disabled="props.disabled"
           @click="remove(framework)"
         >
-          <XIcon class="size-3" />
-        </button>
-      </Badge>
+          <XIcon />
+        </Button>
+      </span>
     </div>
 
     <Autocomplete
+      :disable-animation="props.disableAnimation"
       v-model="value"
       multiple
       :disabled="props.disabled"

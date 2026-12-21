@@ -10,11 +10,13 @@ export { default as HeatmapMonths } from "./HeatmapMonths.vue";
 export { default as HeatmapRow } from "./HeatmapRow.vue";
 export { default as HeatmapWeekdays } from "./HeatmapWeekdays.vue";
 export type {
+  HeatmapCellEmits,
   HeatmapCellProp,
   HeatmapCellProps,
   HeatmapDataRootContext,
   HeatmapEmits,
   HeatmapLegendProps,
+  HeatmapMotionProps,
   HeatmapPartProps,
   HeatmapProps,
   HeatmapWeekdaysProps,

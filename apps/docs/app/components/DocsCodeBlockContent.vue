@@ -54,6 +54,8 @@ function getLines() {
     :viewport-class="
       cn(
         '[--scroll-fade-reveal:0.75rem] scroll-fade-x overscroll-x-contain',
+        // The focus sits on the pre, which has no outline of its own.
+        'has-[pre:focus-visible]:ring-3 has-[pre:focus-visible]:ring-ring/50 has-[pre:focus-visible]:ring-inset',
         wrap && 'scroll-fade-y',
       )
     "
@@ -69,7 +71,7 @@ function getLines() {
       :class="
         cn(
           `
-          m-0 min-h-0 min-w-0 p-3 text-start font-mono leading-relaxed outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2
+          m-0 min-h-0 min-w-0 p-3 text-start font-mono text-[13px] leading-[1.7] outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2
           group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=sm]/code-block:p-2.5
           group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5 data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap
         `,

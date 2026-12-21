@@ -1,0 +1,29 @@
+/* The beam of the pill runs one turn each time the pointer or keyboard focus reaches it. */
+[data-slot="announcement"] > [data-slot="border-beam"][data-animate] {
+  opacity: 0;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="announcement"]:has(:focus-visible) > [data-slot="border-beam"][data-animate],
+  [data-slot="announcement"]:focus-visible > [data-slot="border-beam"][data-animate] {
+    animation:
+      border-beam 1.2s linear,
+      announcement-beam 1.2s linear;
+  }
+
+  @media (hover: hover) {
+    [data-slot="announcement"]:hover > [data-slot="border-beam"][data-animate] {
+      animation:
+        border-beam 1.2s linear,
+        announcement-beam 1.2s linear;
+    }
+  }
+}
+
+@keyframes announcement-beam {
+  10%,
+  80% {
+    opacity: 1;
+  }
+}

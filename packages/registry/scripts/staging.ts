@@ -1,4 +1,4 @@
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 
 import { rewriteImports } from "@sulaf/transforms";
 import { dirname, resolve } from "pathe";
@@ -99,7 +99,13 @@ export async function stageRegistry({ root, items, baseUrl, homepage, build }: S
       description: item.description,
       author: item.author,
       extends: item.extends,
-      dependencies: unique([...packages, ...item.dependencies]),
+      // A versioned extra, such as `zod@^4.6.5`, replaces the bare name read from the imports.
+      dependencies: unique([
+        ...packages.filter(
+          (name) => !item.dependencies.some((extra) => extra.startsWith(`${name}@`)),
+        ),
+        ...item.dependencies,
+      ]),
       devDependencies: item.devDependencies.length ? item.devDependencies : undefined,
       registryDependencies: unique([
         ...primitives,
@@ -129,7 +135,15 @@ export async function stageRegistry({ root, items, baseUrl, homepage, build }: S
     );
   }
 
-  await rm(resolve(root, "dist"), { recursive: true, force: true });
+  // Keep `dist/docs`: the docs app imports it, and `emitAgentFiles` writes it again. Removing it
+  // would make a running dev server fail to resolve it until the build ends.
+  const built = await readdir(resolve(root, "dist")).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
+  for (const entry of built) {
+    if (entry !== "docs") await rm(resolve(root, "dist", entry), { recursive: true, force: true });
+  }
 
   const bases = unique(items.map(({ base }) => base));
   const registries: StagedRegistry[] = [];

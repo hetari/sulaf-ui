@@ -5,6 +5,7 @@ import type { PopoverContentProps, PopoverRootProps, PrimitiveProps } from "reka
 import type { ComputedRef, HTMLAttributes, Ref } from "vue";
 
 export type PhoneFieldCountryFlagProps = {
+  /** Country of the flag. */
   countryCode: CountryCode;
   /** Name of the flag for screen readers. Without it, the flag is decoration. */
   alt?: string;
@@ -26,6 +27,11 @@ export type PhoneInputCountrySelectProps = PopoverRootProps &
      * @default false
      */
     showCountryName?: boolean;
+    /**
+     * Display the flag on the button and in the list.
+     * @default true
+     */
+    showFlag?: boolean;
   };
 
 export type PhoneInputFieldProps = {
@@ -38,116 +44,53 @@ export type PhoneFormat = "international" | "national" | "e164";
 export type PhoneInputVariant = "default" | "success" | "warning" | "danger";
 
 export interface CountryOption {
-  /**
-   * Country code
-   * @example
-   * "US"
-   */
+  /** @example "US" */
   code: CountryCode;
-  /**
-   * Country name
-   * @example
-   * "United States"
-   */
+  /** @example "United States" */
   label: string;
-  /**
-   * Country calling code
-   * @example
-   * "1"
-   */
+  /** @example "1" */
   callingCode: string;
 }
 
 export interface PhoneInputProps {
-  /**
-   * Phone number
-   * @example
-   * "1234567890"
-   */
+  /** The text in the field. */
   modelValue?: string;
-  /**
-   * Country code
-   * @example
-   * "US"
-   */
+  /** The selected country. */
   country?: CountryCode;
-  /**
-   * Default country
-   * @example
-   * "US"
-   */
+  /** The country to start with when `country` is empty. */
   defaultCountry?: CountryCode;
-  /**
-   * List of countries to display in the dropdown
-   * If not provided, all countries will be displayed
-   * @example
-   * [
-   *  { code: "US", label: "United States", callingCode: "1" },
-   *  { code: "CA", label: "Canada", callingCode: "1" },
-   * ]
-   */
+  /** Countries in the list. All countries when empty. */
   countries?: CountryOption[];
-  /**
-   * Disable the phone input
-   * @example
-   * true
-   */
+  /** Turns off every part. */
   disabled?: boolean;
-  /**
-   * Visual variant for the phone input.
-   * @default default
-   */
+  /** Colors of the field. */
   variant?: PhoneInputVariant;
-  /**
-   * Placeholder for the phone input
-   * @example
-   * "Phone number"
-   */
+  /** Placeholder of the field. */
   placeholder?: string;
-  /**
-   * Format of the phone number
-   * @example
-   * "international"
-   */
+  /** How the field writes the number when it loses focus. */
   format?: PhoneFormat;
-  /**
-   * Locale for the phone input.
-   * Defaults to the browser language when not provided.
-   * @example
-   * "en"
-   */
+  /** Language of the country names. Defaults to the browser language. */
   locale?: string;
-  /**
-   * Name for the phone input
-   * @example
-   * "phone"
-   */
+  /** Name of the input, for forms. */
   name?: string;
-  /**
-   * Required for the phone input
-   * @example
-   * true
-   */
+  /** Marks the input as required. */
   required?: boolean;
-  /**
-   * Autocomplete for the phone input
-   * @example
-   * "tel"
-   */
+  /** Autocomplete hint of the input. */
   autocomplete?: string;
-  /**
-   * Automatically switch the country when the entered number reveals a different country.
-   * Enabled by default.
-   * @example
-   * true
-   */
+  /** Select the country of a number that starts with `+` or `00`. */
   autoDetectCountry?: boolean;
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
 }
 
 export type PhoneInputEmits = {
+  /** The number changed. */
   "update:modelValue": [payload: string | undefined];
+  /** The country changed. */
   "update:country": [payload: CountryCode];
+  /** The user or a typed number picked a country. */
   countryChange: [payload: CountryCode];
+  /** The user cleared the field. */
   clear: [];
 };
 
@@ -165,6 +108,7 @@ export type PhoneInputContext = {
         | "required"
         | "autocomplete"
         | "autoDetectCountry"
+        | "disableAnimation"
       >
     >
   >;

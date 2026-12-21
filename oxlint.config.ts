@@ -21,7 +21,7 @@ export default defineConfig({
     "object-shorthand": ["error", "always"],
     "no-implicit-coercion": "warn",
     "no-throw-literal": "error",
-    "no-underscore-dangle": ["warn", { allow: ["_data"] }],
+    "no-underscore-dangle": ["warn", { allow: ["_data", "_id"] }],
     "typescript/require-await": "error",
 
     // --- TypeScript ---
@@ -82,6 +82,14 @@ export default defineConfig({
       },
     ],
   },
+
+  overrides: [
+    {
+      // The mask code reads and cleans user text, so it needs plain regular expressions.
+      files: ["packages/registry/src/reka/components/mask-input/**"],
+      rules: { "sulaf/no-raw-regexp": "off" },
+    },
+  ],
 
   settings: {},
   options: {

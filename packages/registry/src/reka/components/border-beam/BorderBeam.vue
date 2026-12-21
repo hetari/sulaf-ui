@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
+import { useElementVisibility } from "@vueuse/core";
 import { Primitive } from "reka-ui";
-import { computed } from "vue";
+import { computed, useTemplateRef } from "vue";
 
 import type { BorderBeamColorStops, BorderBeamProps } from "./types";
 import {
@@ -18,6 +19,17 @@ const props = withDefaults(defineProps<BorderBeamProps>(), {
   delay: 0,
   revealOn: "always",
   showOnTouch: false,
+  disableAnimation: false,
+});
+defineSlots<{
+  /** Main content. The ring is drawn on top of it, and only the border area shows. */
+  default?: () => unknown;
+}>();
+
+// Every frame repaints, so the turn waits while it is off screen. The margin leaves room for a glow.
+const onScreen = useElementVisibility(useTemplateRef<HTMLElement>("ring"), {
+  initialValue: true,
+  rootMargin: "100px",
 });
 
 const ringStyle = computed(() => {
@@ -47,17 +59,20 @@ const rootStyle = computed(() => ({
   <Primitive
     :as="props.as"
     data-slot="border-beam"
+    :data-animate="props.disableAnimation ? undefined : true"
     :data-paused="props.duration > 0 ? undefined : true"
-    :class="cn('relative group/beam', props.class)"
+    :data-offscreen="onScreen ? undefined : true"
+    :data-reveal-on="props.revealOn === 'always' ? undefined : props.revealOn"
+    :data-show-on-touch="props.showOnTouch && props.revealOn === 'hover' ? true : undefined"
+    :class="cn('relative', props.class)"
     :style="rootStyle"
   >
     <slot />
 
     <span
+      ref="ring"
       aria-hidden="true"
       data-slot="border-beam-ring"
-      :data-reveal-on="props.revealOn === 'always' ? undefined : props.revealOn"
-      :data-show-on-touch="props.showOnTouch && props.revealOn === 'hover' ? true : undefined"
       :data-theme-colors="isBorderBeamThemeColors(props.color) || undefined"
       class="pointer-events-none absolute inset-0 z-1"
       :style="ringStyle"

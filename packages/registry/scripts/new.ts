@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 import { dirname, resolve } from "pathe";
 
+import { CATEGORIES, CATEGORISED_TYPES, PAGE_TYPES, isCategory } from "./categories";
 import { KIND_TYPE } from "./define";
 import { SHARED_BASE, root } from "./load";
 import { KEBAB_NAME } from "./regexp/items";
@@ -10,9 +11,19 @@ import { KEBAB_NAME } from "./regexp/items";
 /** Kinds that need no primitive library default to the shared base. */
 const SHARED_KINDS = new Set(["hooks", "lib", "themes", "styles"]);
 
-const [name = "", kind = "ui", base = SHARED_KINDS.has(kind) ? SHARED_BASE : "reka"] =
-  process.argv.slice(2);
-const usage = `usage: pnpm new:component <kebab-name> [${Object.keys(KIND_TYPE).join("|")}] [base: reka|${SHARED_BASE}|<library>]`;
+const args = process.argv.slice(2);
+// `--category <slug>` or `--category=<slug>`, anywhere in the arguments.
+const flag = args.findIndex((arg) => arg === "--category" || arg.startsWith("--category="));
+const category =
+  flag === -1
+    ? undefined
+    : args[flag]!.includes("=")
+      ? args[flag]!.slice("--category=".length)
+      : args[flag + 1];
+if (flag !== -1) args.splice(flag, args[flag]!.includes("=") ? 1 : 2);
+
+const [name = "", kind = "ui", base = SHARED_KINDS.has(kind) ? SHARED_BASE : "reka"] = args;
+const usage = `usage: pnpm new:component <kebab-name> [${Object.keys(KIND_TYPE).join("|")}] [base: reka|${SHARED_BASE}|<library>] [--category <${Object.keys(CATEGORIES).join("|")}>]`;
 
 const fail = (message: string): never => {
   console.error(message);
@@ -21,6 +32,14 @@ const fail = (message: string): never => {
 
 if (!KEBAB_NAME.test(name) || !(kind in KIND_TYPE) || !KEBAB_NAME.test(base)) fail(usage);
 if (kind === "hooks" && !name.startsWith("use-")) fail("hooks are named use-<thing>");
+if (kind !== "themes" && !PAGE_TYPES.has(KIND_TYPE[kind as keyof typeof KIND_TYPE])) {
+  fail(`no docs section holds ${kind} items: add one to packages/registry/scripts/categories.ts`);
+}
+if (category !== undefined && !isCategory(category))
+  fail(`unknown category "${category}"\n${usage}`);
+if (!category && CATEGORISED_TYPES.has(KIND_TYPE[kind as keyof typeof KIND_TYPE])) {
+  fail(`${kind} items need a category: add --category <slug>\n${usage}`);
+}
 
 const words = name.split("-").map((word) => word[0]!.toUpperCase() + word.slice(1));
 const Pascal = words.join("");
@@ -42,7 +61,7 @@ const item = (extra = "") => `import { defineItem } from "../../../../scripts/de
 
 export default defineItem({
   name: "${name}",
-  title: "${words.join(" ")}",
+  title: "${words.join(" ")}",${category ? `\n  categories: ["${category}"],` : ""}
   description: "TODO: say what ${name} does, in one sentence.",${extra}
 });
 `;
@@ -52,9 +71,10 @@ if (kind === "ui" || kind === "blocks" || kind === "components") {
     `${dir}/${Pascal}.vue`,
     `<script setup lang="ts">
 import { cn } from "@sulaf/ui/lib/utils";
-import type { HTMLAttributes } from "vue";
 
-const props = defineProps<{ class?: HTMLAttributes["class"] }>();
+import type { ${Pascal}Props } from "./types";
+
+const props = defineProps<${Pascal}Props>();
 </script>
 
 <template>
@@ -64,8 +84,29 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
 </template>
 `,
   );
-  await put(`${dir}/index.ts`, `export { default as ${Pascal} } from "./${Pascal}.vue";\n`);
-  await put(`${dir}/item.ts`, item());
+  await put(
+    `${dir}/types.ts`,
+    `import type { HTMLAttributes } from "vue";
+
+// Comment each prop and event: the docs and the MCP server read them from here.
+export type ${Pascal}Props = {
+  class?: HTMLAttributes["class"];
+};
+`,
+  );
+  await put(
+    `${dir}/index.ts`,
+    `export { default as ${Pascal} } from "./${Pascal}.vue";\nexport type { ${Pascal}Props } from "./types";\n`,
+  );
+  await put(
+    `${dir}/item.ts`,
+    item(`
+  meta: {
+    docs: {
+      whenToUse: ["TODO: when to pick this item."],
+    },
+  },`),
+  );
   await put(
     `${dir}/${Pascal}.spec.ts`,
     `import { mount } from "@vue/test-utils";
@@ -96,8 +137,22 @@ import { ${Pascal} } from "@sulaf/registry/${base}/${kind}/${name}";
   await put(`${dir}/${camel}.ts`, `export function ${camel}() {\n  // TODO\n}\n`);
   await put(`${dir}/index.ts`, `export { ${camel} } from "./${camel}";\n`);
   await put(`${dir}/item.ts`, item());
+} else if (kind === "styles") {
+  // Tailwind utilities, such as `hitbox`: CSS only, installed into the user's stylesheet.
+  await put(`${dir}/${name}.css`, `@utility ${name} {\n  /* TODO */\n}\n`);
+  await put(`${dir}/item.ts`, item());
+  await put(
+    `${dir}/examples/basic.vue`,
+    `<template>\n  <div class="${name}">${words.join(" ")}</div>\n</template>\n`,
+  );
 } else {
   await put(`${dir}/item.ts`, item(`\n  cssVars: { light: {}, dark: {} },`));
 }
 
-process.stdout.write(`Created ${dir}. Next: edit it, then run pnpm check\n`);
+const next =
+  kind === "styles"
+    ? ` @import ${dir}/${name}.css in apps/docs/app/assets/css/main.css, and add a page in apps/docs/content/docs/utilities/.`
+    : category
+      ? ` Add its page in apps/docs/content/docs/${CATEGORIES[category]!.section}/${category}/${name}.md.`
+      : "";
+process.stdout.write(`Created ${dir}.${next} Then run pnpm check\n`);

@@ -3,10 +3,20 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "autocomplete",
   title: "Autocomplete",
+  categories: ["selection"],
   description:
     "Searchable single or multiple select with a filtered list, built on Reka UI Combobox and shadcn-vue.",
   meta: {
     docs: {
+      whenToUse: [
+        "The list is too long to scan, so the user types to filter it.",
+        "The value must be an item of the list, one or many.",
+      ],
+      avoid: [
+        "Free text with suggestions: use Reka UI Autocomplete.",
+        "Options that are always visible: use listbox.",
+        "Commands or nested pages: use command-stack.",
+      ],
       anatomy: `<Autocomplete>
   <AutocompleteControl>
     <AutocompleteInput />
@@ -25,30 +35,13 @@ export default defineItem({
   </AutocompleteContent>
 </Autocomplete>`,
       dataAttributes: [
-        { part: "Autocomplete", name: "data-slot", values: "autocomplete" },
-        { part: "AutocompleteControl", name: "data-slot", values: "autocomplete-control" },
-        { part: "AutocompleteInput", name: "data-slot", values: "autocomplete-input" },
-        { part: "AutocompleteClear", name: "data-slot", values: "autocomplete-clear" },
-        { part: "AutocompleteTrigger", name: "data-slot", values: "autocomplete-trigger" },
         { part: "AutocompleteTrigger", name: "data-state", values: "open | closed" },
-        { part: "AutocompleteContent", name: "data-slot", values: "autocomplete-content" },
         { part: "AutocompleteContent", name: "data-state", values: "open | closed" },
         { part: "AutocompleteContent", name: "data-side", values: "top | right | bottom | left" },
         { part: "AutocompleteContent", name: "data-empty", values: "present when no item matches" },
-        { part: "AutocompleteLoading", name: "data-slot", values: "autocomplete-loading" },
-        { part: "AutocompleteEmpty", name: "data-slot", values: "autocomplete-empty" },
-        { part: "AutocompleteList", name: "data-slot", values: "autocomplete-list" },
-        { part: "AutocompleteGroup", name: "data-slot", values: "autocomplete-group" },
-        { part: "AutocompleteLabel", name: "data-slot", values: "autocomplete-label" },
-        { part: "AutocompleteItem", name: "data-slot", values: "autocomplete-item" },
         { part: "AutocompleteItem", name: "data-state", values: "checked | unchecked" },
         { part: "AutocompleteItem", name: "data-highlighted", values: "present when active" },
         { part: "AutocompleteItem", name: "data-disabled", values: "present when disabled" },
-        {
-          part: "Item check mark",
-          name: "data-slot",
-          values: "autocomplete-item-indicator",
-        },
       ],
       a11y: {
         pattern: "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",

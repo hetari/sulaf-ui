@@ -6,15 +6,20 @@ import { Primitive } from "reka-ui";
 
 import { injectHeatmapContext } from "./context";
 import type { HeatmapLegendProps, HeatmapPartProps } from "./types";
-import { getPaletteColor } from "./utils";
+import { getPaletteColor, getTooltipMotion } from "./utils";
 
-const props = withDefaults(defineProps<HeatmapPartProps & HeatmapLegendProps>(), {
-  as: "div",
-  label: undefined,
-});
+const props = defineProps<HeatmapPartProps & HeatmapLegendProps>();
+defineSlots<{
+  /** Before the swatches. Default: "Less". */
+  before?: () => unknown;
+  /** After the swatches. Default: "More". */
+  after?: () => unknown;
+  /** At the end of the legend. */
+  default?: () => unknown;
+}>();
 const forwarded = reactiveOmit(props, "class", "label");
 
-const { thresholds, palette } = injectHeatmapContext();
+const { thresholds, palette, disableAnimation } = injectHeatmapContext();
 </script>
 
 <template>
@@ -41,17 +46,23 @@ const { thresholds, palette } = injectHeatmapContext();
             <span
               data-slot="contribution-heatmap-legend-item"
               role="img"
+              tabindex="0"
               :aria-label="`${min}+ contributions`"
               :data-level="level"
               :class="
                 cn(
-                  'size-3 rounded-[3px] border border-border/50 sm:size-3.5',
+                  'size-3 rounded-[3px] border border-border/50 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-3.5',
                   getPaletteColor(palette, level),
                 )
               "
             />
           </TooltipTrigger>
-          <TooltipContent>{{ min }}+ contributions</TooltipContent>
+          <TooltipContent
+            class="data-[state=instant-open]:animate-none"
+            :class="getTooltipMotion(!disableAnimation)"
+          >
+            {{ min }}+ contributions
+          </TooltipContent>
         </Tooltip>
       </div>
       <slot name="after">

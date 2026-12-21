@@ -58,6 +58,15 @@ import { b } from "../b";`,
     ]);
   });
 
+  it("lets a versioned extra replace the imported name", async () => {
+    const root = fixture({ "src/shared/lib/a/index.ts": `import { z } from "zod";` });
+    const items = [loaded("a", ["index.ts"], { dependencies: ["zod@^4.6.5"] })];
+
+    const { registries } = await stageRegistry({ root, items, build: async () => {}, ...options });
+
+    expect(registries[0]!.manifest.items[0]!.dependencies).toEqual(["zod@^4.6.5"]);
+  });
+
   it("merges css files into item.css, drops them from files, and calls build", async () => {
     const root = fixture({
       "src/shared/lib/a/a.ts": "export const a = 1;",

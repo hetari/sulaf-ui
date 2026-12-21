@@ -91,6 +91,42 @@ describe("ShowMore", () => {
     expect(button.attributes("aria-expanded")).toBe("true");
   });
 
+  it("does not animate with disableAnimation", async () => {
+    const { wrapper } = await render("disable-animation");
+    await wrapper.get('[data-slot="show-more-button"]').trigger("click");
+    await flushPromises();
+    const viewport = wrapper.get('[data-slot="show-more-viewport"]');
+    expect(viewport.classes().join(" ")).not.toContain("transition");
+  });
+
+  it("does not animate until it is toggled", async () => {
+    const { wrapper } = await render();
+    const viewport = wrapper.get('[data-slot="show-more-viewport"]');
+    expect(viewport.classes().join(" ")).not.toContain("transition");
+  });
+
+  it("moves the fade below the edge while open", async () => {
+    const { wrapper } = await render("fade");
+    const viewport = wrapper.get('[data-slot="show-more-viewport"]');
+    expect(viewport.classes()).toContain("[mask-size:100%_100%]");
+
+    await wrapper.get('[data-slot="show-more-button"]').trigger("click");
+    await flushPromises();
+    expect(viewport.classes()).toContain("[mask-size:100%_calc(100%+3.5rem)]");
+  });
+
+  it("animates only for users who accept motion", async () => {
+    const { wrapper } = await render();
+    await wrapper.get('[data-slot="show-more-button"]').trigger("click");
+    await flushPromises();
+    const motion = wrapper
+      .get('[data-slot="show-more-viewport"]')
+      .classes()
+      .filter((name) => ["transition", "duration", "ease"].some((part) => name.includes(part)));
+    expect(motion.length).toBeGreaterThan(0);
+    expect(motion.every((name) => name.startsWith("motion-safe:"))).toBe(true);
+  });
+
   it("keeps the content rendered while collapsed", async () => {
     const { wrapper } = await render();
     expect(wrapper.text()).toContain(long);

@@ -22,18 +22,27 @@ function clear() {
 </script>
 
 <template>
-  <InputGroupButton
-    v-if="value"
-    v-bind="forwarded"
-    type="button"
-    :disabled="root.disabled"
-    aria-label="Clear phone number"
-    data-slot="phone-input-clear"
-    :class="cn(phoneInputClearVariants({ variant: root.variant }), props.class)"
-    @click="clear"
+  <Transition
+    :css="!root.disableAnimation"
+    enter-active-class="transition-[opacity,scale]! duration-180 ease-[cubic-bezier(0.16,1,0.3,1)]"
+    enter-from-class="opacity-0 motion-safe:scale-90"
+    leave-active-class="transition-[opacity,scale]! duration-130 ease-[cubic-bezier(0.16,1,0.3,1)]"
+    leave-to-class="opacity-0 motion-safe:scale-90"
+    @before-leave="(el) => el.toggleAttribute('inert', true)"
   >
-    <slot>
-      <XIcon class="size-4" />
-    </slot>
-  </InputGroupButton>
+    <InputGroupButton
+      v-if="value"
+      v-bind="forwarded"
+      type="button"
+      :disabled="root.disabled"
+      aria-label="Clear phone number"
+      data-slot="phone-input-clear"
+      :class="cn(phoneInputClearVariants({ variant: root.variant }), props.class)"
+      @click="clear"
+    >
+      <slot>
+        <XIcon class="size-4" />
+      </slot>
+    </InputGroupButton>
+  </Transition>
 </template>

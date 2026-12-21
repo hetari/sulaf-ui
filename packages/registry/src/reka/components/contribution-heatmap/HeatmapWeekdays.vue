@@ -6,10 +6,7 @@ import { computed } from "vue";
 
 import type { HeatmapPartProps, HeatmapWeekdaysProps } from "./types";
 
-const props = withDefaults(defineProps<HeatmapPartProps & HeatmapWeekdaysProps>(), {
-  as: "div",
-  showAll: false,
-});
+const props = defineProps<HeatmapPartProps & HeatmapWeekdaysProps>();
 const forwarded = reactiveOmit(props, "class", "showAll");
 
 const days = computed(() =>
@@ -29,7 +26,7 @@ const days = computed(() =>
     <span
       v-for="(day, i) in days"
       :key="i"
-      class="flex h-3.5 items-center justify-start pe-1 text-[9px] leading-none text-muted-foreground sm:h-4 sm:text-[10px]"
+      class="flex h-3.5 items-center justify-start pe-1 text-[10px] leading-none text-muted-foreground sm:h-4"
     >
       {{ day }}
     </span>

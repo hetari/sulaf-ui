@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev",
+    "dev": "tsx scripts/sync-sections.ts && nuxt dev",
     "build": "nuxt build",
     "postbuild": "node scripts/patch-output-srvx.mjs",
     "generate": "nuxt generate",
@@ -12,15 +12,16 @@
     "postinstall": "node scripts/sync-fonts.mjs && nuxt prepare",
     "typecheck": "nuxt typecheck",
     "check": "tsx scripts/check-pages.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "docs:sync": "tsx scripts/sync-sections.ts"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "catalog:",
     "@lucide/vue": "catalog:",
     "@nuxt/content": "catalog:",
     "@nuxt/fonts": "catalog:",
     "@nuxt/image": "catalog:",
     "@nuxtjs/color-mode": "catalog:",
+    "@nuxtjs/mcp-toolkit": "catalog:",
     "@sulaf/registry": "workspace:*",
     "@sulaf/ui": "workspace:*",
     "@tailwindcss/vite": "catalog:",
@@ -32,6 +33,7 @@
     "better-sqlite3": "catalog:",
     "cn": "catalog:",
     "geist": "catalog:",
+    "lenis": "catalog:",
     "magic-regexp": "catalog:",
     "motion-v": "catalog:",
     "nuxt": "catalog:",
@@ -45,13 +47,14 @@
     "vue": "catalog:",
     "vue-router": "catalog:",
     "vue-sonner": "catalog:",
-    "zod": "catalog:"
+    "zod": "catalog:docs"
   },
   "devDependencies": {
     "@nuxt/a11y": "catalog:",
     "@nuxt/hints": "catalog:",
     "@nuxt/kit": "catalog:",
     "@tailwindcss/typography": "catalog:",
+    "shadcn-vue": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "vue-tsc": "catalog:"

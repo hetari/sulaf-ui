@@ -3,7 +3,12 @@ import type { ComputedRef, HTMLAttributes } from "vue";
 
 import type { useHeatmapTooltip } from "./useHeatmapTooltip";
 
-export type HeatmapProps = {
+export type HeatmapMotionProps = {
+  /** Turns all animation off. Reduced motion is followed even when this is `false`. */
+  disableAnimation?: boolean;
+};
+
+export type HeatmapProps = HeatmapMotionProps & {
   /** First day. Default: 1 January, or one year ago with `githubUsername`. */
   startDate?: Date;
   /** Last day. Default: 31 December, or today with `githubUsername`. */
@@ -27,6 +32,11 @@ export type HeatmapProps = {
 export type HeatmapCellProps = {
   /** The day this cell shows. */
   cell: HeatmapCellProp;
+};
+
+export type HeatmapCellEmits = {
+  /** The cell was clicked or selected. */
+  click: [cell: HeatmapCellProp];
 };
 
 export type HeatmapLegendProps = {
@@ -61,6 +71,7 @@ export type HeatmapDataRootContext = {
   isError: ComputedRef<boolean>;
   thresholds: ComputedRef<number[]>;
   palette: ComputedRef<string[]>;
+  disableAnimation: ComputedRef<boolean>;
   onCellClick: (cell: HeatmapCellProp) => void;
   /** Key of the one cell in the tab order. */
   tabStop: ComputedRef<string | undefined>;

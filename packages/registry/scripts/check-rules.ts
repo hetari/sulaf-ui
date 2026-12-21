@@ -3,11 +3,12 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { rewriteImports } from "@sulaf/transforms";
 import { basename, resolve } from "pathe";
 
+import { CATEGORIES, CATEGORISED_TYPES, PAGE_TYPES, SECTIONS, isCategory } from "./categories";
 import { type IconMap, iconProblems } from "./check-icons";
 import { findItemFileProblems, formatItemFileProblems } from "./check-items";
 import { docsSchema } from "./docs-schema";
 import { type LoadedItem, itemId } from "./load";
-import { HEADLESS_FILE, PHYSICAL_CLASS, STYLING } from "./regexp/items";
+import { HEADLESS_FILE, PHYSICAL_CLASS, RELATIVE_ITEM_IMPORT, STYLING } from "./regexp/items";
 
 export type CheckOptions = {
   root: string;
@@ -17,7 +18,12 @@ export type CheckOptions = {
   icons: IconMap;
 };
 
-const NEEDS_DEMO = new Set(["registry:ui", "registry:block", "registry:component"]);
+const NEEDS_DEMO = new Set([
+  "registry:ui",
+  "registry:block",
+  "registry:component",
+  "registry:style",
+]);
 const FILELESS_KINDS = new Set(["themes", "styles"]);
 
 /** Demos live inside their item: `src/<base>/<kind>/<name>/examples/`. */
@@ -33,7 +39,7 @@ export function findProblems({ root, items, packages, icons }: CheckOptions): st
   const unreadable = new Set<string>();
   const imports: { name: string; files: { path: string }[]; registryDependencies: string[] }[] = [];
 
-  for (const { item, type, kind, id, dir, files } of items) {
+  for (const { item, type, kind, base, id, dir, files } of items) {
     const err = (message: string) => errors.push(`${id}: ${message}`);
 
     if (item.name !== basename(dir)) err(`name must equal its folder name "${basename(dir)}"`);
@@ -49,6 +55,41 @@ export function findProblems({ root, items, packages, icons }: CheckOptions): st
     }
     if (NEEDS_DEMO.has(type) && !hasDemo(resolve(root, dir, "examples"))) {
       err(`missing demo in ${dir}/examples/`);
+    }
+
+    const examples = resolve(root, dir, "examples");
+    if (existsSync(examples)) {
+      for (const file of readdirSync(examples).filter((name) => name.endsWith(".vue"))) {
+        const source = readFileSync(resolve(examples, file), "utf8");
+        source.split("\n").forEach((line, i) => {
+          if (RELATIVE_ITEM_IMPORT.test(line)) {
+            err(
+              `${dir}/examples/${file}:${i + 1} import the item from "@sulaf/registry/${base}/${kind}/${item.name}", not ".."`,
+            );
+          }
+        });
+      }
+    }
+
+    if (NEEDS_DEMO.has(type) && !PAGE_TYPES.has(type)) {
+      err(`no docs section holds ${type} items; add one to scripts/categories.ts`);
+    }
+    const categories = item.categories ?? [];
+    const valid = `one of: ${Object.keys(CATEGORIES).join(", ")}`;
+    if (CATEGORISED_TYPES.has(type) && categories.length !== 1) {
+      err(`set categories to exactly one category (${valid})`);
+    } else if (categories.length > 1) {
+      err("set at most one category");
+    }
+    for (const category of categories) {
+      if (!isCategory(category)) {
+        err(`unknown category "${category}" (${valid})`);
+        continue;
+      }
+      const section = CATEGORIES[category]!.section;
+      if (!(SECTIONS[section].types as readonly string[]).includes(type)) {
+        err(`category "${category}" is in ${section}, which holds no ${type} items`);
+      }
     }
 
     const length = item.description?.length ?? 0;

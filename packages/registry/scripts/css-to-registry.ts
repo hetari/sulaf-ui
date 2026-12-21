@@ -60,7 +60,8 @@ function containerToRegistryCss(container: Container): RegistryCss {
 
     if (node.type === "rule") {
       const rule = node as Rule;
-      const decls = declarationsFromRule(rule);
+      // Keeps `@apply` and nested rules, not only declarations.
+      const decls = containerToRegistryCss(rule);
       if (Object.keys(decls).length > 0) {
         css[rule.selector] = decls;
       }
