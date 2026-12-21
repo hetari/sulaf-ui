@@ -35,7 +35,7 @@ export type StageOptions = {
   /** Package root, which the item paths are relative to. */
   root: string;
   items: LoadedItem[];
-  /** Where the built JSON is served, such as `https://sulaf.dev/r`. */
+  /** Where the built JSON is served, such as `https://sulaf-qzfg8h.cranl.net/r`. */
   baseUrl: string;
   homepage: string;
   /** Builds one staged base into `outDir` (the `shadcn-vue build` adapter). */

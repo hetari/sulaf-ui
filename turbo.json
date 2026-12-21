@@ -1,5 +1,6 @@
 {
   "$schema": "https://turborepo.com/schema.json",
+  "globalDependencies": ["apps/docs/app/lib/siteConfig.ts"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

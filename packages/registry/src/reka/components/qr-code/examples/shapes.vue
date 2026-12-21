@@ -5,7 +5,7 @@ import { reactiveOmit } from "@vueuse/core";
 import { ref, watch } from "vue";
 
 const props = withDefaults(defineProps<QrCodeProps>(), {
-  value: "https://sulaf.dev",
+  value: "https://sulaf-qzfg8h.cranl.net",
   shape: "dots",
   size: 220,
 });

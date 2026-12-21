@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { siteConfig } from "~/lib/siteConfig";
+
 /*
  * The social card, after the landing hero and the dark theme of `design/DESIGN.md`. The image
  * renderer has no theme, so the colors are the values of the dark tokens.
@@ -16,6 +18,8 @@ const props = withDefaults(
     item: undefined,
   },
 );
+
+const { host } = new URL(siteConfig.url);
 
 const titleSize = computed(() => {
   if (props.title.length <= 20) return "text-[96px]";
@@ -70,11 +74,11 @@ const titleSize = computed(() => {
           :style="{ boxShadow: 'inset 0 0 2px rgba(255, 255, 255, 0.16)' }"
         >
           <template v-if="item">
-            <div>npx shadcn-vue@latest add sulaf.dev/r/</div>
+            <div>npx shadcn-vue@latest add {{ host }}/r/</div>
             <div class="text-[#45BE8B]">{{ item }}</div>
             <div>.json</div>
           </template>
-          <div v-else>sulaf.dev</div>
+          <div v-else>{{ host }}</div>
         </div>
       </div>
     </div>

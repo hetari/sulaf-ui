@@ -61,7 +61,7 @@ const DEMO_KINDS = ["ui", "blocks", "components", "hooks", "lib", "styles"];
 // The docs pages write a placeholder. Each build fills in the URL it serves the registry from.
 const REGISTRY_URL_PLACEHOLDER = "<NUXT_PUBLIC_REGISTRY_URL>";
 const registryUrl =
-  process.env.NUXT_PUBLIC_REGISTRY_URL || process.env.SULAF_REGISTRY_URL || "https://sulaf.dev/r";
+  process.env.NUXT_PUBLIC_REGISTRY_URL || process.env.SULAF_REGISTRY_URL || `${siteConfig.url}/r`;
 
 /** The site itself. The MCP server and the agent pages are on the same host as the registry. */
 const siteUrl = process.env.NUXT_SITE_URL || new URL(registryUrl).origin;

@@ -19,7 +19,7 @@ type Props = QrCodeProps & {
 };
 
 const props = withDefaults(defineProps<Props>(), {
-  value: "https://sulaf.dev",
+  value: "https://sulaf-qzfg8h.cranl.net",
   size: 220,
   logoSize: 0.25,
   filename: "qr-code",

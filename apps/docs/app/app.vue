@@ -2,11 +2,13 @@
 import { Toaster } from "@sulaf/ui/components/ui/sonner";
 import { ConfigProvider, TooltipProvider } from "reka-ui";
 
-import { siteConfig } from "~/lib/siteConfig";
-
 const projectName = "Sulaf";
 const title = `${projectName} - shadcn-vue registry`;
 const description = `Discover beautiful, accessible, and customizable Vue components built with shadcn-vue. Build modern and stunning applications with ease using Sulaf.`;
+
+const route = useRoute();
+const site = useSiteConfig();
+const pageUrl = computed(() => new URL(route.path, site.url).href);
 
 useHead({
   title,
@@ -25,17 +27,17 @@ useHead({
     { name: "author", content: "Ebraheem Alhetrai" },
     { name: "robots", content: "index, follow" },
     { property: "og:type", content: "website" },
-    { property: "og:url", content: siteConfig.url },
+    { property: "og:url", content: pageUrl },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:site_name", content: projectName },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:url", content: siteConfig.url },
+    { name: "twitter:url", content: pageUrl },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
   ],
   link: [
-    { rel: "canonical", href: siteConfig.url },
+    { rel: "canonical", href: pageUrl },
     { rel: "shortcut icon", type: "image/x-icon", href: "/favicon.ico" },
     { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
   ],

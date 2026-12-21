@@ -3,16 +3,17 @@ import { writeFile } from "node:fs/promises";
 import { execa } from "execa";
 import { resolve } from "pathe";
 
+import { siteConfig } from "../../../apps/docs/app/lib/siteConfig";
 import { readApis, readPrimitives } from "./api";
 import { emitAgentFiles } from "./emit-agent-files";
 import { createExampleReader } from "./examples";
 import { loadItems, root } from "./load";
 import { stageRegistry } from "./staging";
 
-const url = process.env.SULAF_REGISTRY_URL ?? "https://sulaf.dev/r";
+const url = process.env.SULAF_REGISTRY_URL ?? `${siteConfig.url}/r`;
 // A trailing slash would double up in every item URL.
 const baseUrl = url.endsWith("/") ? url.slice(0, -1) : url;
-const homepage = process.env.SULAF_HOMEPAGE ?? "https://sulaf.dev";
+const homepage = process.env.SULAF_HOMEPAGE ?? siteConfig.url;
 
 const items = await loadItems();
 

@@ -212,4 +212,4 @@ Do not edit `packages/ui/src/components/ui` by hand. The `UI drift` workflow syn
 
 ## Deploying
 
-The registry ships inside the docs deployment, at `/r/*`. Item dependencies are absolute URLs, so **every environment builds with its own `SULAF_REGISTRY_URL`** (for production, `https://sulaf.dev/r`). Never copy JSON from one environment to another.
+The registry ships inside the docs deployment, at `/r/*`. Item dependencies are absolute URLs, so **every environment builds with its own `SULAF_REGISTRY_URL`** (for production, `https://sulaf-qzfg8h.cranl.net/r`). Never copy JSON from one environment to another.

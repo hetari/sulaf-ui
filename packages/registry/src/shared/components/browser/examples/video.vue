@@ -2,7 +2,7 @@
 import type { BrowserProps } from "@sulaf/registry/shared/components/browser";
 
 const props = withDefaults(defineProps<BrowserProps>(), {
-  url: "sulaf.dev/changelog",
+  url: "sulaf-qzfg8h.cranl.net/changelog",
   mode: "simple",
   ratio: 1.78,
   videoSrc: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",

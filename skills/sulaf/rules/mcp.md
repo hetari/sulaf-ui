@@ -1,11 +1,11 @@
 # MCP
 
-The server is `https://sulaf.dev/mcp` (Streamable HTTP, read only, no account). Ask the user before you change their MCP config.
+The server is `https://sulaf-qzfg8h.cranl.net/mcp` (Streamable HTTP, read only, no account). Ask the user before you change their MCP config.
 
-- Claude Code: `claude mcp add --transport http sulaf https://sulaf.dev/mcp`
-- Codex: `codex mcp add sulaf --url https://sulaf.dev/mcp`
-- Cursor, in `.cursor/mcp.json`: `{ "mcpServers": { "sulaf": { "url": "https://sulaf.dev/mcp" } } }`
-- VS Code, in `.vscode/mcp.json`: `{ "servers": { "sulaf": { "type": "http", "url": "https://sulaf.dev/mcp" } } }`
+- Claude Code: `claude mcp add --transport http sulaf https://sulaf-qzfg8h.cranl.net/mcp`
+- Codex: `codex mcp add sulaf --url https://sulaf-qzfg8h.cranl.net/mcp`
+- Cursor, in `.cursor/mcp.json`: `{ "mcpServers": { "sulaf": { "url": "https://sulaf-qzfg8h.cranl.net/mcp" } } }`
+- VS Code, in `.vscode/mcp.json`: `{ "servers": { "sulaf": { "type": "http", "url": "https://sulaf-qzfg8h.cranl.net/mcp" } } }`
 
 | Tool               | Use it to                                                                          |
 | :----------------- | :--------------------------------------------------------------------------------- |

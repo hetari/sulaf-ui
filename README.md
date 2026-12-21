@@ -8,14 +8,14 @@ Vue and Nuxt components, composables and Tailwind utilities that you install as 
 _Sulaf_ (سُلاف) is an Arabic name that means the finest and purest part of something.
 
 > [!NOTE]
-> [sulaf.dev](https://sulaf.dev) is not live yet. The URLs below work once it is deployed.
+> The docs are at [sulaf-qzfg8h.cranl.net](https://sulaf-qzfg8h.cranl.net).
 
 ## Install
 
 In a project that has [shadcn-vue set up](https://www.shadcn-vue.com/docs/installation):
 
 ```bash
-npx shadcn-vue@latest add https://sulaf.dev/r/reka/color-picker.json
+npx shadcn-vue@latest add https://sulaf-qzfg8h.cranl.net/r/reka/color-picker.json
 ```
 
 Or register the namespace in `components.json`:
@@ -23,7 +23,7 @@ Or register the namespace in `components.json`:
 ```json
 {
   "registries": {
-    "@sulaf": "https://sulaf.dev/r/{name}.json"
+    "@sulaf": "https://sulaf-qzfg8h.cranl.net/r/{name}.json"
   }
 }
 ```
@@ -57,7 +57,7 @@ Items built on Reka UI are under `reka/`. Composables and utilities have no pref
 The docs site has an MCP server that gives agents each item's props, events, examples and install command:
 
 ```bash
-claude mcp add --transport http sulaf https://sulaf.dev/mcp
+claude mcp add --transport http sulaf https://sulaf-qzfg8h.cranl.net/mcp
 ```
 
 There is also a skill:

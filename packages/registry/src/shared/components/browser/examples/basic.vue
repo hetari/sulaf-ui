@@ -8,7 +8,7 @@ type Props = BrowserProps & {
 };
 
 const props = withDefaults(defineProps<Props>(), {
-  url: "sulaf.dev",
+  url: "sulaf-qzfg8h.cranl.net",
   mode: "default",
   ratio: 1.6,
   src: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1200&q=80",

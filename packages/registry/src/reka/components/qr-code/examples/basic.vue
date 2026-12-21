@@ -2,7 +2,7 @@
 import type { QrCodeProps } from "@sulaf/registry/reka/components/qr-code";
 
 const props = withDefaults(defineProps<QrCodeProps>(), {
-  value: "https://sulaf.dev",
+  value: "https://sulaf-qzfg8h.cranl.net",
   shape: "dots",
   size: 240,
   margin: 2,
