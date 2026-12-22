@@ -1,0 +1,1 @@
+pnpm turbo run typecheck check guards skill:check --concurrency=2

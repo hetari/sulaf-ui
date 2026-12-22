@@ -63,15 +63,6 @@ const PANEL_REDUCE_TRANSITION: Transition = { duration: 0.2, ease: "easeOut" };
 
 const panelShellAnimate = computed(() => {
   const open = controlsOpen.value;
-  const mobile = isMobile.value;
-
-  if (mobile) {
-    return {
-      width: "100%",
-      height: open ? PANEL_WIDTH_PX : 0,
-      opacity: open ? 1 : 0,
-    };
-  }
 
   // Desktop: flex `md:self-stretch` owns height — % height on the shell resolves to 0 here,
   // and animating height to 0 on close would stick as inline style when opening.
@@ -103,6 +94,29 @@ const panelBodyTransition = computed(() =>
   reduceMotion.value ? PANEL_REDUCE_TRANSITION : panelShellTransition.value,
 );
 
+const controlsButton = useTemplateRef("controlsButton");
+
+// The drawer covers the bottom half, so the demo moves to the top to stay in view.
+watch(controlsOpen, (open) => {
+  if (!open || !isMobile.value) return;
+  stageRef.value?.scrollIntoView({
+    block: "start",
+    behavior: reduceMotion.value ? "auto" : "smooth",
+  });
+});
+
+// The demo stays usable while the drawer is open. Only another preview closes it.
+function keepDrawerOpen(event: CustomEvent<{ originalEvent: Event }>) {
+  const preview = (event.detail.originalEvent.target as Element).closest('[data-slot="preview"]');
+  if (!preview || preview.contains(stageRef.value)) event.preventDefault();
+}
+
+// The button is not a `DrawerTrigger`, so the drawer cannot return focus to it.
+function focusControlsButton(event: Event) {
+  event.preventDefault();
+  controlsButton.value?.$el.focus({ preventScroll: true });
+}
+
 function replayPreview() {
   rerunKey.value += 1;
 }
@@ -123,7 +137,10 @@ function replayPreview() {
         ref="stage"
         data-slot="preview-stage"
         :class="
-          cn('relative flex min-w-0 flex-col md:flex-1', chromeLessOnMobile && 'max-sm:min-h-0')
+          cn(
+            'relative flex min-w-0 scroll-mt-(--header-height) flex-col md:flex-1',
+            chromeLessOnMobile && 'max-sm:min-h-0',
+          )
         "
       >
         <div
@@ -154,6 +171,7 @@ function replayPreview() {
           </Button>
           <Button
             v-if="showControlsButton"
+            ref="controlsButton"
             type="button"
             variant="ghost"
             size="icon"
@@ -174,23 +192,40 @@ function replayPreview() {
         </div>
       </div>
 
+      <Drawer v-if="showControlsButton && isMobile" v-model:open="controlsOpen" :modal="false">
+        <DrawerContent
+          class="border-t pb-[env(safe-area-inset-bottom)] shadow-lg data-[swipe-direction=down]:h-[50dvh]"
+          @interact-outside="keepDrawerOpen"
+          @close-auto-focus="focusControlsButton"
+        >
+          <DrawerTitle class="sr-only">Controls</DrawerTitle>
+          <DrawerDescription class="sr-only">Change the props of the demo.</DrawerDescription>
+          <div :id="panelId" class="flex min-h-0 flex-1 flex-col p-1.5">
+            <PreviewControlsPanel
+              v-if="controls"
+              :panel-id="panelId"
+              :controls="controls"
+              show-reset
+              @change="setControl"
+              @reset="resetControls"
+            />
+          </div>
+        </DrawerContent>
+      </Drawer>
+
       <motion.div
-        v-if="showControlsButton"
+        v-else-if="showControlsButton"
         :id="panelId"
         data-slot="preview-controls"
         :data-state="controlsOpen ? 'open' : 'closed'"
-        :class="
-          cn(
-            'relative w-0 shrink-0 overflow-hidden opacity-0 max-md:h-0 max-md:w-full md:min-h-0 md:self-stretch',
-          )
-        "
+        :class="cn('relative w-0 shrink-0 overflow-hidden opacity-0 md:min-h-0 md:self-stretch')"
         :initial="false"
         :animate="panelShellAnimate"
         :transition="panelShellTransition"
         :inert="!controlsOpen"
       >
         <motion.div
-          class="absolute inset-0 left-0 flex min-h-0 flex-col p-1.5 max-md:inset-x-0 max-md:pt-0 md:w-62.5 md:pl-0"
+          class="absolute inset-0 left-0 flex min-h-0 flex-col p-1.5 md:w-62.5 md:pl-0"
           :initial="false"
           :animate="panelBodyAnimate"
           :transition="panelBodyTransition"
