@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Button } from "@sulaf/ui/components/ui/button";
 import type { CodeBlockLineVariants } from "@sulaf/ui/components/ui/code-block";
 import {
   CodeBlock,
@@ -43,6 +44,22 @@ const { lines, primeSsrLines } = useDocsHighlightedLines(
   () => lang.value,
 );
 
+/**
+ * A box that scrolls up and down takes the swipe that should scroll the page, so on a touch screen
+ * a long preview is cut off instead, with a button that shows the rest.
+ */
+const expanded = ref(false);
+/** About what fits in `max-h-100`. */
+const isLong = computed(() => props.preview && lines.value.length > 17);
+const root = useTemplateRef("root");
+
+async function toggle() {
+  expanded.value = !expanded.value;
+  await nextTick();
+  // Closing it can leave the reader far below the block.
+  if (!expanded.value) root.value?.scrollIntoView({ block: "nearest" });
+}
+
 if (import.meta.server || useNuxtApp().isHydrating) {
   await primeSsrLines();
 }
@@ -75,6 +92,7 @@ function lineVariant(index: number): CodeBlockLineVariants["variant"] {
 
   <div
     v-else
+    ref="root"
     :class="
       cn(
         !preview && 'not-prose my-6 rounded-xl bg-code p-1 text-foreground dark:bg-code first:mt-0',
@@ -104,11 +122,30 @@ function lineVariant(index: number): CodeBlockLineVariants["variant"] {
       <CodeBlockActions v-else>
         <DocsCodeCopyButton :value="trimmedCode" />
       </CodeBlockActions>
-      <DocsCodeBlockContent :line-numbers="lineNumbers" :class="cn(preview && 'max-h-100')">
+      <DocsCodeBlockContent
+        :line-numbers="lineNumbers"
+        :class="
+          cn(
+            preview && !expanded && 'max-h-100',
+            preview && 'pointer-coarse:**:data-reka-scroll-area-viewport:overflow-y-hidden!',
+            // Open, it is as tall as the code, so a swipe is all it needs.
+            expanded && 'pointer-coarse:**:data-[slot=scroll-area-scrollbar]:hidden',
+          )
+        "
+      >
         <CodeBlockLine v-for="(line, index) in lines" :key="index" :variant="lineVariant(index)">
           <CodeBlockToken v-for="(token, i) in line" :key="i" :token="token" />
         </CodeBlockLine>
       </DocsCodeBlockContent>
+      <Button
+        v-if="isLong"
+        variant="ghost"
+        class="hidden h-11 w-full rounded-none border-t text-muted-foreground pointer-coarse:flex"
+        :aria-expanded="expanded"
+        @click="toggle"
+      >
+        {{ expanded ? "Show less code" : "Show all code" }}
+      </Button>
     </CodeBlock>
   </div>
 </template>
