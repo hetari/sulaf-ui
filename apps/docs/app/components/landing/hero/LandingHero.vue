@@ -14,15 +14,9 @@ defineProps<{ title: string }>();
 
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
       <div class="flex min-w-0 flex-col items-start gap-5">
-        <Announcement ascii>
-          <AnnouncementTag action="Read">New</AnnouncementTag>
-          <AnnouncementContent as-child>
-            <NuxtLink to="/docs/components/feedback/announcement">
-              <AnnouncementTitle>Announcement is here</AnnouncementTitle>
-            </NuxtLink>
-          </AnnouncementContent>
-          <AnnouncementClose />
-        </Announcement>
+        <p class="rounded-[10px] bg-muted px-2.5 py-1 text-xs text-muted-foreground">
+          shadcn-vue registry <span class="ms-1.5 text-foreground">Free, MIT licensed</span>
+        </p>
         <HeroHeadline :text="title" />
         <p
           class="max-w-[52ch] text-lg leading-[1.55] text-pretty text-muted-foreground ease-[var(--ease-settle)] fill-mode-backwards motion-safe:animate-in motion-safe:delay-300 motion-safe:duration-700 motion-safe:fade-in"
