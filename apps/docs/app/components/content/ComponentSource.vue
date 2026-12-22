@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
 
+import { type Customization, customizedSource } from "~/lib/customized-source";
 import { resolveComponentSourceCode } from "~/lib/resolve-component-source-code";
 
 const props = withDefaults(
@@ -12,6 +13,8 @@ const props = withDefaults(
     chromeLessOnMobile?: boolean;
     /** Blur source behind View code; set false to show the full snippet immediately */
     revealable?: boolean;
+    /** Values from the preview's customize panel, written into the shown code. */
+    customized?: Customization;
   }>(),
   {
     language: "vue",
@@ -26,8 +29,12 @@ const { data: code } = await useAsyncData(
   { default: () => "" },
 );
 
+const shownCode = computed(() =>
+  props.customized ? customizedSource(code.value, props.customized) : code.value,
+);
+
 const codeBlockProps = computed(() => ({
-  code: code.value,
+  code: shownCode.value,
   language: props.language,
   title: props.title,
   lineNumbers: true as const,
