@@ -5,31 +5,38 @@ import { describe, expect, it } from "vitest";
 
 import { cssSourceToRegistryCss } from "./css-to-registry";
 
-const borderBeamCss = readFileSync(
-  resolve(import.meta.dirname, "../src/reka/components/border-beam/border-beam.css"),
+const shineBorderCss = readFileSync(
+  resolve(import.meta.dirname, "../src/reka/components/shine-border/shine-border.css"),
   "utf8",
 );
 
 describe("cssSourceToRegistryCss", () => {
-  it("maps border-beam.css to shadcn registry css shape", () => {
-    const css = cssSourceToRegistryCss(borderBeamCss);
+  it("maps shine-border.css to shadcn registry css shape", () => {
+    const css = cssSourceToRegistryCss(shineBorderCss);
 
-    expect(css["@property --border-beam-angle"]).toMatchObject({
-      syntax: '"<angle>"',
-      "initial-value": "0deg",
-      inherits: "true",
+    expect(css["@keyframes shine-border"]).toEqual({
+      "50%": { "background-position": "100% 100%" },
     });
 
-    expect(css["@keyframes border-beam"]).toEqual({
-      to: { "--border-beam-angle": "360deg" },
+    expect(css['[data-slot="shine-border"]']).toMatchObject({
+      "background-size": "300% 300%",
     });
 
-    expect(css['[data-slot="border-beam-ring"]']).toMatchObject({
-      "border-radius": "inherit",
+    expect(css["@media (prefers-reduced-motion: no-preference)"]).toMatchObject({
+      '[data-slot="shine-border"][data-animate]': {
+        animation: "shine-border var(--shine-border-duration) linear infinite",
+      },
     });
+  });
 
-    expect(css["@media (prefers-reduced-motion: reduce)"]).toMatchObject({
-      '[data-slot="border-beam-ring"]': { display: "none !important" },
+  it("maps @property and important declarations", () => {
+    expect(
+      cssSourceToRegistryCss(
+        '@property --angle { syntax: "<angle>"; inherits: true; initial-value: 0deg; } .ring { display: none !important; }',
+      ),
+    ).toEqual({
+      "@property --angle": { syntax: '"<angle>"', inherits: "true", "initial-value": "0deg" },
+      ".ring": { display: "none !important" },
     });
   });
 });

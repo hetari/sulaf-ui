@@ -7,7 +7,19 @@ interface FileNode {
   children?: FileNode[];
 }
 
-const props = withDefaults(defineProps<TreeViewProps<FileNode>>(), {
+// The props of the Reka tree that the preview panel cannot read from the item's type.
+type TreeProps = {
+  multiple?: boolean;
+  propagateSelect?: boolean;
+  bubbleSelect?: boolean;
+  selectionBehavior?: "toggle" | "replace";
+  disabled?: boolean;
+  loop?: boolean;
+  dir?: "ltr" | "rtl";
+  disableAnimation?: boolean;
+};
+
+const props = withDefaults(defineProps<TreeViewProps<FileNode> & TreeProps>(), {
   items: () => [
     {
       name: "src",
@@ -28,12 +40,20 @@ const props = withDefaults(defineProps<TreeViewProps<FileNode>>(), {
   multiple: true,
   propagateSelect: true,
   bubbleSelect: true,
+  selectionBehavior: "toggle",
   defaultExpanded: () => ["src", "components"],
 });
 </script>
 
 <template>
-  <TreeView v-slot="{ flattenItems }" v-bind="props" aria-label="Project files" class="max-w-xs">
+  <!-- `multiple` changes the type of the selection, so the tree mounts again. -->
+  <TreeView
+    :key="String(props.multiple)"
+    v-slot="{ flattenItems }"
+    v-bind="props"
+    aria-label="Project files"
+    class="max-w-xs"
+  >
     <TreeViewItem
       v-for="item in flattenItems"
       :key="item._id"

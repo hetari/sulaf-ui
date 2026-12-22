@@ -19,19 +19,24 @@ const { disableAnimation } = useAnnouncementContext();
 <template>
   <Badge
     :as="props.as"
-    :as-child="props.asChild"
     :variant="props.variant"
     data-slot="announcement-tag"
-    :class="cn('grid justify-items-center px-3 py-1', props.class)"
+    :class="
+      cn(
+        'grid justify-items-center px-3 py-1',
+        // The way back is shorter than the way in.
+        !disableAnimation &&
+          '*:motion-safe:transition-[translate,opacity] *:motion-safe:duration-150 *:motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] *:motion-safe:group-hover/announcement:duration-200 *:motion-safe:group-focus-visible/announcement:duration-200 *:motion-safe:group-has-[[data-slot=announcement-content]:focus-visible]/announcement:duration-200',
+        props.class,
+      )
+    "
   >
     <span
       :class="
         cn(
           '[grid-area:1/1]',
-          !disableAnimation &&
-            'transition-[translate,opacity] duration-300 motion-reduce:transition-none',
           (props.action || slots.action) &&
-            'group-hover/announcement:-translate-y-full group-hover/announcement:opacity-0 group-has-focus-visible/announcement:-translate-y-full group-has-focus-visible/announcement:opacity-0',
+            'group-hover/announcement:-translate-y-full group-hover/announcement:opacity-0 group-focus-visible/announcement:-translate-y-full group-focus-visible/announcement:opacity-0 group-has-[[data-slot=announcement-content]:focus-visible]/announcement:-translate-y-full group-has-[[data-slot=announcement-content]:focus-visible]/announcement:opacity-0',
         )
       "
     >
@@ -41,13 +46,7 @@ const { disableAnimation } = useAnnouncementContext();
       v-if="props.action || slots.action"
       aria-hidden="true"
       data-slot="announcement-tag-action"
-      :class="
-        cn(
-          'translate-y-full opacity-0 [grid-area:1/1] group-hover/announcement:translate-y-0 group-hover/announcement:opacity-100 group-has-focus-visible/announcement:translate-y-0 group-has-focus-visible/announcement:opacity-100',
-          !disableAnimation &&
-            'transition-[translate,opacity] duration-300 motion-reduce:transition-none',
-        )
-      "
+      class="translate-y-full opacity-0 [grid-area:1/1] group-hover/announcement:translate-y-0 group-hover/announcement:opacity-100 group-focus-visible/announcement:translate-y-0 group-focus-visible/announcement:opacity-100 group-has-[[data-slot=announcement-content]:focus-visible]/announcement:translate-y-0 group-has-[[data-slot=announcement-content]:focus-visible]/announcement:opacity-100"
     >
       <slot name="action">{{ props.action }}</slot>
     </span>

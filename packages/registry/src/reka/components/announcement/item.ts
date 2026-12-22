@@ -5,7 +5,7 @@ export default defineItem({
   title: "Announcement",
   categories: ["feedback"],
   description:
-    "A pill or full-width banner that says what is new, with a tag, an optional ASCII background, a light that runs round it and a close button.",
+    "A pill or full-width banner that says what is new, with a tag, an optional ASCII background and a close button.",
   meta: {
     docs: {
       whenToUse: [

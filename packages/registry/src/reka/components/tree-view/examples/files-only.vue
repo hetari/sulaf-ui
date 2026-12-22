@@ -1,13 +1,26 @@
 <script setup lang="ts">
 import { FileIcon, FolderIcon, FolderOpenIcon } from "@lucide/vue";
 import type { TreeViewProps } from "@sulaf/registry/reka/components/tree-view";
+import type { TreeItemSelectEvent } from "reka-ui";
 
 interface FileNode {
   name: string;
   children?: FileNode[];
 }
 
-const props = withDefaults(defineProps<TreeViewProps<FileNode>>(), {
+// The props of the Reka tree that the preview panel cannot read from the item's type.
+type TreeProps = {
+  multiple?: boolean;
+  propagateSelect?: boolean;
+  bubbleSelect?: boolean;
+  selectionBehavior?: "toggle" | "replace";
+  disabled?: boolean;
+  loop?: boolean;
+  dir?: "ltr" | "rtl";
+  disableAnimation?: boolean;
+};
+
+const props = withDefaults(defineProps<TreeViewProps<FileNode> & TreeProps>(), {
   items: () => [
     {
       name: "src",
@@ -25,18 +38,31 @@ const props = withDefaults(defineProps<TreeViewProps<FileNode>>(), {
   ],
   // A function prop takes the function itself as its default, not a factory.
   getKey: (node: FileNode) => node.name,
+  selectionBehavior: "toggle",
   defaultExpanded: () => ["src"],
 });
+
+// Read the item from the event: the focused row also sends `select` for rows that are not on screen.
+function keepFoldersUnselected(event: TreeItemSelectEvent<FileNode>) {
+  if (event.detail.value?.children) event.preventDefault();
+}
 </script>
 
 <template>
-  <TreeView v-slot="{ flattenItems }" v-bind="props" aria-label="Project files" class="max-w-xs">
+  <!-- `multiple` changes the type of the selection, so the tree mounts again. -->
+  <TreeView
+    :key="String(props.multiple)"
+    v-slot="{ flattenItems }"
+    v-bind="props"
+    aria-label="Project files"
+    class="max-w-xs"
+  >
     <TreeViewItem
       v-for="item in flattenItems"
       :key="item._id"
       v-slot="{ isExpanded }"
       v-bind="item.bind"
-      @select="(event: Event) => item.hasChildren && event.preventDefault()"
+      @select="keepFoldersUnselected"
     >
       <component
         :is="!item.hasChildren ? FileIcon : isExpanded ? FolderOpenIcon : FolderIcon"

@@ -18,7 +18,7 @@ defineSlots<{
     data-slot="announcement-media"
     :class="
       cn(
-        'flex shrink-0 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:size-7 *:data-[slot=avatar]:ring-card *:data-[slot=avatar]:not-first:-ms-2 [&_svg]:size-4',
+        'flex shrink-0 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:size-7 *:data-[slot=avatar]:ring-card *:data-[slot=avatar]:text-foreground *:data-[slot=avatar]:not-first:-ms-2 [&_svg]:size-4',
         props.class,
       )
     "

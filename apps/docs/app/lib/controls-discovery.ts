@@ -70,31 +70,6 @@ async function loadImportedTypeSources(
   return chunks.filter(Boolean).join("\n");
 }
 
-/**
- * Add the props the source text cannot show, such as those from Reka UI types,
- * read from the expanded prop lists. Controls found in the real source win.
- */
-async function withRekaProps(
-  vuePath: string,
-  source: string,
-  cva: string,
-  own: FlatControls,
-  loaders: { rawTs: RawLoaders; flatTs?: RawLoaders },
-): Promise<FlatControls> {
-  if (!loaders.flatTs) return own;
-  const types = await loadImportedTypeSources(vuePath, source, {
-    ...loaders.rawTs,
-    ...loaders.flatTs,
-  });
-  if (!types) return own;
-  const root = (key: string) => key.split(".")[0] ?? key;
-  const owned = new Set(Object.keys(own).map(root));
-  const extra = Object.entries(inferControlsFromSource(source, cva, types)).filter(
-    ([key]) => !owned.has(root(key)),
-  );
-  return { ...Object.fromEntries(extra), ...own };
-}
-
 export type DiscoveryResult =
   | { status: "found"; controls: FlatControls }
   /** `no-source`: the demo has no raw `.vue` loader. `no-props`: the source declares nothing controllable. `failed`: reading or parsing threw. */
@@ -106,7 +81,7 @@ export type DiscoveryResult =
  */
 export async function discoverControls(
   path: string | null,
-  loaders: { rawVue: RawLoaders; rawTs: RawLoaders; flatTs?: RawLoaders },
+  loaders: { rawVue: RawLoaders; rawTs: RawLoaders },
   values?: Record<string, ControlValue>,
 ): Promise<DiscoveryResult> {
   const load = path ? loaders.rawVue[path] : undefined;
@@ -115,8 +90,7 @@ export async function discoverControls(
     const source = (await load()) as string;
     const cva = await loadCvaSource(path, source, loaders.rawTs);
     const types = await loadImportedTypeSources(path, source, loaders.rawTs);
-    const own = inferControlsFromSource(source, cva, types);
-    const flat = await withRekaProps(path, source, cva, own, loaders);
+    const flat = inferControlsFromSource(source, cva, types);
     if (Object.keys(flat).length === 0) return { status: "none", reason: "no-props" };
     return { status: "found", controls: values ? withControlValues(flat, values) : flat };
   } catch (error) {

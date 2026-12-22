@@ -14,7 +14,7 @@ defineProps<{ title: string }>();
 
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
       <div class="flex min-w-0 flex-col items-start gap-5">
-        <Announcement ascii beam-color="var(--brand)">
+        <Announcement ascii>
           <AnnouncementTag action="Read">New</AnnouncementTag>
           <AnnouncementContent as-child>
             <NuxtLink to="/docs/components/feedback/announcement">

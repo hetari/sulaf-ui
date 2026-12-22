@@ -8,6 +8,10 @@ export type TreeViewContext = {
   selectionBehavior: Readonly<Ref<"toggle" | "replace">>;
   /** Keys of the disabled rows, which the keys that select many rows must skip. */
   disabledKeys: Set<string>;
+  /** The `select` event of each row on screen, by key. It returns `false` when stopped. */
+  rowSelects: Map<string, (item: unknown, originalEvent: KeyboardEvent) => boolean>;
+  /** How a new row comes in: with the enter motion, or back from where it was leaving. */
+  enterRow: (key: string) => { enters: boolean; resume?: (row: HTMLElement) => void };
 };
 
 export const [useTreeViewContext, provideTreeViewContext] =

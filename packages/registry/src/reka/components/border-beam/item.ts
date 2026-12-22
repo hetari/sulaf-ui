@@ -4,14 +4,19 @@ export default defineItem({
   name: "border-beam",
   title: "Border Beam",
   categories: ["animation"],
-  description:
-    "A conic beam clipped to the border ring. Set color, length, thickness, duration, and reveal modes.",
+  description: "A short light that travels around the border of its parent.",
 
   meta: {
     docs: {
-      anatomy: `<BorderBeam>
+      whenToUse: ["Draw the eye to one card or button."],
+      avoid: [
+        "A soft glow over the whole border: use shine-border.",
+        "A light between two elements: use animated-beam.",
+      ],
+      anatomy: `<div class="relative overflow-hidden rounded-xl border">
   Content
-</BorderBeam>`,
+  <BorderBeam />
+</div>`,
     },
   },
 });

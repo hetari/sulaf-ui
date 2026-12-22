@@ -3,10 +3,14 @@ import { cn } from "@sulaf/ui/lib/utils";
 import {
   tryOnMounted,
   useElementVisibility,
+  useEventListener,
+  useMediaQuery,
   useMouseInElement,
+  useMutationObserver,
   usePreferredReducedMotion,
   useRafFn,
   useResizeObserver,
+  watchImmediate,
 } from "@vueuse/core";
 import { computed, useTemplateRef, watch } from "vue";
 
@@ -27,6 +31,8 @@ const animated = computed(() => !disableAnimation.value && reducedMotion.value !
 const canvas = useTemplateRef<HTMLCanvasElement>("canvas");
 const onScreen = useElementVisibility(canvas, { initialValue: true });
 const mouse = useMouseInElement(canvas, { type: "client" });
+// A tap would leave the light where it was, so only a mouse or a pen that can hover gets it.
+const canHover = useMediaQuery("(hover: hover) and (pointer: fine)");
 
 // Not zero, so a still frame already shows the pattern.
 let time = 7;
@@ -41,7 +47,7 @@ function draw() {
   if (element.width !== Math.round(width * ratio)) element.width = Math.round(width * ratio);
   if (element.height !== Math.round(height * ratio)) element.height = Math.round(height * ratio);
 
-  // Read on each frame, so a theme change shows at once.
+  // Read on each draw, to follow the text color and direction.
   const style = getComputedStyle(element);
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   context.clearRect(0, 0, width, height);
@@ -50,7 +56,7 @@ function draw() {
   context.textAlign = "center";
   context.textBaseline = "middle";
 
-  const hovered = props.interactive && animated.value && !mouse.isOutside.value;
+  const hovered = props.interactive && animated.value && canHover.value && !mouse.isOutside.value;
   const frame = {
     width,
     height,
@@ -81,18 +87,23 @@ const loop = useRafFn(
 );
 
 tryOnMounted(() => {
-  watch(
+  watchImmediate(
     () => animated.value && onScreen.value,
     (run) => {
       if (run) loop.resume();
       else loop.pause();
       draw();
     },
-    { immediate: true },
   );
   watch(() => [props.cellSize, props.glyphs], draw);
 });
 useResizeObserver(canvas, draw);
+
+// A still frame must also follow a new theme or look. The color can fade, so draw at its end too.
+useMutationObserver(() => canvas.value?.ownerDocument.documentElement, draw, {
+  attributeFilter: ["class", "style", "data-theme", "dir"],
+});
+useEventListener(() => canvas.value?.parentElement, "transitionend", draw);
 </script>
 
 <template>

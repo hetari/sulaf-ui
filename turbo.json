@@ -24,6 +24,9 @@
     "check": {
       "dependsOn": ["^build"]
     },
+    "//#fmt:check": {},
+    "//#lint": {},
+    "//#guards": {},
     "//#dev:sync": { "dependsOn": ["@sulaf/registry#build"], "cache": false },
     "dev": {
       "dependsOn": ["@sulaf/registry#build", "//#dev:sync"],

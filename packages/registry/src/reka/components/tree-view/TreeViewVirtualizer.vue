@@ -1,8 +1,9 @@
 <script setup lang="ts" generic="T extends Record<string, any>">
+import { ScrollBar } from "@sulaf/ui/components/ui/scroll-area";
 import { cn } from "@sulaf/ui/lib/utils";
 import type { VirtualItem, Virtualizer } from "@tanstack/vue-virtual";
 import { useMediaQuery } from "@vueuse/core";
-import { TreeVirtualizer } from "reka-ui";
+import { ScrollAreaRoot, ScrollAreaViewport, TreeVirtualizer } from "reka-ui";
 import type { FlattenedItem } from "reka-ui";
 import { h, useSlots } from "vue";
 
@@ -38,12 +39,20 @@ function VirtualRows() {
 </script>
 
 <template>
-  <!-- The virtualizer scrolls its parent element, so this part is its own scroll container. -->
-  <div
+  <!--
+    The virtualizer scrolls its parent element. The shadcn `ScrollArea` puts its own element
+    between the two, so this part builds the scroll area and makes the virtualizer the viewport's
+    only child.
+  -->
+  <ScrollAreaRoot
     v-bind="$attrs"
     data-slot="tree-view-virtualizer"
-    :class="cn('-m-1 max-h-[19rem] overflow-y-auto p-1', props.class)"
+    :class="cn('relative -m-1 flex max-h-[19rem] flex-col', props.class)"
   >
-    <VirtualRows />
-  </div>
+    <!-- The rows take focus, so the viewport is not a tab stop of its own. -->
+    <ScrollAreaViewport as-child tabindex="-1" class="min-h-0 flex-1 rounded-[inherit] p-1">
+      <VirtualRows />
+    </ScrollAreaViewport>
+    <ScrollBar />
+  </ScrollAreaRoot>
 </template>

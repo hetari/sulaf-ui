@@ -18,7 +18,8 @@ defineSlots<{
     data-slot="announcement-description"
     :class="
       cn(
-        'text-muted-foreground group-data-filled/announcement:text-primary-foreground',
+        // Muted text is under 4.5:1 on the grey fills and over the ASCII field.
+        'text-muted-foreground group-data-filled/announcement:text-inherit group-data-[variant=secondary]/announcement:text-inherit group-has-data-[slot=announcement-ascii]/announcement:text-inherit [a[data-slot=announcement]:hover_&]:text-inherit',
         props.class,
       )
     "
