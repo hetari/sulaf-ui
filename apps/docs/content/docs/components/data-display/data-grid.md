@@ -205,7 +205,7 @@ const grid = useDataGrid({ data, columns, getRowId: (person) => person.id });
 
 ### Toolbar
 
-The select column, the filter, sort, row height and view menus, and the keyboard shortcuts in one grid. Rows glide to their new places when you sort.
+The select column and the filter, sort, row height and view menus in one grid. Rows glide to their new places when you sort.
 
 ::component-preview
 ---
@@ -233,6 +233,21 @@ replay: true
 
 ::
 
+### Select rows
+
+`getDataGridSelectColumn` adds checkboxes. The line under the grid counts the selected rows.
+
+::component-preview
+---
+
+name: data-grid-select-column/basic
+align: center
+customize: true
+replay: true
+---
+
+::
+
 ### Row actions
 
 `getDataGridActionsColumn` adds a menu to each row.
@@ -248,14 +263,74 @@ replay: true
 
 ::
 
-### Your own menu
+### Sort
 
-`DataGridRuleMenu` makes a menu that freezes columns.
+`DataGridSortMenu` sorts by role, then by salary.
 
 ::component-preview
 ---
 
-name: data-grid-rule-menu/basic
+name: data-grid-sort-menu/basic
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Filter
+
+`DataGridFilterMenu` starts with one filter that keeps only engineers.
+
+::component-preview
+---
+
+name: data-grid-filter-menu/basic
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Row height
+
+`DataGridRowHeightMenu` makes the rows shorter or taller.
+
+::component-preview
+---
+
+name: data-grid-row-height-menu/basic
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Show and hide columns
+
+`DataGridViewMenu` lists the columns. Pick one to hide or show it.
+
+::component-preview
+---
+
+name: data-grid-view-menu/basic
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Keyboard shortcuts
+
+`DataGridKeyboardShortcuts` opens the list of keys, from its button or with `Ctrl` + `/`.
+
+::component-preview
+---
+
+name: data-grid-keyboard-shortcuts/basic
 align: center
 customize: true
 replay: true
@@ -271,6 +346,21 @@ replay: true
 ---
 
 name: data-grid-skeleton/basic
+align: center
+customize: true
+replay: true
+---
+
+::
+
+### Your own menu
+
+`DataGridRuleMenu` makes a menu that freezes columns.
+
+::component-preview
+---
+
+name: data-grid-rule-menu/basic
 align: center
 customize: true
 replay: true
