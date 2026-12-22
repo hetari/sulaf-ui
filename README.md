@@ -46,7 +46,7 @@ Items built on Reka UI are under `reka/`. Composables and utilities have no pref
 | Feedback      | announcement, circular-progress                                                                                              |
 | Inputs        | color-picker, editable, file-library, file-upload, key-value, mask-input, password-input, phone-input, rating, signature-pad |
 | Layout        | card-group, kanban, masonry, sortable, stack                                                                                 |
-| Media         | android, browser, compare-slider, cropper, iphone, media-player                                                              |
+| Media         | android, browser, compare-slider, cropper, iphone, video-player                                                              |
 | Overlays      | floating-panel, selection-toolbar, tour                                                                                      |
 | Selection     | autocomplete, listbox                                                                                                        |
 | Composables   | use-github, use-is-mac                                                                                                       |

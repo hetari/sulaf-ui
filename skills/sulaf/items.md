@@ -15,6 +15,11 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `reka/angle-slider` | components | A circular slider to pick angles or ranges with mouse, touch or keyboard, in LTR and RTL. |
 | `reka/animated-beam` | components | A light that travels along a line from one element to another. |
 | `reka/announcement` | components | A pill or full-width banner that says what is new, with a tag, an optional ASCII background and a close button. |
+| `reka/audio-chapters` | components | A list of chapters for the audio player, with a tick on the seek bar for each. |
+| `reka/audio-clip-list` | components | A list of clips, each with a play button, name, tempo, key and its own waveform to seek. |
+| `reka/audio-player` | components | An audio player built on Audio.js, with a cover, seek bar, volume, speed list and keyboard shortcuts. |
+| `reka/audio-waveform` | components | A waveform you click to seek, with an optional part that repeats in a loop. |
+| `reka/audio-waveform-scroller` | components | A zoomed waveform that scrolls under a fixed playhead, with an overview strip and zoom buttons. |
 | `reka/autocomplete` | components | Searchable single or multiple select with a filtered list, built on Reka UI Combobox and shadcn-vue. |
 | `reka/border-beam` | components | A short light that travels around the border of its parent. |
 | `reka/card-group` | components | A pile of cards, in an isometric view, a fan, a cascade, a stack or a wallet, that spreads on hover and brings the card you click to the top. |
@@ -42,7 +47,7 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `reka/file-upload` | components | A file upload with drag and drop, previews, and progress for each file. |
 | `reka/floating-panel` | components | A window over the page that the user can drag, resize, minimize and maximize. |
 | `reka/github-stars` | components | Animated GitHub star count with fill icon and count-up. |
-| `reka/image-zoom` | components | Click a photo, screenshot or SVG diagram to see it enlarged over the page, then go back with a click or Escape. |
+| `reka/image-zoom` | components | Select a photo, screenshot or SVG diagram to see it enlarged over the page, then select again or press Escape to go back. |
 | `reka/json-tree-view` | components | Shows JSON and other JavaScript values, such as maps and sets, as a tree that opens level by level. |
 | `reka/kanban` | components | A drag and drop board that moves cards between columns and reorders the columns. |
 | `reka/key-value` | components | A list of key and value inputs with paste, validation and form support. |
@@ -50,9 +55,9 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `reka/listbox` | components | A keyboard-navigable list of options with single or multiple selection. |
 | `reka/marquee` | components | Content that scrolls in a loop, sideways or up and down. Set speed, gap, direction, and edge fade. |
 | `reka/marquee-3d` | components | A tilted grid of images whose columns scroll without end, as a backdrop for a heading. |
+| `reka/marquee-select` | components | Drag a box over files, photos or rows to select them. |
 | `reka/mask-input` | components | An input that formats what the user types with a pattern, such as a phone number, a date or a card number. |
 | `reka/masonry` | components | A responsive masonry layout that renders only the items near the window, with automatic columns and server fallback. |
-| `reka/media-player` | components | A video and audio player built on Video.js, with composable controls for files, HLS, YouTube and Vimeo. |
 | `reka/mini-calendar` | components | A strip of days between two arrows that page through them, for picking a day close to today. |
 | `reka/month-picker` | components | A calendar of the months of a year, to pick one month or a range of months. |
 | `reka/password-input` | components | A password input with a button that shows or hides the password. |
@@ -73,6 +78,10 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `reka/timer` | components | A countdown or a stopwatch, from days to milliseconds, with start, pause and reset buttons. |
 | `reka/tour` | components | A guided tour that highlights elements and walks users through them, one step at a time. |
 | `reka/tree-view` | components | Nested folders and hierarchical data with expand, collapse, and selection. |
+| `reka/video-chapters` | components | The current chapter title for the video player, which opens the chapter list. |
+| `reka/video-hotkey` | components | Your own keyboard shortcuts for the video player. |
+| `reka/video-player` | components | A video player built on Video.js, with composable controls for files, HLS, YouTube and Vimeo. |
+| `reka/video-quality` | components | A quality menu for the video player, for streams with several levels such as HLS. |
 | `reka/year-picker` | components | A grid of years, to pick one year, several years or a range of years. |
 | `use-github` | hooks | Reactive GitHub data: a user's profile and contribution counts, and a repository's info and star count. |
 | `use-is-mac` | hooks | Shared Mac detection for keyboard hints (⌘ vs Ctrl). |
