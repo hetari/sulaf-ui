@@ -160,19 +160,15 @@ const props = withDefaults(defineProps<{ color?: string[] }>(), {
 
   it("reads border beam basic demo color default for the customize panel", () => {
     const root = fromRoot(`${REGISTRY_SRC}/reka`);
-    const barrel = readFileSync(resolve(root, "components/border-beam/index.ts"), "utf8");
     const types = readFileSync(resolve(root, "components/border-beam/types.ts"), "utf8");
     const demo = readFileSync(resolve(root, "components/border-beam/examples/basic.vue"), "utf8");
-    expect(inferControlsFromSource(demo, "", barrel)).toEqual({});
-    const importedTypes = `${barrel}\n${types}`;
-    const controls = inferControlsFromSource(demo, "", importedTypes);
-    expect(controls.color?.kind).toBe("color");
-    expect(controls.color?.value).toBe("#41b883");
-    expect(controls.color?.supplied).toBe(true);
-    expect(controlsToProps(controls).color).toBe("#41b883");
+    const controls = inferControlsFromSource(demo, "", types);
+    expect(controls.colorFrom?.value).toBe("#ffaa40");
+    expect(controls.colorFrom?.supplied).toBe(true);
+    expect(controlsToProps(controls).colorFrom).toBe("#ffaa40");
   });
 
-  it.each(["basic", "comet", "gradient", "hover", "press", "spectrum", "theme"])(
+  it.each(["basic", "no-animation", "two"])(
     "offers every border beam prop, color included, in the %s demo",
     (name) => {
       const root = fromRoot(`${REGISTRY_SRC}/reka`);
@@ -186,41 +182,39 @@ const props = withDefaults(defineProps<{ color?: string[] }>(), {
         "utf8",
       );
       const demoRoots = new Set(Object.keys(inferControlsFromSource(demo, "", types)));
-      const panel = applyStructuredColorDefaults(
-        inferControlsFromSource(component, "", types, demoRoots),
-        literalStructuredDefaults(demo),
-      );
-      expect(new Set(Object.keys(panel).map((key) => key.split(".")[0]))).toEqual(
+      const panel = inferControlsFromSource(component, "", types, demoRoots);
+      expect(new Set(Object.keys(panel))).toEqual(
         new Set([
-          "color",
-          "length",
-          "lengthEnd",
-          "thickness",
+          "size",
           "duration",
           "delay",
-          "revealOn",
-          "showOnTouch",
-          "colorMode",
+          "colorFrom",
+          "colorTo",
+          "reverse",
+          "initialOffset",
+          "borderWidth",
           "disableAnimation",
         ]),
       );
     },
   );
 
-  it("reads border beam theme colors as one swatch per stop", () => {
-    const root = fromRoot(`${REGISTRY_SRC}/reka`);
-    const types = readFileSync(resolve(root, "components/border-beam/types.ts"), "utf8");
-    const component = readFileSync(resolve(root, "components/border-beam/BorderBeam.vue"), "utf8");
-    const theme = readFileSync(resolve(root, "components/border-beam/examples/theme.vue"), "utf8");
+  it("reads theme colors as one swatch per stop", () => {
+    const component = `<script setup lang="ts">
+import type { Color } from "reka-ui";
+defineProps<{ color?: Color | { light?: Color[]; dark?: Color[] } }>();
+</script>`;
+    const demo = `<script setup lang="ts">
+const props = withDefaults(defineProps<{ color?: object }>(), {
+  color: () => ({ light: ["#0ea5e9", "#6366f1"], dark: ["#38bdf8", "#c084fc"] }),
+});
+</script>`;
     const next = applyStructuredColorDefaults(
-      inferControlsFromSource(component, "", types),
-      literalStructuredDefaults(theme),
+      inferControlsFromSource(component),
+      literalStructuredDefaults(demo),
     );
     expect(next["color.light.0"]?.value).toBe("#0ea5e9");
-    expect(next["color.light.3"]?.value).toBe("#0ea5e9");
     expect(next["color.dark.1"]?.value).toBe("#c084fc");
-    expect(next.colorMode?.kind).toBeUndefined();
-    expect(next.duration?.value).toBe(5);
   });
 });
 

@@ -9,7 +9,10 @@ import type {
 } from "reka-ui";
 import type { HTMLAttributes } from "vue";
 
-type WithClass = { class?: HTMLAttributes["class"] };
+type WithClass = {
+  /** Classes for the element, merged with its own. */
+  class?: HTMLAttributes["class"];
+};
 
 export type TreeViewProps<T = any> = Omit<TreeRootProps<T, any, boolean>, "as" | "getKey"> &
   WithClass & {
@@ -60,7 +63,11 @@ export type TreeViewVirtualizerProps<T = any> = WithClass & {
   textContent?: (item: T) => string;
 };
 export type TreeViewItemEmits<T = any> = {
-  /** A row is about to be selected. Call `event.preventDefault()` to stop it. */
+  /**
+   * A row is about to be selected or cleared, also by the keys that select many rows.
+   * Call `event.preventDefault()` to stop it. For a row that is not on screen, the focused row
+   * emits it, so read the item from `event.detail.value`.
+   */
   select: [event: TreeItemSelectEvent<T>];
   /** A row is about to open or close. Call `event.preventDefault()` to stop it. */
   toggle: [event: TreeItemToggleEvent<T>];

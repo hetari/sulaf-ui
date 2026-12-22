@@ -12,6 +12,7 @@ export default defineItem({
       whenToUse: ["Logos, tags or reviews that scroll in a loop."],
       avoid: [
         "Content that people must read or use in full: only the first copy has working links, and the text moves.",
+        "A backdrop of images behind a heading: use marquee-3d.",
       ],
       anatomy: `<Marquee>
   Items

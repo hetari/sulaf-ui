@@ -70,7 +70,8 @@ const titleSize = computed(() => {
 
       <div class="flex">
         <div
-          class="flex rounded-3xl bg-[#111111] px-7 py-4 font-[Geist_Mono] text-[24px] text-[#919191]"
+          style="font-family: &quot;Geist Mono&quot;"
+          class="flex rounded-3xl bg-[#111111] px-7 py-4 text-[24px] text-[#919191]"
           :style="{ boxShadow: 'inset 0 0 2px rgba(255, 255, 255, 0.16)' }"
         >
           <template v-if="item">

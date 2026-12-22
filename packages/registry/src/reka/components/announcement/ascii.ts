@@ -1,14 +1,4 @@
-export type AsciiFrame = {
-  /** Size of the surface, in pixels. */
-  width: number;
-  height: number;
-  /** Seconds since the start. */
-  time: number;
-  /** Puts the form near the left edge, for right-to-left text. */
-  mirrored: boolean;
-  /** Pointer position in pixels, or `null`. */
-  pointer: { x: number; y: number } | null;
-};
+import type { AsciiFrame } from "./types";
 
 const fract = (value: number) => value - Math.floor(value);
 const hash = (x: number, y: number) => fract(Math.sin(x * 127.1 + y * 311.7) * 43758.5453);

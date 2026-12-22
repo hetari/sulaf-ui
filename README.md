@@ -39,7 +39,7 @@ Items built on Reka UI are under `reka/`. Composables and utilities have no pref
 | Category      | Items                                                                                                                        |
 | :------------ | :--------------------------------------------------------------------------------------------------------------------------- |
 | Actions       | action-bar, command-stack, link-overlay, speed-dial, swap                                                                    |
-| Animation     | border-beam, marquee                                                                                                         |
+| Animation     | animated-beam, border-beam, marquee, marquee-3d, shine-border                                                                |
 | Controls      | angle-slider, timer                                                                                                          |
 | Data display  | contribution-heatmap, credit-card, data-grid (with its menus and columns), github-stars, qr-code, show-more, tree-view       |
 | Date and time | date-field, mini-calendar, month-picker, time-picker, year-picker                                                            |

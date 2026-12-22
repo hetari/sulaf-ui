@@ -1,14 +1,27 @@
 <script setup lang="ts">
 import { FileIcon, FolderIcon, FolderOpenIcon } from "@lucide/vue";
 import type { TreeViewProps } from "@sulaf/registry/reka/components/tree-view";
-import { ref } from "vue";
+import { Button } from "@sulaf/ui/components/ui/button";
+import { computed, ref, watch } from "vue";
 
 interface FileNode {
   name: string;
   children?: FileNode[];
 }
 
-const props = withDefaults(defineProps<TreeViewProps<FileNode>>(), {
+// The props of the Reka tree that the preview panel cannot read from the item's type.
+type TreeProps = {
+  multiple?: boolean;
+  propagateSelect?: boolean;
+  bubbleSelect?: boolean;
+  selectionBehavior?: "toggle" | "replace";
+  disabled?: boolean;
+  loop?: boolean;
+  dir?: "ltr" | "rtl";
+  disableAnimation?: boolean;
+};
+
+const props = withDefaults(defineProps<TreeViewProps<FileNode> & TreeProps>(), {
   items: () => [
     {
       name: "src",
@@ -26,20 +39,39 @@ const props = withDefaults(defineProps<TreeViewProps<FileNode>>(), {
   ],
   // A function prop takes the function itself as its default, not a factory.
   getKey: (node: FileNode) => node.name,
+  selectionBehavior: "toggle",
 });
 
-const selected = ref<FileNode>();
+// One item, or a list with `multiple`.
+const selected = ref<FileNode | FileNode[]>();
 const expanded = ref<string[]>(["src"]);
 const folders = ["src", "components", "public"];
+
+const selectedNames = computed(() =>
+  [selected.value ?? []]
+    .flat()
+    .map((node) => node.name)
+    .join(", "),
+);
+watch(
+  () => props.multiple,
+  () => (selected.value = undefined),
+);
 </script>
 
 <template>
   <div class="flex w-full max-w-xs flex-col gap-2">
     <div class="flex gap-2">
-      <Button variant="outline" size="sm" @click="expanded = folders">Expand all</Button>
-      <Button variant="outline" size="sm" @click="expanded = []">Collapse all</Button>
+      <Button variant="outline" size="sm" class="pointer-coarse:h-11" @click="expanded = folders">
+        Expand all
+      </Button>
+      <Button variant="outline" size="sm" class="pointer-coarse:h-11" @click="expanded = []">
+        Collapse all
+      </Button>
     </div>
+    <!-- `multiple` changes the type of the selection, so the tree mounts again. -->
     <TreeView
+      :key="String(props.multiple)"
       v-slot="{ flattenItems }"
       v-bind="props"
       v-model="selected"
@@ -59,6 +91,8 @@ const folders = ["src", "components", "public"];
         <span class="truncate" :title="item.value.name">{{ item.value.name }}</span>
       </TreeViewItem>
     </TreeView>
-    <p class="text-muted-foreground text-xs">Selected: {{ selected?.name ?? "none" }}</p>
+    <p class="text-muted-foreground text-xs wrap-anywhere">
+      Selected: {{ selectedNames || "none" }}
+    </p>
   </div>
 </template>

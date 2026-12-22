@@ -18,7 +18,7 @@ defineSlots<{
     data-slot="announcement-content"
     :class="
       cn(
-        'min-w-0 truncate outline-none [a&]:after:absolute [a&]:after:inset-0 [a&]:after:rounded-[inherit]',
+        'min-w-0 sm:truncate [a&]:outline-hidden pointer-coarse:[a&]:after:-inset-px [a&]:after:absolute [a&]:after:inset-0 [a&]:after:rounded-[inherit]',
         props.class,
       )
     "

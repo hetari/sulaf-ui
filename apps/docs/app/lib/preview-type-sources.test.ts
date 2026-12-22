@@ -57,7 +57,7 @@ const props = withDefaults(
 
     const demoControls = inferControlsFromSource(demo, "", bundled);
     expect(demoControls.delay?.value).toBe(0);
-    expect(demoControls.lengthEnd?.supplied).toBe(false);
+    expect(demoControls.reverse?.supplied).toBe(false);
 
     const filtered = inferControlsFromSource(
       component,
@@ -66,8 +66,8 @@ const props = withDefaults(
       new Set(Object.keys(demoControls)),
     );
     expect(filtered.delay?.value).toBe(0);
-    expect(filtered.lengthEnd?.supplied).toBe(false);
-    expect(filtered.duration?.value).toBe(5);
+    expect(filtered.reverse?.supplied).toBe(false);
+    expect(filtered.duration?.value).toBe(6);
   });
 
   it("bundles types using preview glob keys like the docs app", async () => {
@@ -96,7 +96,7 @@ const props = withDefaults(
     const controls = inferControlsFromSource(demo, "", bundled);
 
     expect(controls.delay?.value).toBe(0);
-    expect(controls.lengthEnd?.supplied).toBe(false);
-    expect(controls.color?.value).toBe("#41b883");
+    expect(controls.reverse?.supplied).toBe(false);
+    expect(controls.colorFrom?.value).toBe("#ffaa40");
   });
 });

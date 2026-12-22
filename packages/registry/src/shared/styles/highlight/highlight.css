@@ -1,0 +1,53 @@
+/*
+ * Marks words inside a sentence. Put it on a `<mark>` around each word or match. CSS cannot
+ * search a string, so your code finds the matches. `highlight-<color>` picks the color.
+ */
+@utility highlight {
+  & {
+    background-color: color-mix(in oklab, var(--highlight-color, var(--primary)) 15%, transparent);
+    color: color-mix(in oklab, var(--highlight-color, var(--primary)) 75%, var(--foreground));
+    border-radius: 0.4em;
+    padding-inline: 0.3em;
+    box-decoration-break: clone;
+    @apply forced-colors:bg-[Mark] forced-colors:text-[MarkText];
+  }
+}
+
+/*
+ * A line drawn by hand under the words, in place of the pill. For a short phrase: the words stay
+ * in one box, so that the line sits under all of them. Set `--highlight-line` to your own SVG.
+ */
+@utility highlight-squiggle {
+  & {
+    position: relative;
+    display: inline-block;
+    background-color: transparent;
+    color: color-mix(in oklab, var(--highlight-color, var(--primary)) 75%, var(--foreground));
+    /* Forced colors drop the drawn line, so a plain underline keeps the mark. */
+    @apply forced-colors:underline;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(100% - 0.2em);
+    height: 0.4em;
+    pointer-events: none;
+    background-color: currentColor;
+    mask-image: var(
+      --highlight-line,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none' fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='M1 3.5C28 2 66 2.5 99 4' stroke-width='1.6'/%3E%3Cpath d='M19 6.5C42 5 58 8.5 70 8S88 8 98 10' stroke-width='1.4'/%3E%3C/svg%3E")
+    );
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    @apply forced-colors:hidden;
+  }
+}
+
+/* Any theme or Tailwind color: `highlight-warning-foreground`, `highlight-blue-500`. */
+@utility highlight-* {
+  & {
+    --highlight-color: --value(--color-*);
+  }
+}

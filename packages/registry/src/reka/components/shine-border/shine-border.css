@@ -1,0 +1,25 @@
+/* A repaint on each frame: a transform would move the mask with the gradient. */
+@keyframes shine-border {
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+/* Keeps only the padding, which is the border. */
+[data-slot="shine-border"] {
+  background-size: 300% 300%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="shine-border"][data-animate] {
+    animation: shine-border var(--shine-border-duration) linear infinite;
+  }
+}

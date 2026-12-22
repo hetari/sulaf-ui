@@ -4,7 +4,16 @@ import { cn } from "@sulaf/ui/lib/utils";
 import { reactiveOmit, useMounted } from "@vueuse/core";
 import { TreeRoot, useForwardPropsEmits } from "reka-ui";
 import type { FlattenedItem } from "reka-ui";
-import { TransitionGroup, h, shallowReactive, toRaw, toRef, useSlots } from "vue";
+import {
+  TransitionGroup,
+  h,
+  shallowReactive,
+  toRaw,
+  toRef,
+  useSlots,
+  useTemplateRef,
+  watchPostEffect,
+} from "vue";
 import type { VNode } from "vue";
 
 import { provideTreeViewContext } from "./context";
@@ -27,12 +36,15 @@ defineSlots<{
 }>();
 
 const forwarded = useForwardPropsEmits(reactiveOmit(props, "class", "disableAnimation"), emits);
+const { countRows, enterRow, leave } = useRowLeave(() => props.disableAnimation);
 
 provideTreeViewContext({
   disableAnimation: toRef(() => props.disableAnimation),
   mounted: useMounted(),
   selectionBehavior: toRef(() => props.selectionBehavior ?? "toggle"),
   disabledKeys: shallowReactive(new Set<string>()),
+  rowSelects: new Map(),
+  enterRow,
 });
 
 // Not the name: two folders can both have an `index.ts`.
@@ -46,19 +58,29 @@ function defaultKey(item: T) {
   return key;
 }
 
+// The rows take focus, so the scroll area is a tab stop only when no row can be one. The shadcn
+// `ScrollArea` does not pass attributes to its viewport.
+const area = useTemplateRef<{ $el: HTMLElement }>("area");
+watchPostEffect(() => {
+  const viewport = area.value?.$el.querySelector<HTMLElement>("[data-reka-scroll-area-viewport]");
+  if (viewport) viewport.tabIndex = props.disabled ? 0 : -1;
+});
+
 const slots = useSlots();
-const leave = useRowLeave(() => props.disableAnimation);
 
 /** Keeps closed rows on screen while they leave. Virtual rows are not kept. */
 function Rows(scope: Record<string, unknown>) {
   const nodes: VNode[] = slots.default?.(scope) ?? [];
   if (nodes.some((node) => node.type === TreeViewVirtualizer)) return nodes;
+  // Before the rows render, as each new row asks how to come in.
+  countRows((scope.flattenItems as unknown[]).length);
   return h(TransitionGroup, { css: false, onLeave: leave }, { default: () => nodes });
 }
 </script>
 
 <template>
   <ScrollArea
+    ref="area"
     :dir="props.dir"
     :class="
       cn(
@@ -69,9 +91,14 @@ function Rows(scope: Record<string, unknown>) {
   >
     <TreeRoot
       v-slot="slotProps"
-      v-bind="{ ...forwarded, ...$attrs, getKey: props.getKey ?? defaultKey }"
+      v-bind="{
+        'aria-label': 'Tree',
+        ...forwarded,
+        ...$attrs,
+        getKey: props.getKey ?? defaultKey,
+      }"
       data-slot="tree-view"
-      class="flex flex-col gap-1 p-2"
+      class="flex flex-col gap-1 p-2 empty:p-0"
     >
       <Rows v-bind="slotProps" />
     </TreeRoot>

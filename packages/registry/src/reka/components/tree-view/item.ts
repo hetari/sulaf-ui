@@ -12,6 +12,7 @@ export default defineItem({
       ],
       avoid: [
         "A flat list of options: use listbox.",
+        "Showing JSON or another JavaScript value: use json-tree-view.",
         "A few sections that show or hide content: use the shadcn-vue Accordion.",
       ],
       anatomy: `<TreeView v-slot="{ flattenItems }">
@@ -48,13 +49,27 @@ export default defineItem({
             key: "Home / End, PageUp / PageDown",
             description: "Moves to the first or last visible row.",
           },
-          { key: "Enter / Space", description: "Selects the focused row." },
+          {
+            key: "Enter / Space",
+            description:
+              "Selects the focused row, or clears it. With `replace`, it stays selected.",
+          },
           { key: "Type a character", description: "Moves to the next row that starts with it." },
-          { key: "*", description: "Opens all rows at the level of the focused row." },
+          { key: "*", description: "Opens the focused row and the rows that share its parent." },
           {
             key: "Shift + ArrowDown / ArrowUp",
             description:
               "With `multiple`, moves focus and selects or clears that row. With `replace`, extends the range.",
+          },
+          {
+            key: "Shift + Space",
+            description:
+              "With `multiple`, selects the rows from the last selected one to this one.",
+          },
+          {
+            key: "Ctrl / Cmd + Shift + Home / End",
+            description:
+              "With `multiple`, selects the rows from this one to the first or last, and moves there.",
           },
           {
             key: "Ctrl / Cmd + A",

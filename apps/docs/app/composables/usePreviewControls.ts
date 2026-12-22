@@ -1,6 +1,6 @@
 import { useToggle } from "@vueuse/core";
 
-import { previewFlatTypes, previewRawTs, previewRawVue } from "~/generated/preview-globs";
+import { previewRawTs, previewRawVue } from "~/generated/preview-globs";
 import { discoverControls } from "~/lib/controls-discovery";
 import type { ControlValue, PreviewControls } from "~/lib/preview-controls";
 import {
@@ -56,17 +56,13 @@ export async function usePreviewControls(options: {
   };
 }
 
-const flatTypeLoaders = Object.fromEntries(
-  Object.entries(previewFlatTypes).map(([key, text]) => [key, () => Promise.resolve(text)]),
-);
-
 async function inferControls(options: {
   resolvedPath: string | null;
   values?: Record<string, ControlValue>;
 }): Promise<PreviewControls | null> {
   const result = await discoverControls(
     options.resolvedPath,
-    { rawVue: previewRawVue, rawTs: previewRawTs, flatTs: flatTypeLoaders },
+    { rawVue: previewRawVue, rawTs: previewRawTs },
     options.values,
   );
   if (result.status === "none" && result.reason === "failed")

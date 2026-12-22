@@ -150,9 +150,7 @@ Write logical properties, so users do not need `shadcn-vue migrate rtl`.
 ## Before you open a pull request
 
 ```bash
-pnpm check   # format, lint, workspace guards and the registry rules
-pnpm typecheck
-pnpm test
+pnpm check   # everything CI runs: build, format, lint, guards, typecheck and tests
 ```
 
 A component, block, hook, lib or style item also needs a docs page with `item: <name>` and `::install-tabs`. See [Docs pages](#docs-pages) for where it goes. A new item needs a spec beside its files, with at least one behaviour test. Components that portal (dialogs, popovers) need `attachTo: document.body`.
