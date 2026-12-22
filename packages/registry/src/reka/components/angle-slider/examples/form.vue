@@ -45,7 +45,7 @@ function onSubmit(event: Event) {
       <AngleSliderThumb :aria-label="props.label" />
       <AngleSliderValue :unit="props.unit" />
     </AngleSlider>
-    <Button type="submit" size="sm" :disabled="props.disabled">Save</Button>
+    <Button type="submit" size="sm" :disabled="props.disabled">Save rotation</Button>
     <p v-if="sent" class="text-xs text-muted-foreground">Sent: {{ props.name }}={{ sent }}</p>
   </form>
 </template>

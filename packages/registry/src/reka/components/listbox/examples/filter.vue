@@ -19,7 +19,7 @@ const results = computed(() =>
         {{ country }}
       </ListboxItem>
       <p v-if="!results.length" class="text-muted-foreground p-2 text-center text-xs">
-        No country found
+        No countries match “{{ search }}”
       </p>
     </ListboxContent>
   </Listbox>

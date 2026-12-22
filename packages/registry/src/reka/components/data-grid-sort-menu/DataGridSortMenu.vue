@@ -53,7 +53,7 @@ const maxSorts = computed(() => {
         :model-value="rule.desc ? 'desc' : 'asc'"
         @update:model-value="update({ desc: $event === 'desc' })"
       >
-        <SelectTrigger size="sm" :aria-label="`Direction of ${getLabel(column)}`" class="w-24">
+        <SelectTrigger size="sm" :aria-label="`Direction of ${getLabel(column)}`" class="w-32">
           <SelectValue />
         </SelectTrigger>
         <SelectContent
@@ -61,8 +61,8 @@ const maxSorts = computed(() => {
             cn('origin-(--reka-select-content-transform-origin)', popupMotion(disableAnimation))
           "
         >
-          <SelectItem value="asc">Asc</SelectItem>
-          <SelectItem value="desc">Desc</SelectItem>
+          <SelectItem value="asc">Ascending</SelectItem>
+          <SelectItem value="desc">Descending</SelectItem>
         </SelectContent>
       </Select>
     </template>

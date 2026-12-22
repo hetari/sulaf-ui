@@ -41,7 +41,7 @@ function pick(value: string) {
 <template>
   <DataGridPopoverEditor :label="getLabel(cell.column)" @close="save()" @cancel="cancel">
     <Command :multiple="multiple" :model-value="multiple ? chosen : chosen[0]">
-      <CommandInput :aria-label="`Search ${getLabel(cell.column)}`" placeholder="Search..." />
+      <CommandInput :aria-label="`Search ${getLabel(cell.column)}`" placeholder="Search…" />
       <ScrollArea
         class="flex max-h-60 flex-col *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1"
       >

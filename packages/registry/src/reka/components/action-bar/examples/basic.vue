@@ -45,11 +45,11 @@ function duplicate() {
   files.value = files.value.flatMap((file) =>
     selected.value.includes(file) ? [file, copyName(file)] : [file],
   );
-  toast(`Duplicated ${counted()}`);
+  toast(`${counted()} duplicated`);
 }
 
 function archive() {
-  toast(`Archived ${counted()}`);
+  toast(`${counted()} archived`);
 }
 
 // Delete at once and offer the way back, so there is nothing to confirm.
@@ -57,7 +57,7 @@ function remove() {
   const removed = selected.value;
   const before = files.value;
   files.value = before.filter((file) => !removed.includes(file));
-  toast(`Deleted ${counted()}`, {
+  toast(`${counted()} deleted`, {
     duration: 6000,
     action: {
       label: "Undo",

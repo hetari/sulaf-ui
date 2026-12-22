@@ -21,11 +21,11 @@ type DemoProps = {
 };
 
 const props = withDefaults(defineProps<DemoProps>(), {
-  placeholder: "Search users by name...",
+  placeholder: "Search users by name…",
   ariaLabel: "User",
-  loadingText: "Searching for users...",
+  loadingText: "Searching for users…",
   emptyText: "No users found.",
-  errorText: "Could not load users.",
+  errorText: "Couldn’t load users. Check your connection and try again.",
   disabled: false,
   delay: 300,
   disableAnimation: false,

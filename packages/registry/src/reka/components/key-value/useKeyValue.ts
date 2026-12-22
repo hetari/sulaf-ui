@@ -24,9 +24,9 @@ export function useKeyValue(
       const key = props.trim ? pair.key.trim() : pair.key;
       const value = props.trim ? pair.value.trim() : pair.value;
 
-      if (!key && value) error.key = "Key is required";
+      if (!key && value) error.key = "Enter a key";
       else if (key) {
-        if (!props.allowDuplicateKeys && seen.has(key)) error.key = "Duplicate key";
+        if (!props.allowDuplicateKeys && seen.has(key)) error.key = "Use a different key";
         seen.add(key);
         error.key ??= props.validateKey?.(pair.key, pair) || undefined;
       }

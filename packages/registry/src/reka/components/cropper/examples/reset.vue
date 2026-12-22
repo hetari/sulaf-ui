@@ -46,6 +46,6 @@ const root = useTemplateRef("root");
         Reset
       </Button>
     </Cropper>
-    <Button size="sm" @click="root?.cropper.save()">Save</Button>
+    <Button size="sm" @click="root?.cropper.save()">Save crop</Button>
   </div>
 </template>

@@ -42,13 +42,13 @@ const SURFACES: Record<CreditCardNetwork | "unknown", string> = {
   visa: "bg-[#1434cb] text-white after:bg-white/5",
   mastercard: "bg-[#1f1f23] text-white after:bg-white/5",
   amex: "bg-[#006fcf] text-white after:bg-white/5",
-  discover: "bg-[#eeeef0] text-[#18181b] ring-black/10 to-black/5 after:bg-[#ff6000]",
+  discover: "bg-[#eeeef0] text-[#18181b] to-black/5 after:bg-[#ff6000]",
   unknown: "bg-[#47474f] text-white after:bg-white/5",
 };
 
 const face = computed(() =>
   cn(
-    "absolute inset-0 isolate overflow-hidden rounded-[5cqw] bg-linear-to-br from-white/5 via-transparent to-black/25 shadow-lg ring-1 ring-white/10 ring-inset backface-hidden",
+    "absolute inset-0 isolate overflow-hidden rounded-[5cqw] bg-linear-to-br from-white/5 via-transparent to-black/25 shadow-lg ring-1 ring-foreground/10 forced-colors:outline-1 forced-colors:outline-solid backface-hidden",
     // The large circle in the corner sits under the text.
     "after:pointer-events-none after:absolute after:-inset-e-1/4 after:-top-1/2 after:-z-10 after:aspect-square after:w-3/4 after:rounded-full",
     props.variant === "theme"

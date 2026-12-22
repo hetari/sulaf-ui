@@ -31,7 +31,7 @@ function onSubmit(event: Event) {
         </FileUploadItem>
       </FileUploadList>
     </FileUpload>
-    <Button type="submit" size="sm">Send</Button>
+    <Button type="submit" size="sm">Send resume</Button>
     <p v-if="sent" class="text-xs text-muted-foreground">Sent: {{ sent }}</p>
   </form>
 </template>

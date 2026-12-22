@@ -151,7 +151,7 @@ Without a `SortableItemHandle`, people drag the whole item. The default slot giv
 
 ### SortableItemHandle
 
-A button that starts the drag. Put it inside `SortableItem`. It has the label `Drag to reorder`. Pass `aria-label` to change it.
+A button that starts the drag. Put it inside `SortableItem`. It has the label `Reorder item`. Pass `aria-label` to change it.
 
 | Data Attribute    | Value                                |
 | :---------------- | :----------------------------------- |

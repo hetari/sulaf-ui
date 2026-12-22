@@ -72,7 +72,7 @@ const username = refDebounced(
 
     <HeatmapContent v-slot="{ isLoading, isError }">
       <p v-if="isError" role="alert" class="p-8 text-center text-xs text-destructive">
-        Could not load the GitHub activity of {{ username }}.
+        Couldn’t load GitHub activity for {{ username }}. Check the username and try again.
       </p>
       <!-- While it loads, the empty grid holds the final shape. -->
       <HeatmapMain
@@ -88,7 +88,7 @@ const username = refDebounced(
           </HeatmapRow>
         </HeatmapGrid>
       </HeatmapMain>
-      <p v-if="isLoading" role="status" class="sr-only">Loading GitHub activity...</p>
+      <p v-if="isLoading" role="status" class="sr-only">Loading GitHub activity…</p>
     </HeatmapContent>
 
     <HeatmapFooter>

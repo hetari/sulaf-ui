@@ -36,7 +36,7 @@ function onOpenChange(isOpen: boolean) {
         <DialogDescription>Search for a command to run.</DialogDescription>
       </DialogHeader>
       <CommandStack v-bind="props" v-model:pages="pages">
-        <CommandStackInput variant="line" placeholder="Type a command..." />
+        <CommandStackInput variant="line" placeholder="Type a command…" />
         <CommandStackList>
           <CommandStackEmpty />
           <CommandStackPage value="root">
@@ -46,7 +46,7 @@ function onOpenChange(isOpen: boolean) {
               <CommandStackItem value="billing">Billing</CommandStackItem>
             </CommandStackGroup>
           </CommandStackPage>
-          <CommandStackPage value="theme" label="Theme" placeholder="Pick a theme...">
+          <CommandStackPage value="theme" label="Theme" placeholder="Pick a theme…">
             <CommandStackItem value="light">Light</CommandStackItem>
             <CommandStackItem value="dark">Dark</CommandStackItem>
             <CommandStackItem value="system">System</CommandStackItem>

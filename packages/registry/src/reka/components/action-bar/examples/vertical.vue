@@ -35,7 +35,7 @@ const counted = () =>
   `${selected.value.length} ${selected.value.length === 1 ? "video" : "videos"}`;
 
 function notify(action: string) {
-  toast(`${action} ${counted()}`);
+  toast(`${counted()} ${action.toLowerCase()}`);
 }
 </script>
 

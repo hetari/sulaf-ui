@@ -13,11 +13,11 @@ const props = withDefaults(defineProps<FileUploadProps>(), {
 });
 
 const reasons = {
-  type: "Only images are allowed.",
-  size: "The file is too large.",
-  count: "The list is full.",
+  type: "Choose an image file.",
+  size: "Choose an image of 2 MB or less.",
+  count: "You can add up to 3 images.",
   duplicate: "The file is already in the list.",
-  custom: "The file is not allowed.",
+  custom: "Choose another file.",
 };
 </script>
 

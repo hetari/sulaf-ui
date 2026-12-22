@@ -49,7 +49,7 @@ const visible = computed(() =>
       :class="cn('w-52 p-0', popupMotion(disableAnimation), props.class)"
     >
       <Command multiple :model-value="visible">
-        <CommandInput aria-label="Search columns" placeholder="Search columns..." />
+        <CommandInput aria-label="Search columns" placeholder="Search columns…" />
         <ScrollArea
           class="flex max-h-72 flex-col *:data-[slot=scroll-area-viewport]:min-h-0 *:data-[slot=scroll-area-viewport]:flex-1"
         >

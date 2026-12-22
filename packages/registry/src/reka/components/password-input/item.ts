@@ -8,7 +8,7 @@ export default defineItem({
   registryDependencies: ["@sulaf/hitbox"],
   meta: {
     docs: {
-      whenToUse: ["A password field in a login, sign-up or change password form."],
+      whenToUse: ["A password field in a sign-in, sign-up or change password form."],
       avoid: ["One-time codes: use the shadcn-vue input-otp."],
       anatomy: `<PasswordInput />`,
       dataAttributes: [

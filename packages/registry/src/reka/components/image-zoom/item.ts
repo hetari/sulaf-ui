@@ -5,7 +5,7 @@ export default defineItem({
   title: "Image Zoom",
   categories: ["media"],
   description:
-    "Click a photo, screenshot or SVG diagram to see it enlarged over the page, then go back with a click or Escape.",
+    "Select a photo, screenshot or SVG diagram to see it enlarged over the page, then select again or press Escape to go back.",
   meta: {
     docs: {
       whenToUse: [

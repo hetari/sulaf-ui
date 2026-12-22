@@ -33,6 +33,6 @@ const context = useAutocompleteContext(null);
         )
       "
     />
-    <slot>Loading...</slot>
+    <slot>Loading…</slot>
   </div>
 </template>

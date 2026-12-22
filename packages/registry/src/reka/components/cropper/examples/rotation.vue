@@ -56,6 +56,6 @@ onMounted(() => {
         <Button variant="outline" size="sm" @click="rotation = (rotation + 90) % 360">+90°</Button>
       </div>
     </div>
-    <Button size="sm" @click="root?.cropper.save()">Save</Button>
+    <Button size="sm" @click="root?.cropper.save()">Save crop</Button>
   </div>
 </template>

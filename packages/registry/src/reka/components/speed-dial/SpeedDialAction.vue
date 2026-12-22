@@ -32,7 +32,10 @@ function onClick(event: MouseEvent) {
     :disabled="props.disabled ?? root.disabled"
     :aria-labelledby="item.hasLabel ? item.labelId : undefined"
     :class="
-      cn('shrink-0 rounded-full bg-accent shadow-md motion-safe:active:scale-[0.97]', props.class)
+      cn(
+        'shrink-0 rounded-full bg-accent shadow-md ring-[0.5px] ring-foreground/10 motion-safe:active:scale-[0.97]',
+        props.class,
+      )
     "
     @click="onClick"
   >

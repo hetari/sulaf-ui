@@ -61,6 +61,6 @@ onMounted(() => {
         <Button variant="outline" size="sm" @click="zoom = Math.min(5, zoom + 0.5)">Zoom in</Button>
       </div>
     </div>
-    <Button size="sm" @click="root?.cropper.save()">Save</Button>
+    <Button size="sm" @click="root?.cropper.save()">Save crop</Button>
   </div>
 </template>

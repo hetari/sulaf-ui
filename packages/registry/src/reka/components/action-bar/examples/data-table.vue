@@ -50,7 +50,7 @@ function copyNames() {
 const counted = () => `${selected.value.length} ${selected.value.length === 1 ? "user" : "users"}`;
 
 function exportUsers() {
-  toast(`Exported ${counted()}`);
+  toast(`${counted()} exported`);
 }
 </script>
 

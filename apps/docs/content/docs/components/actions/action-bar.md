@@ -203,6 +203,8 @@ Groups related items. `as` and `asChild` change the element.
 
 A [Button](https://www.shadcn-vue.com/docs/components/button) that you move to with the arrow keys. It closes the bar after it runs.
 
+Below the `sm` breakpoint, an item with an icon shows only the icon. Screen readers still read its text. An item without an icon keeps its text.
+
 | Data Attribute       | Value                        |
 | :------------------- | :--------------------------- |
 | `[data-orientation]` | `"horizontal" \| "vertical"` |

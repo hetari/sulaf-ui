@@ -47,7 +47,7 @@ const style = computed<CSSProperties>(() => {
       aria-hidden="true"
       :width="props.width"
       :height="props.height"
-      :class="cn('block fill-popover stroke-border', props.class)"
+      :class="cn('block fill-popover stroke-foreground/10', props.class)"
     >
       <polygon points="0,0 30,0 15,10" />
     </svg>

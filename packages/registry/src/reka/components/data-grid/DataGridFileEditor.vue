@@ -59,7 +59,8 @@ async function add(added: File[]) {
     .filter((file) => file.size <= maxSize && isAccepted(file))
     .slice(0, Math.max(0, room));
   const refused = added.length - accepted.length;
-  if (refused) error.value = `${refused} ${refused === 1 ? "file does" : "files do"} not fit here.`;
+  if (refused)
+    error.value = `${refused} ${refused === 1 ? "file wasn’t" : "files weren’t"} added. Check the size, type and file limit.`;
   if (!accepted.length) return;
 
   busy.value = true;
@@ -70,7 +71,7 @@ async function add(added: File[]) {
     const value = multiple.value ? [...files.value, ...uploaded] : uploaded;
     grid.editCell({ ...position, value });
   } catch {
-    error.value = "The upload failed. Try again.";
+    error.value = "Couldn’t upload. Check your connection and try again.";
   } finally {
     busy.value = false;
   }
@@ -87,7 +88,7 @@ async function remove(file: DataGridFile) {
     await grid.deleteFiles?.({ ...position, fileIds: [file.id] });
     grid.editCell({ ...position, value: files.value.filter(({ id }) => id !== file.id) });
   } catch {
-    error.value = "The file was not deleted. Try again.";
+    error.value = "Couldn’t delete the file. Try again.";
   } finally {
     removing.delete(file.id);
   }
@@ -126,7 +127,7 @@ async function remove(file: DataGridFile) {
           <Loader2 v-if="busy" class="size-5 animate-spin" />
           <UploadIcon v-else class="size-5" />
         </span>
-        {{ busy ? "Uploading..." : "Drop files, or choose" }}
+        {{ busy ? "Uploading…" : "Drop or choose files" }}
       </Button>
     </div>
     <p v-if="error" role="alert" class="text-destructive px-1 text-xs">{{ error }}</p>

@@ -16,7 +16,7 @@ const forwarded = useForwardProps(reactiveOmit(props, "class"));
     data-slot="color-picker-swatch"
     :class="
       cn(
-        'size-5 shrink-0 rounded-md border border-border/60',
+        'size-5 shrink-0 rounded-md ring-1 ring-foreground/10 forced-colors:outline-1 forced-colors:outline-solid',
         'bg-(--reka-color-swatch-color)',
         props.class,
       )

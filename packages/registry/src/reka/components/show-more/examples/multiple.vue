@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<DemoProps>(), {
 const rootProps = reactiveOmit(props, "variant", "size");
 
 const text =
-  "Your order ships in two working days. You get an email with a tracking link when the parcel leaves the warehouse. You can change the address until then.";
+  "Your order ships in 2 working days. You get an email with a tracking link when the parcel leaves the warehouse. You can change the address until then.";
 
 const items = [
   { value: "shipping", title: "Shipping", content: text },

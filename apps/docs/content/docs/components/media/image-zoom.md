@@ -1,6 +1,6 @@
 ---
 title: Image Zoom
-description: Click a photo, screenshot or diagram to see it enlarged over the page.
+description: Select a photo, screenshot or diagram to see it enlarged over the page.
 new: true
 component: true
 links:
