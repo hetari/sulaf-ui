@@ -14,8 +14,8 @@ Sulaf is a shadcn-vue registry: a pnpm monorepo with the registry, a shared UI p
 ## Commands
 
 - `pnpm dev`: docs site and registry watcher; refreshes the icon map and generated files first.
-- `pnpm check`: format, lint, workspace guards, registry rules, docs pages, agent files.
-- `pnpm typecheck`, `pnpm test`.
+- `pnpm check`: everything CI runs: dedupe, build, skill references, format, lint, workspace guards, registry rules, docs pages, agent files, typecheck and tests.
+- `pnpm typecheck`, `pnpm test`: one of those on its own.
 - `pnpm new:component <name> [ui|blocks|components|hooks|lib|themes|styles] [base] [--category <slug>]`: scaffold an item.
 - `pnpm build`: build the registry and the docs.
 - `pnpm ui:add <name>` and `pnpm ui:sync`: take primitives from upstream.
@@ -33,5 +33,5 @@ Sulaf is a shadcn-vue registry: a pnpm monorepo with the registry, a shared UI p
 
 ## Before you finish
 
-Run `pnpm check && pnpm test`.
+Run `pnpm check`.
 Commit format: `type(scope): description`, where the scope is the item or package name, `docs` or `shared`.

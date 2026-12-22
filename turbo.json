@@ -27,6 +27,12 @@
     "//#fmt:check": {},
     "//#lint": {},
     "//#guards": {},
+    "//#deps:check": {
+      "inputs": ["package.json", "apps/*/package.json", "packages/*/package.json", "pnpm-*.yaml"]
+    },
+    "//#skill:check": {
+      "dependsOn": ["@sulaf/registry#build"]
+    },
     "//#dev:sync": { "dependsOn": ["@sulaf/registry#build"], "cache": false },
     "dev": {
       "dependsOn": ["@sulaf/registry#build", "//#dev:sync"],

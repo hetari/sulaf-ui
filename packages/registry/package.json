@@ -8,7 +8,7 @@
   "scripts": {
     "build": "tsx scripts/build.ts",
     "dev": "tsx watch --include 'src/**/*' scripts/build.ts",
-    "check": "tsx scripts/check.ts && pnpm typecheck && pnpm test",
+    "check": "tsx scripts/check.ts",
     "new": "tsx scripts/new.ts",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run"

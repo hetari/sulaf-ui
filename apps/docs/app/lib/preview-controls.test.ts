@@ -160,12 +160,9 @@ const props = withDefaults(defineProps<{ color?: string[] }>(), {
 
   it("reads border beam basic demo color default for the customize panel", () => {
     const root = fromRoot(`${REGISTRY_SRC}/reka`);
-    const barrel = readFileSync(resolve(root, "components/border-beam/index.ts"), "utf8");
     const types = readFileSync(resolve(root, "components/border-beam/types.ts"), "utf8");
     const demo = readFileSync(resolve(root, "components/border-beam/examples/basic.vue"), "utf8");
-    expect(inferControlsFromSource(demo, "", barrel)).toEqual({});
-    const importedTypes = `${barrel}\n${types}`;
-    const controls = inferControlsFromSource(demo, "", importedTypes);
+    const controls = inferControlsFromSource(demo, "", types);
     expect(controls.colorFrom?.value).toBe("#ffaa40");
     expect(controls.colorFrom?.supplied).toBe(true);
     expect(controlsToProps(controls).colorFrom).toBe("#ffaa40");

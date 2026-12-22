@@ -2,7 +2,7 @@
 
 ## How it was checked
 
-- [ ] `pnpm check && pnpm typecheck && pnpm test`
+- [ ] `pnpm check`
 
 ## For a new or changed item
 
