@@ -3,7 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "pixel-reveal",
   title: "Pixel Reveal",
-  categories: ["animation"],
+  categories: ["image-effects"],
   description:
     "Changes one picture into another behind squares that cover it in random order and then clear.",
   meta: {
@@ -14,6 +14,7 @@ export default defineItem({
       avoid: [
         "An icon that toggles between two states: use swap.",
         "The user compares two pictures side by side: use compare-slider.",
+        "One photo sharpens from pixel blocks as it scrolls into view: use image-effect-pixel.",
       ],
       anatomy: `<PixelReveal aria-label="Show the other photo">
   <img src="…" alt="" />

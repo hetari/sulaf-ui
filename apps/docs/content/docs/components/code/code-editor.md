@@ -21,7 +21,7 @@ customize: true
 
 ::
 
-`CodeEditor` is a window of code that people can type in, with an optional title and copy button. Use it for code that the reader changes, such as a config to fill in. For code that is only read, use the shadcn-vue Code Block, and to run code, use [Sandbox](/docs/components/data-display/sandbox).
+`CodeEditor` is a window of code that people can type in, with an optional title and copy button. Use it for code that the reader changes, such as a config to fill in. For code that is only read, use the shadcn-vue Code Block, and to run code, use [Sandbox](/docs/components/code/sandbox).
 
 ## Installation
 

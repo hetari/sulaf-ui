@@ -21,7 +21,7 @@ customize: true
 
 ::
 
-`Sandbox` is a small playground for a tutorial or a docs page. The reader edits HTML, CSS and JavaScript files, sees the page they make, and reads its console. It has no bundler and no packages, so JSX, TypeScript and npm imports do not run. To show code that the reader edits but does not run, use a [Code Editor](/docs/components/inputs/code-editor).
+`Sandbox` is a small playground for a tutorial or a docs page. The reader edits HTML, CSS and JavaScript files, sees the page they make, and reads its console. It has no bundler and no packages, so JSX, TypeScript and npm imports do not run. To show code that the reader edits but does not run, use a [Code Editor](/docs/components/code/code-editor).
 
 ## Installation
 
@@ -51,7 +51,7 @@ import { Sandbox } from "@/components/sandbox";
 
 ### Keyboard Interactions
 
-The view tabs and the file tabs follow the [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/). The keys in the editor are those of the [Code Editor](/docs/components/inputs/code-editor#keyboard-interactions).
+The view tabs and the file tabs follow the [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/). The keys in the editor are those of the [Code Editor](/docs/components/code/code-editor#keyboard-interactions).
 
 | Key                        | Description                                                  |
 | :------------------------- | :----------------------------------------------------------- |

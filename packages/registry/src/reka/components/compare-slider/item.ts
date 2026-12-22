@@ -3,7 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "compare-slider",
   title: "Compare Slider",
-  categories: ["media"],
+  categories: ["image-effects"],
   description:
     "Compare two images or blocks with a draggable divider, horizontal or vertical, in LTR and RTL.",
   meta: {

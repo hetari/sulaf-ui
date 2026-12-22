@@ -18,7 +18,7 @@ customize: true
 
 Android draws a phone around a screenshot, a screen recording, or your own markup. The phone uses your theme's colors and scales with the width you give it. Use it to show an app screen on a landing page or next to a feature.
 
-For an iOS app, use [iPhone](/docs/components/media/iphone). For a website, use [Browser](/docs/components/media/browser).
+For an iOS app, use [iPhone](/docs/components/mockups/iphone). For a website, use [Browser](/docs/components/mockups/browser).
 
 ## Installation
 

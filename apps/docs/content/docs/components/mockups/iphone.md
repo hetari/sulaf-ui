@@ -18,7 +18,7 @@ customize: true
 
 `Iphone` draws a phone with a Dynamic Island around a screenshot, a screen recording or your own markup. It scales with the width you give it. Use it to show an iOS app on a landing page or next to a feature.
 
-For an Android app, use [Android](/docs/components/media/android). For a website, use [Browser](/docs/components/media/browser).
+For an Android app, use [Android](/docs/components/mockups/android). For a website, use [Browser](/docs/components/mockups/browser).
 
 ## Installation
 

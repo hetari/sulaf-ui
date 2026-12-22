@@ -3,7 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "sandbox",
   title: "Sandbox",
-  categories: ["data-display"],
+  categories: ["code"],
   description:
     "A live HTML, CSS and JavaScript playground: an editor, a sandboxed preview and a console.",
 

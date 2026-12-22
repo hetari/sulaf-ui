@@ -3,7 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "code-editor",
   title: "Code Editor",
-  categories: ["inputs"],
+  categories: ["code"],
   description:
     "A window of code that people type in, colored as they type, with a title and a copy button.",
 

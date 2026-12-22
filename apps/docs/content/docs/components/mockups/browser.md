@@ -18,7 +18,7 @@ customize: true
 
 Browser draws a macOS window with your URL in the address bar. Fill it with a screenshot, a screen recording, or your own live markup. Use it to show a website in a hero, a changelog, or a case study.
 
-For a mobile app, use an [iPhone](/docs/components/media/iphone) or an [Android](/docs/components/media/android) instead.
+For a mobile app, use an [iPhone](/docs/components/mockups/iphone) or an [Android](/docs/components/mockups/android) instead.
 
 ## Installation
 
