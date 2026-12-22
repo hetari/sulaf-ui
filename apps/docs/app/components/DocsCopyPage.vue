@@ -1,132 +1,108 @@
 <script setup lang="ts">
-import { Check, ChevronDown, Copy } from "@lucide/vue";
+import { Bot, Check, ChevronDown, Copy, MessageCircle, Sparkle } from "@lucide/vue";
 import { Swap, SwapOff, SwapOn } from "@sulaf/registry/reka/components/swap";
+import { DropdownMenuLabel, DropdownMenuSeparator } from "@sulaf/ui/components/ui/dropdown-menu";
 import { isClient, useClipboard } from "@vueuse/core";
 
-defineProps<{
+import { buildAgentPrompt } from "~/lib/agent-prompt";
+
+const props = defineProps<{
   rawbody: string;
+  title: string;
+  /** Id of the registry item of this page, such as `reka/rating`. */
+  item?: string;
 }>();
 
-const url = computed(() => {
-  return isClient ? window.location.href : "";
-});
-
 const route = useRoute();
-
-function getPromptUrl(baseURL: string, fullUrl: string) {
-  return `${baseURL}?q=${encodeURIComponent(
-    `I’m looking at this shadcn-vue documentation: ${fullUrl}.
-Help me understand how to use it. Be ready to explain concepts, give examples, or help debug based on it.
-  `,
-  )}`;
-}
-
-const menuItems = {
-  markdown: (_url: string) =>
-    h(
-      "a",
-      {
-        href: `${window.location.origin}/raw${route.path}.md`,
-        target: "_blank",
-        rel: "noopener noreferrer",
-      },
-      [
-        h(
-          "svg",
-          {
-            "stroke-linejoin": "round",
-            viewBox: "0 0 22 16",
-          },
-          h("path", {
-            "fill-rule": "evenodd",
-            "clip-rule": "evenodd",
-            d: "M19.5 2.25H2.5C1.80964 2.25 1.25 2.80964 1.25 3.5V12.5C1.25 13.1904 1.80964 13.75 2.5 13.75H19.5C20.1904 13.75 20.75 13.1904 20.75 12.5V3.5C20.75 2.80964 20.1904 2.25 19.5 2.25ZM2.5 1C1.11929 1 0 2.11929 0 3.5V12.5C0 13.8807 1.11929 15 2.5 15H19.5C20.8807 15 22 13.8807 22 12.5V3.5C22 2.11929 20.8807 1 19.5 1H2.5ZM3 4.5H4H4.25H4.6899L4.98715 4.82428L7 7.02011L9.01285 4.82428L9.3101 4.5H9.75H10H11V5.5V11.5H9V7.79807L7.73715 9.17572L7 9.97989L6.26285 9.17572L5 7.79807V11.5H3V5.5V4.5ZM15 8V4.5H17V8H19.5L17 10.5L16 11.5L15 10.5L12.5 8H15Z",
-            fill: "currentColor",
-          }),
-        ),
-        "View as Markdown",
-      ],
-    ),
-
-  // v0: (url: string) =>
-  //   h(
-  //     'a',
-  //     {
-  //       href: getPromptUrl('https://v0.dev', url),
-  //       target: '_blank',
-  //       rel: 'noopener noreferrer',
-  //     },
-  //     [
-  //       h(
-  //         'svg',
-  //         {
-  //           xmlns: 'http://www.w3.org/2000/svg',
-  //           fill: 'currentColor',
-  //           viewBox: '0 0 147 70',
-  //           class: 'size-4.5 -translate-x-px',
-  //         },
-  //         h('path', {
-  //           d: 'M56 50.203V14h14v46.156C70 65.593 65.593 70 60.156 70c-2.596 0-5.158-1-7-2.843L0 14h19.797L56 50.203ZM147 56h-14V23.953L100.953 56H133v14H96.687C85.814 70 77 61.186 77 50.312V14h14v32.156L123.156 14H91V0h36.312C138.186 0 147 8.814 147 19.688V56Z',
-  //         }),
-  //       ),
-  //       h('span', { class: '-translate-x-[2px]' }, 'Open in v0'),
-  //     ],
-  //   ),
-
-  chatgpt: (fullUrl: string) =>
-    h(
-      "a",
-      {
-        href: getPromptUrl("https://chatgpt.com", fullUrl),
-        target: "_blank",
-        rel: "noopener noreferrer",
-      },
-      [
-        h(
-          "svg",
-          {
-            xmlns: "http://www.w3.org/2000/svg",
-            viewBox: "0 0 24 24",
-          },
-          h("path", {
-            d: "M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08-4.778 2.758a.795.795 0 0 0-.393.681zm1.097-2.365 2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5Z",
-            fill: "currentColor",
-          }),
-        ),
-        "Open in ChatGPT",
-      ],
-    ),
-
-  claude: (fullUrl: string) =>
-    h(
-      "a",
-      {
-        href: getPromptUrl("https://claude.ai/new", fullUrl),
-        target: "_blank",
-        rel: "noopener noreferrer",
-      },
-      [
-        h(
-          "svg",
-          {
-            xmlns: "http://www.w3.org/2000/svg",
-            viewBox: "0 0 24 24",
-          },
-          h("path", {
-            d: "m4.714 15.956 4.718-2.648.079-.23-.08-.128h-.23l-.79-.048-2.695-.073-2.337-.097-2.265-.122-.57-.121-.535-.704.055-.353.48-.321.685.06 1.518.104 2.277.157 1.651.098 2.447.255h.389l.054-.158-.133-.097-.103-.098-2.356-1.596-2.55-1.688-1.336-.972-.722-.491L2 6.223l-.158-1.008.655-.722.88.06.225.061.893.686 1.906 1.476 2.49 1.833.364.304.146-.104.018-.072-.164-.274-1.354-2.446-1.445-2.49-.644-1.032-.17-.619a2.972 2.972 0 0 1-.103-.729L6.287.133 6.7 0l.995.134.42.364.619 1.415L9.735 4.14l1.555 3.03.455.898.243.832.09.255h.159V9.01l.127-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.583.28.48.685-.067.444-.286 1.851-.558 2.903-.365 1.942h.213l.243-.242.983-1.306 1.652-2.064.728-.82.85-.904.547-.431h1.032l.759 1.129-.34 1.166-1.063 1.347-.88 1.142-1.263 1.7-.79 1.36.074.11.188-.02 2.853-.606 1.542-.28 1.84-.315.832.388.09.395-.327.807-1.967.486-2.307.462-3.436.813-.043.03.049.061 1.548.146.662.036h1.62l3.018.225.79.522.473.638-.08.485-1.213.62-1.64-.389-3.825-.91-1.31-.329h-.183v.11l1.093 1.068 2.003 1.81 2.508 2.33.127.578-.321.455-.34-.049-2.204-1.657-.85-.747-1.925-1.62h-.127v.17l.443.649 2.343 3.521.122 1.08-.17.353-.607.213-.668-.122-1.372-1.924-1.415-2.168-1.141-1.943-.14.08-.674 7.254-.316.37-.728.28-.607-.461-.322-.747.322-1.476.388-1.924.316-1.53.285-1.9.17-.632-.012-.042-.14.018-1.432 1.967-2.18 2.945-1.724 1.845-.413.164-.716-.37.066-.662.401-.589 2.386-3.036 1.439-1.882.929-1.086-.006-.158h-.055L4.138 18.56l-1.13.146-.485-.456.06-.746.231-.243 1.907-1.312Z",
-            fill: "currentColor",
-          }),
-        ),
-        "Open in Claude",
-      ],
-    ),
-};
+const origin = computed(() => (isClient ? window.location.origin : ""));
+const prompt = computed(() =>
+  buildAgentPrompt({
+    origin: origin.value,
+    path: route.path,
+    title: props.title,
+    item: props.item,
+  }),
+);
 
 const { copy, copied } = useClipboard();
+const popoverOpen = ref(false);
+
+function copyPrompt() {
+  copy(prompt.value);
+  popoverOpen.value = false;
+}
+
+/** A one-path brand mark. */
+const mark = (d: string, viewBox = "0 0 24 24", evenOdd = false) =>
+  h(
+    "svg",
+    { viewBox, "aria-hidden": "true" },
+    h("path", { d, fill: "currentColor", "fill-rule": evenOdd ? "evenodd" : undefined }),
+  );
+
+const MARKS = {
+  markdown: mark(
+    "M19.5 2.25H2.5C1.80964 2.25 1.25 2.80964 1.25 3.5V12.5C1.25 13.1904 1.80964 13.75 2.5 13.75H19.5C20.1904 13.75 20.75 13.1904 20.75 12.5V3.5C20.75 2.80964 20.1904 2.25 19.5 2.25ZM2.5 1C1.11929 1 0 2.11929 0 3.5V12.5C0 13.8807 1.11929 15 2.5 15H19.5C20.8807 15 22 13.8807 22 12.5V3.5C22 2.11929 20.8807 1 19.5 1H2.5ZM3 4.5H4H4.25H4.6899L4.98715 4.82428L7 7.02011L9.01285 4.82428L9.3101 4.5H9.75H10H11V5.5V11.5H9V7.79807L7.73715 9.17572L7 9.97989L6.26285 9.17572L5 7.79807V11.5H3V5.5V4.5ZM15 8V4.5H17V8H19.5L17 10.5L16 11.5L15 10.5L12.5 8H15Z",
+    "0 0 22 16",
+    true,
+  ),
+  v0: mark(
+    "M56 50.203V14h14v46.156C70 65.593 65.593 70 60.156 70c-2.596 0-5.158-1-7-2.843L0 14h19.797L56 50.203ZM147 56h-14V23.953L100.953 56H133v14H96.687C85.814 70 77 61.186 77 50.312V14h14v32.156L123.156 14H91V0h36.312C138.186 0 147 8.814 147 19.688V56Z",
+    "0 0 147 70",
+  ),
+  chatgpt: mark(
+    "M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08-4.778 2.758a.795.795 0 0 0-.393.681zm1.097-2.365 2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5Z",
+  ),
+  claude: mark(
+    "m4.714 15.956 4.718-2.648.079-.23-.08-.128h-.23l-.79-.048-2.695-.073-2.337-.097-2.265-.122-.57-.121-.535-.704.055-.353.48-.321.685.06 1.518.104 2.277.157 1.651.098 2.447.255h.389l.054-.158-.133-.097-.103-.098-2.356-1.596-2.55-1.688-1.336-.972-.722-.491L2 6.223l-.158-1.008.655-.722.88.06.225.061.893.686 1.906 1.476 2.49 1.833.364.304.146-.104.018-.072-.164-.274-1.354-2.446-1.445-2.49-.644-1.032-.17-.619a2.972 2.972 0 0 1-.103-.729L6.287.133 6.7 0l.995.134.42.364.619 1.415L9.735 4.14l1.555 3.03.455.898.243.832.09.255h.159V9.01l.127-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.583.28.48.685-.067.444-.286 1.851-.558 2.903-.365 1.942h.213l.243-.242.983-1.306 1.652-2.064.728-.82.85-.904.547-.431h1.032l.759 1.129-.34 1.166-1.063 1.347-.88 1.142-1.263 1.7-.79 1.36.074.11.188-.02 2.853-.606 1.542-.28 1.84-.315.832.388.09.395-.327.807-1.967.486-2.307.462-3.436.813-.043.03.049.061 1.548.146.662.036h1.62l3.018.225.79.522.473.638-.08.485-1.213.62-1.64-.389-3.825-.91-1.31-.329h-.183v.11l1.093 1.068 2.003 1.81 2.508 2.33.127.578-.321.455-.34-.049-2.204-1.657-.85-.747-1.925-1.62h-.127v.17l.443.649 2.343 3.521.122 1.08-.17.353-.607.213-.668-.122-1.372-1.924-1.415-2.168-1.141-1.943-.14.08-.674 7.254-.316.37-.728.28-.607-.461-.322-.747.322-1.476.388-1.924.316-1.53.285-1.9.17-.632-.012-.042-.14.018-1.432 1.967-2.18 2.945-1.724 1.845-.413.164-.716-.37.066-.662.401-.589 2.386-3.036 1.439-1.882.929-1.086-.006-.158h-.055L4.138 18.56l-1.13.146-.485-.456.06-.746.231-.243 1.907-1.312Z",
+  ),
+  cursor: mark(
+    "M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23",
+  ),
+};
+
+/** Each takes the prompt in its `param` query. */
+const ASK = [
+  { name: "v0", url: "https://v0.app/chat", param: "q", icon: MARKS.v0 },
+  { name: "ChatGPT", url: "https://chatgpt.com", param: "q", icon: MARKS.chatgpt },
+  { name: "Claude", url: "https://claude.ai/new", param: "q", icon: MARKS.claude },
+  { name: "Grok", url: "https://grok.com", param: "q", icon: h(Sparkle) },
+  { name: "T3 Chat", url: "https://t3.chat/new", param: "q", icon: h(MessageCircle) },
+  { name: "Cursor", url: "https://cursor.com/link/prompt", param: "text", icon: MARKS.cursor },
+];
+
+type MenuItem = { label: string; icon: VNode; href?: string; select?: () => void };
+
+const groups = computed<{ label: string; items: MenuItem[] }[]>(() => [
+  {
+    label: "Markdown",
+    items: [
+      {
+        label: "View as Markdown",
+        icon: MARKS.markdown,
+        href: `${origin.value}/raw${route.path}.md`,
+      },
+    ],
+  },
+  { label: "Your agent", items: [{ label: "Copy prompt", icon: h(Bot), select: copyPrompt }] },
+  {
+    label: "Ask AI",
+    items: ASK.map(({ name, url, param, icon }) => ({
+      label: `Open in ${name}`,
+      icon,
+      href: `${url}?${param}=${encodeURIComponent(prompt.value)}`,
+    })),
+  },
+]);
+
+const linkProps = (item: MenuItem) =>
+  item.href
+    ? { href: item.href, target: "_blank", rel: "noopener noreferrer" }
+    : { type: "button" };
 </script>
 
 <template>
-  <Popover>
+  <Popover v-model:open="popoverOpen">
     <div class="group/buttons relative flex rounded-lg bg-secondary">
       <PopoverAnchor />
       <Swap :swapped="copied" animation="scale" as-child @click="copy(rawbody)">
@@ -153,10 +129,25 @@ const { copy, copied } = useClipboard();
             <span class="sr-only">menu button</span>
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" class="shadow-lg">
-          <DropdownMenuItem v-for="[key, value] in Object.entries(menuItems)" :key="key" as-child>
-            <component :is="value(url)" />
-          </DropdownMenuItem>
+        <DropdownMenuContent align="end" class="w-52 shadow-lg">
+          <template v-for="(group, index) in groups" :key="group.label">
+            <DropdownMenuSeparator v-if="index" />
+            <DropdownMenuLabel class="text-xs font-normal text-muted-foreground">
+              {{ group.label }}
+            </DropdownMenuLabel>
+            <DropdownMenuItem
+              v-for="entry in group.items"
+              :key="entry.label"
+              as-child
+              class="w-full"
+              @select="entry.select?.()"
+            >
+              <component :is="entry.href ? 'a' : 'button'" v-bind="linkProps(entry)">
+                <component :is="entry.icon" />
+                {{ entry.label }}
+              </component>
+            </DropdownMenuItem>
+          </template>
         </DropdownMenuContent>
       </DropdownMenu>
       <Separator
@@ -176,16 +167,23 @@ const { copy, copied } = useClipboard();
         class="w-52 origin-center! rounded-lg border bg-popover p-1 shadow-lg"
         align="start"
       >
-        <Button
-          v-for="[key, value] in Object.entries(menuItems)"
-          :key="key"
-          variant="ghost"
-          size="lg"
-          as-child
-          class="w-full justify-start text-base font-normal *:[svg]:text-muted-foreground"
-        >
-          <component :is="value(url)" />
-        </Button>
+        <template v-for="group in groups" :key="group.label">
+          <p class="px-2 py-1.5 text-xs text-muted-foreground">{{ group.label }}</p>
+          <Button
+            v-for="entry in group.items"
+            :key="entry.label"
+            variant="ghost"
+            size="lg"
+            as-child
+            class="w-full justify-start text-base font-normal *:[svg]:text-muted-foreground"
+            @click="entry.select?.()"
+          >
+            <component :is="entry.href ? 'a' : 'button'" v-bind="linkProps(entry)">
+              <component :is="entry.icon" />
+              {{ entry.label }}
+            </component>
+          </Button>
+        </template>
       </PopoverContent>
     </div>
   </Popover>

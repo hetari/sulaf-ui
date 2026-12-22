@@ -12,6 +12,8 @@ export type DocPageView = {
   description?: string;
   icon?: string;
   links?: Record<string, Record<string, string>>;
+  /** Id of the registry item that the page documents. */
+  item?: string;
   lastUpdated?: string;
   rawbody: string;
   toc?: Toc;
@@ -40,6 +42,7 @@ export function toDocPageView(item: ContentCollectionItem): DocPageView {
     links: item.links,
     lastUpdated: item.lastUpdated,
     rawbody: item.rawbody ?? "",
+    item: item.item,
     toc: item.body?.toc,
     source: item,
   };
