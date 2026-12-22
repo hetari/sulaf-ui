@@ -17,8 +17,11 @@ catalog:
   "@videojs/html": ^10.9.0
   "@videojs/vimeo-video": ^10.9.0
   "@videojs/youtube-video": ^10.9.0
+  "@viselect/vanilla": ^3.10.1
   "@vitejs/plugin-vue": ^6.0.11
   "@vueuse/core": ^15.0.0
+  audio: ^2.20.0
+  audio-buffer: ^7.3.2
   class-variance-authority: ^0.7.1
   clsx: ^2.1.1
   cn: 0.5.0
