@@ -65,14 +65,28 @@ const path = computed(() => {
   return d;
 });
 
+/** A flat line for the part of the view before the start and after the end. */
+const silence = computed(() => {
+  if (!player.peaks.value || !player.duration.value) return "";
+  let d = "";
+  for (let i = 0; i <= count.value; i++) {
+    const time = (first.value + i) * step.value;
+    if (time < 0 || time >= player.duration.value) d += `M${i} 48.5h.66v3h-.66z`;
+  }
+  return d;
+});
+
 const progress = computed(() =>
   player.duration.value ? player.currentTime.value / player.duration.value : 0,
 );
 const inView = computed(() => {
   const total = player.duration.value || 1;
   const size = Math.min(seconds.value / total, 1);
-  const start = player.currentTime.value / total - size / 2;
-  return { left: `${start * 100}%`, width: `${size * 100}%` };
+  const middle = player.currentTime.value / total;
+  // Cut at both ends of the track, so the box keeps its border.
+  const left = Math.max(0, middle - size / 2);
+  const right = Math.min(1, middle + size / 2);
+  return { left: `${left * 100}%`, width: `${(right - left) * 100}%` };
 });
 
 // Drag the zoomed waveform, as you would drag a tape past the playhead.
@@ -157,7 +171,10 @@ function onOverviewMove(event: PointerEvent) {
         preserveAspectRatio="none"
         class="fill-muted-foreground/60 size-full"
       >
-        <path :d="path" :transform="`translate(${-offset} 0)`" />
+        <g :transform="`translate(${-offset} 0)`">
+          <path :d="path" />
+          <path :d="silence" class="opacity-50" />
+        </g>
       </svg>
       <span class="bg-primary absolute inset-y-0 start-1/2 w-0.5 -translate-x-1/2" />
     </div>
