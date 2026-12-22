@@ -2,22 +2,29 @@
 const colorMode = useColorMode();
 
 function toggleTheme() {
-  const preferences = ["light", "dark"];
-  const current = colorMode.preference as any;
-  const index = preferences.indexOf(current || "dark");
-  const nextIndex = (index + 1) % preferences.length;
-  colorMode.preference = preferences[nextIndex] as any;
-}
+  // `value` is the theme on screen. `preference` can be "system".
+  const next = colorMode.value === "dark" ? "light" : "dark";
 
-function transitionTheme(fn: () => void) {
-  if (document.startViewTransition) {
-    document.startViewTransition(() => {
-      fn();
-    });
-    return;
+  // Elements with their own color transitions would trail behind the page.
+  const style = document.createElement("style");
+  style.textContent = "*, *::before, *::after { transition: none !important }";
+  document.head.append(style);
+  const restore = () => requestAnimationFrame(() => style.remove());
+
+  async function apply() {
+    colorMode.preference = next;
+    await nextTick();
   }
 
-  fn();
+  // Phone browsers with a collapsing toolbar draw the view transition snapshot at
+  // the wrong height, so only devices with a mouse or trackpad cross-fade.
+  const animate =
+    "startViewTransition" in document &&
+    matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (animate) void document.startViewTransition(apply).finished.finally(restore);
+  else void apply().then(restore);
 }
 </script>
 
@@ -27,7 +34,7 @@ function transitionTheme(fn: () => void) {
     size="icon"
     class="group/toggle extend-touch-target size-8 rounded-[14px]"
     title="Toggle theme"
-    @click="transitionTheme(toggleTheme)"
+    @click="toggleTheme"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"

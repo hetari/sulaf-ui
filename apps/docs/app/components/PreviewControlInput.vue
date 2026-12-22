@@ -118,7 +118,13 @@ watchPostEffect(() => {
       />
     </div>
 
-    <div v-else-if="hasSlider" ref="sliderRow" class="flex w-full min-w-0 items-center gap-2">
+    <!-- A drag on the slider must not swipe the mobile drawer closed. -->
+    <div
+      v-else-if="hasSlider"
+      ref="sliderRow"
+      data-reka-swipe-ignore
+      class="flex w-full min-w-0 items-center gap-2"
+    >
       <Slider
         :model-value="[control.value as number]"
         :min="control.min"
