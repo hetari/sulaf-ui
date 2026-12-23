@@ -21,7 +21,7 @@ function onSubmit(event: Event) {
         <ListboxItem value="team">Team</ListboxItem>
       </ListboxContent>
     </Listbox>
-    <Button type="submit" size="sm" class="self-start">Save</Button>
+    <Button type="submit" size="sm" class="self-start">Save plan</Button>
     <p v-if="sent" class="text-muted-foreground text-xs">Sent: {{ props.name }}={{ sent }}</p>
   </form>
 </template>

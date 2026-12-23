@@ -167,4 +167,4 @@ It emits `select`. Call `event.preventDefault()` to stop the selection.
 
 `AutocompleteContent` does not take `sticky`.
 
-The buttons have the names `Clear` and `Toggle autocomplete options`. Set `aria-label` to change a name, for example to translate it.
+The buttons have the names `Clear` and `Toggle options`. Set `aria-label` to change a name, for example to translate it.

@@ -19,7 +19,7 @@ customize: true
 
 ::
 
-`PasswordInput` hides what the user types and has a button that shows it. Use it in login, sign-up and change password forms. It hides the password again when the form is sent, so that password managers can offer to save it.
+`PasswordInput` hides what the user types and has a button that shows it. Use it in sign-in, sign-up and change password forms. It hides the password again when the form is sent, so that password managers can offer to save it.
 
 ## Installation
 
@@ -58,7 +58,7 @@ It also takes every attribute and event of an `<input>`, such as `name`, `placeh
 
 ## Examples
 
-### Login form
+### Sign-in form
 
 Point a label at `id`, and set `name` to send the password with the form.
 

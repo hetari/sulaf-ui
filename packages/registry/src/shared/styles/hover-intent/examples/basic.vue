@@ -51,7 +51,7 @@ const row =
   <!-- The key removes the pointer position when `follow` changes. -->
   <ul
     :key="String(props.follow)"
-    class="w-40 rounded-md border bg-popover p-1 text-sm text-popover-foreground shadow-md"
+    class="w-40 rounded-md border border-transparent bg-popover p-1 text-sm text-popover-foreground shadow-md ring-[0.5px] ring-foreground/10 [@media(max-resolution:1dppx)]:ring-1"
   >
     <li
       v-for="item in items"
@@ -70,7 +70,7 @@ const row =
       </button>
       <ul
         v-if="item.submenu"
-        class="hover-intent absolute top-0 z-10 w-36 rounded-md border bg-popover p-1 shadow-md"
+        class="hover-intent absolute top-0 z-10 w-36 rounded-md border border-transparent bg-popover p-1 shadow-md ring-[0.5px] ring-foreground/10 [@media(max-resolution:1dppx)]:ring-1"
         :class="[
           sides[props.side],
           !props.safe && 'before:hidden',

@@ -18,7 +18,7 @@ const { disableAnimation } = useAutocompleteContext();
 <template>
   <ComboboxTrigger
     v-bind="forwarded"
-    aria-label="Toggle autocomplete options"
+    aria-label="Toggle options"
     data-slot="autocomplete-trigger"
     :class="
       cn(

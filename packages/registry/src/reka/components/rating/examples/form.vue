@@ -22,7 +22,7 @@ function onSubmit(event: Event) {
 <template>
   <form class="flex flex-col items-center gap-3" @submit.prevent="onSubmit">
     <Rating v-bind="props" :key="props.defaultValue" aria-label="Score" />
-    <Button type="submit" size="sm">Send</Button>
+    <Button type="submit" size="sm">Send rating</Button>
     <p v-if="sent" class="text-xs text-muted-foreground">Sent: {{ sent }}</p>
   </form>
 </template>

@@ -73,7 +73,7 @@ function toggle(value: string) {
         class="min-w-0 flex-1 justify-between font-normal"
       >
         <span :class="cn('truncate', !summary && 'text-muted-foreground')">
-          {{ summary || "Select..." }}
+          {{ summary || "Select…" }}
         </span>
         <ChevronDown class="opacity-50" />
       </Button>

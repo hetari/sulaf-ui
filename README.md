@@ -40,13 +40,16 @@ Items built on Reka UI are under `reka/`. Composables and utilities have no pref
 | :------------ | :--------------------------------------------------------------------------------------------------------------------------- |
 | Actions       | action-bar, command-stack, link-overlay, speed-dial, swap                                                                    |
 | Animation     | animated-beam, border-beam, marquee, marquee-3d, shine-border                                                                |
+| Code          | code-block-diff, code-block-highlight, code-editor, sandbox                                                                  |
 | Controls      | angle-slider, timer                                                                                                          |
 | Data display  | contribution-heatmap, credit-card, data-grid (with its menus and columns), github-stars, qr-code, show-more, tree-view       |
 | Date and time | date-field, mini-calendar, month-picker, time-picker, year-picker                                                            |
 | Feedback      | announcement, circular-progress                                                                                              |
+| Image effects | compare-slider, image-effect-pixel, image-zoom, pixel-reveal                                                                 |
 | Inputs        | color-picker, editable, file-library, file-upload, key-value, mask-input, password-input, phone-input, rating, signature-pad |
 | Layout        | card-group, kanban, masonry, sortable, stack                                                                                 |
-| Media         | android, browser, compare-slider, cropper, iphone, media-player                                                              |
+| Media         | cropper, inline-media, video-player                                                                                          |
+| Mockups       | android, browser, iphone                                                                                                     |
 | Overlays      | floating-panel, selection-toolbar, tour                                                                                      |
 | Selection     | autocomplete, listbox                                                                                                        |
 | Composables   | use-github, use-is-mac                                                                                                       |

@@ -47,7 +47,7 @@ async function crop() {
     </CropperRootProvider>
     <div class="flex gap-2">
       <Button size="sm" variant="outline" @click="crop">Crop image</Button>
-      <Button size="sm" @click="cropper.save()">Save</Button>
+      <Button size="sm" @click="cropper.save()">Save crop</Button>
     </div>
     <img v-if="url" :src="url" alt="Cropped result" class="max-h-48 rounded-xl bg-muted" />
   </div>

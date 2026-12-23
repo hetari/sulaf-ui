@@ -446,7 +446,7 @@ tryOnScopeDispose(() => {
             class="text-muted-foreground sticky inset-s-0 flex h-24 items-center justify-center text-xs"
             :style="{ width: viewportWidth ? `${viewportWidth}px` : undefined }"
           >
-            <slot name="empty">No results.</slot>
+            <slot name="empty">No rows to show.</slot>
           </div>
         </ScrollAreaViewport>
         <!-- The edge of the pinned columns, while other columns are under them. -->

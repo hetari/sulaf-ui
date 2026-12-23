@@ -42,7 +42,7 @@ const { cloned: value } = useCloned(() => (props.open ? "notes" : undefined), {
         <ShowMoreContent class="text-sm leading-6 text-muted-foreground">
           <p>
             This release adds keyboard support to every menu, fixes the focus ring in dark mode and
-            makes long lists scroll without jumps. It also removes two old props that had no effect.
+            makes long lists scroll without jumps. It also removes 2 old props that had no effect.
             Read the upgrade notes before you move a large project to this version.
           </p>
         </ShowMoreContent>

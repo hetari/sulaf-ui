@@ -16,7 +16,7 @@ const group = useCardGroupContext();
     aria-hidden="true"
     :class="
       cn(
-        '-mx-3 flex h-1/2 translate-y-[calc(var(--offset)*var(--space)*1px+0.75rem)] justify-center self-end rounded-t-lg rounded-b-3xl border bg-muted p-2 shadow-[0_-8px_24px_-12px] shadow-foreground/25 [grid-area:1/1]',
+        '-mx-3 flex h-1/2 translate-y-[calc(var(--offset)*var(--space)*1px+0.75rem)] justify-center self-end rounded-t-lg rounded-b-3xl ring-1 ring-foreground/10 forced-colors:outline-1 forced-colors:outline-solid bg-muted p-2 shadow-[0_-8px_24px_-12px] shadow-foreground/25 [grid-area:1/1]',
         space(group),
         !group.disableAnimation &&
           'ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:transition-[translate] motion-safe:duration-240',

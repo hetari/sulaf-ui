@@ -60,7 +60,9 @@ const grid = useDataGrid({
 
 <template>
   <div class="flex w-full flex-col gap-3">
-    <DataGridFilterMenu v-bind="props" :grid="grid" />
+    <div class="flex justify-end">
+      <DataGridFilterMenu v-bind="props" :grid="grid" />
+    </div>
     <DataGrid
       :grid="grid"
       :height="300"

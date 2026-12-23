@@ -170,7 +170,7 @@ const remove = (rule: TRule) => (rules.value = rules.value.filter((item) => item
           @click="add"
           ><Plus /> {{ addLabel }}</Button
         >
-        <Button v-if="rules.length" variant="ghost" size="sm" @click="rules = []">Clear</Button>
+        <Button v-if="rules.length" variant="ghost" size="sm" @click="rules = []">Clear all</Button>
       </div>
     </PopoverContent>
   </Popover>

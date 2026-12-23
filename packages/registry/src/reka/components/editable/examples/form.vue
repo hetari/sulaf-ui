@@ -27,7 +27,7 @@ function onSubmit(event: Event) {
         <EditableInput aria-label="Display name" />
       </EditableArea>
     </Editable>
-    <Button type="submit" size="sm" class="self-start">Save</Button>
+    <Button type="submit" size="sm" class="self-start">Save name</Button>
     <p v-if="sent" class="text-xs text-muted-foreground">Sent: name={{ sent }}</p>
   </form>
 </template>

@@ -31,7 +31,7 @@ tryOnScopeDispose(() => {
     :ref="forwardRef"
     v-bind="forwarded"
     :type="as === 'button' ? 'button' : undefined"
-    aria-label="Drag to move the card"
+    aria-label="Move card"
     data-slot="kanban-item-handle"
     :data-dragging="item.isDragging.value ? '' : undefined"
     :data-disabled="disabled ? '' : undefined"

@@ -3,7 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "browser",
   title: "Browser",
-  categories: ["media"],
+  categories: ["mockups"],
   description:
     "A browser window to frame a website screenshot, a screen recording or a live page, with the URL you choose.",
   meta: {

@@ -32,5 +32,5 @@ const classes = computed(() =>
 </script>
 
 <template>
-  <Checkbox :class="classes" aria-label="Accept" />
+  <Checkbox :class="classes" aria-label="Accept terms" />
 </template>

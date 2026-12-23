@@ -63,7 +63,9 @@ const grid = useDataGrid({
 
 <template>
   <div class="flex w-full flex-col gap-3">
-    <DataGridSortMenu v-bind="props" :grid="grid" />
+    <div class="flex justify-end">
+      <DataGridSortMenu v-bind="props" :grid="grid" />
+    </div>
     <DataGrid
       :grid="grid"
       :height="300"

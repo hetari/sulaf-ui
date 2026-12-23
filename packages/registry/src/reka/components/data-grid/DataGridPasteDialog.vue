@@ -33,7 +33,7 @@ const rowsNeeded = useCached(
       <DialogHeader>
         <DialogTitle>Add {{ rowsNeeded }} {{ rowsNeeded === 1 ? "row" : "rows" }}?</DialogTitle>
         <DialogDescription>
-          What you copied has more rows than the grid has from here.
+          You copied more rows than the grid has from this cell down.
         </DialogDescription>
       </DialogHeader>
       <DialogFooter>

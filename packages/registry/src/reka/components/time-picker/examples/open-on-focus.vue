@@ -22,6 +22,6 @@ const props = withDefaults(defineProps<TimePickerProps>(), {
       </TimePickerContent>
     </TimePicker>
     <!-- Focus stays in the field, so you can keep typing while the list is open. -->
-    <p class="text-xs text-muted-foreground">Click a part of the field to open the list.</p>
+    <p class="text-xs text-muted-foreground">Select a part of the field to open the list.</p>
   </div>
 </template>

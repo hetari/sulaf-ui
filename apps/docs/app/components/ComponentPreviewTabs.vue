@@ -42,6 +42,7 @@ const { usePreviewControls } = await import("~/composables/usePreviewControls");
 const {
   controls,
   controlsOpen,
+  customized,
   hasControls,
   props,
   resetControls,
@@ -247,7 +248,7 @@ function replayPreview() {
       data-slot="preview-code"
       class="overflow-hidden rounded-b-[calc(var(--radius-xl)-1px)] border-t bg-code **:data-docs-code:m-0! **:data-docs-code:rounded-none **:data-docs-code:border-0 **:data-docs-code:bg-code"
     >
-      <slot />
+      <slot :customized="customized" />
     </div>
   </div>
 </template>

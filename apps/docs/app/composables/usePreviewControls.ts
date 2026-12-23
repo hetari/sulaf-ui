@@ -2,6 +2,7 @@ import { useToggle } from "@vueuse/core";
 
 import { previewRawTs, previewRawVue } from "~/generated/preview-globs";
 import { discoverControls } from "~/lib/controls-discovery";
+import type { Customization } from "~/lib/customized-source";
 import type { ControlValue, PreviewControls } from "~/lib/preview-controls";
 import {
   clonePreviewControls,
@@ -35,6 +36,17 @@ export async function usePreviewControls(options: {
 
   const props = computed(() => (controls.value ? controlsToProps(controls.value) : {}));
 
+  const initialProps = initial ? controlsToProps(initial) : {};
+  /** Set while a value differs from the demo's own, so the code block can follow the panel. */
+  const customized = computed<Customization | undefined>(() => {
+    const changed = Object.fromEntries(
+      Object.entries(props.value).filter(
+        ([key, value]) => JSON.stringify(value) !== JSON.stringify(initialProps[key]),
+      ),
+    );
+    return Object.keys(changed).length > 0 ? { props: props.value, changed } : undefined;
+  });
+
   function setControl(key: string, value: ControlValue, group?: string) {
     if (!controls.value) return;
     const next = patchPreviewControl(controls.value, key, value, group);
@@ -48,6 +60,7 @@ export async function usePreviewControls(options: {
   return {
     controls,
     controlsOpen,
+    customized,
     hasControls,
     props,
     resetControls,

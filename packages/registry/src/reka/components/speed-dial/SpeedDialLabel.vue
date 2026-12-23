@@ -22,7 +22,7 @@ tryOnScopeDispose(() => (item.hasLabel = false));
     data-slot="speed-dial-label"
     :class="
       cn(
-        'pointer-events-none rounded-full bg-popover px-2.5 py-1 text-sm whitespace-nowrap text-popover-foreground shadow-md',
+        'pointer-events-none rounded-full bg-popover px-2.5 py-1 text-sm whitespace-nowrap text-popover-foreground shadow-md ring-[0.5px] ring-foreground/10 [@media(max-resolution:1dppx)]:ring-1 forced-colors:outline',
         props.class,
       )
     "

@@ -68,7 +68,7 @@ const keyShortcuts = computed(() => props.focusShortcut || undefined);
       v-bind="{ ...$attrs, ...contentProps }"
       :class="
         cn(
-          'w-auto rounded-xl p-2 shadow-lg data-[state=closed]:pointer-events-none',
+          'w-auto rounded-xl border-transparent p-2 shadow-lg ring-[0.5px] ring-foreground/10 [@media(max-resolution:1dppx)]:ring-1 data-[state=closed]:pointer-events-none',
           // Rises from the selection, and goes back to it faster than it came.
           'ease-[cubic-bezier(0.16,1,0.3,1)] animation-duration-160 data-[state=closed]:animation-duration-100',
           'data-[side=bottom]:slide-out-to-top-1 data-[side=top]:slide-out-to-bottom-1',

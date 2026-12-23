@@ -13,6 +13,7 @@ export default defineItem({
       avoid: [
         "Content that people must read or use in full: only the first copy has working links, and the text moves.",
         "A backdrop of images behind a heading: use marquee-3d.",
+        "Selecting items by dragging a box over them: use marquee-select.",
       ],
       anatomy: `<Marquee>
   Items

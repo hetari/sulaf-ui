@@ -117,7 +117,7 @@ describe("CardGroupCard", () => {
   it("tints the card over its opaque fill", () => {
     const card = mount(CardGroupCard, { props: { tone: "chart-3" } });
     expect(card.classes()).toEqual(
-      expect.arrayContaining(["bg-card", "border-chart-3/40", "from-chart-3/30"]),
+      expect.arrayContaining(["bg-card", "ring-chart-3/40", "from-chart-3/30"]),
     );
   });
 

@@ -29,7 +29,7 @@ watch(open, (isOpen) => {
     <PopoverContent class="w-64 p-0" align="start">
       <CommandStack v-bind="props" v-model="value" v-model:pages="pages">
         <CommandStackBreadcrumb />
-        <CommandStackInput placeholder="Filter..." />
+        <CommandStackInput placeholder="Filter…" />
         <CommandStackList>
           <CommandStackEmpty />
           <CommandStackPage value="root">
@@ -39,7 +39,7 @@ watch(open, (isOpen) => {
           <CommandStackPage
             value="status"
             label="Status"
-            placeholder="Filter status..."
+            placeholder="Filter status…"
             selection-mode="single"
           >
             <CommandStackItem value="open">Open</CommandStackItem>
@@ -49,7 +49,7 @@ watch(open, (isOpen) => {
           <CommandStackPage
             value="labels"
             label="Labels"
-            placeholder="Filter labels..."
+            placeholder="Filter labels…"
             selection-mode="multiple"
           >
             <CommandStackItem value="bug">Bug</CommandStackItem>

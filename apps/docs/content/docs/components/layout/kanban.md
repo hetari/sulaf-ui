@@ -141,7 +141,7 @@ The default slot gives `isDragging`.
 
 ### KanbanColumnHandle
 
-A button that drags the column. Without it, the column does not move. Its label is `Drag to move the column`. Pass an `aria-label` with the column name, so each handle has a different name.
+A button that drags the column. Without it, the column does not move. Its label is `Move column`. Pass an `aria-label` with the column name, so each handle has a different name.
 
 | Data Attribute    | Value                                |
 | :---------------- | :----------------------------------- |
@@ -161,7 +161,7 @@ Without a `KanbanItemHandle`, you drag the whole card, and screen readers read t
 
 ### KanbanItemHandle
 
-A button that drags the card. Its label is `Drag to move the card`. Pass an `aria-label` with the card name, so each handle has a different name.
+A button that drags the card. Its label is `Move card`. Pass an `aria-label` with the card name, so each handle has a different name.
 
 | Data Attribute    | Value                                |
 | :---------------- | :----------------------------------- |

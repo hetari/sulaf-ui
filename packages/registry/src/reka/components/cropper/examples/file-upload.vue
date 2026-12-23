@@ -38,6 +38,6 @@ const root = useTemplateRef("root");
         </CropperSelection>
       </Cropper>
     </div>
-    <Button size="sm" @click="root?.cropper.save()">Save</Button>
+    <Button size="sm" @click="root?.cropper.save()">Save crop</Button>
   </div>
 </template>

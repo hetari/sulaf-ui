@@ -31,7 +31,7 @@ function openLink(event: MouseEvent) {
       class="rounded-xl bg-muted/40 p-4 text-sm leading-relaxed outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&_a]:cursor-pointer [&_a]:text-primary [&_a]:underline"
       @click="openLink"
     >
-      Select any part of this text to open the toolbar. Then click Bold, Italic, Underline or Link
+      Select any part of this text to open the toolbar. Then choose Bold, Italic, Underline or Link
       to format what you selected. Hold Ctrl or Cmd and click a link to open it.
     </div>
     <SelectionToolbar v-bind="props" v-model:open="open" :container="editor">

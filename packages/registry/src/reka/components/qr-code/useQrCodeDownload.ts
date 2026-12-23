@@ -5,7 +5,7 @@ function loadImage(src: string) {
     const image = new Image();
     image.crossOrigin = "anonymous";
     image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("The image did not load."));
+    image.onerror = () => reject(new Error("The image didn’t load."));
     image.src = src;
   });
 }

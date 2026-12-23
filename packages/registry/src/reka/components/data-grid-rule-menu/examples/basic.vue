@@ -70,12 +70,14 @@ const frozen = computed({
 
 <template>
   <div class="flex w-full flex-col gap-3">
-    <DataGridRuleMenu
-      v-bind="props"
-      v-model="frozen"
-      :columns="grid.table.getAllLeafColumns()"
-      :create-rule="createRule"
-    />
+    <div class="flex justify-end">
+      <DataGridRuleMenu
+        v-bind="props"
+        v-model="frozen"
+        :columns="grid.table.getAllLeafColumns()"
+        :create-rule="createRule"
+      />
+    </div>
     <DataGrid
       :grid="grid"
       :height="300"

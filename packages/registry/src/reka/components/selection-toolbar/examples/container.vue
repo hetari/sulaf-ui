@@ -15,7 +15,7 @@ const article = ref<HTMLElement | null>(null);
   <div class="flex max-w-md flex-col gap-4 text-sm">
     <p class="text-muted-foreground">The toolbar ignores text outside the card below.</p>
     <article ref="article" class="rounded-xl bg-muted/40 p-4 leading-relaxed">
-      This text is not editable. Select a few words here and click Bold, Italic or Underline. Click
+      This text is not editable. Select a few words here and choose Bold, Italic or Underline. Click
       the same tool again to remove it.
     </article>
     <SelectionToolbar v-bind="props" :container="article">

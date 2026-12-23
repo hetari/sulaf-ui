@@ -37,7 +37,7 @@ function onSubmit(event: Event) {
         {{ error }}
       </p>
     </div>
-    <Button type="submit">Book</Button>
+    <Button type="submit">Book stay</Button>
     <p v-if="submitted" class="text-xs text-muted-foreground">
       Sent <code>{{ props.name }}={{ submitted }}</code>
     </p>

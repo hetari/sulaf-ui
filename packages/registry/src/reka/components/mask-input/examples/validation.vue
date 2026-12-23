@@ -27,7 +27,7 @@ function onValidate(isValid: boolean, unmasked: string) {
     />
     <!-- The line is always there, so the error does not move the field. -->
     <p :id="errorId" class="min-h-4 text-xs text-destructive">
-      {{ invalid ? "Enter a real date." : "" }}
+      {{ invalid ? "Enter a real date, like 12/31/2026." : "" }}
     </p>
   </div>
 </template>

@@ -36,7 +36,7 @@ function toggle(file: string) {
 let submitted: string[] = [];
 const { start, isPending } = useTimeoutFn(
   () => {
-    toast(`Archived ${submitted.length} ${submitted.length === 1 ? "backup" : "backups"}`);
+    toast(`${submitted.length} ${submitted.length === 1 ? "backup" : "backups"} archived`);
     selected.value = selected.value.filter((name) => !submitted.includes(name));
   },
   1500,

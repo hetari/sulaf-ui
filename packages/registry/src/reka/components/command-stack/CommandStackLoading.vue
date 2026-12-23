@@ -29,6 +29,6 @@ onMounted(() => enter(root.value?.$el));
       cn('text-muted-foreground flex items-center justify-center gap-1.5 py-6 text-sm', props.class)
     "
   >
-    <slot>Loading...</slot>
+    <slot>Loading…</slot>
   </Primitive>
 </template>

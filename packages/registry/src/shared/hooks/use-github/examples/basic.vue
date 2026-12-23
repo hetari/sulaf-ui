@@ -62,7 +62,7 @@ const {
     <p v-if="!username?.trim()" class="text-sm text-muted-foreground">Enter a username.</p>
 
     <p v-else-if="isProfileError" role="alert" class="text-sm text-destructive">
-      Could not load {{ username }}. Check the name, or try again later.
+      Couldn’t load {{ username }}. Check the name, or try again later.
     </p>
 
     <!-- The skeleton has the shape of the profile, so nothing below it moves. -->
@@ -133,7 +133,7 @@ const {
     <p v-if="!slug?.trim()" class="text-sm text-muted-foreground">Enter a repository.</p>
 
     <p v-else-if="isRepoError" role="alert" class="text-sm text-destructive">
-      Could not load {{ slug }}. Check the name, or try again later.
+      Couldn’t load {{ slug }}. Check the name, or try again later.
     </p>
 
     <div v-else-if="!repo" aria-busy="true" class="flex flex-col gap-2">

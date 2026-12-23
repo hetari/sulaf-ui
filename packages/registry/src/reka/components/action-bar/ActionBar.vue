@@ -106,7 +106,7 @@ const position = computed(() => ({
         :animate="target"
         :class="
           cn(
-            'fixed z-50 flex w-max max-w-[calc(100%-2rem)] gap-2 rounded-xl border bg-popover text-popover-foreground shadow-lg outline-none',
+            'fixed z-50 flex w-max max-w-[calc(100%-2rem)] gap-2 rounded-xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/10 outline-none forced-colors:outline-1 forced-colors:outline-solid',
             // A closing bar must not take clicks.
             'data-[state=closed]:pointer-events-none',
             props.side === 'top' ? 'origin-top' : 'origin-bottom',

@@ -9,7 +9,7 @@ import type { VNode } from "vue";
 import { useDataGridContext } from "./context";
 import type { DataGridSearchProps } from "./types";
 
-const props = withDefaults(defineProps<DataGridSearchProps>(), { placeholder: "Find in grid..." });
+const props = withDefaults(defineProps<DataGridSearchProps>(), { placeholder: "Find in grid…" });
 
 const { grid } = useDataGridContext();
 const { search } = grid;
@@ -46,7 +46,7 @@ const focusInput = ({ el }: VNode) => (el as HTMLElement).querySelector("input")
     data-slot="data-grid-search"
     :class="
       cn(
-        'bg-popover text-popover-foreground absolute inset-e-3 top-11 z-40 flex max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-xl border p-1 shadow-lg',
+        'bg-popover text-popover-foreground absolute inset-e-3 top-11 z-40 flex max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-xl p-1 shadow-lg ring-1 ring-foreground/10 forced-colors:outline-1 forced-colors:outline-solid',
         props.class,
       )
     "

@@ -28,13 +28,13 @@ watch(
 <template>
   <CommandStack v-bind="props" v-model:pages="pages" class="w-80 rounded-xl border">
     <CommandStackBreadcrumb />
-    <CommandStackInput placeholder="Search..." />
+    <CommandStackInput placeholder="Search…" />
     <CommandStackList>
       <CommandStackEmpty />
       <CommandStackPage value="root">
         <CommandStackItem page="repos">Repositories</CommandStackItem>
       </CommandStackPage>
-      <CommandStackPage value="repos" label="Repositories" placeholder="Search repositories...">
+      <CommandStackPage value="repos" label="Repositories" placeholder="Search repositories…">
         <CommandStackLoading v-if="loading" />
         <CommandStackItem v-for="repo in repos" :key="repo" :value="repo">
           {{ repo }}

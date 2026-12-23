@@ -86,7 +86,7 @@ if (!useNuxtApp().isHydrating) {
                 <div
                   class="fixed inset-x-0 bottom-0 isolate z-50 flex items-center gap-2 border-t bg-popover px-6 py-4 shadow-lg sm:static sm:z-0 sm:border-t-0 sm:bg-transparent sm:px-0 sm:pt-1.5 sm:shadow-none"
                 >
-                  <DocsCopyPage :rawbody="page.rawbody" />
+                  <DocsCopyPage :rawbody="page.rawbody" :title="page.title" :item="page.item" />
                   <DocsNeighbourPagination
                     compact
                     class="ms-auto"

@@ -17,7 +17,7 @@ type DemoProps = {
 };
 
 const props = withDefaults(defineProps<DemoProps>(), {
-  placeholder: "Select frameworks...",
+  placeholder: "Select frameworks…",
   ariaLabel: "Frameworks",
   groupLabel: "Frameworks",
   emptyText: "No framework found.",

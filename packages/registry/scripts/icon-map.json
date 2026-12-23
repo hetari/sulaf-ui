@@ -884,6 +884,13 @@
     "phosphor": "PhPencil",
     "remixicon": "RiPencilLine"
   },
+  "PauseIcon": {
+    "lucide": "PauseIcon",
+    "tabler": "IconPlayerPause",
+    "hugeicons": "PauseIcon",
+    "phosphor": "PhPause",
+    "remixicon": "RiPauseLine"
+  },
   "PlayIcon": {
     "lucide": "PlayIcon",
     "tabler": "IconPlayerPlay",

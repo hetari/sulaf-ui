@@ -31,7 +31,7 @@ tryOnScopeDispose(() => {
     :ref="forwardRef"
     v-bind="forwarded"
     :type="as === 'button' ? 'button' : undefined"
-    aria-label="Drag to reorder"
+    aria-label="Reorder item"
     data-slot="sortable-item-handle"
     :data-dragging="item.isDragging.value ? '' : undefined"
     :data-disabled="disabled ? '' : undefined"

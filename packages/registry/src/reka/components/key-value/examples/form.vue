@@ -27,7 +27,7 @@ function onSubmit(event: Event) {
       </KeyValueList>
       <KeyValueAdd class="self-start" />
     </KeyValue>
-    <Button type="submit" size="sm" class="self-start">Save</Button>
+    <Button type="submit" size="sm" class="self-start">Save pairs</Button>
     <p v-if="sent" class="text-muted-foreground text-xs break-all">
       Sent: {{ props.name }}={{ sent }}
     </p>

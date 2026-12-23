@@ -35,6 +35,8 @@ function onClick(event: MouseEvent) {
         cn(
           'pointer-coarse:min-h-11 pointer-coarse:min-w-11',
           orientation === 'vertical' && 'w-full justify-start',
+          // Below `sm`, an item with an icon hides its text. Screen readers still read it.
+          'max-sm:has-[>svg]:aspect-square max-sm:has-[>svg]:justify-center max-sm:has-[>svg]:gap-0 max-sm:has-[>svg]:px-0 max-sm:has-[>svg]:text-[0px]',
           props.class,
         )
       "

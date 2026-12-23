@@ -3,7 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "android",
   title: "Android",
-  categories: ["media"],
+  categories: ["mockups"],
   description:
     "An Android phone frame for an app screenshot, a screen recording or a screen built in markup.",
   meta: {

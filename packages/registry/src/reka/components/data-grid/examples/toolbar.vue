@@ -71,7 +71,6 @@ const grid = useDataGrid({
       <DataGridSortMenu :grid="grid" :disable-animation="props.disableAnimation" />
       <DataGridRowHeightMenu :grid="grid" :disable-animation="props.disableAnimation" />
       <DataGridViewMenu :grid="grid" :disable-animation="props.disableAnimation" />
-      <DataGridKeyboardShortcuts :grid="grid" :disable-animation="props.disableAnimation" />
     </div>
     <DataGrid v-bind="props" :grid="grid" aria-label="People" />
   </div>

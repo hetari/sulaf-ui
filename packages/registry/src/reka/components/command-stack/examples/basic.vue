@@ -29,23 +29,23 @@ const teams = ["Design", "Engineering", "Product", "Customer Success"];
         <CommandStackGroup heading="Projects">
           <CommandStackItem page="projects">
             <FolderKanban />
-            Search projects...
+            Search projects…
             <CommandStackShortcut>P</CommandStackShortcut>
           </CommandStackItem>
           <CommandStackItem value="new-project">
             <Plus />
-            Create new project...
+            Create new project…
           </CommandStackItem>
         </CommandStackGroup>
         <CommandStackGroup heading="Teams">
           <CommandStackItem page="teams">
             <Users />
-            Search teams...
+            Search teams…
             <CommandStackShortcut>T</CommandStackShortcut>
           </CommandStackItem>
           <CommandStackItem value="invite">
             <UserPlus />
-            Invite teammates...
+            Invite teammates…
           </CommandStackItem>
         </CommandStackGroup>
         <CommandStackGroup heading="Help">
@@ -55,7 +55,7 @@ const teams = ["Design", "Engineering", "Product", "Customer Success"];
           </CommandStackItem>
           <CommandStackItem value="feedback">
             <MessageSquare />
-            Send feedback...
+            Send feedback…
           </CommandStackItem>
           <CommandStackItem value="support">
             <LifeBuoy />
@@ -63,13 +63,13 @@ const teams = ["Design", "Engineering", "Product", "Customer Success"];
           </CommandStackItem>
         </CommandStackGroup>
       </CommandStackPage>
-      <CommandStackPage value="projects" label="Projects" placeholder="Search projects...">
+      <CommandStackPage value="projects" label="Projects" placeholder="Search projects…">
         <CommandStackItem v-for="project in projects" :key="project" :value="project">
           <FolderKanban />
           {{ project }}
         </CommandStackItem>
       </CommandStackPage>
-      <CommandStackPage value="teams" label="Teams" placeholder="Search teams...">
+      <CommandStackPage value="teams" label="Teams" placeholder="Search teams…">
         <CommandStackItem v-for="team in teams" :key="team" :value="team">
           <Users />
           {{ team }}

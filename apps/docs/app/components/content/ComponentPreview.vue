@@ -57,6 +57,13 @@ const Component = demo
     :replay
     :values
   >
-    <ComponentSource v-if="!hideCode" :name="name" :revealable="revealable" />
+    <template #default="{ customized }">
+      <ComponentSource
+        v-if="!hideCode"
+        :name="name"
+        :revealable="revealable"
+        :customized="customized"
+      />
+    </template>
   </ComponentPreviewTabs>
 </template>

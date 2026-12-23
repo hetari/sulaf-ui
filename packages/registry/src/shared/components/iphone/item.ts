@@ -3,7 +3,7 @@ import { defineItem } from "../../../../scripts/define";
 export default defineItem({
   name: "iphone",
   title: "iPhone",
-  categories: ["media"],
+  categories: ["mockups"],
   description:
     "An iPhone frame for an app screenshot, a screen recording or a screen built in markup.",
   meta: {

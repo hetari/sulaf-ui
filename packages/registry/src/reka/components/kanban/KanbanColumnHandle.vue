@@ -31,7 +31,7 @@ tryOnScopeDispose(() => {
     :ref="forwardRef"
     v-bind="forwarded"
     :type="as === 'button' ? 'button' : undefined"
-    aria-label="Drag to move the column"
+    aria-label="Move column"
     data-slot="kanban-column-handle"
     :data-dragging="column.isDragging.value ? '' : undefined"
     :data-disabled="disabled ? '' : undefined"

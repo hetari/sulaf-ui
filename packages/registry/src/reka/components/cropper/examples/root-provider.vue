@@ -47,6 +47,6 @@ const cropper = useCropper({ aspectRatio: 4 / 3 });
         {{ Math.round(cropper.cropData.width) }} × {{ Math.round(cropper.cropData.height) }} px
       </p>
     </div>
-    <Button size="sm" @click="cropper.save()">Save</Button>
+    <Button size="sm" @click="cropper.save()">Save crop</Button>
   </div>
 </template>
