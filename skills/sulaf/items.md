@@ -10,6 +10,7 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `highlight` | styles | Tailwind utilities that mark words with a soft pill or a hand-drawn line. No component, no primitive library. |
 | `hitbox` | styles | Tailwind utilities that grow the clickable area of a small control without moving anything. No component, no primitive library. |
 | `hover-intent` | styles | A safe triangle for submenus you build in plain HTML. For tooltips, menus, popovers or anything shadcn-vue has, use shadcn-vue instead. |
+| `image-effect-pixel` | components | A picture that steps from large pixel blocks to sharp when it scrolls into view. |
 | `iphone` | components | An iPhone frame for an app screenshot, a screen recording or a screen built in markup. |
 | `reka/action-bar` | components | A floating bar at the top or bottom of the viewport with actions for the selected items. |
 | `reka/angle-slider` | components | A circular slider to pick angles or ranges with mouse, touch or keyboard, in LTR and RTL. |
@@ -24,6 +25,8 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `reka/border-beam` | components | A short light that travels around the border of its parent. |
 | `reka/card-group` | components | A pile of cards, in an isometric view, a fan, a cascade, a stack or a wallet, that spreads on hover and brings the card you click to the top. |
 | `reka/circular-progress` | components | A ring that shows how far a task is, or spins while the length is unknown. |
+| `reka/code-block-diff` | components | An animated diff for the shadcn-vue Code Block, with a stepper to walk through versions like slides. |
+| `reka/code-block-highlight` | components | Marks some lines of a shadcn-vue Code Block with a tint and a bar, to point the reader at them. |
 | `reka/code-editor` | components | A window of code that people type in, colored as they type, with a title and a copy button. |
 | `reka/color-picker` | components | Pick a color as a hex string, in a popover. Built from Reka UI color parts. |
 | `reka/command-stack` | components | A searchable command list with nested pages that works inline, in a popover, or in a dialog. |
@@ -48,6 +51,7 @@ Install one with `npx shadcn-vue@latest add @sulaf/<id>`.
 | `reka/floating-panel` | components | A window over the page that the user can drag, resize, minimize and maximize. |
 | `reka/github-stars` | components | Animated GitHub star count with fill icon and count-up. |
 | `reka/image-zoom` | components | Select a photo, screenshot or SVG diagram to see it enlarged over the page, then select again or press Escape to go back. |
+| `reka/inline-media` | components | Small pictures, videos or emoji inside a line of text, sized with the font and able to change. |
 | `reka/json-tree-view` | components | Shows JSON and other JavaScript values, such as maps and sets, as a tree that opens level by level. |
 | `reka/kanban` | components | A drag and drop board that moves cards between columns and reorders the columns. |
 | `reka/key-value` | components | A list of key and value inputs with paste, validation and form support. |
