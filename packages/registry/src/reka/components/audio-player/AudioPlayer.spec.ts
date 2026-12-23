@@ -9,6 +9,9 @@ import AudioPlayerSpeed from "./AudioPlayerSpeed.vue";
 const { audio } = vi.hoisted(() => ({ audio: {} as Record<string, any> }));
 vi.mock("./useAudio", () => ({ useAudio: () => audio }));
 
+// An empty slot would render the default parts.
+const slots = { default: () => h("span") };
+
 const press = (wrapper: ReturnType<typeof mount>, key: string) =>
   wrapper.get('[data-slot="audio-player"]').trigger("keydown", { key });
 
@@ -45,7 +48,7 @@ describe("AudioPlayer", () => {
   });
 
   it("adds up skips", async () => {
-    const wrapper = mount(AudioPlayer, { slots: { default: () => null } });
+    const wrapper = mount(AudioPlayer, { slots });
     await press(wrapper, "l");
     await press(wrapper, "l");
     expect(wrapper.text()).toContain("+20 seconds");
@@ -62,7 +65,7 @@ describe("AudioPlayer", () => {
   it("starts at defaultRate, and follows rate", async () => {
     const wrapper = mount(AudioPlayer, {
       props: { defaultRate: 1.5 },
-      slots: { default: () => null },
+      slots,
     });
     await press(wrapper, ">");
     expect(wrapper.emitted("update:rate")).toEqual([[1.75]]);
@@ -72,7 +75,7 @@ describe("AudioPlayer", () => {
   });
 
   it("keeps the volume level through mute", async () => {
-    const wrapper = mount(AudioPlayer, { slots: { default: () => null } });
+    const wrapper = mount(AudioPlayer, { slots });
     await press(wrapper, "ArrowDown");
     await press(wrapper, "m");
     expect(wrapper.text()).toContain("Muted");

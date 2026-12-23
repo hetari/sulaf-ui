@@ -37,6 +37,8 @@ function render(props: Record<string, unknown> = {}) {
 }
 
 async function enter(wrapper: ReturnType<typeof render>, ratio = 1) {
+  // As in a browser, the picture loads after the first watchers ran.
+  await nextTick();
   await wrapper.get("img").trigger("load");
   intersect(ratio);
   await nextTick();

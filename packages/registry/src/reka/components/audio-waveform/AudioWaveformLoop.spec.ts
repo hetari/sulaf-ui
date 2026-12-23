@@ -1,9 +1,19 @@
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { defineComponent, h, shallowRef } from "vue";
 
 import { type AudioPlayerContext, provideAudioPlayerContext } from "../audio-player/context";
 import AudioWaveformLoop from "./AudioWaveformLoop.vue";
+
+// jsdom has no ResizeObserver; Reka's slider needs one.
+vi.stubGlobal(
+  "ResizeObserver",
+  class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  },
+);
 
 function mountLoop(props: Record<string, unknown>) {
   const loopRegion = shallowRef<[number, number] | null>(null);

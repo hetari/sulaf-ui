@@ -232,8 +232,10 @@ describe("MarqueeSelect box", () => {
     const { value, end, element, content } = await render(["a"]);
     const drag = startBox(content().element);
     drag.move([element(1), element(2)]);
+    await nextTick();
     expect(value.value).toEqual(["b", "c"]);
     drag.move([element(1)]);
+    await nextTick();
     expect(value.value).toEqual(["b"]);
     drag.stop([element(1)]);
     expect(end).toHaveBeenCalledWith({ canceled: false });
@@ -243,14 +245,17 @@ describe("MarqueeSelect box", () => {
     const { value, element, content } = await render(["a"]);
     const toggled = startBox(content().element, { ctrlKey: true });
     toggled.move([element(0), element(1)]);
+    await nextTick();
     expect(value.value).toEqual(["b"]);
     toggled.stop([element(0), element(1)]);
     await nextTick();
 
     const added = startBox(content().element);
     added.move([element(2)]);
+    await nextTick();
     expect(value.value).toEqual(["c"]);
     press("Shift", { shiftKey: true });
+    await nextTick();
     expect(value.value).toEqual(["b", "c"]);
     added.stop([element(2)]);
   });
